@@ -298,6 +298,26 @@ describe('api endpoints end-to-end', () => {
     const rOk = await checkoutGet(new Request('https://shikaui.vercel.app/api/sponsor-checkout?seat=2'))
     assert.equal(rOk.status, 302)
     assert.equal(rOk.headers.get('location'), 'https://checkout.dodopayments.com/sess_123')
+
+    // MERCHANT_NOT_LIVE (403) maps cleanly to JSON 503 merchant_not_live or 302 -> ?checkout=pending#take-seat
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify({ code: 'MERCHANT_NOT_LIVE', message: 'Live payments not enabled for merchant' }), {
+        status: 403,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    const rPendingJson = await checkoutGet(new Request('https://shikaui.vercel.app/api/sponsor-checkout?format=json'))
+    assert.equal(rPendingJson.status, 503)
+    assert.equal((await rPendingJson.json()).code, 'merchant_not_live')
+
+    const rPendingHtml = await checkoutGet(new Request('https://shikaui.vercel.app/api/sponsor-checkout'))
+    assert.equal(rPendingHtml.status, 302)
+    assert.match(rPendingHtml.headers.get('location'), /\/sponsor\/\?checkout=pending#take-seat$/)
+
+    // Generic upstream error redirects cleanly to ?checkout=unavailable#take-seat instead of raw 502 HTML page
+    globalThis.fetch = async () => new Response('upstream down', { status: 500 })
+    const rDownHtml = await checkoutGet(new Request('https://shikaui.vercel.app/api/sponsor-checkout'))
+    assert.equal(rDownHtml.status, 302)
+    assert.match(rDownHtml.headers.get('location'), /\/sponsor\/\?checkout=unavailable#take-seat$/)
   })
 
   it('dodo-webhook -> sponsor-claim full stateful lifecycle against mocked GitHub & Dodo', async () => {

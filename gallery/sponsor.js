@@ -60,8 +60,24 @@
   }
 
   const setupNotice = document.getElementById('sp-setup-notice');
-  if (params.get('checkout') === 'unconfigured' && setupNotice) {
+  const showCheckoutNotice = (code) => {
+    if (!setupNotice) return;
+    if (code === 'pending' || code === 'merchant_not_live') {
+      setupNotice.innerHTML = '<b>Live Orbit checkout is awaiting Dodo merchant verification.</b> Live card/UPI checkouts turn on as soon as Dodo approves identity verification. Meanwhile, direct support links below work immediately.';
+    } else if (code === 'unavailable' || code === 'checkout_unavailable') {
+      setupNotice.innerHTML = '<b>Checkout is temporarily unavailable.</b> Please try again in a moment, or use the direct support links below.';
+    } else if (code === 'rate_limited') {
+      setupNotice.innerHTML = '<b>Too many checkout attempts.</b> Please wait a minute and try again.';
+    } else {
+      setupNotice.innerHTML = '<b>Dodo checkout is not enabled in this preview.</b> Live $5 Orbit seats require deployed payment and webhook configuration. Meanwhile, direct support links below work immediately.';
+    }
     setupNotice.hidden = false;
+    setupNotice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  const checkoutState = params.get('checkout');
+  if (checkoutState === 'unconfigured' || checkoutState === 'pending' || checkoutState === 'unavailable') {
+    showCheckoutNotice(checkoutState);
   }
 
   const tryInput = document.getElementById('orbit-try-name');
@@ -91,11 +107,17 @@
       const probeUrl = `${href}${href.includes('?') ? '&' : '?'}format=json`;
       try {
         const res = await fetch(probeUrl, { method: 'GET', redirect: 'manual' });
-        if (res.status === 503 || res.status === 404) {
-          if (setupNotice) {
-            setupNotice.hidden = false;
-            setupNotice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
+        if (res.status === 404) {
+          showCheckoutNotice('unconfigured');
+          return;
+        }
+        if (res.status === 429) {
+          showCheckoutNotice('rate_limited');
+          return;
+        }
+        if (res.status === 502 || res.status === 503) {
+          const payload = await res.json().catch(() => null);
+          showCheckoutNotice(payload?.code || 'unavailable');
           return;
         }
       } catch {}

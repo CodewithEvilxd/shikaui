@@ -1,24 +1,28 @@
 {
-  "redirects": [
-    { "source": "/sponsor", "destination": "/sponsor/", "permanent": true },
-    { "source": "/sponsor/claim", "destination": "/sponsor/claim/", "permanent": true },
-    { "source": "/z-capsule", "destination": "/z-capsule/", "permanent": true },
-    { "source": "/z-sakuga", "destination": "/z-sakuga/", "permanent": true }
-  ],
-  "headers": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
     },
     {
-      "source": "/sponsors/logos/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }
-      ]
-    }
+      "src": "/sponsors/logos/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=2592000"
+      },
+      "continue": true
+    },
+    { "src": "^/(config|lib|tools|tests)/.*", "status": 404 },
+    { "src": "^/build\\.mjs$", "status": 404 },
+    {
+      "src": "^/(sponsor|sponsor/claim|z-capsule|z-sakuga)$",
+      "status": 308,
+      "headers": { "Location": "/$1/" }
+    },
+    { "handle": "filesystem" }
   ]
 }

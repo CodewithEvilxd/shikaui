@@ -399,7 +399,7 @@ put('index.html',`<!doctype html>
     <h1>
      <span class="h-line">Ship tactile <button type="button" class="swap" data-words='["components","controls","widgets","micro-UIs"]' title="Click to swap word"><span class="ig cut" style="--rot:-8deg" aria-hidden="true">${nbImg('nb-capsule.webp')}</span><span class="mk-hl">${brushSvg}<span class="swap-word">components</span></span></button></span>
      <span class="h-line muted">with <button type="button" class="swap" data-words='["real soul","DBZ power","live SFX","Nano art"]' title="Click to swap word"><span class="ig cut" style="--rot:-5deg" aria-hidden="true">${nbImg('nb-ki-orb.webp')}</span><span class="mk-hl">${brushSvg}<span class="swap-word">real soul</span></span></button>,</span>
-     <span class="h-line muted">packed in one <button type="button" class="swap" data-words='["single tag","plain file","zero-dep script","Shadow DOM"]' title="Click to swap word"><span class="ig cut" style="--rot:6deg" aria-hidden="true">${nbImg('nb-scouter.webp')}</span><span class="mk-hl">${brushSvg}<span class="swap-word">single tag</span></span></button>.</span>
+     <span class="h-line muted">packed in one <span style="white-space:nowrap"><button type="button" class="swap" data-words='["single tag","plain file","zero-dep script","Shadow DOM"]' title="Click to swap word"><span class="ig cut" style="--rot:6deg" aria-hidden="true">${nbImg('nb-scouter.webp')}</span><span class="mk-hl">${brushSvg}<span class="swap-word">single tag</span></span></button>.</span></span>
     </h1>
     <p class="swap-note">${sketchArrowSvg}<span>Click any highlighted word — or peel &amp; drag a sticker</span></p>
 
@@ -976,7 +976,7 @@ put('sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',sponsorPageC
        <a class="sp-btn-sec" href="claim/"><span class="para-in">Already paid? Claim seat →</span></a>
       </div>
       <div class="sp-notice" id="sp-setup-notice" hidden>
-       <b>Dodo checkout is not configured in this preview.</b> To enable live $${orbitSeatPrice} Orbit checkout on Vercel, set <code>DODO_PAYMENTS_API_KEY</code>, <code>DODO_WEBHOOK_KEY</code>, <code>DODO_ORBIT_SEAT_PRODUCT_ID</code>, and <code>SPONSOR_GITHUB_TOKEN</code> in your Vercel environment (see <code>.env.example</code>). Meanwhile, direct support links below work immediately.
+       <b>Dodo checkout is not enabled in this preview.</b> Live $${orbitSeatPrice} Orbit seats require deployed payment and webhook configuration. Meanwhile, direct support links below work immediately.
       </div>
      </div>
 

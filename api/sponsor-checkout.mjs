@@ -5,18 +5,23 @@ import { getOrbitSeatProductId } from '../config/sponsors.mjs'
 import { checkRateLimit, getClientIp } from '../lib/rate-limit.mjs'
 import { getDodoBase } from '../lib/sponsor-store.mjs'
 
-function unconfiguredResponse(request) {
+function wantsJsonResponse(request) {
   const url = new URL(request.url)
-  const wantsJson =
+  return (
     url.searchParams.get('format') === 'json' ||
     (request.headers.get('accept') || '').includes('application/json')
-  if (wantsJson) {
+  )
+}
+
+function checkoutFallbackResponse(request, { status, code, message, queryValue }) {
+  if (wantsJsonResponse(request)) {
     return Response.json(
-      { error: 'Sponsor checkout is not configured yet.', code: 'unconfigured' },
-      { status: 503, headers: { 'Cache-Control': 'no-store' } },
+      { error: message, code },
+      { status, headers: { 'Cache-Control': 'no-store' } },
     )
   }
-  const fallback = new URL('/sponsor/?checkout=unconfigured#take-seat', url.origin)
+  const url = new URL(request.url)
+  const fallback = new URL(`/sponsor/?checkout=${encodeURIComponent(queryValue)}#take-seat`, url.origin)
   return Response.redirect(fallback.toString(), 302)
 }
 
@@ -32,7 +37,12 @@ export async function GET(request) {
   const apiKey = process.env.DODO_PAYMENTS_API_KEY
   const productId = getOrbitSeatProductId()
   if (!apiKey || !productId) {
-    return unconfiguredResponse(request)
+    return checkoutFallbackResponse(request, {
+      status: 503,
+      code: 'unconfigured',
+      message: 'Sponsor checkout is not configured yet.',
+      queryValue: 'unconfigured',
+    })
   }
 
   const controller = new AbortController()
@@ -62,18 +72,27 @@ export async function GET(request) {
 
     if (!response.ok) {
       const text = await response.text().catch(() => '')
+      let errCode = ''
+      try { errCode = JSON.parse(text)?.code || '' } catch {}
       console.error(`sponsor-checkout: dodo responded ${response.status}`, text)
-      return new Response('Checkout could not be created. Try again.', {
-        status: 502,
-        headers: { 'Cache-Control': 'no-store' },
+      const isNotLive = response.status === 403 && errCode === 'MERCHANT_NOT_LIVE'
+      return checkoutFallbackResponse(request, {
+        status: isNotLive ? 503 : 502,
+        code: isNotLive ? 'merchant_not_live' : 'checkout_unavailable',
+        message: isNotLive
+          ? 'Live payments are not enabled for this merchant yet.'
+          : 'Checkout could not be created. Try again.',
+        queryValue: isNotLive ? 'pending' : 'unavailable',
       })
     }
 
     const data = await response.json()
     if (!data?.checkout_url) {
-      return new Response('Checkout could not be created. Try again.', {
+      return checkoutFallbackResponse(request, {
         status: 502,
-        headers: { 'Cache-Control': 'no-store' },
+        code: 'checkout_unavailable',
+        message: 'Checkout could not be created. Try again.',
+        queryValue: 'unavailable',
       })
     }
 
@@ -86,9 +105,11 @@ export async function GET(request) {
     })
   } catch (error) {
     console.error('sponsor-checkout:', error)
-    return new Response('Checkout could not be created. Try again.', {
+    return checkoutFallbackResponse(request, {
       status: 502,
-      headers: { 'Cache-Control': 'no-store' },
+      code: 'checkout_unavailable',
+      message: 'Checkout could not be created. Try again.',
+      queryValue: 'unavailable',
     })
   } finally {
     clearTimeout(timeout)
