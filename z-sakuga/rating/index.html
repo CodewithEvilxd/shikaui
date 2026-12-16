@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon Star Rating · Z-Sakuga · ShikaUI</title>
+<style>
+@font-face{font-family:ShikaGabarito;src:url('../../fonts/gabarito.woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:ShikaMono;src:url('../../fonts/mono.woff2');font-weight:100 900;font-display:swap}
+:root { --page: #fffdf7; --text: #17150f; --mute: #786c52; --line: rgba(23,21,15,.14); --acc: #f59e0b; }
+html { overflow-x: clip; background: var(--page); }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 500 15px/1.45 ShikaGabarito, system-ui, sans-serif; overflow-x: clip; }
+main { width: min(640px, 100vw - 32px); padding: 36px 0 60px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1.5px solid var(--line); }
+.nav a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 2px solid var(--text); border-radius: 9px; background: #fffdf7; color: var(--text); text-decoration: none; font: 700 13px/1 ShikaGabarito, sans-serif; box-shadow: 2px 3px 0 #ffe082; }
+.nav a:hover { background: #fff7d6; }
+.nav .tag { font: 700 11.5px/1 ShikaMono, monospace; letter-spacing: .04em; color: var(--mute); text-transform: uppercase; }
+h1 { margin: 0; font: italic 800 30px/1.05 ShikaGabarito, sans-serif; letter-spacing: -.02em; }
+.sub { margin: 6px 0 0; color: var(--mute); }
+.stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; min-height: 250px; padding: 36px 0; }
+.hint, .said { margin: 0 4px; color: var(--mute); }
+.said { min-height: 1.45em; margin-top: 8px; font: 700 13px/1.4 ShikaMono, monospace; color: var(--text); }
+.drive { display: flex; align-items: center; gap: 10px; margin: 14px 4px 0; color: var(--mute); font-size: 13px; }
+.drive input { flex: 1; }
+code { font: 600 12.5px ShikaMono, monospace; background: #fff7d6; padding: 2px 6px; border-radius: 5px; }
+.embed .nav, .embed h1, .embed .sub, .embed .hint { display: none; }
+.embed body { place-items: start center; min-height: 0; }
+.embed main { padding: 0; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="nav">
+    <a href="../">← Z-Sakuga (100)</a>
+    <span class="tag">VOL. 02 · CLASSIC · SHIKAUI</span>
+    <a href="../../">Home</a>
+  </nav>
+  <h1>Dragon Star Rating</h1>
+  <p class="sub">Five Dragon Stars ignite sequentially; 5 stars unleashes a full Super Saiyan impact burst.</p>
+  <div class="stage">
+  <sakuga-rating id="el" label="Dragon Star Rating"></sakuga-rating>
+  </div>
+  <p class="hint">Charge all 5 Dragon Stars, or click a lit star again to reset.</p>
+  <label class="drive" id="drive" hidden>Ki Charge <input type="range" min="0" max="100" value="0"></label>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="rating.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), el = document.getElementById('el'), el2 = document.getElementById('el2');
+if (Q.get('embed') === '1') document.documentElement.classList.add('embed');
+const say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('change', () => say('stars: ' + el.value + ' / 5'));
+</script>
+</body>
+</html>

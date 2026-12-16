@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>ShikaUI · Hand-Crafted Web Component Collections</title>
+ <meta name="description" content="One hundred web controls from Shikake FM, organized into modular collections with bundled art, fonts and sound.">
+ <meta property="og:image" content="gallery/title.jpg">
+ <link rel="icon" type="image/webp" href="gallery/nano/nb-shikaui-logo.webp">
+ <link rel="stylesheet" href="gallery/home.css?v=orbit2">
+</head>
+<body>
+ <div class="topbar">
+  <span class="topbar-in">
+   <span class="topbar-tag"><span class="para-in">02 FOLDERS</span></span>
+   <span><b>Z-Capsule (100)</b> &amp; <b>Z-Sakuga (100 VFX)</b> — 200 portable Dragon Ball UI &amp; motion controls</span>
+   <a href="#collections">Open Folders ↓</a>
+  </span>
+  <button class="topbar-x" type="button" aria-label="Dismiss announcement">×</button>
+ </div>
+
+ <div class="nav-wrap notch-header">
+  <div class="notch-bar">
+   <div class="notch-wing notch-wing-l" aria-hidden="true">
+    <div class="notch-wing-fill"></div>
+    <svg class="notch-svg-line" preserveAspectRatio="none">
+     <line class="notch-rule-pri" x1="0" y1="39.25" x2="100%" y2="39.25"/>
+     <line class="notch-rule-gold" x1="0" y1="35.5" x2="100%" y2="35.5"/>
+    </svg>
+   </div>
+
+   <div class="notch-core">
+    <div class="notch-slice notch-slice-l" aria-hidden="true">
+     <div class="notch-slice-fill"></div>
+     <svg class="notch-svg-curve" viewBox="0 0 50 64" preserveAspectRatio="none">
+      <path class="notch-rule-pri" fill="none" d="M0 39.25 C25 39.25 25 63.25 50 63.25" vector-effect="non-scaling-stroke"/>
+      <path class="notch-rule-gold" fill="none" d="M0 35.5 C25 35.5 25 59.5 50 59.5" vector-effect="non-scaling-stroke"/>
+     </svg>
+    </div>
+
+    <div class="notch-center">
+     <div class="notch-center-fill" aria-hidden="true">
+      <svg class="notch-svg-line" preserveAspectRatio="none">
+       <line class="notch-rule-pri" x1="0" y1="63.25" x2="100%" y2="63.25"/>
+       <line class="notch-rule-gold" x1="0" y1="59.5" x2="100%" y2="59.5"/>
+      </svg>
+      <div class="scroll-line"></div>
+     </div>
+
+     <header class="notch-inner nav">
+      <div class="notch-slot-l">
+       <nav class="nav-links" aria-label="Primary">
+        <a href="#showcase" data-nav-sec="showcase"><img class="nb nav-stk" src="gallery/nano/nb-nav-showcase.webp" alt="" aria-hidden="true" decoding="async"><span>Showcase</span></a>
+        <a href="#collections" data-nav-sec="collections"><img class="nb nav-stk" src="gallery/nano/nb-nav-folders.webp" alt="" aria-hidden="true" decoding="async"><span>Folders</span> <span class="nav-new"><span class="para-in">02</span></span></a>
+        <a href="#playground" data-nav-sec="playground"><img class="nb nav-stk" src="gallery/nano/nb-nav-playground.webp" alt="" aria-hidden="true" decoding="async"><span>Playground</span></a>
+       </nav>
+       <button class="notch-mob-btn" type="button" data-notch-toggle aria-expanded="false" aria-controls="notch-drawer" aria-label="Toggle navigation menu">
+        <span class="notch-mob-ico ico-menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
+        <span class="notch-mob-ico ico-x"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+       </button>
+      </div>
+
+      <a class="brand notch-brand" href="./" aria-label="ShikaUI Home">
+       <img class="brand-lockup-img" src="gallery/nano/nb-shikaui-lockup.webp" alt="ShikaUI" width="600" height="354" decoding="async">
+      </a>
+
+      <div class="notch-slot-r nav-r">
+       <nav class="nav-links nav-links-r" aria-label="Resources">
+        <a href="#craft" data-nav-sec="craft"><img class="nb nav-stk" src="gallery/nano/nb-nav-audiocode.webp" alt="" aria-hidden="true" decoding="async"><span>Audio &amp; Code</span></a>
+        <a href="https://github.com/codewithevilxd/shikaui"><img class="nb nav-stk" src="gallery/nano/nb-nav-github.webp" alt="" aria-hidden="true" decoding="async"><span>GitHub</span></a>
+       </nav>
+       <div class="notch-actions">
+        <div class="ctl" role="group" aria-label="Display controls">
+         <button class="ctl-b" type="button" data-day-toggle aria-pressed="false" aria-label="Toggle night theme" title="Toggle Day / Night"><span class="para-in day-pair"><img class="nb nav-stk day-ico-sun" src="gallery/nano/nb-nav-sun.webp" alt="" aria-hidden="true" decoding="async"><img class="nb nav-stk day-ico-moon" src="gallery/nano/nb-nav-moon.webp" alt="" aria-hidden="true" decoding="async"></span></button>
+         <button class="ctl-b" type="button" data-sfx-toggle aria-pressed="true" aria-label="Toggle UI sounds" title="Toggle Sound"><span class="para-in"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span></button>
+        </div>
+        <a class="nav-in" href="#collections"><span class="para-in"><img class="nb nav-stk nav-cta-stk" src="gallery/nano/nb-nav-rocket.webp" alt="" aria-hidden="true" decoding="async"><span><span class="cta-opt">Open </span>Folders</span> <svg viewBox="0 0 256 256" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M71 85l38-5h33l34 2-1-2-2-1-2 39 1 68 2 6 6 3 5-1 5-3 1-6-4-47 2-58-1-11-11-3-34-2-73 2-6 2-3 5 1 6 3 4zm8 106l14-19 36-39 39-36 23-18 3-5-1-6-3-4-6-2-6 3-57 53-56 60-3 6 2 6 4 3 6 1z"/></svg></span></a>
+       </div>
+      </div>
+     </header>
+    </div>
+
+    <div class="notch-slice notch-slice-r" aria-hidden="true">
+     <div class="notch-slice-fill"></div>
+     <svg class="notch-svg-curve" viewBox="0 0 50 64" preserveAspectRatio="none">
+      <path class="notch-rule-pri" fill="none" d="M0 63.25 C25 63.25 25 39.25 50 39.25" vector-effect="non-scaling-stroke"/>
+      <path class="notch-rule-gold" fill="none" d="M0 59.5 C25 59.5 25 35.5 50 35.5" vector-effect="non-scaling-stroke"/>
+     </svg>
+    </div>
+   </div>
+
+   <div class="notch-wing notch-wing-r" aria-hidden="true">
+    <div class="notch-wing-fill"></div>
+    <svg class="notch-svg-line" preserveAspectRatio="none">
+     <line class="notch-rule-pri" x1="0" y1="39.25" x2="100%" y2="39.25"/>
+     <line class="notch-rule-gold" x1="0" y1="35.5" x2="100%" y2="35.5"/>
+    </svg>
+   </div>
+  </div>
+
+  <div class="notch-drawer" id="notch-drawer" data-notch-drawer hidden>
+   <nav class="notch-drawer-links" aria-label="Mobile menu">
+    <a href="#showcase" data-nav-sec="showcase" data-drawer-close><span class="drawer-stk-badge" style="--badge-bg:#FEF3C7;--badge-rot:-5deg" aria-hidden="true"><img class="nb" src="gallery/nano/nb-nav-showcase.webp" alt="" aria-hidden="true" decoding="async"></span><span class="drawer-lbl">Showcase</span><svg class="drawer-arr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="#collections" data-nav-sec="collections" data-drawer-close><span class="drawer-stk-badge" style="--badge-bg:#FFEDD5;--badge-rot:4deg" aria-hidden="true"><img class="nb" src="gallery/nano/nb-nav-folders.webp" alt="" aria-hidden="true" decoding="async"></span><span class="drawer-lbl">Folders</span><span class="nav-new"><span class="para-in">02</span></span><svg class="drawer-arr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="#playground" data-nav-sec="playground" data-drawer-close><span class="drawer-stk-badge" style="--badge-bg:#DBEAFE;--badge-rot:-4deg" aria-hidden="true"><img class="nb" src="gallery/nano/nb-nav-playground.webp" alt="" aria-hidden="true" decoding="async"></span><span class="drawer-lbl">Playground</span><svg class="drawer-arr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="#craft" data-nav-sec="craft" data-drawer-close><span class="drawer-stk-badge" style="--badge-bg:#FEE2E2;--badge-rot:5deg" aria-hidden="true"><img class="nb" src="gallery/nano/nb-nav-audiocode.webp" alt="" aria-hidden="true" decoding="async"></span><span class="drawer-lbl">Audio &amp; Code</span><svg class="drawer-arr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="https://github.com/codewithevilxd/shikaui" data-drawer-close><span class="drawer-stk-badge" style="--badge-bg:#EDE9FE;--badge-rot:-3deg" aria-hidden="true"><img class="nb" src="gallery/nano/nb-nav-github.webp" alt="" aria-hidden="true" decoding="async"></span><span class="drawer-lbl">GitHub Repository</span><svg class="drawer-arr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+   </nav>
+   <div class="notch-drawer-foot">
+    <a class="nav-in notch-drawer-cta" href="#collections" data-drawer-close><span class="para-in"><img class="nb nav-stk nav-cta-stk" src="gallery/nano/nb-nav-rocket.webp" alt="" aria-hidden="true" decoding="async"><span>Open Folders · 200 Controls</span> <svg viewBox="0 0 256 256" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M71 85l38-5h33l34 2-1-2-2-1-2 39 1 68 2 6 6 3 5-1 5-3 1-6-4-47 2-58-1-11-11-3-34-2-73 2-6 2-3 5 1 6 3 4zm8 106l14-19 36-39 39-36 23-18 3-5-1-6-3-4-6-2-6 3-57 53-56 60-3 6 2 6 4 3 6 1z"/></svg></span></a>
+   </div>
+  </div>
+ </div>
+
+ <main>
+  <div class="hero-canvas">
+   <div class="pin-layer" aria-label="Interactive draggable ShikaUI vinyl stickers">
+    <button class="trazo-pin" type="button" style="--x:2.2%;--y-pos:7%;--sz:clamp(60px,min(6.8vw,9.8svh),94px);--rot:-11deg;--nrot:-4deg;--s-idx:0" title="Peel and drag sticker"><img class="nb" src="gallery/nano/nb-dragon-ball.webp" alt="4-Star Dragon Ball vinyl sticker" decoding="async"><span class="pin-note"><span class="para-in">Drag me!</span></span></button>
+    <button class="trazo-pin" type="button" style="--x:1.0%;--y-pos:30%;--sz:clamp(58px,min(6.6vw,9.4svh),90px);--rot:8deg;--nrot:3deg;--s-idx:1" title="Peel and drag sticker"><img class="nb" src="gallery/nano/nb-scouter.webp" alt="Saiyan Scouter vinyl sticker" decoding="async"><span class="pin-note"><span class="para-in">Over 9000!</span></span></button>
+    <button class="trazo-pin" type="button" style="--x:4.4%;--y-pos:53%;--sz:clamp(56px,min(6.3vw,9svh),86px);--rot:-7deg;--nrot:-2deg;--s-idx:2" title="Peel and drag sticker"><img class="nb" src="gallery/nano/nb-nimbus.webp" alt="Flying Nimbus vinyl sticker" decoding="async"><span class="pin-note"><span class="para-in">Zero deps</span></span></button>
+    <button class="trazo-pin" type="button" style="--x:1.8%;--y-pos:76%;--sz:clamp(54px,min(6vw,8.6svh),82px);--rot:9deg;--nrot:4deg;--s-idx:3" title="Peel and drag sticker"><img class="nb" src="gallery/nano/nb-senzu.webp" alt="Senzu Pouch vinyl sticker" decoding="async"><span class="pin-note"><span class="para-in">Instant boost</span></span></button>
+    <button class="trazo-pin pin-r" type="button" style="--rx:2.2%;--y-pos:7%;--sz:clamp(60px,min(6.8vw,9.8svh),94px);--rot:10deg;--nrot:3deg;--s-idx:4" title="Peel and drag sticker"><img class="nb" src="gallery/nano/nb-ki-orb.webp" alt="Kamehameha Ki vinyl sticker" decoding="async"><span class="pin-note"><span class="para-in">Kamehameha!</span></span></button>
+    <button class="trazo-pin pin-r" type="button" style="--rx:1.0%;--y-pos:30%;--sz:clamp(58px,min(6.5vw,9.4svh),90px);--rot:-8deg;--nrot:-3deg;--s-idx:5" title="Peel and drag sticker"><img class="nb" src="gallery/nano/nb-ssj-crown.webp" alt="Super Saiyan Crest vinyl sticker" decoding="async"><span class="pin-note"><span class="para-in">SSJ Crest</span></span></button>
+    <button class="trazo-pin pin-r" type="button" style="--rx:4.4%;--y-pos:53%;--sz:clamp(56px,min(6.3vw,9svh),86px);--rot:7deg;--nrot:2deg;--s-idx:6" title="Peel and drag sticker"><img class="nb" src="gallery/nano/nb-sword-trunks.webp" alt="Future Z-Blade vinyl sticker" decoding="async"><span class="pin-note"><span class="para-in">Shadow DOM</span></span></button>
+    <button class="trazo-pin pin-r" type="button" style="--rx:1.8%;--y-pos:76%;--sz:clamp(54px,min(6.1vw,8.6svh),84px);--rot:-9deg;--nrot:-4deg;--s-idx:7" title="Peel and drag sticker"><img class="nb" src="gallery/nano/nb-potara-scroll.webp" alt="Potara &amp; Scroll vinyl sticker" decoding="async"><span class="pin-note"><span class="para-in">200 controls</span></span></button>
+   </div>
+   <button class="pin-reset-btn" type="button" data-reset-pins><span class="para-in">Reset Stickers ↺</span></button>
+
+   <section class="wrap hero">
+    <div class="shelf" aria-label="ShikaUI Orbit Sponsors and core collections">
+     <a class="stk orbit-tile is-open" href="sponsor/?seat=0#take-seat" data-orbit-id="open-0" data-orbit-label="Claim Orbit Seat #01" data-orbit-note="$5 one-time · Permanent" style="--r:-9deg;--y-off:14px;--tile-bg:#FFE9EE;--tile-night:#2A181C" aria-label="Claim Orbit Seat #01 for $5"><span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#01</span></span></a>
+     <a class="stk orbit-tile is-open" href="sponsor/?seat=1#take-seat" data-orbit-id="open-1" data-orbit-label="Claim Orbit Seat #02" data-orbit-note="$5 one-time · Permanent" style="--r:6deg;--y-off:5px;--tile-bg:#F8F1E3;--tile-night:#262118" aria-label="Claim Orbit Seat #02 for $5"><span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#02</span></span></a>
+     <a class="stk orbit-tile is-open" href="sponsor/?seat=2#take-seat" data-orbit-id="open-2" data-orbit-label="Claim Orbit Seat #03" data-orbit-note="$5 one-time · Permanent" style="--r:-4deg;--y-off:0px;--tile-bg:#FEF3B8;--tile-night:#292412" aria-label="Claim Orbit Seat #03 for $5"><span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#03</span></span></a>
+     <a class="stk stk-yours" href="#collections" data-orbit-id="core-200" data-orbit-label="ShikaUI · 200 Controls" data-orbit-note="Z-Capsule (100) + Z-Sakuga (100)" style="--r:0deg;--y-off:-4px" aria-label="Browse all 200 ShikaUI controls">
+      <span class="stk-note">02 Vols ↳</span>
+      <span class="stk-face"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetsaurawebp_3_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetsaurawebp_3_t)"><image href="assets/aura.webp" x="-127" y="-119" width="236" height="236"/></g></svg></span>
+      <span class="stk-badge"><span class="para-in">200</span></span>
+     </a>
+     <a class="stk orbit-tile is-open" href="sponsor/?seat=3#take-seat" data-orbit-id="open-3" data-orbit-label="Claim Orbit Seat #04" data-orbit-note="$5 one-time · Permanent" style="--r:5deg;--y-off:0px;--tile-bg:#FCE2F3;--tile-night:#281924" aria-label="Claim Orbit Seat #04 for $5"><span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#04</span></span></a>
+     <a class="stk orbit-tile is-open" href="sponsor/?seat=4#take-seat" data-orbit-id="open-4" data-orbit-label="Claim Orbit Seat #05" data-orbit-note="$5 one-time · Permanent" style="--r:-6deg;--y-off:5px;--tile-bg:#DCEBFF;--tile-night:#16202E" aria-label="Claim Orbit Seat #05 for $5"><span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#05</span></span></a>
+     <a class="stk orbit-tile is-open" href="sponsor/?seat=5#take-seat" data-orbit-id="open-5" data-orbit-label="Claim Orbit Seat #06" data-orbit-note="$5 one-time · Permanent" style="--r:8deg;--y-off:14px;--tile-bg:#FFEEC2;--tile-night:#292014" aria-label="Claim Orbit Seat #06 for $5"><span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#06</span></span></a>
+     <div class="orbit-tip" id="orbit-tip" role="tooltip" aria-hidden="true">
+      <span class="orbit-tip-lbl"></span>
+      <span class="orbit-tip-note"></span>
+      <span class="orbit-tip-arr" aria-hidden="true"></span>
+     </div>
+    </div>
+
+    <h1>
+     <span class="h-line">Ship tactile <button type="button" class="swap" data-words='["components","controls","widgets","micro-UIs"]' title="Click to swap word"><span class="ig cut" style="--rot:-8deg" aria-hidden="true"><img class="nb" src="gallery/nano/nb-capsule.webp" alt="" aria-hidden="true" decoding="async"></span><span class="mk-hl"><svg class="brush" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M7 13 Q50 10 93 12"/></svg><span class="swap-word">components</span></span></button></span>
+     <span class="h-line muted">with <button type="button" class="swap" data-words='["real soul","DBZ power","live SFX","Nano art"]' title="Click to swap word"><span class="ig cut" style="--rot:-5deg" aria-hidden="true"><img class="nb" src="gallery/nano/nb-ki-orb.webp" alt="" aria-hidden="true" decoding="async"></span><span class="mk-hl"><svg class="brush" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M7 13 Q50 10 93 12"/></svg><span class="swap-word">real soul</span></span></button>,</span>
+     <span class="h-line muted">packed in one <button type="button" class="swap" data-words='["single tag","plain file","zero-dep script","Shadow DOM"]' title="Click to swap word"><span class="ig cut" style="--rot:6deg" aria-hidden="true"><img class="nb" src="gallery/nano/nb-scouter.webp" alt="" aria-hidden="true" decoding="async"></span><span class="mk-hl"><svg class="brush" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M7 13 Q50 10 93 12"/></svg><span class="swap-word">single tag</span></span></button>.</span>
+    </h1>
+    <p class="swap-note"><svg class="sketch-arrow" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 C6 8 15 5 23 6"/><path d="M18 2 L24 6 L19 11"/></svg><span>Click any highlighted word — or peel &amp; drag a sticker</span></p>
+
+    <p class="hero-sub">Two portable Dragon Ball Z folders by <a class="inline-link" href="https://github.com/codewithevilxd/shikaui">codewithevilxd</a>: <b>Z-Capsule</b> (100 tactical UI controls) &amp; <b>Z-Sakuga</b> (100 canvas VFX &amp; 38 Katakana SFX) inside zero-dep single-file tags.</p>
+
+    <div class="hero-acts">
+     <a class="btn" href="#collections"><span class="para-in">Open Folders · 200 Controls <svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M71 85l38-5h33l34 2-1-2-2-1-2 39 1 68 2 6 6 3 5-1 5-3 1-6-4-47 2-58-1-11-11-3-34-2-73 2-6 2-3 5 1 6 3 4zm8 106l14-19 36-39 39-36 23-18 3-5-1-6-3-4-6-2-6 3-57 53-56 60-3 6 2 6 4 3 6 1z"/></svg></span></a>
+     <button class="btn-summon" type="button" data-random-summon><span class="para-in"><img class="nb" src="gallery/nano/nb-ki-orb.webp" alt="" aria-hidden="true" decoding="async"><span>Surprise Control</span></span></button>
+     <div class="cli-pill">
+      <div class="para-in">
+       <code>npx shadcn add codewithevilxd/shikaui/kanban</code>
+       <button class="cli-copy" type="button" data-copy-home="npx shadcn add codewithevilxd/shikaui/kanban"><span class="para-in">Copy</span></button>
+      </div>
+     </div>
+    </div>
+
+    <div class="mob-pins" aria-label="Interactive Dragon Ball vinyl stickers">
+     <button class="mob-pin" type="button" style="--rot:-7deg" title="Tap for 16-bit chirp"><img class="nb" src="gallery/nano/nb-dragon-ball.webp" alt="Dragon Ball sticker" decoding="async"></button>
+     <button class="mob-pin" type="button" style="--rot:5deg" title="Tap for 16-bit chirp"><img class="nb" src="gallery/nano/nb-scouter.webp" alt="Scouter sticker" decoding="async"></button>
+     <button class="mob-pin" type="button" style="--rot:-4deg" title="Tap for 16-bit chirp"><img class="nb" src="gallery/nano/nb-nimbus.webp" alt="Flying Nimbus sticker" decoding="async"></button>
+     <button class="mob-pin" type="button" style="--rot:8deg" title="Tap for 16-bit chirp"><img class="nb" src="gallery/nano/nb-sword-trunks.webp" alt="Z-Sword sticker" decoding="async"></button>
+    </div>
+   </section>
+  </div>
+
+  <div class="wrap spec-strip" aria-label="Library architecture specifications">
+   <div class="hero-specs">
+    <div class="hero-spec"><b>200 Controls</b><span>Z-Capsule 100 + Z-Sakuga 100</span></div>
+    <div class="hero-spec"><b>02 Folders</b><span>Modular Volume Vaults</span></div>
+    <div class="hero-spec"><b>0 Dependencies</b><span>Pure ES &amp; Shadow DOM</span></div>
+    <div class="hero-spec"><b>38 Katakana SFX</b><span>Web Audio &amp; Canvas VFX</span></div>
+   </div>
+  </div>
+
+  <div class="wrap marquee-sec" aria-label="Sample controls across Z-Capsule and Z-Sakuga">
+   <div class="mq-row"><a class="mq-chip" href="z-capsule/#assignee"><span class="para-in"><img class="nb" src="gallery/nano/nb-scouter.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#01</span><span>Cast Call</span></span></a><a class="mq-chip" href="z-sakuga/dial/"><span class="para-in"><img class="nb" src="gallery/nano/nb-radar.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #19</span><span>Overdrive Dial</span></span></a><a class="mq-chip" href="z-sakuga/tags/"><span class="para-in"><img class="nb" src="gallery/nano/nb-capsule.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #20</span><span>Ki Chip Tags</span></span></a><a class="mq-chip" href="z-sakuga/segmented/"><span class="para-in"><img class="nb" src="gallery/nano/nb-ssj-crown.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #10</span><span>Flash-Step Tier</span></span></a><a class="mq-chip" href="z-sakuga/pagination/"><span class="para-in"><img class="nb" src="gallery/nano/nb-time-machine.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #21</span><span>Shunkan Pagination</span></span></a><a class="mq-chip" href="z-sakuga/toggle/"><span class="para-in"><img class="nb" src="gallery/nano/nb-dragon-ball.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #27</span><span>SSJ Aura Toggle</span></span></a><a class="mq-chip" href="z-sakuga/combobox/"><span class="para-in"><img class="nb" src="gallery/nano/nb-nimbus.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #22</span><span>Scouter Combobox</span></span></a><a class="mq-chip" href="z-capsule/#unbox"><span class="para-in"><img class="nb" src="gallery/nano/nb-capsule.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#65</span><span>Capsule Pop</span></span></a><a class="mq-chip" href="z-capsule/#assignee"><span class="para-in"><img class="nb" src="gallery/nano/nb-scouter.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#01</span><span>Cast Call</span></span></a><a class="mq-chip" href="z-sakuga/dial/"><span class="para-in"><img class="nb" src="gallery/nano/nb-radar.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #19</span><span>Overdrive Dial</span></span></a><a class="mq-chip" href="z-sakuga/tags/"><span class="para-in"><img class="nb" src="gallery/nano/nb-capsule.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #20</span><span>Ki Chip Tags</span></span></a><a class="mq-chip" href="z-sakuga/segmented/"><span class="para-in"><img class="nb" src="gallery/nano/nb-ssj-crown.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #10</span><span>Flash-Step Tier</span></span></a><a class="mq-chip" href="z-sakuga/pagination/"><span class="para-in"><img class="nb" src="gallery/nano/nb-time-machine.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #21</span><span>Shunkan Pagination</span></span></a><a class="mq-chip" href="z-sakuga/toggle/"><span class="para-in"><img class="nb" src="gallery/nano/nb-dragon-ball.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #27</span><span>SSJ Aura Toggle</span></span></a><a class="mq-chip" href="z-sakuga/combobox/"><span class="para-in"><img class="nb" src="gallery/nano/nb-nimbus.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #22</span><span>Scouter Combobox</span></span></a><a class="mq-chip" href="z-capsule/#unbox"><span class="para-in"><img class="nb" src="gallery/nano/nb-capsule.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#65</span><span>Capsule Pop</span></span></a></div>
+   <div class="mq-row rev"><a class="mq-chip" href="z-capsule/#kanban"><span class="para-in"><img class="nb" src="gallery/nano/nb-sword-trunks.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#81</span><span>Kanban Sprint</span></span></a><a class="mq-chip" href="z-sakuga/timer/"><span class="para-in"><img class="nb" src="gallery/nano/nb-seven-balls.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #23</span><span>Gravity Timer</span></span></a><a class="mq-chip" href="z-capsule/#cardvault"><span class="para-in"><img class="nb" src="gallery/nano/nb-bulma.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#85</span><span>Capsule Card</span></span></a><a class="mq-chip" href="z-sakuga/drawer/"><span class="para-in"><img class="nb" src="gallery/nano/nb-space-pod.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #24</span><span>Capsule Drawer</span></span></a><a class="mq-chip" href="z-sakuga/password/"><span class="para-in"><img class="nb" src="gallery/nano/nb-ki-orb.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #25</span><span>Scouter Password</span></span></a><a class="mq-chip" href="z-capsule/#voicewave"><span class="para-in"><img class="nb" src="gallery/nano/nb-studio-mic.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#92</span><span>Audio Waveform</span></span></a><a class="mq-chip" href="z-capsule/#privacy"><span class="para-in"><img class="nb" src="gallery/nano/nb-shenron.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#95</span><span>Cookie Vault</span></span></a><a class="mq-chip" href="z-capsule/#themestudio"><span class="para-in"><img class="nb" src="gallery/nano/nb-ssj-crown.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#98</span><span>Zen Palette</span></span></a><a class="mq-chip" href="z-capsule/#kanban"><span class="para-in"><img class="nb" src="gallery/nano/nb-sword-trunks.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#81</span><span>Kanban Sprint</span></span></a><a class="mq-chip" href="z-sakuga/timer/"><span class="para-in"><img class="nb" src="gallery/nano/nb-seven-balls.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #23</span><span>Gravity Timer</span></span></a><a class="mq-chip" href="z-capsule/#cardvault"><span class="para-in"><img class="nb" src="gallery/nano/nb-bulma.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#85</span><span>Capsule Card</span></span></a><a class="mq-chip" href="z-sakuga/drawer/"><span class="para-in"><img class="nb" src="gallery/nano/nb-space-pod.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #24</span><span>Capsule Drawer</span></span></a><a class="mq-chip" href="z-sakuga/password/"><span class="para-in"><img class="nb" src="gallery/nano/nb-ki-orb.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">SFX #25</span><span>Scouter Password</span></span></a><a class="mq-chip" href="z-capsule/#voicewave"><span class="para-in"><img class="nb" src="gallery/nano/nb-studio-mic.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#92</span><span>Audio Waveform</span></span></a><a class="mq-chip" href="z-capsule/#privacy"><span class="para-in"><img class="nb" src="gallery/nano/nb-shenron.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#95</span><span>Cookie Vault</span></span></a><a class="mq-chip" href="z-capsule/#themestudio"><span class="para-in"><img class="nb" src="gallery/nano/nb-ssj-crown.webp" alt="" aria-hidden="true" decoding="async"><span class="mq-num">#98</span><span>Zen Palette</span></span></a></div>
+  </div>
+
+  <section id="showcase" class="wrap sec" aria-labelledby="bento-heading">
+   <div class="sec-head pro-head">
+    <div>
+     <div class="sec-eyebrow">Architecture &middot; 200 Portable Controls</div>
+     <h2 id="bento-heading">Two engines. <span class="muted">One portable tag.</span></h2>
+     <p class="sec-sub">Production-grade Custom Elements uniting <b>Z-Capsule (100 UI controls)</b> and <b>Z-Sakuga (100 Canvas VFX + 38 Katakana SFX)</b> inside native Shadow DOM isolation.</p>
+    </div>
+    <div class="pro-kpis" aria-label="Library metrics">
+     <div class="pro-kpi"><b>200</b><span>Controls</span></div>
+     <div class="pro-kpi"><b>0</b><span>Dependencies</span></div>
+     <div class="pro-kpi"><b>~14 KB</b><span>Avg File</span></div>
+     <div class="pro-kpi"><b>38</b><span>Synth SFX</span></div>
+    </div>
+   </div>
+
+   <div class="bento-grid pro-bento">
+    <div class="bento-card hero-stage" data-form="mui">
+     <div class="hs-top">
+      <span class="hs-live"><i class="hs-dot" aria-hidden="true"></i>FORM ENGINE</span>
+      <span class="hs-pwr" id="hs-pwr">PWR <b>150,000,000</b></span>
+     </div>
+     <div class="hs-canvas">
+      <div class="hs-aura" aria-hidden="true"></div>
+      <div class="hs-stage-fig" id="hs-fig">
+       <div class="hs-form-slot is-active is-reel" data-hs-panel="mui"><img class="hs-anim-reel" src="gallery/nano/saiyan-mui-live.webp" alt="Ultra Instinct Goku full transformation animation reel" decoding="async"></div>
+       <div class="hs-form-slot" data-hs-panel="base" hidden><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetsdaimagtwebp_3_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetsdaimagtwebp_3_t)"><image href="assets/daima-gt.webp" x="-127" y="-119" width="236" height="236"/></g></svg></div>
+       <div class="hs-form-slot" data-hs-panel="ssj3" hidden><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetsheroesz2webp_1_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetsheroesz2webp_1_t)"><image href="assets/heroes-z2.webp" x="-127" y="-1" width="236" height="236"/></g></svg></div>
+       <div class="hs-form-slot" data-hs-panel="blue" hidden><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetslegendsz2webp_0_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetslegendsz2webp_0_t)"><image href="assets/legends-z2.webp" x="-9" y="-1" width="236" height="236"/></g></svg></div>
+       <div class="hs-form-slot" data-hs-panel="beast" hidden><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetslegendsz2webp_1_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetslegendsz2webp_1_t)"><image href="assets/legends-z2.webp" x="-127" y="-1" width="236" height="236"/></g></svg></div>
+      </div>
+      <span class="hs-frame-tag" id="hs-frame-tag">43F &middot; WEBP</span>
+     </div>
+     <div class="hs-meta-strip">
+      <div class="hs-cap">
+       <span class="hs-form-title" id="hs-form-title">Ultra Instinct</span>
+       <span class="hs-form-sub" id="hs-form-sub">43-frame looping transformation &middot; zero layout shift</span>
+      </div>
+      <div class="hs-forms" role="group" aria-label="Select showcase transformation form">
+       <button class="hs-fbtn" type="button" aria-pressed="false" data-hs-form="base" data-hs-title="Kid Goku &middot; Base" data-hs-sub="Origin stance sprite across core UI controls" data-hs-pwr="9,001" data-hs-tag="SPRITE &middot; BASE">BASE</button>
+       <button class="hs-fbtn" type="button" aria-pressed="false" data-hs-form="ssj3" data-hs-title="Super Saiyan 3" data-hs-sub="Golden surge aura + harmonic chime synth" data-hs-pwr="24,000,000" data-hs-tag="SPRITE &middot; SSJ3">SSJ3</button>
+       <button class="hs-fbtn" type="button" aria-pressed="false" data-hs-form="blue" data-hs-title="Gogeta Blue" data-hs-sub="Cerulean God Ki palette + spring damping" data-hs-pwr="88,000,000" data-hs-tag="SPRITE &middot; BLUE">BLUE</button>
+       <button class="hs-fbtn" type="button" aria-pressed="true" data-hs-form="mui" data-hs-title="Ultra Instinct" data-hs-sub="43-frame looping transformation &middot; zero layout shift" data-hs-pwr="150,000,000" data-hs-tag="43F &middot; WEBP">MUI</button>
+       <button class="hs-fbtn" type="button" aria-pressed="false" data-hs-form="beast" data-hs-title="Gohan Beast" data-hs-sub="Crimson peak state + tactile snap feedback" data-hs-pwr="180,000,000" data-hs-tag="SPRITE &middot; BEAST">BEAST</button>
+      </div>
+     </div>
+    </div>
+
+    <div class="bento-col-stack">
+     <div class="bento-card pro-card">
+      <div class="pro-card-head">
+       <span class="pro-kicker">ISOLATION &middot; SHADOW DOM</span>
+       <span class="pro-status-pill"><i aria-hidden="true"></i>0 Style Leaks</span>
+      </div>
+      <div class="bento-meta">
+       <h3>Immune to host CSS.</h3>
+       <p>Switch aggressive page styles below. The plain button breaks immediately while the live <code>#shadow-root</code> control stays exact.</p>
+      </div>
+      <div class="bento-iso-stage pro-iso" id="iso-stage" data-iso="clean">
+       <div class="iso-bar">
+        <span class="iso-host-tag">HOST: <b id="iso-host-lbl">Clean Editorial</b></span>
+        <code class="iso-rule" id="iso-rule-code">/* default page tokens */</code>
+       </div>
+       <div class="iso-compare">
+        <div class="iso-cell">
+         <span class="iso-cell-lbl">Host DOM &lt;button&gt;</span>
+         <button class="iso-native-btn" type="button">Submit order</button>
+        </div>
+        <div class="iso-cell is-isolated">
+         <span class="iso-cell-lbl">ShikaUI #shadow-root</span>
+         <div id="iso-shadow-host"></div>
+        </div>
+       </div>
+      </div>
+      <div class="pro-seg" role="group" aria-label="Simulate host stylesheet">
+       <button class="iso-btn" type="button" aria-pressed="true" data-iso-mode="clean" data-iso-lbl="Clean Editorial" data-iso-rule="/* default page tokens */">Clean CSS</button>
+       <button class="iso-btn" type="button" aria-pressed="false" data-iso-mode="brutal" data-iso-lbl="Aggressive Reset" data-iso-rule="button { all: unset; color: red; }">Host Reset</button>
+       <button class="iso-btn" type="button" aria-pressed="false" data-iso-mode="night" data-iso-lbl="Hostile Dark" data-iso-rule="body { background: #09090b; }">Dark Host</button>
+      </div>
+     </div>
+
+     <div class="bento-card pro-card">
+      <div class="pro-card-head">
+       <span class="pro-kicker">EXPLORER &middot; 200 CONTROLS</span>
+       <span class="pro-col-pill" id="exp-col-badge">Z-CAPSULE</span>
+      </div>
+      <div class="bento-meta">
+       <h3>Jump to any control.</h3>
+       <p>Cycle featured components across <b>Z-Capsule</b> and <b>Z-Sakuga</b>, copy the install tag, or open the live playground.</p>
+      </div>
+      <div class="exp-box">
+       <div class="exp-row">
+        <span class="exp-idx" id="exp-idx">#81</span>
+        <div class="exp-info">
+         <b id="radar-target-name">Kanban Sprint</b>
+         <span id="radar-target-meta">&lt;shika-kanban&gt; &middot; Drag cards across TODO / DOING / DONE</span>
+        </div>
+       </div>
+       <div class="exp-cli">
+        <code id="exp-cli-code">npx shadcn add codewithevilxd/shikaui/kanban</code>
+        <button class="exp-copy" type="button" data-copy-home="npx shadcn add codewithevilxd/shikaui/kanban" id="exp-copy-btn">Copy</button>
+       </div>
+      </div>
+      <div class="exp-actions">
+       <button class="pro-btn-pri" type="button" data-radar-ping>Shuffle Control</button>
+       <button class="pro-btn-sec" type="button" data-radar-bench>Load in Bench</button>
+       <a class="pro-btn-link" href="kanban/" id="exp-doc-link">Docs &rarr;</a>
+      </div>
+     </div>
+    </div>
+
+    <div class="bento-card bento-wide pro-card">
+     <div class="pro-wide-head">
+      <div class="bento-meta">
+       <span class="pro-kicker">FOOTPRINT &middot; ZERO NPM BLOAT</span>
+       <h3>4 craft pillars. ~14 KB per file.</h3>
+       <p>Skip 480 KB+ runtime bundles. Import one self-contained ES file with bundled CSS, motion physics, and accessible markup.</p>
+      </div>
+      <div class="weight-bars pro-weights">
+       <div class="w-row"><span>ShikaUI File</span><div class="w-track"><i style="width:8%;background:#16A34A"></i></div><b>14 KB</b></div>
+       <div class="w-row"><span>Typical Kit</span><div class="w-track"><i style="width:94%;background:#DC2626"></i></div><b>480 KB+</b></div>
+      </div>
+     </div>
+     <div class="fleet-row pro-fleet">
+      <a class="fleet-tile" href="z-capsule/#assignee"><span class="ft-num">01</span><div><b>Forms &amp; Data</b><span>Kanban, avatars, tables &amp; auth</span></div><span class="ft-arr">&rarr;</span></a>
+      <a class="fleet-tile" href="z-capsule/#terminal"><span class="ft-num">02</span><div><b>Dev &amp; Audio</b><span>CLI, diffs, decks &amp; crates</span></div><span class="ft-arr">&rarr;</span></a>
+      <a class="fleet-tile" href="z-sakuga/#grid-v2"><span class="ft-num">03</span><div><b>100 Canvas VFX</b><span>Chat, pay flip, REST, cropper &amp; more</span></div><span class="ft-arr">&rarr;</span></a>
+      <a class="fleet-tile" href="z-sakuga/#sfxSec"><span class="ft-num">04</span><div><b>38 Katakana SFX</b><span>Procedural Web Audio synth board</span></div><span class="ft-arr">&rarr;</span></a>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section id="collections" class="wrap sec" aria-labelledby="col-heading">
+   <div class="sec-head">
+    <div class="sec-eyebrow">Collection Folders · Vol. 01 &amp; Vol. 02</div>
+    <h2 id="col-heading">Two active collections. <span class="muted">200 controls inside.</span></h2>
+    <p class="sec-sub">Open <b>Z-Capsule (100 Controls)</b> for full UI workflows or <b>Z-Sakuga (100 VFX Controls)</b> for canvas-physics combat &amp; Katakana SFX components.</p>
+   </div>
+
+   
+  <div class="folder-shell" data-vol="z-capsule">
+   <div class="folder-tab"><img class="nb" src="gallery/nano/nb-capsule.webp" alt="" aria-hidden="true" decoding="async"><span>VOL. 01 · Z-CAPSULE · 100</span></div>
+   <a class="folder-card" href="z-capsule/">
+    <div class="folder-info">
+     <div class="folder-info-top">
+      <div class="folder-meta">
+       <span class="chip live"><span class="para-in">100 CONTROLS · LIVE</span></span>
+       <span class="chip warm"><span class="para-in">100 Interactive</span></span>
+       <span class="chip"><span class="para-in">/z-capsule/</span></span>
+      </div>
+      <div class="folder-title-row">
+       <h3>Z-CAPSULE</h3>
+       <img class="nb folder-title-ico" src="gallery/nano/nb-ssj-crown.webp" alt="" aria-hidden="true" decoding="async">
+      </div>
+      <p class="folder-tagline">All 100 tactile controls from Shikake FM: Kanban sprints, SVG sparklines, live QR passes, 3D billing cards, REST API runners, Markdown editors, MPC drum pads, and the #100 ZenKai Pass — powered by Dragon Ball artwork, Trazo SVGs &amp; synthesized Web Audio SFX.</p>
+      <div class="folder-grid-chips">
+       <div class="folder-mini-cap"><img class="nb" src="gallery/nano/nb-radar.webp" alt="" aria-hidden="true" decoding="async"><span>Forms, Auth &amp; Inputs</span></div><div class="folder-mini-cap"><img class="nb" src="gallery/nano/nb-space-pod.webp" alt="" aria-hidden="true" decoding="async"><span>SaaS, Kanban &amp; Data</span></div><div class="folder-mini-cap"><img class="nb" src="gallery/nano/nb-west-city.webp" alt="" aria-hidden="true" decoding="async"><span>Command &amp; Dev IDE</span></div><div class="folder-mini-cap"><img class="nb" src="gallery/nano/nb-studio-mic.webp" alt="" aria-hidden="true" decoding="async"><span>Audio Decks &amp; Toys</span></div>
+      </div>
+     </div>
+     <div class="folder-foot">
+      <span class="folder-cta"><span class="para-in"><span>Open Z-CAPSULE Folder (100)</span><svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><g transform="translate(256 0) scale(-1 1)"><path d="M137 198l-33-26-41-46-2 2 2 2 41-45 33-27 4-5-1-6-4-5-5-1-6 2-45 43-30 33-5 9 5 9 23 25 52 51 6 2 5-1 4-5 1-6zm69-80l-24 4-54 2-54-2-24-4-6 2-4 4v6l3 5 5 2 80 3 80-3 5-2 3-5v-6l-4-4z"/></g></svg></span></span>
+      <span class="folder-count-note">Click anywhere to open folder</span>
+     </div>
+    </div>
+    <div class="folder-pocket" aria-hidden="true">
+     <div class="pocket-glare"></div>
+     <div class="pocket-head">
+      <span class="pocket-head-tag"><span class="para-in">FEATURED ROSTER · #01–#100</span></span>
+      <div class="pocket-head-stks">
+       <img class="nb" src="gallery/nano/nb-dragon-ball.webp" alt="" aria-hidden="true" decoding="async">
+       <img class="nb" src="gallery/nano/nb-shenron.webp" alt="" aria-hidden="true" decoding="async">
+      </div>
+     </div>
+     <p class="pocket-hand">Hover to fan 5 holo forms →</p>
+     <div class="pocket-stickers">
+      <div class="db-card" style="--r:-12deg;--ty:12px;--hx:-14px;--card-accent:#FACC15;--card-foil:radial-gradient(circle at 50% 34%,rgba(250,204,21,.48),transparent 68%),linear-gradient(155deg,#2E230B 0%,#120E05 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetsheroesz2webp_1_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetsheroesz2webp_1_t)"><image href="assets/heroes-z2.webp" x="-127" y="-1" width="236" height="236"/></g></svg><span class="db-card-tag">SSJ3</span></div><div class="db-card" style="--r:-6deg;--ty:4px;--hx:-7px;--card-accent:#38BDF8;--card-foil:radial-gradient(circle at 50% 34%,rgba(56,189,248,.5),transparent 68%),linear-gradient(155deg,#0C273A 0%,#06131E 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetslegendsz2webp_0_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetslegendsz2webp_0_t)"><image href="assets/legends-z2.webp" x="-9" y="-1" width="236" height="236"/></g></svg><span class="db-card-tag">GOGETA</span></div><div class="db-card center" style="--r:0deg;--ty:-4px;--hx:0px;--card-accent:#E2E8F0;--card-foil:radial-gradient(circle at 50% 34%,rgba(226,232,240,.45),transparent 68%),linear-gradient(155deg,#262B36 0%,#12151C 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetsaurawebp_3_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetsaurawebp_3_t)"><image href="assets/aura.webp" x="-127" y="-119" width="236" height="236"/></g></svg><span class="db-card-tag">MUI</span></div><div class="db-card" style="--r:6deg;--ty:4px;--hx:7px;--card-accent:#FB7185;--card-foil:radial-gradient(circle at 50% 34%,rgba(251,113,133,.48),transparent 68%),linear-gradient(155deg,#33111E 0%,#16070D 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetslegendsz2webp_1_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetslegendsz2webp_1_t)"><image href="assets/legends-z2.webp" x="-127" y="-1" width="236" height="236"/></g></svg><span class="db-card-tag">BEAST</span></div><div class="db-card" style="--r:12deg;--ty:12px;--hx:14px;--card-accent:#F97316;--card-foil:radial-gradient(circle at 50% 34%,rgba(249,115,22,.48),transparent 68%),linear-gradient(155deg,#34170B 0%,#170A05 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetsdaimagtwebp_2_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetsdaimagtwebp_2_t)"><image href="assets/daima-gt.webp" x="-9" y="-119" width="236" height="236"/></g></svg><span class="db-card-tag">SSJ4</span></div>
+     </div>
+     <div class="pocket-lip">
+      <div class="pocket-lip-l">
+       <img class="nb" src="gallery/nano/nb-potara-scroll.webp" alt="" aria-hidden="true" decoding="async">
+       <div><b>Z-Capsule Vault</b><span>100 live Web Components + 16-bit SFX</span></div>
+      </div>
+      <span class="chip warm"><span class="para-in">Open ↗</span></span>
+     </div>
+    </div>
+   </a>
+  </div>
+
+  <div class="folder-shell" data-vol="z-sakuga">
+   <div class="folder-tab"><img class="nb" src="gallery/nano/nb-ki-orb.webp" alt="" aria-hidden="true" decoding="async"><span>VOL. 02 · Z-SAKUGA · 100</span></div>
+   <a class="folder-card" href="z-sakuga/">
+    <div class="folder-info">
+     <div class="folder-info-top">
+      <div class="folder-meta">
+       <span class="chip warm"><span class="para-in">100 VFX CONTROLS · NEW</span></span>
+       <span class="chip warm"><span class="para-in">100 Interactive</span></span>
+       <span class="chip"><span class="para-in">/z-sakuga/</span></span>
+      </div>
+      <div class="folder-title-row">
+       <h3>Z-SAKUGA</h3>
+       <img class="nb folder-title-ico" src="gallery/nano/nb-shenron.webp" alt="" aria-hidden="true" decoding="async">
+      </div>
+      <p class="folder-tagline">One hundred Dragon Ball Z Sakuga VFX controls with 60fps spring overshoot, Yutapon 3D craters, Itano corkscrew Ki missiles, 43-frame Super Saiyan Gold spritesheets, 5 live DBZ Aura themes, and 38 brushed Katakana sound-effect vector words — spanning Classic Z primitives through Chat, Card Flip, API Runner, Cropper, Diff Viewer, Calendar, Cargo Queue &amp; Voice Memo.</p>
+      <div class="folder-grid-chips">
+       <div class="folder-mini-cap"><img class="nb" src="gallery/nano/nb-ki-orb.webp" alt="" aria-hidden="true" decoding="async"><span>Yutapon 3D Craters</span></div><div class="folder-mini-cap"><img class="nb" src="gallery/nano/nb-sword-trunks.webp" alt="" aria-hidden="true" decoding="async"><span>Katana &amp; Z-SlashFX</span></div><div class="folder-mini-cap"><img class="nb" src="gallery/nano/nb-dragon-ball.webp" alt="" aria-hidden="true" decoding="async"><span>Itano Ki Missiles</span></div><div class="folder-mini-cap"><img class="nb" src="gallery/nano/nb-shenron.webp" alt="" aria-hidden="true" decoding="async"><span>38 Katakana Words</span></div>
+      </div>
+     </div>
+     <div class="folder-foot">
+      <span class="folder-cta"><span class="para-in"><span>Open Z-SAKUGA Folder (100)</span><svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><g transform="translate(256 0) scale(-1 1)"><path d="M137 198l-33-26-41-46-2 2 2 2 41-45 33-27 4-5-1-6-4-5-5-1-6 2-45 43-30 33-5 9 5 9 23 25 52 51 6 2 5-1 4-5 1-6zm69-80l-24 4-54 2-54-2-24-4-6 2-4 4v6l3 5 5 2 80 3 80-3 5-2 3-5v-6l-4-4z"/></g></svg></span></span>
+      <span class="folder-count-note">Click anywhere to open folder</span>
+     </div>
+    </div>
+    <div class="folder-pocket" aria-hidden="true">
+     <div class="pocket-glare"></div>
+     <div class="pocket-head">
+      <span class="pocket-head-tag"><span class="para-in">SAKUGA V2 + CLASSIC · #01–#100</span></span>
+      <div class="pocket-head-stks">
+       <img class="nb" src="gallery/nano/nb-dragon-ball.webp" alt="" aria-hidden="true" decoding="async">
+       <img class="nb" src="gallery/nano/nb-shenron.webp" alt="" aria-hidden="true" decoding="async">
+      </div>
+     </div>
+     <p class="pocket-hand">Hover to fan 5 Z-Sakuga forms →</p>
+     <div class="pocket-stickers">
+      <div class="db-card" style="--r:-12deg;--ty:12px;--hx:-14px;--card-accent:#EF4444;--card-foil:radial-gradient(circle at 50% 34%,rgba(239,68,68,.5),transparent 68%),linear-gradient(155deg,#3B0D12 0%,#160406 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetsaurawebp_1_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetsaurawebp_1_t)"><image href="assets/aura.webp" x="-127" y="-1" width="236" height="236"/></g></svg><span class="db-card-tag">KAIOKEN</span></div><div class="db-card" style="--r:-6deg;--ty:4px;--hx:-7px;--card-accent:#FACC15;--card-foil:radial-gradient(circle at 50% 34%,rgba(250,204,21,.48),transparent 68%),linear-gradient(155deg,#33250A 0%,#140E04 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetsaurawebp_0_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetsaurawebp_0_t)"><image href="assets/aura.webp" x="-9" y="-1" width="236" height="236"/></g></svg><span class="db-card-tag">SSJ</span></div><div class="db-card center" style="--r:0deg;--ty:-4px;--hx:0px;--card-accent:#38BDF8;--card-foil:radial-gradient(circle at 50% 34%,rgba(56,189,248,.52),transparent 68%),linear-gradient(155deg,#0B2436 0%,#05101A 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetssupergodswebp_2_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetssupergodswebp_2_t)"><image href="assets/super-gods.webp" x="-9" y="-119" width="236" height="236"/></g></svg><span class="db-card-tag">VEGITO</span></div><div class="db-card" style="--r:6deg;--ty:4px;--hx:7px;--card-accent:#A855F7;--card-foil:radial-gradient(circle at 50% 34%,rgba(168,85,247,.5),transparent 68%),linear-gradient(155deg,#28123B 0%,#100718 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetslegendsz2webp_3_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetslegendsz2webp_3_t)"><image href="assets/legends-z2.webp" x="-127" y="-119" width="236" height="236"/></g></svg><span class="db-card-tag">EGO</span></div><div class="db-card" style="--r:12deg;--ty:12px;--hx:14px;--card-accent:#F59E0B;--card-foil:radial-gradient(circle at 50% 34%,rgba(245,158,11,.5),transparent 68%),linear-gradient(155deg,#332306 0%,#140D02 100%)"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><clipPath id="bt_assetsvillainswebp_1_t"><rect width="100" height="120" rx="16"/></clipPath></defs><g clip-path="url(#bt_assetsvillainswebp_1_t)"><image href="assets/villains.webp" x="-127" y="-1" width="236" height="236"/></g></svg><span class="db-card-tag">FRIEZA</span></div>
+     </div>
+     <div class="pocket-lip">
+      <div class="pocket-lip-l">
+       <img class="nb" src="gallery/nano/nb-potara-scroll.webp" alt="" aria-hidden="true" decoding="async">
+       <div><b>Z-Sakuga FX Vault</b><span>100 canvas-physics controls + 38 Katakana SFX</span></div>
+      </div>
+      <span class="chip warm"><span class="para-in">Open ↗</span></span>
+     </div>
+    </div>
+   </a>
+  </div>
+  </section>
+
+  <section id="playground" class="wrap sec" aria-labelledby="play-heading">
+   <div class="sec-head center">
+    <div class="sec-eyebrow">Interactive Preview Bench · Both Folders</div>
+    <h2 id="play-heading">Try 6 live controls <span class="muted">right here</span>.</h2>
+    <p class="sec-sub">Switch tabs across <b>Z-Capsule</b> &amp; <b>Z-Sakuga</b> elements to run live Shadow DOM &amp; Canvas VFX controls and watch <code>change</code> telemetry below.</p>
+   </div>
+
+   <div class="dock-wrap">
+    <div class="dock" role="tablist" aria-label="Featured live ShikaUI controls across Z-Capsule and Z-Sakuga">
+     <i class="dock-pill no-anim" aria-hidden="true"></i>
+     <button class="dock-tab" type="button" role="tab" aria-selected="true" data-dock-id="kanban" data-dock-tag="shika-kanban" data-dock-src="kanban/kanban.js" data-dock-href="kanban/" data-dock-cli-src="/shikaui/kanban.js" data-dock-title="Kanban Sprint" data-dock-num="81" data-dock-desc="Move task cards across TODO, DOING and DONE columns while Vegito Blue awakens." data-dock-tint="sky"><span class="dock-ico"><img class="nb" src="gallery/nano/nb-sword-trunks.webp" alt="" aria-hidden="true" decoding="async"></span><span>Kanban Sprint</span></button><button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-id="cardvault" data-dock-tag="shika-cardvault" data-dock-src="cardvault/cardvault.js" data-dock-href="cardvault/" data-dock-cli-src="/shikaui/cardvault.js" data-dock-title="Capsule Card" data-dock-num="85" data-dock-desc="Customize cardholder details, switch VIP tiers, and flip the 3D billing card." data-dock-tint="mint"><span class="dock-ico"><img class="nb" src="gallery/nano/nb-capsule.webp" alt="" aria-hidden="true" decoding="async"></span><span>Capsule Card</span></button><button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-id="dial" data-dock-tag="sakuga-dial" data-dock-src="z-sakuga/dial/dial.js" data-dock-href="z-sakuga/dial/" data-dock-cli-src="/z-sakuga/dial/dial.js" data-dock-title="Overdrive Dial" data-dock-num="Sakuga #30" data-dock-desc="Physics tachometer needle with wind smear, redline shake &amp; lightning overdrive." data-dock-tint="warm"><span class="dock-ico"><img class="nb" src="gallery/nano/nb-scouter.webp" alt="" aria-hidden="true" decoding="async"></span><span>Overdrive Dial</span></button><button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-id="segmented" data-dock-tag="sakuga-segmented" data-dock-src="z-sakuga/segmented/segmented.js" data-dock-href="z-sakuga/segmented/" data-dock-cli-src="/z-sakuga/segmented/segmented.js" data-dock-title="Flash-Step Tier" data-dock-num="Sakuga #20" data-dock-desc="Torpedo bullet dash across Base → SSJ → Blue → MUI forms with heel-dig braking." data-dock-tint="rose"><span class="dock-ico"><img class="nb" src="gallery/nano/nb-ssj-crown.webp" alt="" aria-hidden="true" decoding="async"></span><span>Flash-Step Tier</span></button><button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-id="unbox" data-dock-tag="shika-unbox" data-dock-src="unbox/unbox.js" data-dock-href="unbox/" data-dock-cli-src="/shikaui/unbox.js" data-dock-title="Capsule Pop" data-dock-num="65" data-dock-desc="Tap three times to crack open the mystery Hoi-Poi capsule crate." data-dock-tint="warm"><span class="dock-ico"><img class="nb" src="gallery/nano/nb-dragon-ball.webp" alt="" aria-hidden="true" decoding="async"></span><span>Capsule Pop</span></button><button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-id="terminal" data-dock-tag="shika-terminal" data-dock-src="terminal/terminal.js" data-dock-href="terminal/" data-dock-cli-src="/shikaui/terminal.js" data-dock-title="Command Shell" data-dock-num="91" data-dock-desc="Execute interactive Capsule CLI commands inside the CRT terminal." data-dock-tint="rose"><span class="dock-ico"><img class="nb" src="gallery/nano/nb-west-city.webp" alt="" aria-hidden="true" decoding="async"></span><span>Command Shell</span></button>
+    </div>
+   </div>
+
+   <div class="stage-box" data-tint="sky">
+    <div class="stage-badge-top">
+     <span class="stage-loc"><span class="para-in">SHADOW ROOT · OPEN</span></span>
+     <div class="stage-swatches" role="group" aria-label="Stage studio surface colors">
+      <button class="sw-dot" type="button" data-swatch="sky" style="--sw:#93C5FD" aria-pressed="true" aria-label="Sky paper" title="Sky Paper"></button>
+      <button class="sw-dot" type="button" data-swatch="mint" style="--sw:#6EE7B7" aria-pressed="false" aria-label="Mint paper" title="Mint Paper"></button>
+      <button class="sw-dot" type="button" data-swatch="warm" style="--sw:#FFC629" aria-pressed="false" aria-label="Kame gold" title="Kame Gold"></button>
+      <button class="sw-dot" type="button" data-swatch="rose" style="--sw:#FDA4AF" aria-pressed="false" aria-label="Beast rose" title="Beast Rose"></button>
+      <button class="sw-dot" type="button" data-swatch="ink" style="--sw:#17150F" aria-pressed="false" aria-label="Obsidian ink" title="Obsidian Ink"></button>
+     </div>
+     <div class="stage-actions-top">
+      <button class="stage-shuffle-btn" type="button" data-stage-shuffle title="Load random live control"><span class="para-in">Shuffle ↻</span></button>
+      <a class="stage-solo-link" href="kanban/"><span class="para-in">Open #81 ↗</span></a>
+     </div>
+    </div>
+    <div class="stage-mount" role="tabpanel" aria-live="polite">
+     <div class="stage-loading">Loading &lt;shika-kanban&gt;…</div>
+    </div>
+    <div class="stage-telemetry" aria-live="polite">
+     <div class="tele-l">
+      <span class="tele-dot" aria-hidden="true"></span>
+      <span class="tele-evt">change</span>
+      <span class="tele-val" id="tele-val">initial = waiting…</span>
+     </div>
+     <div class="tele-r">
+      <div class="tele-meter" title="Scouter Power Level rises as events fire"><span class="para-in"><span>PWR</span><div class="tele-bar"><i id="tele-pwr-fill"></i></div><b id="tele-pwr">1,000</b></span></div>
+      <span class="tele-cnt" id="tele-cnt"><span class="para-in">0 events</span></span>
+      <button class="copy-mini" id="tele-copy" type="button" data-copy-home='<script src="/shikaui/kanban.js"></script><shika-kanban></shika-kanban>'><span class="para-in">Copy Tag</span></button>
+     </div>
+    </div>
+   </div>
+
+   <div class="caption">
+    <div class="caption-main">
+     <div class="caption-row">
+      <h3 id="cap-name">Kanban Sprint</h3>
+      <span class="chip" id="cap-num"><span class="para-in">#81</span></span>
+      <span class="chip live"><span class="para-in">Zero Deps · Web Audio</span></span>
+     </div>
+     <p id="cap-desc">Move task cards across TODO, DOING and DONE columns while Vegito Blue awakens.</p>
+    </div>
+    <a class="caption-lesson" id="cap-link" href="kanban/">
+     <span class="caption-lesson-k">PORTABLE ELEMENT</span>
+     <span class="caption-lesson-v"><b id="cap-tag">&lt;shika-kanban&gt;</b><span>Open standalone →</span></span>
+    </a>
+   </div>
+  </section>
+
+  <section id="craft" class="wrap sec" aria-labelledby="craft-heading">
+   <div class="sec-head">
+    <div class="sec-eyebrow">Zero-Dependency Craft</div>
+    <h2 id="craft-heading">One clean file. <span class="muted">Real sound &amp; native events.</span></h2>
+    <p class="sec-sub">Inspect the raw embed in plain HTML or React, and test the procedural Web Audio synth cues bundled right inside every control.</p>
+   </div>
+
+   <div class="craft-grid">
+    <div class="code-win">
+     <div class="cw-bar">
+      <span class="cw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="cw-tabs" role="tablist" aria-label="Integration snippet format">
+       <button class="cw-tab" type="button" role="tab" aria-selected="true" data-cw="html"><span class="para-in">HTML</span></button>
+       <button class="cw-tab" type="button" role="tab" aria-selected="false" data-cw="react"><span class="para-in">React / Next</span></button>
+       <button class="cw-tab" type="button" role="tab" aria-selected="false" data-cw="events"><span class="para-in">Events</span></button>
+      </div>
+      <span class="cw-file" id="cw-filename">kanban-embed.html</span>
+      <button class="copy-mini" id="cw-copy" type="button" data-copy-home='<script src="/shikaui/kanban.js"></script>
+<shika-kanban></shika-kanban>'><span class="para-in">Copy</span></button>
+     </div>
+     <pre class="cw-body" data-cw-panel="html"><span class="tk-cm">&lt;!-- Drop once, zero npm packages --&gt;</span>
+<span class="tk-tg">&lt;script</span> <span class="tk-kw">src</span>=<span class="tk-st">"/shikaui/kanban.js"</span><span class="tk-tg">&gt;&lt;/script&gt;</span>
+
+<span class="tk-tg">&lt;shika-kanban&gt;&lt;/shika-kanban&gt;</span></pre>
+     <pre class="cw-body" data-cw-panel="react" hidden><span class="tk-kw">import</span> { useEffect, useRef } <span class="tk-kw">from</span> <span class="tk-st">"react"</span>;
+<span class="tk-kw">import</span> <span class="tk-st">"./public/shikaui/kanban.js"</span>;
+
+<span class="tk-kw">export function</span> Board({ onMove }) {
+  <span class="tk-kw">const</span> ref = useRef(<span class="tk-kw">null</span>);
+  useEffect(() =&gt; {
+    <span class="tk-kw">const</span> fn = (e) =&gt; onMove?.(e.detail.value);
+    ref.current?.addEventListener(<span class="tk-st">"change"</span>, fn);
+    <span class="tk-kw">return</span> () =&gt; ref.current?.removeEventListener(<span class="tk-st">"change"</span>, fn);
+  }, [onMove]);
+  <span class="tk-kw">return</span> <span class="tk-tg">&lt;shika-kanban</span> ref={ref} <span class="tk-tg">/&gt;</span>;
+}</pre>
+     <pre class="cw-body" data-cw-panel="events" hidden><span class="tk-kw">const</span> board = document.querySelector(<span class="tk-st">"shika-kanban"</span>);
+
+board.addEventListener(<span class="tk-st">"change"</span>, (event) =&gt; {
+  console.log(<span class="tk-st">"column state:"</span>, event.detail.value);
+});
+
+<span class="tk-cm">// Also readable anytime via board.value</span></pre>
+     <div class="cw-foot">
+      <span>ShadowRoot mode: &quot;open&quot; · fonts bundled</span>
+      <span>MIT · 0 external imports</span>
+     </div>
+    </div>
+
+    <div class="synth-card">
+     <div class="synth-head">
+      <div>
+       <div class="sec-eyebrow" style="margin-bottom:4px">16-Bit Scouter Sound Engine</div>
+       <h3>Procedural Web Audio</h3>
+       <span class="synth-hand">Tap pads, hit Combo, or run 8-step loop!</span>
+      </div>
+      <div class="synth-head-r">
+       <button class="synth-seq-btn" type="button" data-synth-seq><span class="para-in">Combo ▸</span></button>
+       <button class="synth-loop-btn" type="button" data-synth-loop aria-pressed="false"><span class="para-in">Loop ▶</span></button>
+       <img class="nb" src="gallery/nano/nb-studio-mic.webp" alt="Vintage 16-bit synth microphone sticker" decoding="async">
+      </div>
+     </div>
+     <div class="synth-pads" role="group" aria-label="Audition Web Audio sound effects">
+      <button class="pad-btn" type="button" data-synth="scouter">
+       <div class="pad-main"><span class="pad-ico"><img class="nb" src="gallery/nano/nb-scouter.webp" alt="" aria-hidden="true" decoding="async"></span><div class="pad-copy"><b>Scouter Ping</b><span>square · 880→1760Hz</span></div></div>
+       <span class="pad-bars" aria-hidden="true"><i style="--h:0.36"></i><i style="--h:0.76"></i><i style="--h:0.54"></i></span>
+      </button>
+      <button class="pad-btn" type="button" data-synth="ssj">
+       <div class="pad-main"><span class="pad-ico"><img class="nb" src="gallery/nano/nb-ssj-crown.webp" alt="" aria-hidden="true" decoding="async"></span><div class="pad-copy"><b>Super Saiyan</b><span>sawtooth · 220→660Hz</span></div></div>
+       <span class="pad-bars" aria-hidden="true"><i style="--h:0.52"></i><i style="--h:0.92"></i><i style="--h:0.68"></i></span>
+      </button>
+      <button class="pad-btn" type="button" data-synth="crack">
+       <div class="pad-main"><span class="pad-ico"><img class="nb" src="gallery/nano/nb-capsule.webp" alt="" aria-hidden="true" decoding="async"></span><div class="pad-copy"><b>Capsule Crack</b><span>square + sine snap</span></div></div>
+       <span class="pad-bars" aria-hidden="true"><i style="--h:0.80"></i><i style="--h:0.42"></i><i style="--h:0.88"></i></span>
+      </button>
+      <button class="pad-btn" type="button" data-synth="chime">
+       <div class="pad-main"><span class="pad-ico"><img class="nb" src="gallery/nano/nb-shenron.webp" alt="" aria-hidden="true" decoding="async"></span><div class="pad-copy"><b>UI Mastery</b><span>triad · C5→G5</span></div></div>
+       <span class="pad-bars" aria-hidden="true"><i style="--h:0.48"></i><i style="--h:0.66"></i><i style="--h:0.90"></i></span>
+      </button>
+     </div>
+     <div class="seq-strip" role="group" aria-label="8-step 16-bit beat sequencer">
+      <span class="seq-lbl">8-STEP</span>
+      <div class="seq-steps">
+       <button class="seq-step is-on" type="button" aria-pressed="true" data-seq-step="0">1</button><button class="seq-step" type="button" aria-pressed="false" data-seq-step="1">2</button><button class="seq-step is-on" type="button" aria-pressed="true" data-seq-step="2">3</button><button class="seq-step" type="button" aria-pressed="false" data-seq-step="3">4</button><button class="seq-step is-on" type="button" aria-pressed="true" data-seq-step="4">5</button><button class="seq-step is-on" type="button" aria-pressed="true" data-seq-step="5">6</button><button class="seq-step" type="button" aria-pressed="false" data-seq-step="6">7</button><button class="seq-step is-on" type="button" aria-pressed="true" data-seq-step="7">8</button>
+      </div>
+     </div>
+     <div class="synth-scope" aria-hidden="true">
+      <span class="scope-label">OSC <b id="scope-now">ready.osc</b></span>
+      <canvas class="osc-canvas" id="osc-canvas" width="240" height="36"></canvas>
+      <span class="scope-bars"><i style="--sh:0.34"></i><i style="--sh:0.58"></i><i style="--sh:0.42"></i><i style="--sh:0.74"></i><i style="--sh:0.5"></i><i style="--sh:0.82"></i><i style="--sh:0.4"></i><i style="--sh:0.68"></i></span>
+     </div>
+     <div class="synth-note">Synthesized live in OscillatorNode + live HTML5 Canvas scope — zero .mp3 or .wav assets shipped.</div>
+    </div>
+   </div>
+  </section>
+
+  <section id="quickstart" class="wrap sec" aria-labelledby="arch-heading">
+   <div class="letter" id="arch-heading">
+    <p class="say">You shouldn’t need mega UI kits just to ship memorable software. <b>Pick a folder, drop <span class="mk-hl"><svg class="brush" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M7 13 Q50 10 93 12"/></svg>one portable file</span> into HTML or React,</b> and every sprite, local font, and Web Audio cue travels with it.</p>
+    <p class="say">When a user hovers, drags, locks a permission, or finishes a sprint, <b>the interface responds with personality instead of generic spinners.</b></p>
+    <p class="sign"><img class="nb" src="gallery/nano/nb-potara-scroll.webp" alt="Potara &amp; Technique Scroll stamp" decoding="async"><span>— codewithevilxd · ShikaUI</span></p>
+   </div>
+
+   <div class="ticket">
+    <div class="ticket-main">
+     <div>
+      <span class="ticket-eye">MIT OPEN SOURCE · VOL. 01 Z-CAPSULE &amp; VOL. 02 Z-SAKUGA</span>
+      <div class="ticket-price" style="margin-top:8px">
+       <strong>$0</strong>
+       <s>$149 bloat</s>
+       <span class="ticket-save"><span class="para-in">100% FREE</span></span>
+       <span class="ticket-hand">Zero npm bloat!</span>
+      </div>
+      <p style="margin:10px 0 0;font-size:14.5px;color:var(--ink-2)">Pick a starter element from either folder to copy its 1-line CLI install or classic HTML embed.</p>
+     </div>
+
+     <div class="ticket-tabs" role="group" aria-label="Starter snippet selector">
+      <button class="tk-tab" type="button" aria-pressed="true" data-tk-id="kanban" data-tk-tag="shika-kanban" data-tk-src="/shikaui/kanban.js" data-tk-cli="npx shadcn add codewithevilxd/shikaui/kanban"><span class="para-in">Kanban</span></button><button class="tk-tab" type="button" aria-pressed="false" data-tk-id="cardvault" data-tk-tag="shika-cardvault" data-tk-src="/shikaui/cardvault.js" data-tk-cli="npx shadcn add codewithevilxd/shikaui/cardvault"><span class="para-in">CardVault</span></button><button class="tk-tab" type="button" aria-pressed="false" data-tk-id="dial" data-tk-tag="sakuga-dial" data-tk-src="/z-sakuga/dial/dial.js" data-tk-cli="npx shadcn add codewithevilxd/shikaui/z-sakuga-dial"><span class="para-in">OverdriveDial</span></button><button class="tk-tab" type="button" aria-pressed="false" data-tk-id="segmented" data-tk-tag="sakuga-segmented" data-tk-src="/z-sakuga/segmented/segmented.js" data-tk-cli="npx shadcn add codewithevilxd/shikaui/z-sakuga-segmented"><span class="para-in">FlashTier</span></button><button class="tk-tab" type="button" aria-pressed="false" data-tk-id="terminal" data-tk-tag="shika-terminal" data-tk-src="/shikaui/terminal.js" data-tk-cli="npx shadcn add codewithevilxd/shikaui/terminal"><span class="para-in">ZenTerminal</span></button>
+     </div>
+
+     <div class="ticket-codes">
+      <div class="code-pill"><code id="tk-cli">npx shadcn add codewithevilxd/shikaui/kanban</code><button class="copy-mini" id="tk-cli-btn" type="button" data-copy-home="npx shadcn add codewithevilxd/shikaui/kanban"><span class="para-in">Copy</span></button></div>
+      <div class="code-pill"><code id="tk-html">&lt;script src="/shikaui/kanban.js"&gt;&lt;/script&gt;</code><button class="copy-mini" id="tk-html-btn" type="button" data-copy-home='<script src="/shikaui/kanban.js"></script><shika-kanban></shika-kanban>'><span class="para-in">Copy</span></button></div>
+     </div>
+
+     <a class="btn ticket-cta" href="#collections"><span class="para-in">Open 02 Folders · 200 Controls <svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M71 85l38-5h33l34 2-1-2-2-1-2 39 1 68 2 6 6 3 5-1 5-3 1-6-4-47 2-58-1-11-11-3-34-2-73 2-6 2-3 5 1 6 3 4zm8 106l14-19 36-39 39-36 23-18 3-5-1-6-3-4-6-2-6 3-57 53-56 60-3 6 2 6 4 3 6 1z"/></svg></span></a>
+    </div>
+
+    <div class="ticket-perf" aria-hidden="true"></div>
+
+    <div class="ticket-list">
+     <h3>Everything bundled across both vaults</h3>
+     <div class="tk-perks">
+      <div class="lib-item"><div class="lib-badge" style="--r:-5deg;--badge-bg:#FEF3C7"><img class="nb" src="gallery/nano/nb-radar.webp" alt="" aria-hidden="true" decoding="async"></div><div><b>200 Portable Files</b><span>100 Z-Capsule UI + 100 Z-Sakuga Canvas VFX elements.</span></div></div>
+      <div class="lib-item"><div class="lib-badge" style="--r:4deg;--badge-bg:#FFEDD5"><img class="nb" src="gallery/nano/nb-studio-mic.webp" alt="" aria-hidden="true" decoding="async"></div><div><b>16-Bit Web Audio &amp; 38 SFX</b><span>Procedural chimes, blasts &amp; Katakana sound effects built in.</span></div></div>
+      <div class="lib-item"><div class="lib-badge" style="--r:-3deg;--badge-bg:#FEF9C3"><img class="nb" src="gallery/nano/nb-shenron.webp" alt="" aria-hidden="true" decoding="async"></div><div><b>Dragon Ball Art &amp; Sakuga</b><span>Nano Banana die-cut WebPs, Yutapon craters &amp; Ki bursts.</span></div></div>
+      <div class="lib-item"><div class="lib-badge" style="--r:5deg;--badge-bg:#EDE9FE"><img class="nb" src="gallery/nano/nb-sword-trunks.webp" alt="" aria-hidden="true" decoding="async"></div><div><b>Keyboard &amp; Touch</b><span>Pointer drag, Arrow keys &amp; Escape support built in.</span></div></div>
+      <div class="lib-item"><div class="lib-badge" style="--r:-4deg;--badge-bg:#FCE7F3"><img class="nb" src="gallery/nano/nb-space-pod.webp" alt="" aria-hidden="true" decoding="async"></div><div><b>Shadow DOM Isolated</b><span>Zero style leaks or CSS conflicts with Tailwind.</span></div></div>
+      <div class="lib-item"><div class="lib-badge" style="--r:3deg;--badge-bg:#FEE2E2"><img class="nb" src="gallery/nano/nb-capsule.webp" alt="" aria-hidden="true" decoding="async"></div><div><b>Modular Folder Vaults</b><span>Browse Z-Capsule &amp; Z-Sakuga cleanly from <code>#collections</code>.</span></div></div>
+     </div>
+     <div class="ticket-stub-foot" aria-hidden="true">
+      <span class="stub-barcode"><i style="--bw:2px"></i><i style="--bw:1px"></i><i style="--bw:3px"></i><i style="--bw:1px"></i><i style="--bw:2px"></i><i style="--bw:2px"></i><i style="--bw:1px"></i><i style="--bw:3px"></i><i style="--bw:2px"></i><i style="--bw:1px"></i><i style="--bw:1px"></i><i style="--bw:2px"></i><i style="--bw:3px"></i><i style="--bw:1px"></i><i style="--bw:2px"></i></span>
+      <span>SHIKA-VOL01-02-200 · ZERO-DEPS · MIT</span>
+     </div>
+    </div>
+   </div>
+  </section>
+ </main>
+
+ <footer class="foot-band">
+  <div class="wrap foot-inner">
+   <div class="foot-hero">
+    <div>
+     <h2>Explore 200 controls across 2 collections.</h2>
+     <p>Modular folders of standalone Shadow DOM &amp; Canvas VFX custom elements — Z-Capsule (100) + Z-Sakuga (100), portable everywhere.</p>
+    </div>
+    <div class="foot-hero-acts">
+     <a class="foot-btn-main" href="#collections"><span class="para-in">Open Folders · 200 <svg viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M71 85l38-5h33l34 2-1-2-2-1-2 39 1 68 2 6 6 3 5-1 5-3 1-6-4-47 2-58-1-11-11-3-34-2-73 2-6 2-3 5 1 6 3 4zm8 106l14-19 36-39 39-36 23-18 3-5-1-6-3-4-6-2-6 3-57 53-56 60-3 6 2 6 4 3 6 1z"/></svg></span></a>
+     <a class="foot-btn-ghost" href="z-capsule/"><span class="para-in">Z-Capsule · 100 <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M71 85l38-5h33l34 2-1-2-2-1-2 39 1 68 2 6 6 3 5-1 5-3 1-6-4-47 2-58-1-11-11-3-34-2-73 2-6 2-3 5 1 6 3 4zm8 106l14-19 36-39 39-36 23-18 3-5-1-6-3-4-6-2-6 3-57 53-56 60-3 6 2 6 4 3 6 1z"/></svg></span></a>
+     <a class="foot-btn-ghost" href="z-sakuga/"><span class="para-in">Z-Sakuga · 100 VFX <svg viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M71 85l38-5h33l34 2-1-2-2-1-2 39 1 68 2 6 6 3 5-1 5-3 1-6-4-47 2-58-1-11-11-3-34-2-73 2-6 2-3 5 1 6 3 4zm8 106l14-19 36-39 39-36 23-18 3-5-1-6-3-4-6-2-6 3-57 53-56 60-3 6 2 6 4 3 6 1z"/></svg></span></a>
+     <button class="foot-btn-ghost" type="button" data-scroll-top><span class="para-in">↑ Top</span></button>
+    </div>
+   </div>
+
+   <div class="foot-grid">
+    <div class="foot-brand-col">
+     <a class="foot-brand-row" href="./" aria-label="ShikaUI Home">
+      <img class="foot-logo-img" src="gallery/nano/nb-shikaui-lockup.webp" alt="ShikaUI" width="600" height="354" decoding="async">
+     </a>
+     <p class="foot-brand-desc">Open-source Dragon Ball Z web components crafted with bundled fonts, Trazo vector SVGs, Canvas Sakuga VFX, and synthesized Web Audio.</p>
+     <span class="foot-sig">— codewithevilxd</span>
+    </div>
+
+    <div class="foot-col">
+     <h3>Explore</h3>
+     <ul>
+      <li><a href="z-capsule/">Z-Capsule <span class="foot-tag"><span class="para-in">100</span></span></a></li>
+      <li><a href="z-sakuga/">Z-Sakuga <span class="foot-tag"><span class="para-in">100</span></span></a></li>
+      <li><a href="#collections">Collection Folders <span class="foot-tag"><span class="para-in">02</span></span></a></li>
+      <li><a href="#playground">Live Playground</a></li>
+      <li><a href="#craft">Audio &amp; Code</a></li>
+     </ul>
+    </div>
+
+    <div class="foot-col">
+     <h3>Spotlight</h3>
+     <ul>
+      <li><a href="kanban/">#81 Kanban Sprint</a></li>
+      <li><a href="cardvault/">#85 Capsule Card</a></li>
+      <li><a href="z-sakuga/tags/">VFX #20 Ki Chip Tags</a></li>
+      <li><a href="z-sakuga/drawer/">VFX #24 Slide Drawer</a></li>
+      <li><a href="terminal/">#91 Command Shell</a></li>
+     </ul>
+    </div>
+
+    <div class="foot-col">
+     <h3>Project</h3>
+     <ul>
+      <li><a href="sponsor/">Orbit Sponsors <span class="foot-tag"><span class="para-in">$5</span></span></a></li>
+      <li><a href="dist/">Shikake FM Player</a></li>
+      <li><a href="https://github.com/codewithevilxd/shikaui">GitHub Repository</a></li>
+      <li><a href="registry.json">Registry JSON</a></li>
+      <li><a href="llms.txt">LLMs Index</a></li>
+      <li><a href="https://github.com/codewithevilxd/shikaui/blob/main/LICENSE">MIT License</a></li>
+     </ul>
+    </div>
+   </div>
+
+   <div class="foot-base">
+    <span>© ShikaUI · Built by codewithevilxd · MIT Open Source</span>
+    <button class="foot-theme-btn" type="button" data-day-toggle-foot aria-pressed="false"><span class="para-in">Theme: Day Light</span></button>
+   </div>
+
+   <div class="foot-billboard">
+    <div class="foot-wordmark" aria-label="ShikaUI interactive depth logo">
+     <button class="fw-ch" type="button" style="--i:0" data-fw-i="0" aria-label="ShikaUI S"><span class="fw-glyph">S</span></button><button class="fw-ch" type="button" style="--i:1" data-fw-i="1" aria-label="ShikaUI H"><span class="fw-glyph">H</span></button><button class="fw-ch" type="button" style="--i:2" data-fw-i="2" aria-label="ShikaUI I"><span class="fw-glyph">I</span></button><button class="fw-ch" type="button" style="--i:3" data-fw-i="3" aria-label="ShikaUI K"><span class="fw-glyph">K</span></button><button class="fw-ch" type="button" style="--i:4" data-fw-i="4" aria-label="ShikaUI A"><span class="fw-glyph">A</span></button><button class="fw-ch is-ui" type="button" style="--i:5" data-fw-i="5" aria-label="ShikaUI U"><span class="fw-glyph">U</span></button><button class="fw-ch is-ui" type="button" style="--i:6" data-fw-i="6" aria-label="ShikaUI I"><span class="fw-glyph">I</span></button>
+    </div>
+    <div class="foot-peak" aria-hidden="true">
+     <img src="assets/mountain.webp" alt="" width="1012" height="362" decoding="async">
+    </div>
+    <div class="foot-peak-mist" aria-hidden="true"></div>
+   </div>
+  </div>
+ </footer>
+ <div class="shika-toast-wrap" aria-live="polite" aria-atomic="true">
+  <div class="shika-toast" id="shika-toast"><span class="para-in"><i class="toast-dot" aria-hidden="true"></i><span id="shika-toast-msg">Copied</span></span></div>
+ </div>
+ <script defer src="gallery/home.js?v=orbit1"></script>
+ <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs></defs></svg>
+</body>
+</html>

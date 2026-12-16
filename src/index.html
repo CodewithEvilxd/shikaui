@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShikaUI • A + B</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+<main>
+<header><div class="type"><b id="id">07</b><h1>Carbon Copy</h1></div><button id="sound" aria-label="Interaction sounds" aria-pressed="true">SFX ON</button></header>
+<div class="well"><div id="sideA" hidden>
+<shika-assignee data-print></shika-assignee><shika-password data-print></shika-password><shika-save data-print></shika-save><shika-scratch data-print></shika-scratch><shika-mute data-print></shika-mute><shika-undo data-print></shika-undo>
+</div><section aria-labelledby="id"></section></div>
+<div class="info"><p id="hint"></p><div class="logo">SHIKA<i>UI</i></div></div>
+<div class="sides" role="group" aria-label="Choose a side"><button>Side A <span>01–06</span></button><button>Side B <span>07–100</span></button></div>
+<nav aria-label="Controls"></nav>
+<footer><span>Original Web Audio SFX</span><a href="https://github.com/codewithevilxd/shikaui" target="_blank" rel="noopener">Source on GitHub</a></footer>
+</main>
+<script src="trazo.js"></script>
+<script src="elements.js"></script>
+<script src="common.js"></script>
+<script src="lettering.js"></script>
+<script src="motion.js"></script>
+<script src="masks.js"></script>
+<script src="actions.js"></script>
+<script src="fox.js"></script>
+<script src="studio.js"></script>
+<script src="extra.js"></script>
+<script src="mega.js"></script>
+<script src="omni.js"></script>
+<script src="zine.js"></script>
+<script src="ultra.js"></script>
+<script src="cosmos.js"></script>
+<script src="nova.js"></script>
+<script src="titan.js"></script>
+<script>
+ const defs=[
+  ['Cast Call','Assignee','Click a name or drag from the header to pick a fighter.'],
+  ['No Peeking','Password','Type a sample password. Tap Show or slide the star.'],
+  ['Save for Later','Bookmark','Pull the bookmark down to save and reveal Super Saiyan Goku.'],
+  ['Night Circuit','Scratch','Press play. Scratch the vinyl in either direction or hold it still.'],
+  ['Sound Check','Mute','Slide right to ring the bell and power up Gohan. Slide back to cut the sound.'],
+  ['Paper Jam','Undo','Press Shred. Turn the crank counterclockwise or tap Undo.'],
+  ['Carbon Copy','Copy','Pull down to transform Vegeta and copy the link.',carbon],
+  ['Hot Mic','Voice','Hold the mic to record a voice message with Goku. Slide left to cancel. Release to listen.',mic],
+  ['Cut in Line','Queue','Drag a track and pause in the gap to hear two beats. Drop to reorder.',queue],
+  ['Close Up','Crop','Swipe or tap a fighter portrait to power them up. Tap Set to save.',crop],
+  ['Star Power','Rate','Slide across the stars or tap one to rate the mix.',rating],
+  ['Night Shift','Theme','Pull the cord or tap the handle to put Lord Beerus to sleep.',night],
+  ['Radar Scan','Search','Type inside the scanner or pick a scope pill to track Dragon Ball targets.',search],
+  ['Senzu Pack','Stepper','Tap minus or plus, drag the center pill, or use arrow keys to count beans.',stepper],
+  ['Capsule Drop','Upload','Drop any file onto Capsule #09 or click to pick a file from disk.',upload],
+  ['Form Shift','Tabs','Tap or slide across the bar to morph Majin Buu across three forms.',tabs],
+  ['Grant Wish','Confirm','Hold until all seven Dragon Balls ignite to summon Shenron.',confirm],
+  ['Power Level','Slider','Drag the scouter reticle across Frieza’s power meter — cross 9,000 for Golden Frieza.',slider],
+  ['Sword Slice','Accordion','Tap the FAQ banner for Future Trunks to slice open the sealed answer drawer.',accordion],
+  ['Kame Blast','Toast','Launch a Kamehameha toast notification from Master Roshi with a live auto-dismiss fuse.',toast],
+  ['Vault Code','OTP PIN','Type any 4 digits into Whis’s Angelic Vault tiles to unlock the staff.',otp],
+  ['Instant Hop','Wizard','Click a checkpoint or press Warp Next to teleport Goku across all four stages.',steps],
+  ['Fusion Sync','Tags','Toggle two or more chips to bring Kid Trunks and Goten together into Gotenks.',tags],
+  ['Cell Clock','Timer','Pick a preset and start the Cell Games countdown timer or pause anytime.',timer],
+  ['Aura Palette','Swatch','Pick a Saiyan aura swatch to switch accent color between Gold, Kaio-Ken, Broly and Ultra Instinct.',swatch],
+  ['Capsule Plan','Pricing','Toggle Monthly or Yearly billing on the Capsule Corp plan and select Pro tier.',pricing],
+  ['Page Warp','Pagination','Tap any Time-Skip crystal or use Prev and Next to warp Hit across pages.',pager],
+  ['Dual Bound','Range','Drag either energy core independently between Vegeta and Goku to set min and max.',range],
+  ['Pod Hatch','Modal','Open the Saiyan Space Pod cockpit dialog, then confirm or seal shut.',modal],
+  ['Kai Shortcut','Command','Filter and run quick North Kai commands from the interactive palette.',command],
+  ['Nimbus Glide','Carousel','Step through showcase slides as Kid Goku banks along Golden Nimbus.',carousel],
+  ['Ki Charge','Progress','Advance Goku Black Rosé’s pipeline build meter through all four stages.',progress],
+  ['Dende Pulse','Share','Expand the radial Namekian share wheel or tap any channel action.',share],
+  ['Time Machine','Booking','Pick a day and time slot on the Time Machine console and book your trip.',date],
+  ['Champion Belt','Banner','Accept, decline, or claim Mr. Satan’s promo banner code.',banner],
+  ['Gravity Dial','Knob','Twist the rotary dial up to 500G as Goku climbs to Ultra Instinct.',knob],
+  ['Fusion Rift','Compare','Wipe the vertical divider between Super Saiyan Vegito and Gogeta Blue.',compare],
+  ['Kame Vault','Drawer','Pull open the side navigation spine as Android 17 raises his barrier.',drawer],
+  ['Spirit Gauge','Meter','Sweep the retro FM needle across the load gauge to unleash Super Saiyan 3.',meter],
+  ['Scout Select','Select','Open the cardex dropdown to transform Glasses Gohan into Super Hero forms.',select],
+  ['Ink Wipe','Spoiler','Scratch off or tap the ink foil to reveal code VEGITO99 and Super Vegito.',spoiler],
+  ['Kai Info','Popover','Tap INFO ? to pop open the comic speech bubble and unleash Gohan Beast.',popover],
+  ['Draft Cards','Flip','Flip the comic collector card or cycle fighters to reveal peak transformations.',flip],
+  ['FM Broadcast','Ticker','Spin the cassette marquee at 1× or toggle 2× Turbo to trigger SSJ3 Goku.',ticker],
+  ['Saiyan Mood','Mood','Rate the experience from MEH to LEGEND to power up Ultra Ego Vegeta.',mood],
+  ['Power Rank','Table','Sort PWR/SPD tournament columns or inspect any ranked fighter row.',table],
+  ['Senzu Sync','Skeleton','Toggle animated skeleton wireframe to hydrated SSB Kaio-Ken Goku.',skeleton],
+  ['Z-Combo Keys','Hotkey','Tap 3D keycaps or press keyboard shortcuts to unleash fusion macros.',hotkey],
+  ['Squad Draft','Transfer','Shuttle fighters between Bench Pool and Active Squad lists.',transfer],
+  ['Scouter Menu','Context','Right-click inside the arena or click Menu for scouter context actions.',context],
+  ['Chamber Split','Split Pane','Drag the center brass sash divider to resize responsive panes.',splitpane],
+  ['Capsule Tree','Tree View','Expand folders and explore Bulma’s Capsule schematic files.',tree],
+  ['Kai Walkthru','Tour','Follow Whis’s 4-step spotlight onboarding tour to Ultra Instinct.',tour],
+  ['Tenkaichi Poll','Poll','Cast an MVP vote to animate live poll bars and crown a leader.',poll],
+  ['Scouter Ping','Mention','Insert inline @fighter autocomplete pills to scan peak forms.',mention],
+  ['Oracle Prompt','Prompt','Pick AI reasoning tier and fire an Oracle response toward Ultra Instinct.',prompt],
+  ['Beam Scrubber','Timeline','Scrub the collision timeline or play chapters across the beam clash.',timeline],
+  ['Capsule Pay','Checkout','Toggle promo DBZ50, pick a payment method, and dispatch Gogeta Blue.',checkout],
+  ['Scouter Alerts','Inbox','Read active combat warnings or clear all unread alerts to Nimbus Peace.',inbox],
+  ['Warp Path','Crumb','Jump across Goku and Vegeta transformation tiers in the breadcrumb bar.',crumb],
+  ['Power Diff','Diff','Toggle Unified or Split view and apply the Golden Frieza patch.',diff],
+  ['Dragon Quest','Checklist','Check Saiyan trials or toggle the tri-state master box to Ultra Instinct.',checklist],
+  ['Ki Lock','Pattern','Tap 3x3 matrix pins to charge Majin Buu or hit Z-Sigil to unchain Kid Buu.',pattern],
+  ['Ki Equalizer','Mixer','Slide Bass, Mids and Treble or fire Overdrive presets for Jiren.',mixer],
+  ['Capsule Pop','Unbox','Tap 3x to crack Hoi-Poi Capsule #09 and pull a rotating SSR hero.',unbox],
+  ['Capsule Forge','File Create','Pick an extension and mint new files while Kid Goku ascends to Ultra Instinct.',filecreate],
+  ['Hakai Trash','File Delete','Delete files into Beerus’s Hakai bin or restore them back to the workspace.',filedelete],
+  ['Identity Shift','File Rename','Edit file slugs inline or tap presets to unlock Gohan Beast Mode.',filerename],
+  ['Multi-Form Copy','File Clone','Duplicate stacked file cards as Piccolo evolves to Orange Piccolo.',fileclone],
+  ['Vault Lock','Permissions','Toggle Public/Private access and chmod R/W/X bits for Future Trunks.',fileperm],
+  ['Capsule Header','Navbar','Switch desktop/mobile widths, dark mode, and routes across a live site header.',navbar],
+  ['Shikake Footer','Footer','Navigate footer sitemap links and subscribe via newsletter to awaken Porunga.',footer],
+  ['Saiyan Hero','Hero CTA','Switch split, centered, or minimal website hero layouts and launch the CTA.',herocta],
+  ['Capsule Mega','Mega Menu','Open multi-column dropdown menus featuring SSJ3 Goku, Whis and Bulma.',megamenu],
+  ['Command Rail','Sidebar','Collapse the dashboard navigation rail and switch telemetry views.',sidebar],
+  ['Capsule Batch','Multi Upload','Queue multiple assets and batch-upload them to unlock SSJ2 Kefla.',uploadmulti],
+  ['Zen Edit','JSON Editor','Edit live JSON config with instant syntax check between Ultra Ego and Frieza alert.',diffeditor],
+  ['Alert Stack','Toast Stack','Stack and dismiss live notification cards as Broly powers up to Overload.',toaststack],
+  ['Scouter Footer','Status Bar','Toggle git branch, sync pulse, and IDE output logs on the live status bar.',statusbar],
+  ['404 Portal','404 Portal','Recover a 404 timeline error back to 200 OK as SSB Goku emerges from Space Pod.',notfound],
+  ['Kanban Sprint','Kanban','Move task cards across TODO, DOING and DONE columns while Vegito Blue awakens.',kanban],
+  ['Telemetry Pulse','Sparkline','Inspect live SVG sparkline data nodes across RPS, Latency and Revenue metrics.',sparkline],
+  ['Scouter QR','QR Generator','Generate live vector QR Capsule passes with custom payload and foil styles.',qrcode],
+  ['Filter Facets','Facets','Filter store items by category chips, shipping flags, and price slider.',facet],
+  ['Capsule Card','3D Card','Customize cardholder details, switch VIP tiers, and flip the 3D billing card.',cardvault],
+  ['API Runner','REST API','Fire live REST requests across endpoints and inspect 200 OK JSON payloads.',apitester],
+  ['Bento Toggle','Layout Grid','Switch Grid, Bento and List dashboard layouts plus Compact/Cozy card density.',layoutgrid],
+  ['Zen Calendar','Heatmap','Tap 7x4 training heatmap tiles or log sessions to escalate Saiyan streaks.',heatmap],
+  ['Stopwatch Lap','Stopwatch','Time millisecond splits on an analog bezel chronometer and record split laps.',stopwatch],
+  ['Locale Matrix','i18n Switch','Switch website copy, typography and currency pricing live across US, JP, ES and IN.',i18n],
+  ['Command Shell','Terminal','Execute interactive Capsule CLI commands inside the CRT terminal.',terminal],
+  ['Audio Waveform','Waveform','Scrub 22 interactive soundwave bars, toggle playback and cycle 1x-2x speeds.',voicewave],
+  ['Avatar Stack','Presence','Toggle online status for stacked fighter collaborators and invite Vegito Blue.',presence],
+  ['Markdown Split','Markdown','Write Markdown syntax in the live editor pane and view formatted output side-by-side.',markdown],
+  ['Cookie Vault','Privacy','Manage GDPR consent toggles, inspect live shield score and lock 100% strict privacy.',privacy],
+  ['Tier Slider','Quota Bar','Calculate SaaS seat pricing and NVMe storage quota up to Black Frieza enterprise tier.',usagebar],
+  ['Changelog Feed','Changelog','Filter release notes by category, expand patch diffs and star milestones.',changelog],
+  ['Zen Palette','Theme Studio','Switch live design tokens, border thickness and corner radii on an embedded preview card.',themestudio],
+  ['Synth Pad','MPC Pads','Play 8 velocity-lit Web Audio synth & percussion pads on the MPC beat deck.',drumpad],
+  ['ZenKai Pass','#100 Pass','Inspect 5-axis SVG fighter radar stats and crown the #100 Legendary Champion pass.',zenkai]
+ ]
+ const nav=document.querySelector('nav'),section=document.querySelector('section'),sound=document.querySelector('#sound')
+ const sideA=document.querySelector('#sideA'),widgets=[...sideA.children]
+ const switches=[...document.querySelectorAll('.sides button')],last=[0,6]
+ widgets.forEach(el=>{el.remove();printLabels(el.surface)})
+ switches.forEach((b,i)=>b.onclick=()=>show(last[i]))
+ const buttons=defs.map(([,label],i)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<span>'+two(i+1)+'</span> '+label
+  b.onclick=()=>show(i)
+  return b
+ })
+ sound.onclick=()=>{
+  const quiet=document.documentElement.toggleAttribute('data-quiet')
+  sound.setAttribute('aria-pressed',!quiet)
+  sound.textContent=quiet?'SFX OFF':'SFX ON'
+  if(quiet){document.dispatchEvent(new Event('shika-silence'));widgets[4].silence()}
+ }
+ let dispose,active=-1
+ function show(i){
+  if(i===active)return
+  const side=+(i>=6),dir=Math.sign(i-active)
+  const old=side&&active>=6?outgoing(section):null
+  dispose?.();dispose=null
+  document.dispatchEvent(new Event('shika-silence'))
+  section.replaceChildren()
+  sideA.replaceChildren()
+  section.hidden=!side
+  sideA.hidden=!!side
+  if(active<0||side!==+(active>=6)){
+   nav.replaceChildren(...buttons.slice(side?6:0,side?buttons.length:6))
+   switches.forEach((b,j)=>b.setAttribute('aria-pressed',side===j))
+  }
+  last[side]=active=i
+  const [title,,hint,make]=defs[i]
+  headline(document.querySelector('h1'),title)
+  document.querySelector('#id').textContent=two(1+i)
+  document.title=title+' • ShikaUI / Side '+(side?'B':'A')
+  document.querySelector('#hint').textContent=hint
+  buttons.forEach((b,j)=>b.setAttribute('aria-current',i===j))
+  history.replaceState(null,'','#'+two(1+i))
+  if(side){
+   dispose=make(section)
+   exchange(section,old,dir,i-6)
+  }else{
+   sideA.append(widgets[i])
+   animate(widgets[i],[{transform:'translateX('+dir*55+'px) rotate('+dir*5+'deg)',opacity:0},{transform:'translateX(0) rotate(0)',opacity:1}],300)
+  }
+ }
+ const fromHash=()=>show(/^(0?[1-9]|[1-9][0-9]|100)$/.test(location.hash.slice(1))?+location.hash.slice(1)-1:11)
+ window.addEventListener('hashchange',fromHash);fromHash()
+</script>
+</html>

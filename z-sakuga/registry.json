@@ -1,0 +1,1048 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "z-sakuga",
+  "homepage": "https://github.com/codewithevilxd/shikaui",
+  "author": "codewithevilxd <https://github.com/codewithevilxd>",
+  "items": [
+    {
+      "name": "z-sakuga-button",
+      "type": "registry:component",
+      "title": "Saiyan Impact Button",
+      "description": "Dragon Ball impact-frame trigger with Ki bursts, rubble crystals & ドン!",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/button/button.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-toggle",
+      "type": "registry:component",
+      "title": "Super Saiyan Aura Toggle",
+      "description": "43 hand-inked Super Saiyan Gold smear frames with Kaioken crown splash.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/toggle/toggle.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-slider",
+      "type": "registry:component",
+      "title": "Ki Output Slider",
+      "description": "Scouter range slider trailing Flying Nimbus clouds and fast-release slashes.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/slider/slider.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-checkbox",
+      "type": "registry:component",
+      "title": "Senzu Pack Checkbox",
+      "description": "Spring box squash with crossing Ki crescents and dotted ズザッ lettering.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/checkbox/checkbox.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-radio",
+      "type": "registry:component",
+      "title": "Battle Stance Radio",
+      "description": "Form radio group with radiating wedges, battle dust puffs & hollow ポン.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/radio/radio.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-input",
+      "type": "registry:component",
+      "title": "Scouter Search Input",
+      "description": "Text field kicking up crater dust and rubble shards underneath the active caret.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/input/input.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-tabs",
+      "type": "registry:component",
+      "title": "Realm Navigator Tabs",
+      "description": "Raised capsule tab collar stretching horizontally across tabs with wedges.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/tabs/tabs.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-progress",
+      "type": "registry:component",
+      "title": "Spirit Bomb Meter",
+      "description": "Golden Ki cloud riding the edge with levitating Namek stones and 100% starburst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/progress/progress.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-rating",
+      "type": "registry:component",
+      "title": "Dragon Star Rating",
+      "description": "Five Dragon Stars lighting in sequence with a 5-star Super Saiyan burst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/rating/rating.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-toast",
+      "type": "registry:component",
+      "title": "Nimbus Dispatch Toast",
+      "description": "Instant-Transmission streak notification landing in clouds with dotted ズザッ.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/toast/toast.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-tooltip",
+      "type": "registry:component",
+      "title": "King Kai Telepathy Tooltip",
+      "description": "Help orb popping a manga speech bubble with halo ring and hollow カチッ.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/tooltip/tooltip.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-dropzone",
+      "type": "registry:component",
+      "title": "Saiyan Pod Crater Dropzone",
+      "description": "Bows with levitating boulders on hover and slams drops into a Yutapon crater.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/dropzone/dropzone.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-command",
+      "type": "registry:component",
+      "title": "Shunkan-Ido Command Palette",
+      "description": "⌘K palette slamming in with focus lines, katana row slices & starburst hit.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/command/command.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-agent-status",
+      "type": "registry:component",
+      "title": "Saiyan Aura Status Pill",
+      "description": "5-stage Z-Warrior status pill with Ki rocks, lightningbolts & speed dashes.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/agent-status/agent-status.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-select",
+      "type": "registry:component",
+      "title": "Trunks Katana Select",
+      "description": "Dropdown slicing open the seam with a katana arc and smear-cascading forms.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/select/select.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-pull-refresh",
+      "type": "registry:component",
+      "title": "Majin Tear Pull-to-Refresh",
+      "description": "Pulling stretches the card into one unified liquid waist before snapping.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/pull-refresh/pull-refresh.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-swipe-deck",
+      "type": "registry:component",
+      "title": "Zanzoken Swipe Deck",
+      "description": "Flickable stack trailing dry-brush smear fangs and twin curling wind ribbons.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/swipe-deck/swipe-deck.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-stepper",
+      "type": "registry:component",
+      "title": "Gravity Chamber Stepper",
+      "description": "Kinetic − / + multiplier launching digits vertically on Zanzoken afterimages.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/stepper/stepper.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-copy",
+      "type": "registry:component",
+      "title": "Scouter Copy Pill",
+      "description": "Aim brackets pinch into a 2-frame B&W impact flash & 3D cube debris burst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/copy/copy.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-accordion",
+      "type": "registry:component",
+      "title": "Weighted Cape Accordion",
+      "description": "Piccolo cape-whip accordion cracking open with wind spears & twin vortices.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/accordion/accordion.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-segmented",
+      "type": "registry:component",
+      "title": "Flash-Step Tier Bar",
+      "description": "Torpedo bullet launch across stepped Saiyan afterimages with heel-dig brake.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/segmented/segmented.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-composer",
+      "type": "registry:component",
+      "title": "Kamehameha Beam Composer",
+      "description": "Keystroke pulse prompt bar launching the orb up a vertical cel exhaust beam.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/composer/composer.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-otp",
+      "type": "registry:component",
+      "title": "Capsule Vault Combo OTP",
+      "description": "4-digit security combo with lightning chain links and full-row starburst finisher.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/otp/otp.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-dialog",
+      "type": "registry:component",
+      "title": "Shenron Crater Modal",
+      "description": "Sky-drops in 3D smear frames into a smoke crater and zips up as a spinning blade.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/dialog/dialog.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-hold-button",
+      "type": "registry:component",
+      "title": "Genkidama Hold Button",
+      "description": "Hold charge pulling boulders along suction lines into a shatter release.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/hold-button/hold-button.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-star-rating",
+      "type": "registry:component",
+      "title": "Dragon Star Z-Slash Rating",
+      "description": "Hover wind swoosh, chained Z-katana slash & 5-star cross-nova star gleam.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/star-rating/star-rating.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-notify-stack",
+      "type": "registry:component",
+      "title": "Scouter Ki-Missile Notify Stack",
+      "description": "Itano Circus corkscrew contrail arrivals & synchronized missile bursts.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/notify-stack/notify-stack.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-popover",
+      "type": "registry:component",
+      "title": "Dragon Scroll Popover",
+      "description": "Parts smoke seams into a 3D lockstep scroll unfurl & O-ring roll-up.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/popover/popover.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-sortable",
+      "type": "registry:component",
+      "title": "Capsule Squad Sortable",
+      "description": "Direct drag-and-drop list with 3D lift, wind smear swaps & mecha steam lock.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/sortable/sortable.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-dial",
+      "type": "registry:component",
+      "title": "Scouter Overdrive Dial",
+      "description": "Tachometer dial with escalating needle shake & overdrive lightning burst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/dial/dial.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-tags",
+      "type": "registry:component",
+      "title": "Ki Chip Tag Input",
+      "description": "Multi-tag capsule input launching tags on speed-lines and popping 3D shards on removal.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/tags/tags.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-pagination",
+      "type": "registry:component",
+      "title": "Shunkan-Ido Pagination",
+      "description": "Smart-windowed page bar teleporting between pages with afterimage trails & rings.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/pagination/pagination.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-combobox",
+      "type": "registry:component",
+      "title": "Scouter Search Combobox",
+      "description": "Searchable dropdown with live filtering, Katana seam-slash & Scouter lightning lock.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/combobox/combobox.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-timer",
+      "type": "registry:component",
+      "title": "Gravity Focus Timer",
+      "description": "Circular focus countdown ring with critical redline bolts & zero-second Overdrive burst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/timer/timer.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-drawer",
+      "type": "registry:component",
+      "title": "Capsule Slide-Over Drawer",
+      "description": "Slottable slide-over sheet docking from right or left with speed-lines & mecha steam lock.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/drawer/drawer.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-password",
+      "type": "registry:component",
+      "title": "Scouter Secret Password",
+      "description": "Password & API key input with 4-tier power strength meter, katana reveal slash & copy.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/password/password.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-badge",
+      "type": "registry:component",
+      "title": "Saiyan Alert Counter Badge",
+      "description": "Overhanging spring counter badge with shockwave ring, radiating ticks & rubble shards.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/badge/badge.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-textarea",
+      "type": "registry:component",
+      "title": "Telepathy Auto-Grow Textarea",
+      "description": "Form-associated multiline input expanding dynamically with crater keystroke dust.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/textarea/textarea.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-avatar",
+      "type": "registry:component",
+      "title": "Z-Fighter Status Avatar",
+      "description": "Overlapping squad avatar circles with status indicator rings & spring focus pop.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/avatar/avatar.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-breadcrumb",
+      "type": "registry:component",
+      "title": "Lookout Trail Breadcrumbs",
+      "description": "Interactive route path pill firing speed-line sweeps when navigating upward.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/breadcrumb/breadcrumb.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-alert",
+      "type": "registry:component",
+      "title": "Capsule Banner Alert",
+      "description": "Inline status callout with Info/Warn tone switcher & dismiss puff burst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/alert/alert.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-skeleton",
+      "type": "registry:component",
+      "title": "Scouter Scan Skeleton",
+      "description": "Shimmering placeholder card bursting into loaded profile data on starburst impact.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/skeleton/skeleton.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-date-picker",
+      "type": "registry:component",
+      "title": "Hyperbolic Date Picker",
+      "description": "Capsule calendar selector with Katana reveal, month dash swipe & Ki lock.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/date-picker/date-picker.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-color-picker",
+      "type": "registry:component",
+      "title": "Aura Swatch Color Picker",
+      "description": "Hex pill & swatch tray with custom color picker and splash crown bursts.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/color-picker/color-picker.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-context-menu",
+      "type": "registry:component",
+      "title": "Zanzoken Context Menu",
+      "description": "Right-click Top-Layer popover menu sliced open at pointer coordinates.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/context-menu/context-menu.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-split-button",
+      "type": "registry:component",
+      "title": "Kame Split Action Button",
+      "description": "Joined CTA & mode dropdown triggering dark impact frames and Katana mode switches.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/split-button/split-button.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-file-tree",
+      "type": "registry:component",
+      "title": "Capsule Workspace File Tree",
+      "description": "Collapsible file explorer with mecha exhaust folder toggles & file lock sparks.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/file-tree/file-tree.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-range",
+      "type": "registry:component",
+      "title": "Dual-Thumb Ki Range",
+      "description": "Dual-handle min/max filter slider crackling Ki lightning between handles.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/range/range.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-counter",
+      "type": "registry:component",
+      "title": "Senzu Quantity Stepper",
+      "description": "Form-associated numeric stepper with rolling digit springs, wob anticipation & boundary overdrive.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/counter/counter.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-kbd",
+      "type": "registry:component",
+      "title": "Scouter Combo Keycaps",
+      "description": "Tactile 3D mechanical keycaps depressing physically on pointer or keyboard combo hits.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/kbd/kbd.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-stat",
+      "type": "registry:component",
+      "title": "Scouter Power KPI Stat",
+      "description": "Dashboard KPI card with rolling integer count, animated 5-bar spark chart & inverse delta flash.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/stat/stat.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-chips",
+      "type": "registry:component",
+      "title": "Ki Filter Chip Bar",
+      "description": "Multi-select category filter pills with spring SVG checkmarks, flying shards & hollow reset.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/chips/chips.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-inline-edit",
+      "type": "registry:component",
+      "title": "Scouter Rename Title",
+      "description": "Click-to-edit inline heading with canvas caret dust and inverse flash save commitment.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/inline-edit/inline-edit.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-audio-btn",
+      "type": "registry:component",
+      "title": "Kame House Audio EQ",
+      "description": "Sound toggle capsule driving a live 4-bar equalizer waveform with ripple rings & mute slash.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/audio-btn/audio-btn.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-code-block",
+      "type": "registry:component",
+      "title": "Senzu Syntax Code Block",
+      "description": "HTML/JS/CLI code card with sliding afterimage tab switch, seam cut & clipboard cube burst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/code-block/code-block.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-compare",
+      "type": "registry:component",
+      "title": "Fusion Rift Compare",
+      "description": "Before/After split slider contrasting static wireframes against Ultra Gold UI with Z-slash tear.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/compare/compare.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-table",
+      "type": "registry:component",
+      "title": "Tenkaichi Sortable Table",
+      "description": "Compact sortable leaderboard table with katana header slice, staggered reorder & row lightning lock.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/table/table.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-dock",
+      "type": "registry:component",
+      "title": "Capsule Action Dock",
+      "description": "Magnetic hover floating bulk toolbar with upward Ki jet icons and zero-count reset flow.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/dock/dock.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-banner",
+      "type": "registry:component",
+      "title": "Shenron Changelog Banner",
+      "description": "Sitewide top announcement bar with skewed NEW pill CTA, starburst launch & dry-brush dismiss.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/banner/banner.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-pricing-switch",
+      "type": "registry:component",
+      "title": "Capsule Billing Switch",
+      "description": "Monthly/Yearly SaaS billing toggle with overhanging -25% badge pop & afterimage price roll.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/pricing-switch/pricing-switch.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-status-dot",
+      "type": "registry:component",
+      "title": "Scouter Live Status Pill",
+      "description": "Pulsing live status pill cycling Online, Syncing, Combat & Standby with concentric rings.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/status-dot/status-dot.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-vote",
+      "type": "registry:component",
+      "title": "Tenkaichi Upvote Counter",
+      "description": "Product upvote toggle launching the chevron arrow upward on impact burst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/vote/vote.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-bookmark",
+      "type": "registry:component",
+      "title": "Capsule Save Ribbon",
+      "description": "Bookmark pill with dipping SVG ribbon fill, diagonal slash lock & counter badge.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/bookmark/bookmark.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-spoiler",
+      "type": "registry:component",
+      "title": "Sealed Ki Reveal Pill",
+      "description": "Obfuscated secret/code pill sliced open on katana cut to reveal ZK-9001-GOLD.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/spoiler/spoiler.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-pulse-bar",
+      "type": "registry:component",
+      "title": "Scouter Quota Cell Meter",
+      "description": "5-cell segmented quota gauge erupting with 100% Overdrive starburst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/pulse-bar/pulse-bar.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-avatar-stack",
+      "type": "registry:component",
+      "title": "Z-Squad Collaborator Stack",
+      "description": "Overlapping custom SVG team badges fanning on hover with clickable +N overflow.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/avatar-stack/avatar-stack.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-theme-btn",
+      "type": "registry:component",
+      "title": "Day / Night Capsule Toggle",
+      "description": "Rotating sun-to-crescent moon capsule flipping surfaces between Day Paper & Night Ink.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/theme-btn/theme-btn.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-filter-pill",
+      "type": "registry:component",
+      "title": "Scouter Sort Filter Pill",
+      "description": "Dual-zone sort capsule cycling Recent, Top Rated & Name A–Z with inline reset ×.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/filter-pill/filter-pill.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-confirm-check",
+      "type": "registry:component",
+      "title": "Legal Consent Guard Bar",
+      "description": "Checkout agreement bar shaking on invalid submit and bursting on confirm.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/confirm-check/confirm-check.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-countdown-chip",
+      "type": "registry:component",
+      "title": "Drop Event Countdown Pill",
+      "description": "Live second-ticking event timer badge with instant Go Live Now starburst trigger.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/countdown-chip/countdown-chip.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-search-bar",
+      "type": "registry:component",
+      "title": "Scouter Navbar Search Pill",
+      "description": "Global search input with scope chips, canvas caret dust & lightning submit.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/search-bar/search-bar.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-timeline",
+      "type": "registry:component",
+      "title": "Saga Activity Timeline",
+      "description": "3-stage execution trace chaining nodes with animeBolt arcs, cubes & Deploy beamJet.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/timeline/timeline.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-empty-state",
+      "type": "registry:component",
+      "title": "Capsule Void Empty State",
+      "description": "Workspace zero-state card pulling suctionLines inward into a live mission feed.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/empty-state/empty-state.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-wizard",
+      "type": "registry:component",
+      "title": "Capsule Mini Step Wizard",
+      "description": "Compact 3-step onboarding card sliding across smear trails to Deploy smoke plumes.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/wizard/wizard.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-kanban",
+      "type": "registry:component",
+      "title": "Mini Sprint Task Kanban",
+      "description": "2-column task mover firing afterimageDash & mechaExhaust between TODO and DONE.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/kanban/kanban.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-transfer",
+      "type": "registry:component",
+      "title": "Squad Dual-List Shuttle",
+      "description": "Bench-to-Squad dual-list transfer firing horizontal windRibbon trails & 3D cubes.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/transfer/transfer.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-carousel",
+      "type": "registry:component",
+      "title": "Nimbus 3-Slide Carousel",
+      "description": "Feature card carousel swiping along dryBrushFangs, brakeDust & dot dash pills.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/carousel/carousel.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-spotlight",
+      "type": "registry:component",
+      "title": "Bento Feature Tilt Card",
+      "description": "3D perspective cursor spotlight card firing focusLines, bolt & starNova on Inspect.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/spotlight/spotlight.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-split-pane",
+      "type": "registry:component",
+      "title": "Chamber Resizable Split Pane",
+      "description": "Draggable IDE split panel locking divider presets with vertical seamSlash & brakeDust.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/split-pane/split-pane.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-newsletter",
+      "type": "registry:component",
+      "title": "Capsule Waitlist Signup",
+      "description": "Waitlist signup pill validating emails with Spring shake recoil & beamJet launch.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/newsletter/newsletter.js",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

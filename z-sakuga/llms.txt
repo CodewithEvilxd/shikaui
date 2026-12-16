@@ -1,0 +1,90 @@
+# Z-Sakuga · Vol. 02 (ShikaUI)
+
+> Eighty standalone Dragon Ball Z Sakuga VFX Web Components crafted by codewithevilxd — zero dependencies, 60fps spring physics, Yutapon 3D debris craters, Itano Ki missiles & 38 brushed Katakana SFX.
+
+- Collection Showcase: /z-sakuga/
+- Author: codewithevilxd (https://github.com/codewithevilxd/shikaui)
+- Theme Tokens: `--sk-card`, `--sk-ink`, `--sk-soft`, `--sk-pri`, `--sk-acc`, `--sk-dim`, `--sk-tint`
+- Global API: `window.SakugaFX.tune` (`Saiyan Gold`, `SSJ Blue`, `Ultra Instinct`, `Gohan Beast`, `Manga Ink`) & `applyTune()`
+
+## Components
+- [Saiyan Impact Button](z-sakuga/button/): Dragon Ball impact-frame trigger with Ki bursts, rubble crystals & ドン!
+- [Super Saiyan Aura Toggle](z-sakuga/toggle/): 43 hand-inked Super Saiyan Gold smear frames with Kaioken crown splash.
+- [Ki Output Slider](z-sakuga/slider/): Scouter range slider trailing Flying Nimbus clouds and fast-release slashes.
+- [Senzu Pack Checkbox](z-sakuga/checkbox/): Spring box squash with crossing Ki crescents and dotted ズザッ lettering.
+- [Battle Stance Radio](z-sakuga/radio/): Form radio group with radiating wedges, battle dust puffs & hollow ポン.
+- [Scouter Search Input](z-sakuga/input/): Text field kicking up crater dust and rubble shards underneath the active caret.
+- [Realm Navigator Tabs](z-sakuga/tabs/): Raised capsule tab collar stretching horizontally across tabs with wedges.
+- [Spirit Bomb Meter](z-sakuga/progress/): Golden Ki cloud riding the edge with levitating Namek stones and 100% starburst.
+- [Dragon Star Rating](z-sakuga/rating/): Five Dragon Stars lighting in sequence with a 5-star Super Saiyan burst.
+- [Nimbus Dispatch Toast](z-sakuga/toast/): Instant-Transmission streak notification landing in clouds with dotted ズザッ.
+- [King Kai Telepathy Tooltip](z-sakuga/tooltip/): Help orb popping a manga speech bubble with halo ring and hollow カチッ.
+- [Saiyan Pod Crater Dropzone](z-sakuga/dropzone/): Bows with levitating boulders on hover and slams drops into a Yutapon crater.
+- [Shunkan-Ido Command Palette](z-sakuga/command/): ⌘K palette slamming in with focus lines, katana row slices & starburst hit.
+- [Saiyan Aura Status Pill](z-sakuga/agent-status/): 5-stage Z-Warrior status pill with Ki rocks, lightningbolts & speed dashes.
+- [Trunks Katana Select](z-sakuga/select/): Dropdown slicing open the seam with a katana arc and smear-cascading forms.
+- [Majin Tear Pull-to-Refresh](z-sakuga/pull-refresh/): Pulling stretches the card into one unified liquid waist before snapping.
+- [Zanzoken Swipe Deck](z-sakuga/swipe-deck/): Flickable stack trailing dry-brush smear fangs and twin curling wind ribbons.
+- [Gravity Chamber Stepper](z-sakuga/stepper/): Kinetic − / + multiplier launching digits vertically on Zanzoken afterimages.
+- [Scouter Copy Pill](z-sakuga/copy/): Aim brackets pinch into a 2-frame B&W impact flash & 3D cube debris burst.
+- [Weighted Cape Accordion](z-sakuga/accordion/): Piccolo cape-whip accordion cracking open with wind spears & twin vortices.
+- [Flash-Step Tier Bar](z-sakuga/segmented/): Torpedo bullet launch across stepped Saiyan afterimages with heel-dig brake.
+- [Kamehameha Beam Composer](z-sakuga/composer/): Keystroke pulse prompt bar launching the orb up a vertical cel exhaust beam.
+- [Capsule Vault Combo OTP](z-sakuga/otp/): 4-digit security combo with lightning chain links and full-row starburst finisher.
+- [Shenron Crater Modal](z-sakuga/dialog/): Sky-drops in 3D smear frames into a smoke crater and zips up as a spinning blade.
+- [Genkidama Hold Button](z-sakuga/hold-button/): Hold charge pulling boulders along suction lines into a shatter release.
+- [Dragon Star Z-Slash Rating](z-sakuga/star-rating/): Hover wind swoosh, chained Z-katana slash & 5-star cross-nova star gleam.
+- [Scouter Ki-Missile Notify Stack](z-sakuga/notify-stack/): Itano Circus corkscrew contrail arrivals & synchronized missile bursts.
+- [Dragon Scroll Popover](z-sakuga/popover/): Parts smoke seams into a 3D lockstep scroll unfurl & O-ring roll-up.
+- [Capsule Squad Sortable](z-sakuga/sortable/): Direct drag-and-drop list with 3D lift, wind smear swaps & mecha steam lock.
+- [Scouter Overdrive Dial](z-sakuga/dial/): Tachometer dial with escalating needle shake & overdrive lightning burst.
+- [Ki Chip Tag Input](z-sakuga/tags/): Multi-tag capsule input launching tags on speed-lines and popping 3D shards on removal.
+- [Shunkan-Ido Pagination](z-sakuga/pagination/): Smart-windowed page bar teleporting between pages with afterimage trails & rings.
+- [Scouter Search Combobox](z-sakuga/combobox/): Searchable dropdown with live filtering, Katana seam-slash & Scouter lightning lock.
+- [Gravity Focus Timer](z-sakuga/timer/): Circular focus countdown ring with critical redline bolts & zero-second Overdrive burst.
+- [Capsule Slide-Over Drawer](z-sakuga/drawer/): Slottable slide-over sheet docking from right or left with speed-lines & mecha steam lock.
+- [Scouter Secret Password](z-sakuga/password/): Password & API key input with 4-tier power strength meter, katana reveal slash & copy.
+- [Saiyan Alert Counter Badge](z-sakuga/badge/): Overhanging spring counter badge with shockwave ring, radiating ticks & rubble shards.
+- [Telepathy Auto-Grow Textarea](z-sakuga/textarea/): Form-associated multiline input expanding dynamically with crater keystroke dust.
+- [Z-Fighter Status Avatar](z-sakuga/avatar/): Overlapping squad avatar circles with status indicator rings & spring focus pop.
+- [Lookout Trail Breadcrumbs](z-sakuga/breadcrumb/): Interactive route path pill firing speed-line sweeps when navigating upward.
+- [Capsule Banner Alert](z-sakuga/alert/): Inline status callout with Info/Warn tone switcher & dismiss puff burst.
+- [Scouter Scan Skeleton](z-sakuga/skeleton/): Shimmering placeholder card bursting into loaded profile data on starburst impact.
+- [Hyperbolic Date Picker](z-sakuga/date-picker/): Capsule calendar selector with Katana reveal, month dash swipe & Ki lock.
+- [Aura Swatch Color Picker](z-sakuga/color-picker/): Hex pill & swatch tray with custom color picker and splash crown bursts.
+- [Zanzoken Context Menu](z-sakuga/context-menu/): Right-click Top-Layer popover menu sliced open at pointer coordinates.
+- [Kame Split Action Button](z-sakuga/split-button/): Joined CTA & mode dropdown triggering dark impact frames and Katana mode switches.
+- [Capsule Workspace File Tree](z-sakuga/file-tree/): Collapsible file explorer with mecha exhaust folder toggles & file lock sparks.
+- [Dual-Thumb Ki Range](z-sakuga/range/): Dual-handle min/max filter slider crackling Ki lightning between handles.
+- [Senzu Quantity Stepper](z-sakuga/counter/): Form-associated numeric stepper with rolling digit springs & boundary overdrive.
+- [Scouter Combo Keycaps](z-sakuga/kbd/): Tactile 3D mechanical keycaps depressing physically on pointer or keyboard combo hits.
+- [Scouter Power KPI Stat](z-sakuga/stat/): Dashboard KPI card with rolling integer count, 5-bar spark chart & inverse delta flash.
+- [Ki Filter Chip Bar](z-sakuga/chips/): Multi-select category filter pills with spring SVG checkmarks & flying shards.
+- [Scouter Rename Title](z-sakuga/inline-edit/): Click-to-edit inline heading with canvas caret dust & inverse save flash.
+- [Kame House Audio EQ](z-sakuga/audio-btn/): Sound toggle capsule driving a live 4-bar equalizer waveform with ripple rings.
+- [Senzu Syntax Code Block](z-sakuga/code-block/): HTML/JS/CLI code card with sliding afterimage tab switch & clipboard burst.
+- [Fusion Rift Compare](z-sakuga/compare/): Before/After split slider contrasting static wireframes against Ultra Gold UI.
+- [Tenkaichi Sortable Table](z-sakuga/table/): Compact sortable leaderboard table with katana header slice & row lightning lock.
+- [Capsule Action Dock](z-sakuga/dock/): Magnetic hover floating bulk toolbar with upward Ki jet icons.
+- [Shenron Changelog Banner](z-sakuga/banner/): Sitewide top announcement bar with skewed NEW CTA & dry-brush dismiss.
+- [Capsule Billing Switch](z-sakuga/pricing-switch/): Monthly/Yearly SaaS billing toggle with -25% badge pop & price roll.
+- [Scouter Live Status Pill](z-sakuga/status-dot/): Pulsing live status pill cycling Online, Syncing, Combat & Standby with rings.
+- [Tenkaichi Upvote Counter](z-sakuga/vote/): Product upvote toggle launching chevron arrow upward on impact burst.
+- [Capsule Save Ribbon](z-sakuga/bookmark/): Bookmark pill with dipping SVG ribbon fill, diagonal slash lock & counter.
+- [Sealed Ki Reveal Pill](z-sakuga/spoiler/): Obfuscated secret/code pill sliced open on katana cut to reveal token.
+- [Scouter Quota Cell Meter](z-sakuga/pulse-bar/): 5-cell segmented quota gauge erupting with 100% Overdrive starburst.
+- [Z-Squad Collaborator Stack](z-sakuga/avatar-stack/): Overlapping SVG team badges fanning on hover with clickable +N overflow.
+- [Day / Night Capsule Toggle](z-sakuga/theme-btn/): Rotating sun-to-crescent moon capsule flipping surfaces between themes.
+- [Scouter Sort Filter Pill](z-sakuga/filter-pill/): Dual-zone sort capsule cycling ordering modes with inline reset ×.
+- [Legal Consent Guard Bar](z-sakuga/confirm-check/): Checkout agreement bar shaking on invalid submit and bursting on agree.
+- [Drop Event Countdown Pill](z-sakuga/countdown-chip/): Live ticking event timer badge with instant Go Live Now starburst.
+- [Scouter Navbar Search Pill](z-sakuga/search-bar/): Global search input with scope chips, caret dust & lightning submit.
+- [Saga Activity Timeline](z-sakuga/timeline/): 3-stage execution trace chaining nodes with animeBolt arcs & beamJet.
+- [Capsule Void Empty State](z-sakuga/empty-state/): Workspace zero-state pulling suctionLines inward into a live mission feed.
+- [Capsule Mini Step Wizard](z-sakuga/wizard/): Compact 3-step onboarding card sliding across smear trails to Deploy.
+- [Mini Sprint Task Kanban](z-sakuga/kanban/): 2-column task mover firing afterimageDash & mechaExhaust across columns.
+- [Squad Dual-List Shuttle](z-sakuga/transfer/): Bench-to-Squad dual-list transfer firing horizontal windRibbon trails.
+- [Nimbus 3-Slide Carousel](z-sakuga/carousel/): Feature carousel swiping along dryBrushFangs, brakeDust & dot dashes.
+- [Bento Feature Tilt Card](z-sakuga/spotlight/): 3D perspective cursor spotlight card firing bolt & starNova on Inspect.
+- [Chamber Resizable Split Pane](z-sakuga/split-pane/): Draggable IDE split panel locking ratios with vertical seamSlash.
+- [Capsule Waitlist Signup](z-sakuga/newsletter/): Waitlist email signup with Spring shake recoil & Join beamJet launch.
