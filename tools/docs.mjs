@@ -261,16 +261,24 @@ put('index.html',`<!doctype html>
  <meta name="description" content="${summary}">
  <meta property="og:image" content="gallery/title.jpg">
  <link rel="icon" type="image/webp" href="gallery/nano/nb-shikaui-logo.webp">
- <link rel="stylesheet" href="gallery/home.css?v=orbit2">
+ <link rel="stylesheet" href="gallery/home.css?v=ticket1">
 </head>
 <body>
- <div class="topbar">
-  <span class="topbar-in">
-   <span class="topbar-tag"><span class="para-in">${String(collections.length).padStart(2,'0')} FOLDERS</span></span>
-   <span><b>Z-Capsule (${specs.length})</b> &amp; <b>Z-Sakuga (${sakugaCount} VFX)</b> — ${totalControls} portable Dragon Ball UI &amp; motion controls</span>
-   <a href="#collections">Open Folders ↓</a>
-  </span>
+ <div class="topbar" role="region" aria-label="Release announcement">
+  <div class="topbar-ticket">
+   <span class="topbar-stub">
+    <span class="topbar-tag"><span class="para-in">${String(collections.length).padStart(2,'0')} FOLDERS</span></span>
+    <span class="topbar-serial" aria-hidden="true">NO.&thinsp;${totalControls}</span>
+   </span>
+   <span class="topbar-perf-v" aria-hidden="true"></span>
+   <span class="topbar-in">
+    <b>Z-Capsule (${specs.length})</b> &amp; <b>Z-Sakuga (${sakugaCount} VFX)</b> <span class="topbar-sep" aria-hidden="true">·</span> <span class="topbar-sub">portable Dragon Ball UI &amp; motion controls</span>
+   </span>
+   <span class="topbar-perf-v topbar-perf-vr" aria-hidden="true"></span>
+   <a class="topbar-cta" href="#collections"><span class="para-in">Open Folders ↓</span></a>
+  </div>
   <button class="topbar-x" type="button" aria-label="Dismiss announcement">×</button>
+  <div class="topbar-scallop" aria-hidden="true"></div>
  </div>
 
  <div class="nav-wrap notch-header">
