@@ -261,7 +261,7 @@ put('index.html',`<!doctype html>
  <meta name="description" content="${summary}">
  <meta property="og:image" content="gallery/title.jpg">
  <link rel="icon" type="image/webp" href="gallery/nano/nb-shikaui-logo.webp">
- <link rel="stylesheet" href="gallery/home.css?v=ticket5">
+ <link rel="stylesheet" href="gallery/home.css?v=ticket6">
 </head>
 <body>
  <div class="topbar" role="region" aria-label="Release announcement">
