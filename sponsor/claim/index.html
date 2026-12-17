@@ -8,7 +8,7 @@
  <meta name="robots" content="noindex">
  <link rel="icon" type="image/webp" href="../../gallery/nano/nb-shikaui-logo.webp">
  <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
- <link rel="stylesheet" href="../../gallery/sponsor.css?v=6">
+ <link rel="stylesheet" href="../../gallery/sponsor.css?v=8">
 </head>
 <body>
  <nav class="sp-nav" aria-label="Sponsor navigation">
@@ -28,7 +28,7 @@
     <a class="sp-pill" href="../" style="margin-bottom:20px"><span class="para-in">← Back to Sponsor</span></a>
     <div class="claim-layout">
      <div id="claim-form-wrap">
-      <h1 class="sp-h1" style="font-size:clamp(26px,3.6vw,36px)">Claim your <span class="hl">Orbit seat</span></h1>
+      <h1 class="sp-h1" style="font-size:clamp(28px,3.8vw,38px)">Claim your <span class="sp-hl">Orbit seat</span></h1>
       <p class="sp-desc" style="margin-bottom:22px">Add your display name, website link, and optional square logo so your badge goes live on the homepage Orbit Ring.</p>
 
       <form id="sp-claim-form" novalidate>
@@ -92,19 +92,43 @@
       </form>
      </div>
 
-     <aside class="claim-preview-card" aria-label="Live Hero Orbit Tile preview">
-      <img class="claim-pv-seal" src="../../gallery/nano/nb-sp-stamp-seal.webp" alt="" width="50" height="50" aria-hidden="true">
-      <span class="claim-preview-lbl">Live Orbit Preview</span>
-      <div class="claim-preview-tip">
-       <strong id="pv-tip-name">Your Brand</strong>
-       <span id="pv-tip-url" style="opacity:.75;font-size:11px">Orbit Seat · Permanent</span>
+     <aside class="claim-preview-card" aria-label="Live Sponsor Placement Previews">
+      <div class="claim-pv-head">
+       <span class="claim-preview-lbl">Live Preview</span>
+       <img class="claim-pv-seal" src="../../gallery/nano/nb-sp-stamp-seal.webp" alt="" width="40" height="40" aria-hidden="true">
       </div>
-      <div class="claim-pv-orbit">
-       <span class="claim-pv-core" aria-hidden="true">200</span>
-       <div class="claim-preview-tile" id="pv-tile"></div>
+
+      <div class="claim-pv-scene">
+       <span class="claim-pv-tag">01 &middot; Homepage Hero Orbit</span>
+       <div class="claim-pv-arc">
+        <span class="claim-pv-ghost" aria-hidden="true">+</span>
+        <div class="claim-pv-core" aria-hidden="true">
+         <img src="../../gallery/nano/nb-shikaui-logo.webp" alt="" width="48" height="48">
+         <b>200</b>
+        </div>
+        <div class="claim-pv-you-wrap">
+         <div class="claim-preview-tip">
+          <strong id="pv-tip-name">Your Brand</strong>
+          <span id="pv-tip-url">Orbit Seat &middot; Permanent</span>
+         </div>
+         <div class="claim-preview-tile" id="pv-tile"></div>
+        </div>
+       </div>
       </div>
-      <span class="orbit-hand-tag" style="position:static;transform:rotate(-2deg)">Updates live as you type!</span>
-      <p class="claim-help" style="margin:0;max-width:24ch">Exact look beside the ShikaUI 200 core on the homepage hero.</p>
+
+      <div class="claim-pv-scene is-wall">
+       <span class="claim-pv-tag">02 &middot; /sponsor/ Wall Card</span>
+       <div class="claim-pv-wallcard">
+        <span class="claim-pv-wallico" id="pv-wall-ico"></span>
+        <span class="claim-pv-wallmeta">
+         <span class="claim-pv-wallidx">ORBIT SEAT &middot; PERMANENT</span>
+         <strong id="pv-wall-name">Your Brand</strong>
+         <span id="pv-wall-url">Visit supporter &#8599;</span>
+        </span>
+       </div>
+      </div>
+
+      <span class="orbit-hand-tag">Updates live as you type!</span>
      </aside>
     </div>
 
@@ -130,6 +154,6 @@
    </section>
   </div>
  </main>
- <script defer src="../../gallery/sponsor.js?v=4"></script>
+ <script defer src="../../gallery/sponsor.js?v=5"></script>
 </body>
 </html>

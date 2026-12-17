@@ -925,7 +925,7 @@ const spHead=(title,desc,depth='../',extraMeta='')=>`<!doctype html>
  <meta name="description" content="${html(desc)}">
  ${extraMeta}<link rel="icon" type="image/webp" href="${depth}gallery/nano/nb-shikaui-logo.webp">
  <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
- <link rel="stylesheet" href="${depth}gallery/sponsor.css?v=6">
+ <link rel="stylesheet" href="${depth}gallery/sponsor.css?v=8">
 </head>
 <body>
  <nav class="sp-nav" aria-label="Sponsor navigation">
@@ -970,6 +970,7 @@ put('sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',sponsorPageC
     <span class="orbit-hand">Your logo orbits here!</span>
     <div class="orbit-ring-box">
      <div class="orbit-ring-track" aria-hidden="true"></div>
+     <div class="orbit-live-tip" id="orbit-live-tip" hidden></div>
      <div class="orbit-core-badge">
       <img src="../gallery/nano/nb-shikaui-logo.webp" alt="ShikaUI Core" width="128" height="128">
       <span>200</span>
@@ -992,24 +993,24 @@ put('sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',sponsorPageC
    <div class="sp-places-grid">
     <article class="sp-place-card">
      <div class="sp-mini-ui is-hero" aria-hidden="true">
-      <span class="mu-dot"></span><span class="mu-dot"></span><span class="mu-dot is-you"></span>
-      <span class="mu-core">200</span>
-      <span class="mu-dot"></span><span class="mu-dot"></span><span class="mu-dot"></span>
+      <span class="mu-dot"></span><span class="mu-dot is-you">Y</span>
+      <span class="mu-core"><img src="../gallery/nano/nb-shikaui-logo.webp" alt="" width="24" height="24"></span>
+      <span class="mu-dot"></span><span class="mu-dot"></span>
      </div>
      <strong>01 &middot; Hero Orbit Ring</strong>
      <p>Flanks the main ShikaUI 200 core right above the fold with tooltip and direct link.</p>
     </article>
     <article class="sp-place-card">
      <div class="sp-mini-ui is-wall" aria-hidden="true">
-      <span class="mu-tile is-you"></span><span class="mu-tile"></span><span class="mu-tile"></span>
-      <span class="mu-tile"></span><span class="mu-tile"></span><span class="mu-tile"></span>
+      <span class="mu-tile is-you"><i>Y</i><span></span></span><span class="mu-tile"><span></span></span><span class="mu-tile"><span></span></span>
+      <span class="mu-tile"><span></span></span><span class="mu-tile"><span></span></span><span class="mu-tile"><span></span></span>
      </div>
      <strong>02 &middot; /sponsor/ Wall</strong>
      <p>Permanent collector tile inside the 6-seat showcase grid with referral attribution.</p>
     </article>
     <article class="sp-place-card">
      <div class="sp-mini-ui is-docs" aria-hidden="true">
-      <span class="mu-bar"></span>
+      <span class="mu-nav-mini"><b>Z-Capsule</b><b>Z-Sakuga</b></span>
       <span class="mu-docs-row"><span class="mu-chip is-you">YOU</span><span class="mu-line"></span></span>
       <span class="mu-docs-row"><span class="mu-line is-sm"></span><span class="mu-line"></span></span>
      </div>
@@ -1061,6 +1062,7 @@ put('sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',sponsorPageC
      <div class="sp-tier-price">$${activeTier.price}</div>
      <span class="sp-tier-dur">One-time &middot; Forever</span>
      <a class="sp-btn-pri sp-btn-sm" href="/api/sponsor-checkout" data-checkout-link>Take Seat &#8599;</a>
+     <span class="sp-stub-cap">${orbitSlots.length} seats max &middot; ${openSeatCount} left</span>
     </div>
    </div>
   </section>
@@ -1071,7 +1073,7 @@ put('sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',sponsorPageC
     <h2 class="sp-h2">Built indie. Kept open.</h2>
    </div>
    <ol class="sp-pillars">
-    ${sponsorPageConfig.why.map((item,i)=>`<li class="sp-pillar-card is-p${i+1}"><div class="sp-pillar-art"><img src="../gallery/nano/${WHY_STICKERS[i%WHY_STICKERS.length]}" alt="" width="68" height="68"></div><strong>${html(item.label)}</strong><p>${html(item.description)}</p></li>`).join('\n    ')}
+    ${sponsorPageConfig.why.map((item,i)=>`<li class="sp-pillar-card is-p${i+1}"><div class="sp-pillar-art"><img src="../gallery/nano/${WHY_STICKERS[i%WHY_STICKERS.length]}" alt="" width="68" height="68"></div><span class="sp-pillar-k">0${i+1} &middot; ${['OPEN SOURCE','CRAFT','ROADMAP'][i]||'IMPACT'}</span><strong>${html(item.label)}</strong><p>${html(item.description)}</p></li>`).join('\n    ')}
    </ol>
    <ol class="sp-flow">
     ${sponsorPageConfig.steps.map((item,i)=>`<li><span class="sp-flow-num">0${i+1}</span><div><strong>${html(item.label)}</strong><p>${html(item.description)}</p></div></li>`).join('\n    ')}
@@ -1127,7 +1129,7 @@ put('sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',sponsorPageC
    <a class="sp-btn-quiet" href="claim/">Claim a seat &rarr;</a>
   </footer>
  </main>
- <script defer src="../gallery/sponsor.js?v=4"></script>
+ <script defer src="../gallery/sponsor.js?v=5"></script>
 </body>
 </html>
 `)
@@ -1139,7 +1141,7 @@ put('sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI','Personal
     <a class="sp-pill" href="../" style="margin-bottom:20px"><span class="para-in">← Back to Sponsor</span></a>
     <div class="claim-layout">
      <div id="claim-form-wrap">
-      <h1 class="sp-h1" style="font-size:clamp(26px,3.6vw,36px)">Claim your <span class="hl">Orbit seat</span></h1>
+      <h1 class="sp-h1" style="font-size:clamp(28px,3.8vw,38px)">Claim your <span class="sp-hl">Orbit seat</span></h1>
       <p class="sp-desc" style="margin-bottom:22px">Add your display name, website link, and optional square logo so your badge goes live on the homepage Orbit Ring.</p>
 
       <form id="sp-claim-form" novalidate>
@@ -1203,19 +1205,43 @@ put('sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI','Personal
       </form>
      </div>
 
-     <aside class="claim-preview-card" aria-label="Live Hero Orbit Tile preview">
-      <img class="claim-pv-seal" src="../../gallery/nano/nb-sp-stamp-seal.webp" alt="" width="50" height="50" aria-hidden="true">
-      <span class="claim-preview-lbl">Live Orbit Preview</span>
-      <div class="claim-preview-tip">
-       <strong id="pv-tip-name">Your Brand</strong>
-       <span id="pv-tip-url" style="opacity:.75;font-size:11px">Orbit Seat · Permanent</span>
+     <aside class="claim-preview-card" aria-label="Live Sponsor Placement Previews">
+      <div class="claim-pv-head">
+       <span class="claim-preview-lbl">Live Preview</span>
+       <img class="claim-pv-seal" src="../../gallery/nano/nb-sp-stamp-seal.webp" alt="" width="40" height="40" aria-hidden="true">
       </div>
-      <div class="claim-pv-orbit">
-       <span class="claim-pv-core" aria-hidden="true">200</span>
-       <div class="claim-preview-tile" id="pv-tile"></div>
+
+      <div class="claim-pv-scene">
+       <span class="claim-pv-tag">01 &middot; Homepage Hero Orbit</span>
+       <div class="claim-pv-arc">
+        <span class="claim-pv-ghost" aria-hidden="true">+</span>
+        <div class="claim-pv-core" aria-hidden="true">
+         <img src="../../gallery/nano/nb-shikaui-logo.webp" alt="" width="48" height="48">
+         <b>200</b>
+        </div>
+        <div class="claim-pv-you-wrap">
+         <div class="claim-preview-tip">
+          <strong id="pv-tip-name">Your Brand</strong>
+          <span id="pv-tip-url">Orbit Seat &middot; Permanent</span>
+         </div>
+         <div class="claim-preview-tile" id="pv-tile"></div>
+        </div>
+       </div>
       </div>
-      <span class="orbit-hand-tag" style="position:static;transform:rotate(-2deg)">Updates live as you type!</span>
-      <p class="claim-help" style="margin:0;max-width:24ch">Exact look beside the ShikaUI 200 core on the homepage hero.</p>
+
+      <div class="claim-pv-scene is-wall">
+       <span class="claim-pv-tag">02 &middot; /sponsor/ Wall Card</span>
+       <div class="claim-pv-wallcard">
+        <span class="claim-pv-wallico" id="pv-wall-ico"></span>
+        <span class="claim-pv-wallmeta">
+         <span class="claim-pv-wallidx">ORBIT SEAT &middot; PERMANENT</span>
+         <strong id="pv-wall-name">Your Brand</strong>
+         <span id="pv-wall-url">Visit supporter &#8599;</span>
+        </span>
+       </div>
+      </div>
+
+      <span class="orbit-hand-tag">Updates live as you type!</span>
      </aside>
     </div>
 
@@ -1241,7 +1267,7 @@ put('sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI','Personal
    </section>
   </div>
  </main>
- <script defer src="../../gallery/sponsor.js?v=4"></script>
+ <script defer src="../../gallery/sponsor.js?v=5"></script>
 </body>
 </html>
 `)

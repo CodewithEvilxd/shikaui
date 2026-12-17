@@ -7,7 +7,7 @@
  <meta name="description" content="All 200 Z-Capsule and Z-Sakuga components are hand-crafted with bundled WOFF2 fonts, Trazo vector SVGs, Canvas Sakuga physics, and procedural Web Audio — free and open under MIT. Five dollars once puts your brand or profile permanently in the Orbit Ring.">
  <link rel="icon" type="image/webp" href="../gallery/nano/nb-shikaui-logo.webp">
  <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
- <link rel="stylesheet" href="../gallery/sponsor.css?v=6">
+ <link rel="stylesheet" href="../gallery/sponsor.css?v=8">
 </head>
 <body>
  <nav class="sp-nav" aria-label="Sponsor navigation">
@@ -50,6 +50,7 @@
     <span class="orbit-hand">Your logo orbits here!</span>
     <div class="orbit-ring-box">
      <div class="orbit-ring-track" aria-hidden="true"></div>
+     <div class="orbit-live-tip" id="orbit-live-tip" hidden></div>
      <div class="orbit-core-badge">
       <img src="../gallery/nano/nb-shikaui-logo.webp" alt="ShikaUI Core" width="128" height="128">
       <span>200</span>
@@ -77,24 +78,24 @@
    <div class="sp-places-grid">
     <article class="sp-place-card">
      <div class="sp-mini-ui is-hero" aria-hidden="true">
-      <span class="mu-dot"></span><span class="mu-dot"></span><span class="mu-dot is-you"></span>
-      <span class="mu-core">200</span>
-      <span class="mu-dot"></span><span class="mu-dot"></span><span class="mu-dot"></span>
+      <span class="mu-dot"></span><span class="mu-dot is-you">Y</span>
+      <span class="mu-core"><img src="../gallery/nano/nb-shikaui-logo.webp" alt="" width="24" height="24"></span>
+      <span class="mu-dot"></span><span class="mu-dot"></span>
      </div>
      <strong>01 &middot; Hero Orbit Ring</strong>
      <p>Flanks the main ShikaUI 200 core right above the fold with tooltip and direct link.</p>
     </article>
     <article class="sp-place-card">
      <div class="sp-mini-ui is-wall" aria-hidden="true">
-      <span class="mu-tile is-you"></span><span class="mu-tile"></span><span class="mu-tile"></span>
-      <span class="mu-tile"></span><span class="mu-tile"></span><span class="mu-tile"></span>
+      <span class="mu-tile is-you"><i>Y</i><span></span></span><span class="mu-tile"><span></span></span><span class="mu-tile"><span></span></span>
+      <span class="mu-tile"><span></span></span><span class="mu-tile"><span></span></span><span class="mu-tile"><span></span></span>
      </div>
      <strong>02 &middot; /sponsor/ Wall</strong>
      <p>Permanent collector tile inside the 6-seat showcase grid with referral attribution.</p>
     </article>
     <article class="sp-place-card">
      <div class="sp-mini-ui is-docs" aria-hidden="true">
-      <span class="mu-bar"></span>
+      <span class="mu-nav-mini"><b>Z-Capsule</b><b>Z-Sakuga</b></span>
       <span class="mu-docs-row"><span class="mu-chip is-you">YOU</span><span class="mu-line"></span></span>
       <span class="mu-docs-row"><span class="mu-line is-sm"></span><span class="mu-line"></span></span>
      </div>
@@ -154,6 +155,7 @@
      <div class="sp-tier-price">$5</div>
      <span class="sp-tier-dur">One-time &middot; Forever</span>
      <a class="sp-btn-pri sp-btn-sm" href="/api/sponsor-checkout" data-checkout-link>Take Seat &#8599;</a>
+     <span class="sp-stub-cap">6 seats max &middot; 6 left</span>
     </div>
    </div>
   </section>
@@ -164,9 +166,9 @@
     <h2 class="sp-h2">Built indie. Kept open.</h2>
    </div>
    <ol class="sp-pillars">
-    <li class="sp-pillar-card is-p1"><div class="sp-pillar-art"><img src="../gallery/nano/nb-sp-heart-gem.webp" alt="" width="68" height="68"></div><strong>Keeps all 200 controls MIT &amp; free</strong><p>Single-file Web Components you copy cleanly into any HTML, React, or Vue app with zero lock-in or ads.</p></li>
-    <li class="sp-pillar-card is-p2"><div class="sp-pillar-art"><img src="../gallery/nano/nb-sp-craft-kit.webp" alt="" width="68" height="68"></div><strong>Funds custom art &amp; sound craft</strong><p>Covers sprite tooling, WOFF2 bundling, Web Audio synth engineering, domain, and CDN bills.</p></li>
-    <li class="sp-pillar-card is-p3"><div class="sp-pillar-art"><img src="../gallery/nano/nb-sp-rocket.webp" alt="" width="68" height="68"></div><strong>Accelerates Vol. 03 drops</strong><p>Direct indie backing keeps new visual packs and experimental interactive components shipping.</p></li>
+    <li class="sp-pillar-card is-p1"><div class="sp-pillar-art"><img src="../gallery/nano/nb-sp-heart-gem.webp" alt="" width="68" height="68"></div><span class="sp-pillar-k">01 &middot; OPEN SOURCE</span><strong>Keeps all 200 controls MIT &amp; free</strong><p>Single-file Web Components you copy cleanly into any HTML, React, or Vue app with zero lock-in or ads.</p></li>
+    <li class="sp-pillar-card is-p2"><div class="sp-pillar-art"><img src="../gallery/nano/nb-sp-craft-kit.webp" alt="" width="68" height="68"></div><span class="sp-pillar-k">02 &middot; CRAFT</span><strong>Funds custom art &amp; sound craft</strong><p>Covers sprite tooling, WOFF2 bundling, Web Audio synth engineering, domain, and CDN bills.</p></li>
+    <li class="sp-pillar-card is-p3"><div class="sp-pillar-art"><img src="../gallery/nano/nb-sp-rocket.webp" alt="" width="68" height="68"></div><span class="sp-pillar-k">03 &middot; ROADMAP</span><strong>Accelerates Vol. 03 drops</strong><p>Direct indie backing keeps new visual packs and experimental interactive components shipping.</p></li>
    </ol>
    <ol class="sp-flow">
     <li><span class="sp-flow-num">01</span><div><strong>Take an Orbit seat</strong><p>Dodo hosted checkout takes about a minute. $5 once, nothing recurring.</p></div></li>
@@ -224,6 +226,6 @@
    <a class="sp-btn-quiet" href="claim/">Claim a seat &rarr;</a>
   </footer>
  </main>
- <script defer src="../gallery/sponsor.js?v=4"></script>
+ <script defer src="../gallery/sponsor.js?v=5"></script>
 </body>
 </html>

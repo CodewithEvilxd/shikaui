@@ -82,6 +82,7 @@
 
   const tryInput = document.getElementById('orbit-try-name');
   const tryCap = document.getElementById('orbit-stage-cap');
+  const liveTip = document.getElementById('orbit-live-tip');
   const targetSat = document.querySelector('.orbit-sat[data-open-preview="true"]');
   if (tryInput && targetSat) {
     const origHtml = targetSat.innerHTML;
@@ -90,12 +91,18 @@
       if (!v) {
         targetSat.classList.remove('is-preview');
         targetSat.innerHTML = origHtml;
-        if (tryCap) tryCap.textContent = 'Type your brand above to test a live seat';
+        if (liveTip) liveTip.hidden = true;
+        if (tryCap) tryCap.textContent = 'Type a name above to test Seat #1 live';
         return;
       }
+      const cleanName = v.slice(0, 24);
       targetSat.classList.add('is-preview');
       targetSat.innerHTML = previewAvatarSvg(v);
-      if (tryCap) tryCap.textContent = `Previewing "${v.slice(0, 24)}" on Seat #${Number(targetSat.dataset.satIdx) + 1}`;
+      if (liveTip) {
+        liveTip.textContent = cleanName;
+        liveTip.hidden = false;
+      }
+      if (tryCap) tryCap.textContent = `Previewing "${cleanName}" on Seat #${Number(targetSat.dataset.satIdx) + 1}`;
     });
   }
 
@@ -146,10 +153,13 @@
   const successSec = document.getElementById('claim-success');
   const formWrap = document.getElementById('claim-form-wrap');
 
-  // Live 1:1 Orbit Tile Preview elements
+  // Live 1:1 Orbit Tile + Wall Card Preview elements
   const pvTipName = document.getElementById('pv-tip-name');
   const pvTipUrl = document.getElementById('pv-tip-url');
   const pvTile = document.getElementById('pv-tile');
+  const pvWallIco = document.getElementById('pv-wall-ico');
+  const pvWallName = document.getElementById('pv-wall-name');
+  const pvWallUrl = document.getElementById('pv-wall-url');
 
   let previewUrl = null;
   let hasLogoFile = false;
@@ -157,15 +167,13 @@
   const syncLivePreview = () => {
     const nm = (nameIn?.value || '').trim() || 'Your Brand';
     const host = (urlIn?.value || '').trim().replace(/^\/+/, '');
+    const visual = previewUrl ? `<img src="${previewUrl}" alt="">` : previewAvatarSvg(nm);
     if (pvTipName) pvTipName.textContent = nm;
     if (pvTipUrl) pvTipUrl.textContent = host ? host : 'Orbit Seat · Permanent';
-    if (pvTile) {
-      if (previewUrl) {
-        pvTile.innerHTML = `<img src="${previewUrl}" alt="">`;
-      } else {
-        pvTile.innerHTML = previewAvatarSvg(nm);
-      }
-    }
+    if (pvTile) pvTile.innerHTML = visual;
+    if (pvWallName) pvWallName.textContent = nm;
+    if (pvWallUrl) pvWallUrl.textContent = host ? `${host} ↗` : 'Visit supporter ↗';
+    if (pvWallIco) pvWallIco.innerHTML = visual;
   };
 
   const readDraft = () => {
