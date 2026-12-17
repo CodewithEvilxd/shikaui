@@ -3,7 +3,7 @@
    Never trusts the client: re-verifies payment directly with Dodo API. */
 
 import { getOrbitSeatProductId } from '../config/sponsors.mjs'
-import { checkRateLimit, getClientIp } from '../lib/rate-limit.mjs'
+import { checkRateLimit, getClientIp } from '../src/lib/rate-limit.mjs'
 import {
   commitLogo,
   commitSponsorClaim,
@@ -13,7 +13,7 @@ import {
   isValidPaymentId,
   resolveClaimablePayment,
   validatePublicHttpUrl,
-} from '../lib/sponsor-store.mjs'
+} from '../src/lib/sponsor-store.mjs'
 
 const MAX_LOGO_BYTES = 512 * 1024
 const ACCEPTED_LOGO_TYPES = ['image/png', 'image/jpeg', 'image/webp']

@@ -4,12 +4,12 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { REGISTRY_MAP } from '../lib/registry-map.mjs'
+import { REGISTRY_MAP } from '../src/lib/registry-map.mjs'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const PROD_ORIGIN = 'https://shikaui.vercel.app'
 const SLUG_RE = /^[a-z0-9-]+$/
-const SAFE_PATH_RE = /^(?:z-capsule|z-sakuga)\/[a-z0-9-]+\/[a-z0-9-]+\.js$/
+const SAFE_PATH_RE = /^components\/(?:z-capsule|z-sakuga)\/[a-z0-9-]+\/[a-z0-9-]+\.js$/
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',

@@ -11,7 +11,7 @@ Check the registry for a control that already does the job. Copy its single scri
 
 ## Sound
 
-All sound cues are MIT-licensed Web Audio synthesis built by `tools/synthesize.py`. Pair a short physical sound with a musical hit, mark the exact moment the action commits and use a related reverse sound when it is undone. Give repeated moves one voice group so they interrupt cleanly. Keep recording starts silent. Test sound off as well as on. See the [license notes](../../../README.md#license).
+All sound cues are MIT-licensed Web Audio synthesis built by `src/tools/synthesize.py`. Pair a short physical sound with a musical hit, mark the exact moment the action commits and use a related reverse sound when it is undone. Give repeated moves one voice group so they interrupt cleanly. Keep recording starts silent. Test sound off as well as on. See the [license notes](../../../README.md#license).
 
 ## Draw a new one
 
@@ -24,4 +24,4 @@ Open [starter.html](starter.html) and [core.js](core.js). The starter contains o
 5. Use a real button or input, Space and Enter, visible focus, touch cancellation and a reduced-motion path. Make the small label readable without sound. Keep the user in control of microphone access and playback.
 6. Run `node look.mjs http://localhost:8000/docs/skills/shikaui/starter.html` with playwright-core and Chromium installed. Examine the resting frame, midpoint and landing at phone width. Reverse the action quickly and check for disappearing edges and stranded focus.
 
-When contributing to the set, edit the source and add a row to tools/spec.mjs. Regenerate scripts and docs and extend tools/test.mjs for the new interaction.
+When contributing to the set, edit the source and add a row to `src/tools/spec.mjs`. Regenerate scripts and docs and extend `src/tools/test.mjs` for the new interaction.

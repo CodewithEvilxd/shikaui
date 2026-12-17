@@ -16,7 +16,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/assignee/assignee.js",
+          "path": "components/z-capsule/assignee/assignee.js",
           "type": "registry:file",
           "target": "~/public/shikaui/assignee.js"
         }
@@ -36,7 +36,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/password/password.js",
+          "path": "components/z-capsule/password/password.js",
           "type": "registry:file",
           "target": "~/public/shikaui/password.js"
         }
@@ -56,7 +56,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/save/save.js",
+          "path": "components/z-capsule/save/save.js",
           "type": "registry:file",
           "target": "~/public/shikaui/save.js"
         }
@@ -76,7 +76,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/scratch/scratch.js",
+          "path": "components/z-capsule/scratch/scratch.js",
           "type": "registry:file",
           "target": "~/public/shikaui/scratch.js"
         }
@@ -96,7 +96,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/mute/mute.js",
+          "path": "components/z-capsule/mute/mute.js",
           "type": "registry:file",
           "target": "~/public/shikaui/mute.js"
         }
@@ -116,7 +116,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/undo/undo.js",
+          "path": "components/z-capsule/undo/undo.js",
           "type": "registry:file",
           "target": "~/public/shikaui/undo.js"
         }
@@ -136,7 +136,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/copy/copy.js",
+          "path": "components/z-capsule/copy/copy.js",
           "type": "registry:file",
           "target": "~/public/shikaui/copy.js"
         }
@@ -156,7 +156,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/voice/voice.js",
+          "path": "components/z-capsule/voice/voice.js",
           "type": "registry:file",
           "target": "~/public/shikaui/voice.js"
         }
@@ -176,7 +176,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/queue/queue.js",
+          "path": "components/z-capsule/queue/queue.js",
           "type": "registry:file",
           "target": "~/public/shikaui/queue.js"
         }
@@ -196,7 +196,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/avatar/avatar.js",
+          "path": "components/z-capsule/avatar/avatar.js",
           "type": "registry:file",
           "target": "~/public/shikaui/avatar.js"
         }
@@ -216,7 +216,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/rating/rating.js",
+          "path": "components/z-capsule/rating/rating.js",
           "type": "registry:file",
           "target": "~/public/shikaui/rating.js"
         }
@@ -236,7 +236,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/theme/theme.js",
+          "path": "components/z-capsule/theme/theme.js",
           "type": "registry:file",
           "target": "~/public/shikaui/theme.js"
         }
@@ -256,7 +256,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/search/search.js",
+          "path": "components/z-capsule/search/search.js",
           "type": "registry:file",
           "target": "~/public/shikaui/search.js"
         }
@@ -276,7 +276,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/stepper/stepper.js",
+          "path": "components/z-capsule/stepper/stepper.js",
           "type": "registry:file",
           "target": "~/public/shikaui/stepper.js"
         }
@@ -296,7 +296,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/upload/upload.js",
+          "path": "components/z-capsule/upload/upload.js",
           "type": "registry:file",
           "target": "~/public/shikaui/upload.js"
         }
@@ -316,7 +316,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/tabs/tabs.js",
+          "path": "components/z-capsule/tabs/tabs.js",
           "type": "registry:file",
           "target": "~/public/shikaui/tabs.js"
         }
@@ -336,7 +336,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/confirm/confirm.js",
+          "path": "components/z-capsule/confirm/confirm.js",
           "type": "registry:file",
           "target": "~/public/shikaui/confirm.js"
         }
@@ -356,7 +356,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/slider/slider.js",
+          "path": "components/z-capsule/slider/slider.js",
           "type": "registry:file",
           "target": "~/public/shikaui/slider.js"
         }
@@ -376,7 +376,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/accordion/accordion.js",
+          "path": "components/z-capsule/accordion/accordion.js",
           "type": "registry:file",
           "target": "~/public/shikaui/accordion.js"
         }
@@ -396,7 +396,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/toast/toast.js",
+          "path": "components/z-capsule/toast/toast.js",
           "type": "registry:file",
           "target": "~/public/shikaui/toast.js"
         }
@@ -416,7 +416,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/otp/otp.js",
+          "path": "components/z-capsule/otp/otp.js",
           "type": "registry:file",
           "target": "~/public/shikaui/otp.js"
         }
@@ -436,7 +436,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/steps/steps.js",
+          "path": "components/z-capsule/steps/steps.js",
           "type": "registry:file",
           "target": "~/public/shikaui/steps.js"
         }
@@ -456,7 +456,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/tags/tags.js",
+          "path": "components/z-capsule/tags/tags.js",
           "type": "registry:file",
           "target": "~/public/shikaui/tags.js"
         }
@@ -476,7 +476,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/timer/timer.js",
+          "path": "components/z-capsule/timer/timer.js",
           "type": "registry:file",
           "target": "~/public/shikaui/timer.js"
         }
@@ -496,7 +496,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/swatch/swatch.js",
+          "path": "components/z-capsule/swatch/swatch.js",
           "type": "registry:file",
           "target": "~/public/shikaui/swatch.js"
         }
@@ -516,7 +516,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/pricing/pricing.js",
+          "path": "components/z-capsule/pricing/pricing.js",
           "type": "registry:file",
           "target": "~/public/shikaui/pricing.js"
         }
@@ -536,7 +536,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/pager/pager.js",
+          "path": "components/z-capsule/pager/pager.js",
           "type": "registry:file",
           "target": "~/public/shikaui/pager.js"
         }
@@ -556,7 +556,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/range/range.js",
+          "path": "components/z-capsule/range/range.js",
           "type": "registry:file",
           "target": "~/public/shikaui/range.js"
         }
@@ -576,7 +576,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/modal/modal.js",
+          "path": "components/z-capsule/modal/modal.js",
           "type": "registry:file",
           "target": "~/public/shikaui/modal.js"
         }
@@ -596,7 +596,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/command/command.js",
+          "path": "components/z-capsule/command/command.js",
           "type": "registry:file",
           "target": "~/public/shikaui/command.js"
         }
@@ -616,7 +616,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/carousel/carousel.js",
+          "path": "components/z-capsule/carousel/carousel.js",
           "type": "registry:file",
           "target": "~/public/shikaui/carousel.js"
         }
@@ -636,7 +636,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/progress/progress.js",
+          "path": "components/z-capsule/progress/progress.js",
           "type": "registry:file",
           "target": "~/public/shikaui/progress.js"
         }
@@ -656,7 +656,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/share/share.js",
+          "path": "components/z-capsule/share/share.js",
           "type": "registry:file",
           "target": "~/public/shikaui/share.js"
         }
@@ -676,7 +676,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/date/date.js",
+          "path": "components/z-capsule/date/date.js",
           "type": "registry:file",
           "target": "~/public/shikaui/date.js"
         }
@@ -696,7 +696,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/banner/banner.js",
+          "path": "components/z-capsule/banner/banner.js",
           "type": "registry:file",
           "target": "~/public/shikaui/banner.js"
         }
@@ -716,7 +716,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/knob/knob.js",
+          "path": "components/z-capsule/knob/knob.js",
           "type": "registry:file",
           "target": "~/public/shikaui/knob.js"
         }
@@ -736,7 +736,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/compare/compare.js",
+          "path": "components/z-capsule/compare/compare.js",
           "type": "registry:file",
           "target": "~/public/shikaui/compare.js"
         }
@@ -756,7 +756,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/drawer/drawer.js",
+          "path": "components/z-capsule/drawer/drawer.js",
           "type": "registry:file",
           "target": "~/public/shikaui/drawer.js"
         }
@@ -776,7 +776,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/meter/meter.js",
+          "path": "components/z-capsule/meter/meter.js",
           "type": "registry:file",
           "target": "~/public/shikaui/meter.js"
         }
@@ -796,7 +796,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/select/select.js",
+          "path": "components/z-capsule/select/select.js",
           "type": "registry:file",
           "target": "~/public/shikaui/select.js"
         }
@@ -816,7 +816,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/spoiler/spoiler.js",
+          "path": "components/z-capsule/spoiler/spoiler.js",
           "type": "registry:file",
           "target": "~/public/shikaui/spoiler.js"
         }
@@ -836,7 +836,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/popover/popover.js",
+          "path": "components/z-capsule/popover/popover.js",
           "type": "registry:file",
           "target": "~/public/shikaui/popover.js"
         }
@@ -856,7 +856,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/flip/flip.js",
+          "path": "components/z-capsule/flip/flip.js",
           "type": "registry:file",
           "target": "~/public/shikaui/flip.js"
         }
@@ -876,7 +876,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/ticker/ticker.js",
+          "path": "components/z-capsule/ticker/ticker.js",
           "type": "registry:file",
           "target": "~/public/shikaui/ticker.js"
         }
@@ -896,7 +896,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/mood/mood.js",
+          "path": "components/z-capsule/mood/mood.js",
           "type": "registry:file",
           "target": "~/public/shikaui/mood.js"
         }
@@ -916,7 +916,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/table/table.js",
+          "path": "components/z-capsule/table/table.js",
           "type": "registry:file",
           "target": "~/public/shikaui/table.js"
         }
@@ -936,7 +936,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/skeleton/skeleton.js",
+          "path": "components/z-capsule/skeleton/skeleton.js",
           "type": "registry:file",
           "target": "~/public/shikaui/skeleton.js"
         }
@@ -956,7 +956,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/hotkey/hotkey.js",
+          "path": "components/z-capsule/hotkey/hotkey.js",
           "type": "registry:file",
           "target": "~/public/shikaui/hotkey.js"
         }
@@ -976,7 +976,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/transfer/transfer.js",
+          "path": "components/z-capsule/transfer/transfer.js",
           "type": "registry:file",
           "target": "~/public/shikaui/transfer.js"
         }
@@ -996,7 +996,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/context/context.js",
+          "path": "components/z-capsule/context/context.js",
           "type": "registry:file",
           "target": "~/public/shikaui/context.js"
         }
@@ -1016,7 +1016,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/splitpane/splitpane.js",
+          "path": "components/z-capsule/splitpane/splitpane.js",
           "type": "registry:file",
           "target": "~/public/shikaui/splitpane.js"
         }
@@ -1036,7 +1036,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/tree/tree.js",
+          "path": "components/z-capsule/tree/tree.js",
           "type": "registry:file",
           "target": "~/public/shikaui/tree.js"
         }
@@ -1056,7 +1056,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/tour/tour.js",
+          "path": "components/z-capsule/tour/tour.js",
           "type": "registry:file",
           "target": "~/public/shikaui/tour.js"
         }
@@ -1076,7 +1076,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/poll/poll.js",
+          "path": "components/z-capsule/poll/poll.js",
           "type": "registry:file",
           "target": "~/public/shikaui/poll.js"
         }
@@ -1096,7 +1096,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/mention/mention.js",
+          "path": "components/z-capsule/mention/mention.js",
           "type": "registry:file",
           "target": "~/public/shikaui/mention.js"
         }
@@ -1116,7 +1116,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/prompt/prompt.js",
+          "path": "components/z-capsule/prompt/prompt.js",
           "type": "registry:file",
           "target": "~/public/shikaui/prompt.js"
         }
@@ -1136,7 +1136,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/timeline/timeline.js",
+          "path": "components/z-capsule/timeline/timeline.js",
           "type": "registry:file",
           "target": "~/public/shikaui/timeline.js"
         }
@@ -1156,7 +1156,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/checkout/checkout.js",
+          "path": "components/z-capsule/checkout/checkout.js",
           "type": "registry:file",
           "target": "~/public/shikaui/checkout.js"
         }
@@ -1176,7 +1176,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/inbox/inbox.js",
+          "path": "components/z-capsule/inbox/inbox.js",
           "type": "registry:file",
           "target": "~/public/shikaui/inbox.js"
         }
@@ -1196,7 +1196,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/crumb/crumb.js",
+          "path": "components/z-capsule/crumb/crumb.js",
           "type": "registry:file",
           "target": "~/public/shikaui/crumb.js"
         }
@@ -1216,7 +1216,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/diff/diff.js",
+          "path": "components/z-capsule/diff/diff.js",
           "type": "registry:file",
           "target": "~/public/shikaui/diff.js"
         }
@@ -1236,7 +1236,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/checklist/checklist.js",
+          "path": "components/z-capsule/checklist/checklist.js",
           "type": "registry:file",
           "target": "~/public/shikaui/checklist.js"
         }
@@ -1256,7 +1256,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/pattern/pattern.js",
+          "path": "components/z-capsule/pattern/pattern.js",
           "type": "registry:file",
           "target": "~/public/shikaui/pattern.js"
         }
@@ -1276,7 +1276,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/mixer/mixer.js",
+          "path": "components/z-capsule/mixer/mixer.js",
           "type": "registry:file",
           "target": "~/public/shikaui/mixer.js"
         }
@@ -1296,7 +1296,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/unbox/unbox.js",
+          "path": "components/z-capsule/unbox/unbox.js",
           "type": "registry:file",
           "target": "~/public/shikaui/unbox.js"
         }
@@ -1316,7 +1316,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/filecreate/filecreate.js",
+          "path": "components/z-capsule/filecreate/filecreate.js",
           "type": "registry:file",
           "target": "~/public/shikaui/filecreate.js"
         }
@@ -1336,7 +1336,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/filedelete/filedelete.js",
+          "path": "components/z-capsule/filedelete/filedelete.js",
           "type": "registry:file",
           "target": "~/public/shikaui/filedelete.js"
         }
@@ -1356,7 +1356,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/filerename/filerename.js",
+          "path": "components/z-capsule/filerename/filerename.js",
           "type": "registry:file",
           "target": "~/public/shikaui/filerename.js"
         }
@@ -1376,7 +1376,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/fileclone/fileclone.js",
+          "path": "components/z-capsule/fileclone/fileclone.js",
           "type": "registry:file",
           "target": "~/public/shikaui/fileclone.js"
         }
@@ -1396,7 +1396,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/fileperm/fileperm.js",
+          "path": "components/z-capsule/fileperm/fileperm.js",
           "type": "registry:file",
           "target": "~/public/shikaui/fileperm.js"
         }
@@ -1416,7 +1416,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/navbar/navbar.js",
+          "path": "components/z-capsule/navbar/navbar.js",
           "type": "registry:file",
           "target": "~/public/shikaui/navbar.js"
         }
@@ -1436,7 +1436,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/footer/footer.js",
+          "path": "components/z-capsule/footer/footer.js",
           "type": "registry:file",
           "target": "~/public/shikaui/footer.js"
         }
@@ -1456,7 +1456,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/herocta/herocta.js",
+          "path": "components/z-capsule/herocta/herocta.js",
           "type": "registry:file",
           "target": "~/public/shikaui/herocta.js"
         }
@@ -1476,7 +1476,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/megamenu/megamenu.js",
+          "path": "components/z-capsule/megamenu/megamenu.js",
           "type": "registry:file",
           "target": "~/public/shikaui/megamenu.js"
         }
@@ -1496,7 +1496,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/sidebar/sidebar.js",
+          "path": "components/z-capsule/sidebar/sidebar.js",
           "type": "registry:file",
           "target": "~/public/shikaui/sidebar.js"
         }
@@ -1516,7 +1516,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/uploadmulti/uploadmulti.js",
+          "path": "components/z-capsule/uploadmulti/uploadmulti.js",
           "type": "registry:file",
           "target": "~/public/shikaui/uploadmulti.js"
         }
@@ -1536,7 +1536,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/diffeditor/diffeditor.js",
+          "path": "components/z-capsule/diffeditor/diffeditor.js",
           "type": "registry:file",
           "target": "~/public/shikaui/diffeditor.js"
         }
@@ -1556,7 +1556,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/toaststack/toaststack.js",
+          "path": "components/z-capsule/toaststack/toaststack.js",
           "type": "registry:file",
           "target": "~/public/shikaui/toaststack.js"
         }
@@ -1576,7 +1576,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/statusbar/statusbar.js",
+          "path": "components/z-capsule/statusbar/statusbar.js",
           "type": "registry:file",
           "target": "~/public/shikaui/statusbar.js"
         }
@@ -1596,7 +1596,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/notfound/notfound.js",
+          "path": "components/z-capsule/notfound/notfound.js",
           "type": "registry:file",
           "target": "~/public/shikaui/notfound.js"
         }
@@ -1616,7 +1616,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/kanban/kanban.js",
+          "path": "components/z-capsule/kanban/kanban.js",
           "type": "registry:file",
           "target": "~/public/shikaui/kanban.js"
         }
@@ -1636,7 +1636,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/sparkline/sparkline.js",
+          "path": "components/z-capsule/sparkline/sparkline.js",
           "type": "registry:file",
           "target": "~/public/shikaui/sparkline.js"
         }
@@ -1656,7 +1656,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/qrcode/qrcode.js",
+          "path": "components/z-capsule/qrcode/qrcode.js",
           "type": "registry:file",
           "target": "~/public/shikaui/qrcode.js"
         }
@@ -1676,7 +1676,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/facet/facet.js",
+          "path": "components/z-capsule/facet/facet.js",
           "type": "registry:file",
           "target": "~/public/shikaui/facet.js"
         }
@@ -1696,7 +1696,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/cardvault/cardvault.js",
+          "path": "components/z-capsule/cardvault/cardvault.js",
           "type": "registry:file",
           "target": "~/public/shikaui/cardvault.js"
         }
@@ -1716,7 +1716,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/apitester/apitester.js",
+          "path": "components/z-capsule/apitester/apitester.js",
           "type": "registry:file",
           "target": "~/public/shikaui/apitester.js"
         }
@@ -1736,7 +1736,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/layoutgrid/layoutgrid.js",
+          "path": "components/z-capsule/layoutgrid/layoutgrid.js",
           "type": "registry:file",
           "target": "~/public/shikaui/layoutgrid.js"
         }
@@ -1756,7 +1756,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/heatmap/heatmap.js",
+          "path": "components/z-capsule/heatmap/heatmap.js",
           "type": "registry:file",
           "target": "~/public/shikaui/heatmap.js"
         }
@@ -1776,7 +1776,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/stopwatch/stopwatch.js",
+          "path": "components/z-capsule/stopwatch/stopwatch.js",
           "type": "registry:file",
           "target": "~/public/shikaui/stopwatch.js"
         }
@@ -1796,7 +1796,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/i18n/i18n.js",
+          "path": "components/z-capsule/i18n/i18n.js",
           "type": "registry:file",
           "target": "~/public/shikaui/i18n.js"
         }
@@ -1816,7 +1816,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/terminal/terminal.js",
+          "path": "components/z-capsule/terminal/terminal.js",
           "type": "registry:file",
           "target": "~/public/shikaui/terminal.js"
         }
@@ -1836,7 +1836,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/voicewave/voicewave.js",
+          "path": "components/z-capsule/voicewave/voicewave.js",
           "type": "registry:file",
           "target": "~/public/shikaui/voicewave.js"
         }
@@ -1856,7 +1856,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/presence/presence.js",
+          "path": "components/z-capsule/presence/presence.js",
           "type": "registry:file",
           "target": "~/public/shikaui/presence.js"
         }
@@ -1876,7 +1876,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/markdown/markdown.js",
+          "path": "components/z-capsule/markdown/markdown.js",
           "type": "registry:file",
           "target": "~/public/shikaui/markdown.js"
         }
@@ -1896,7 +1896,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/privacy/privacy.js",
+          "path": "components/z-capsule/privacy/privacy.js",
           "type": "registry:file",
           "target": "~/public/shikaui/privacy.js"
         }
@@ -1916,7 +1916,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/usagebar/usagebar.js",
+          "path": "components/z-capsule/usagebar/usagebar.js",
           "type": "registry:file",
           "target": "~/public/shikaui/usagebar.js"
         }
@@ -1936,7 +1936,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/changelog/changelog.js",
+          "path": "components/z-capsule/changelog/changelog.js",
           "type": "registry:file",
           "target": "~/public/shikaui/changelog.js"
         }
@@ -1956,7 +1956,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/themestudio/themestudio.js",
+          "path": "components/z-capsule/themestudio/themestudio.js",
           "type": "registry:file",
           "target": "~/public/shikaui/themestudio.js"
         }
@@ -1976,7 +1976,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/drumpad/drumpad.js",
+          "path": "components/z-capsule/drumpad/drumpad.js",
           "type": "registry:file",
           "target": "~/public/shikaui/drumpad.js"
         }
@@ -1996,7 +1996,7 @@
       ],
       "files": [
         {
-          "path": "z-capsule/zenkai/zenkai.js",
+          "path": "components/z-capsule/zenkai/zenkai.js",
           "type": "registry:file",
           "target": "~/public/shikaui/zenkai.js"
         }

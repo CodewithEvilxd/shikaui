@@ -2,8 +2,8 @@
    redirects the visitor directly (302) without bundling any client SDK. */
 
 import { getOrbitSeatProductId } from '../config/sponsors.mjs'
-import { checkRateLimit, getClientIp } from '../lib/rate-limit.mjs'
-import { getDodoBase } from '../lib/sponsor-store.mjs'
+import { checkRateLimit, getClientIp } from '../src/lib/rate-limit.mjs'
+import { getDodoBase } from '../src/lib/sponsor-store.mjs'
 
 function wantsJsonResponse(request) {
   const url = new URL(request.url)

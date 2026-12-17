@@ -9,7 +9,7 @@ import {
   commitSponsor,
   isValidPaymentId,
   verifyStandardWebhookSignature,
-} from '../lib/sponsor-store.mjs'
+} from '../src/lib/sponsor-store.mjs'
 
 export async function POST(request) {
   const webhookKey = process.env.DODO_WEBHOOK_KEY

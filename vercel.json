@@ -17,7 +17,7 @@
       "continue": true
     },
     {
-      "src": "^/(config|lib|tools|tests)/.*",
+      "src": "^/(config|src|tools|tests)/.*",
       "status": 404
     },
     {
@@ -34,6 +34,46 @@
     {
       "src": "^/r/([a-z0-9-]+)\\.json$",
       "dest": "/api/registry?slug=$1"
+    },
+    {
+      "src": "^/(assets|fonts|gallery|sounds)/(.*)$",
+      "dest": "/site/$1/$2"
+    },
+    {
+      "src": "^/sponsor/$",
+      "dest": "/site/sponsor/index.html"
+    },
+    {
+      "src": "^/sponsor/claim/$",
+      "dest": "/site/sponsor/claim/index.html"
+    },
+    {
+      "src": "^/sponsor/(.*)$",
+      "dest": "/site/sponsor/$1"
+    },
+    {
+      "src": "^/z-capsule/$",
+      "dest": "/components/z-capsule/index.html"
+    },
+    {
+      "src": "^/z-capsule/([^/]+)/$",
+      "dest": "/components/z-capsule/$1/index.html"
+    },
+    {
+      "src": "^/z-capsule/(.*)$",
+      "dest": "/components/z-capsule/$1"
+    },
+    {
+      "src": "^/z-sakuga/$",
+      "dest": "/components/z-sakuga/index.html"
+    },
+    {
+      "src": "^/z-sakuga/([^/]+)/$",
+      "dest": "/components/z-sakuga/$1/index.html"
+    },
+    {
+      "src": "^/z-sakuga/(.*)$",
+      "dest": "/components/z-sakuga/$1"
     },
     {
       "handle": "filesystem"
