@@ -211,7 +211,11 @@ export async function POST(request) {
 
   const resolved = await resolveClaimablePayment(candidates)
   if (resolved === 'not-found') {
-    return errorJson(NO_SEAT_MESSAGE, 409, 'not-registered')
+    return errorJson(
+      'Payment confirmed, but this Orbit seat is not registered yet (webhook sync takes 30–60s, or webhook has not reached /api/dodo-webhook). Wait a moment and try again.',
+      409,
+      'not-registered',
+    )
   }
   if (resolved === 'already-claimed') {
     return errorJson('This seat has already been claimed.', 409)
