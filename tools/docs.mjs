@@ -474,34 +474,45 @@ put('index.html',`<!doctype html>
    </div>
 
    <div class="bento-grid pro-bento">
-    <div class="bento-card hero-stage" data-form="mui">
-     <div class="hs-top">
-      <span class="hs-live"><i class="hs-dot" aria-hidden="true"></i>FORM ENGINE</span>
-      <span class="hs-pwr" id="hs-pwr">PWR <b>150,000,000</b></span>
+    <div class="bento-card pro-card pro-runtime">
+     <div class="pro-card-head">
+      <span class="pro-kicker">DROP-IN RUNTIME &middot; ES2022</span>
+      <span class="pro-status-pill"><i aria-hidden="true"></i>#shadow-root attached</span>
      </div>
-     <div class="hs-canvas">
-      <div class="hs-aura" aria-hidden="true"></div>
-      <div class="hs-stage-fig" id="hs-fig">
-       <div class="hs-form-slot is-active is-reel" data-hs-panel="mui"><img class="hs-anim-reel" src="gallery/nano/saiyan-mui-live.webp" alt="Ultra Instinct Goku full transformation animation reel" decoding="async"></div>
-       <div class="hs-form-slot" data-hs-panel="base" hidden>${bustThumb('assets/daima-gt.webp',3,false)}</div>
-       <div class="hs-form-slot" data-hs-panel="ssj3" hidden>${bustThumb('assets/heroes-z2.webp',1,false)}</div>
-       <div class="hs-form-slot" data-hs-panel="blue" hidden>${bustThumb('assets/legends-z2.webp',0,false)}</div>
-       <div class="hs-form-slot" data-hs-panel="beast" hidden>${bustThumb('assets/legends-z2.webp',1,false)}</div>
-      </div>
-      <span class="hs-frame-tag" id="hs-frame-tag">43F &middot; WEBP</span>
+     <div class="bento-meta">
+      <h3>One &lt;script&gt;. Any framework.</h3>
+      <p>No npm tree, no Vite plugin, no CSS import. Drop the HTML element anywhere, bind attributes live, and listen to standard <code>CustomEvent</code> callbacks.</p>
      </div>
-     <div class="hs-meta-strip">
-      <div class="hs-cap">
-       <span class="hs-form-title" id="hs-form-title">Ultra Instinct</span>
-       <span class="hs-form-sub" id="hs-form-sub">43-frame looping transformation &middot; zero layout shift</span>
+
+     <div class="rt-stage" id="rt-stage" data-rt-surface="paper">
+      <div class="rt-stage-bar">
+       <span class="rt-stage-label">LIVE SHADOW DOM WIDGET</span>
+       <div class="rt-attr-group" role="group" aria-label="Live widget surface theme">
+        <button class="rt-attr-btn" type="button" aria-pressed="true" data-rt-surface="paper">paper</button>
+        <button class="rt-attr-btn" type="button" aria-pressed="false" data-rt-surface="night">night</button>
+        <button class="rt-attr-btn" type="button" aria-pressed="false" data-rt-surface="gold">gold</button>
+       </div>
       </div>
-      <div class="hs-forms" role="group" aria-label="Select showcase transformation form">
-       <button class="hs-fbtn" type="button" aria-pressed="false" data-hs-form="base" data-hs-title="Kid Goku &middot; Base" data-hs-sub="Origin stance sprite across core UI controls" data-hs-pwr="9,001" data-hs-tag="SPRITE &middot; BASE">BASE</button>
-       <button class="hs-fbtn" type="button" aria-pressed="false" data-hs-form="ssj3" data-hs-title="Super Saiyan 3" data-hs-sub="Golden surge aura + harmonic chime synth" data-hs-pwr="24,000,000" data-hs-tag="SPRITE &middot; SSJ3">SSJ3</button>
-       <button class="hs-fbtn" type="button" aria-pressed="false" data-hs-form="blue" data-hs-title="Gogeta Blue" data-hs-sub="Cerulean God Ki palette + spring damping" data-hs-pwr="88,000,000" data-hs-tag="SPRITE &middot; BLUE">BLUE</button>
-       <button class="hs-fbtn" type="button" aria-pressed="true" data-hs-form="mui" data-hs-title="Ultra Instinct" data-hs-sub="43-frame looping transformation &middot; zero layout shift" data-hs-pwr="150,000,000" data-hs-tag="43F &middot; WEBP">MUI</button>
-       <button class="hs-fbtn" type="button" aria-pressed="false" data-hs-form="beast" data-hs-title="Gohan Beast" data-hs-sub="Crimson peak state + tactile snap feedback" data-hs-pwr="180,000,000" data-hs-tag="SPRITE &middot; BEAST">BEAST</button>
+      <div id="arch-studio-host"></div>
+      <div class="rt-event-bus" aria-live="polite">
+       <span class="rt-bus-dot" id="rt-bus-dot" aria-hidden="true"></span>
+       <span class="rt-bus-tag">event.detail</span>
+       <code id="arch-event-log">{ &quot;channel&quot;: &quot;prod&quot;, &quot;sfx&quot;: true, &quot;boost&quot;: 85 }</code>
       </div>
+     </div>
+
+     <div class="rt-code-shell">
+      <div class="rt-code-bar">
+       <div class="rt-stack-tabs" role="tablist" aria-label="Select host framework snippet">
+        <button class="rt-tab" type="button" role="tab" aria-selected="true" data-rt-stack="html">HTML</button>
+        <button class="rt-tab" type="button" role="tab" aria-selected="false" data-rt-stack="react">React 19</button>
+        <button class="rt-tab" type="button" role="tab" aria-selected="false" data-rt-stack="next">Next.js</button>
+        <button class="rt-tab" type="button" role="tab" aria-selected="false" data-rt-stack="vue">Vue 3</button>
+       </div>
+       <button class="exp-copy" type="button" id="rt-copy-btn" data-copy-home="&lt;script defer src=&quot;/shikaui/kanban.js&quot;&gt;&lt;/script&gt;&#10;&lt;shika-kanban surface=&quot;paper&quot; sound=&quot;on&quot;&gt;&lt;/shika-kanban&gt;">Copy</button>
+      </div>
+      <pre class="rt-pre"><code id="arch-code-pre">&lt;script defer src=&quot;/shikaui/kanban.js&quot;&gt;&lt;/script&gt;
+&lt;shika-kanban surface=&quot;paper&quot; sound=&quot;on&quot;&gt;&lt;/shika-kanban&gt;</code></pre>
      </div>
     </div>
 
@@ -513,7 +524,7 @@ put('index.html',`<!doctype html>
       </div>
       <div class="bento-meta">
        <h3>Immune to host CSS.</h3>
-       <p>Switch aggressive page styles below. The plain button breaks immediately while the live <code>#shadow-root</code> control stays exact.</p>
+       <p>Toggle aggressive host page rules below. Plain DOM controls break immediately while the live <code>#shadow-root</code> tag stays pixel-exact.</p>
       </div>
       <div class="bento-iso-stage pro-iso" id="iso-stage" data-iso="clean">
        <div class="iso-bar">
@@ -540,12 +551,16 @@ put('index.html',`<!doctype html>
 
      <div class="bento-card pro-card">
       <div class="pro-card-head">
-       <span class="pro-kicker">EXPLORER &middot; ${totalControls} CONTROLS</span>
-       <span class="pro-col-pill" id="exp-col-badge">Z-CAPSULE</span>
+       <span class="pro-kicker">CATALOG &middot; ${totalControls} CONTROLS</span>
+       <div class="exp-filter-pills" role="group" aria-label="Filter catalog engine">
+        <button class="exp-flt-btn" type="button" aria-pressed="true" data-exp-filter="all">All</button>
+        <button class="exp-flt-btn" type="button" aria-pressed="false" data-exp-filter="z-capsule">Capsule</button>
+        <button class="exp-flt-btn" type="button" aria-pressed="false" data-exp-filter="z-sakuga">Sakuga</button>
+       </div>
       </div>
       <div class="bento-meta">
-       <h3>Jump to any control.</h3>
-       <p>Cycle featured components across <b>Z-Capsule</b> and <b>Z-Sakuga</b>, copy the install tag, or open the live playground.</p>
+       <h3>Inspect &amp; load any tag.</h3>
+       <p>Step through featured controls across <b>Z-Capsule</b> and <b>Z-Sakuga</b>, copy the standalone tag, or launch directly inside the playground.</p>
       </div>
       <div class="exp-box">
        <div class="exp-row">
@@ -554,37 +569,51 @@ put('index.html',`<!doctype html>
          <b id="radar-target-name">Kanban Sprint</b>
          <span id="radar-target-meta">&lt;shika-kanban&gt; &middot; Drag cards across TODO / DOING / DONE</span>
         </div>
+        <span class="pro-col-pill exp-col-badge" id="exp-col-badge">Z-CAPSULE</span>
        </div>
        <div class="exp-cli">
-        <code id="exp-cli-code">npx shadcn add codewithevilxd/shikaui/kanban</code>
-        <button class="exp-copy" type="button" data-copy-home="npx shadcn add codewithevilxd/shikaui/kanban" id="exp-copy-btn">Copy</button>
+        <code id="exp-cli-code">&lt;script src=&quot;/shikaui/kanban.js&quot;&gt;&lt;/script&gt;</code>
+        <button class="exp-copy" type="button" data-copy-home="&lt;script src=&quot;/shikaui/kanban.js&quot;&gt;&lt;/script&gt;" id="exp-copy-btn">Copy</button>
        </div>
       </div>
       <div class="exp-actions">
-       <button class="pro-btn-pri" type="button" data-radar-ping>Shuffle Control</button>
-       <button class="pro-btn-sec" type="button" data-radar-bench>Load in Bench</button>
+       <button class="pro-btn-pri" type="button" data-radar-ping>Next Control</button>
+       <button class="pro-btn-sec" type="button" data-radar-bench>Open in Playground</button>
        <a class="pro-btn-link" href="kanban/" id="exp-doc-link">Docs &rarr;</a>
       </div>
      </div>
     </div>
 
-    <div class="bento-card bento-wide pro-card">
+    <div class="bento-card bento-wide pro-card pro-anatomy">
      <div class="pro-wide-head">
       <div class="bento-meta">
-       <span class="pro-kicker">FOOTPRINT &middot; ZERO NPM BLOAT</span>
-       <h3>4 craft pillars. ~14 KB per file.</h3>
-       <p>Skip 480 KB+ runtime bundles. Import one self-contained ES file with bundled CSS, motion physics, and accessible markup.</p>
+       <span class="pro-kicker">FOOTPRINT &middot; SINGLE-FILE ANATOMY</span>
+       <h3>Zero runtime bloat. ~14 KB per file.</h3>
+       <p>Every file bundles class logic, scoped Shadow DOM CSS, vector artwork, and Web Audio cues — roughly 34&times; lighter than a typical component kit.</p>
       </div>
       <div class="weight-bars pro-weights">
-       <div class="w-row"><span>ShikaUI File</span><div class="w-track"><i style="width:8%;background:#16A34A"></i></div><b>14 KB</b></div>
+       <div class="w-row">
+        <span>ShikaUI File</span>
+        <div class="w-track w-track-split" aria-label="14 KB split: 6 KB JS, 4 KB CSS, 4 KB SVG and WebAudio">
+         <i style="width:4%;background:#16A34A" title="ES2022 Class ~6 KB"></i>
+         <i style="width:3%;background:#2F6BFF" title="Scoped CSS ~4 KB"></i>
+         <i style="width:3%;background:#D97706" title="Trazo SVG &amp; Audio ~4 KB"></i>
+        </div>
+        <b>~14 KB</b>
+       </div>
        <div class="w-row"><span>Typical Kit</span><div class="w-track"><i style="width:94%;background:#DC2626"></i></div><b>480 KB+</b></div>
+       <div class="w-legend">
+        <span><i style="background:#16A34A"></i>ES Class 6 KB</span>
+        <span><i style="background:#2F6BFF"></i>Shadow CSS 4 KB</span>
+        <span><i style="background:#D97706"></i>SVG + SFX 4 KB</span>
+       </div>
       </div>
      </div>
      <div class="fleet-row pro-fleet">
-      <a class="fleet-tile" href="z-capsule/#assignee"><span class="ft-num">01</span><div><b>Forms &amp; Data</b><span>Kanban, avatars, tables &amp; auth</span></div><span class="ft-arr">&rarr;</span></a>
-      <a class="fleet-tile" href="z-capsule/#terminal"><span class="ft-num">02</span><div><b>Dev &amp; Audio</b><span>CLI, diffs, decks &amp; crates</span></div><span class="ft-arr">&rarr;</span></a>
-      <a class="fleet-tile" href="z-sakuga/#grid-v2"><span class="ft-num">03</span><div><b>${sakugaCount} Canvas VFX</b><span>Chat, pay flip, REST, cropper &amp; more</span></div><span class="ft-arr">&rarr;</span></a>
-      <a class="fleet-tile" href="z-sakuga/#sfxSec"><span class="ft-num">04</span><div><b>38 Katakana SFX</b><span>Procedural Web Audio synth board</span></div><span class="ft-arr">&rarr;</span></a>
+      <a class="fleet-tile" href="#playground"><span class="ft-ico" aria-hidden="true">${ico('grid',15)}</span><div><b>Live Playground</b><span>Swap palettes &amp; test 6 live tags</span></div><span class="ft-arr">&rarr;</span></a>
+      <a class="fleet-tile" href="#craft"><span class="ft-ico" aria-hidden="true">${ico('terminal',15)}</span><div><b>Web Audio Synth</b><span>Trigger procedural SFX waveforms</span></div><span class="ft-arr">&rarr;</span></a>
+      <a class="fleet-tile" href="z-capsule/"><span class="ft-ico" aria-hidden="true">${ico('code',15)}</span><div><b>Z-Capsule (${specs.length})</b><span>Kanban, tables, auth &amp; passes</span></div><span class="ft-arr">&rarr;</span></a>
+      <a class="fleet-tile" href="z-sakuga/"><span class="ft-ico" aria-hidden="true">${ico('sparkles',15)}</span><div><b>Z-Sakuga (${sakugaCount})</b><span>Canvas physics + 38 Katakana SFX</span></div><span class="ft-arr">&rarr;</span></a>
      </div>
     </div>
    </div>

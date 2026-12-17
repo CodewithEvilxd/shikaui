@@ -370,66 +370,172 @@
     });
   }
 
-  const heroStage = document.querySelector(".hero-stage");
-  const hsFig = document.getElementById("hs-fig");
-  const hsTitle = document.getElementById("hs-form-title");
-  const hsSub = document.getElementById("hs-form-sub");
-  const hsPwr = document.querySelector("#hs-pwr b");
-  const hsTag = document.getElementById("hs-frame-tag");
-  const hsBtns = Array.from(document.querySelectorAll(".hs-fbtn[data-hs-form]"));
-  const hsPanels = Array.from(document.querySelectorAll("[data-hs-panel]"));
-  if (hsBtns.length) {
-    hsBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const form = btn.dataset.hsForm;
-        hsBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        hsPanels.forEach((p) => {
-          const on = p.dataset.hsPanel === form;
-          p.hidden = !on;
-          p.classList.toggle("is-active", on);
-        });
-        if (hsTitle && btn.dataset.hsTitle) hsTitle.textContent = btn.dataset.hsTitle;
-        if (hsSub && btn.dataset.hsSub) hsSub.textContent = btn.dataset.hsSub;
-        if (hsPwr && btn.dataset.hsPwr) hsPwr.textContent = btn.dataset.hsPwr;
-        if (hsTag && btn.dataset.hsTag) hsTag.textContent = btn.dataset.hsTag;
-        if (heroStage) {
-          heroStage.dataset.form = form;
-          heroStage.classList.remove("is-surge");
-          void heroStage.offsetWidth;
-          heroStage.classList.add("is-surge");
-        }
-        playSynthCue(form === "ssj3" || form === "mui" ? "ssj" : "chime");
+  // 5b. Showcase Bento: Interactive Drop-In Runtime Studio (#arch-studio-host Shadow DOM)
+  const rtStage = document.getElementById("rt-stage");
+  const archHost = document.getElementById("arch-studio-host");
+  const rtLog = document.getElementById("arch-event-log");
+  const rtDot = document.getElementById("rt-bus-dot");
+  const rtCodePre = document.getElementById("arch-code-pre");
+  const rtCopyBtn = document.getElementById("rt-copy-btn");
+  const rtSurfBtns = Array.from(document.querySelectorAll(".rt-attr-btn[data-rt-surface]"));
+  const rtTabBtns = Array.from(document.querySelectorAll(".rt-tab[data-rt-stack]"));
+
+  const rtState = { surface: "paper", stack: "html", channel: "prod", sfx: true, boost: 85 };
+
+  const buildStackSnippet = () => {
+    const s = rtState.surface;
+    const snd = rtState.sfx ? "on" : "off";
+    const ch = rtState.channel;
+    if (rtState.stack === "react") {
+      return `import "@shikaui/kanban.js";\n\nexport function Board() {\n  return <shika-kanban surface="${s}" sound="${snd}" channel="${ch}" />;\n}`;
+    }
+    if (rtState.stack === "next") {
+      return `<Script src="/shikaui/kanban.js" strategy="afterInteractive" />\n<shika-kanban surface="${s}" sound="${snd}" channel="${ch}" />`;
+    }
+    if (rtState.stack === "vue") {
+      return `<template>\n  <shika-kanban surface="${s}" sound="${snd}" channel="${ch}" />\n</template>\n<script setup>\nimport "/shikaui/kanban.js";\n</script>`;
+    }
+    return `<script defer src="/shikaui/kanban.js"></script>\n<shika-kanban\n  surface="${s}"\n  sound="${snd}"\n  channel="${ch}"\n></shika-kanban>`;
+  };
+
+  const syncRuntimeUi = (emitEvent = false) => {
+    const snip = buildStackSnippet();
+    if (rtCodePre) rtCodePre.textContent = snip;
+    if (rtCopyBtn) rtCopyBtn.dataset.copyHome = snip;
+    if (rtLog) {
+      rtLog.textContent = JSON.stringify({
+        channel: rtState.channel,
+        sfx: rtState.sfx,
+        boost: rtState.boost,
+        surface: rtState.surface,
+      });
+    }
+    if (emitEvent && rtDot) {
+      rtDot.classList.remove("is-flash");
+      void rtDot.offsetWidth;
+      rtDot.classList.add("is-flash");
+      setTimeout(() => rtDot.classList.remove("is-flash"), 220);
+    }
+  };
+
+  if (archHost && !archHost.shadowRoot && archHost.attachShadow) {
+    const sr = archHost.attachShadow({ mode: "open" });
+    sr.innerHTML = `<style>
+      :host { display: block; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .panel {
+        border-radius: 11px;
+        border: 1.5px solid #17150F;
+        background: #FFFFFF;
+        color: #17150F;
+        padding: 12px;
+        box-shadow: 3px 3px 0 #FFC629;
+        display: grid;
+        gap: 10px;
+        transition: background .18s, color .18s, border-color .18s;
+      }
+      :host([surface="night"]) .panel {
+        background: #18181B;
+        color: #F4F4F5;
+        border-color: #3F3F46;
+        box-shadow: 3px 3px 0 #FFC629;
+      }
+      :host([surface="gold"]) .panel {
+        background: #FEF3C7;
+        color: #17150F;
+        border-color: #B45309;
+        box-shadow: 3px 3px 0 #17150F;
+      }
+      .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .tag { font: 700 11px/1 ui-monospace, SFMono-Regular, monospace; opacity: .72; letter-spacing: .04em; }
+      .ch-group { display: inline-flex; gap: 3px; padding: 2px; border-radius: 7px; background: rgba(23,21,15,.07); }
+      :host([surface="night"]) .ch-group { background: rgba(255,255,255,.08); }
+      .btn {
+        border: 0; background: transparent; color: inherit; cursor: pointer;
+        font: 700 11px/1 ui-monospace, SFMono-Regular, monospace; padding: 5px 8px; border-radius: 5px;
+      }
+      .btn[aria-pressed="true"] { background: #17150F; color: #FFC629; }
+      :host([surface="night"]) .btn[aria-pressed="true"] { background: #FFC629; color: #17150F; }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .meter { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; }
+      .track { flex: 1; height: 7px; border-radius: 999px; background: rgba(23,21,15,.1); overflow: hidden; }
+      :host([surface="night"]) .track { background: rgba(255,255,255,.12); }
+      .fill { height: 100%; background: #16A34A; border-radius: 999px; transition: width .18s ease; }
+      .step-btn {
+        border: 1px solid rgba(23,21,15,.22); background: rgba(255,255,255,.7); color: #17150F;
+        border-radius: 6px; padding: 4px 8px; font: 700 11px/1 ui-monospace, SFMono-Regular, monospace; cursor: pointer;
+      }
+      :host([surface="night"]) .step-btn { background: #27272A; color: #F4F4F5; border-color: #3F3F46; }
+    </style>
+    <div class="panel">
+      <div class="top">
+        <span class="tag">&lt;shika-deploy-bar&gt;</span>
+        <div class="ch-group" role="group" aria-label="Release channel">
+          <button type="button" class="btn" data-ch="prod" aria-pressed="true">prod</button>
+          <button type="button" class="btn" data-ch="canary" aria-pressed="false">canary</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="meter">
+          <span class="tag" id="w-boost">85%</span>
+          <div class="track"><div class="fill" id="w-fill" style="width:85%"></div></div>
+        </div>
+        <button type="button" class="step-btn" id="w-step">+5% Spring</button>
+        <button type="button" class="step-btn" id="w-sfx" aria-pressed="true">SFX: On</button>
+      </div>
+    </div>`;
+
+    const chBtns = Array.from(sr.querySelectorAll("[data-ch]"));
+    const boostLbl = sr.getElementById("w-boost");
+    const boostFill = sr.getElementById("w-fill");
+    const stepBtn = sr.getElementById("w-step");
+    const sfxBtn = sr.getElementById("w-sfx");
+
+    chBtns.forEach((b) => {
+      b.addEventListener("click", () => {
+        rtState.channel = b.dataset.ch;
+        chBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        if (rtState.sfx) chirp(rtState.channel === "canary" ? 780 : 620, 0.045);
+        syncRuntimeUi(true);
       });
     });
-  }
-  if (heroStage && hsFig && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches && !reduceMotion) {
-    let txTarget = 0, tyTarget = 0, cx = 0, cy = 0, hsRaf = 0;
-    const stepStage = () => {
-      cx += (txTarget - cx) * 0.18;
-      cy += (tyTarget - cy) * 0.18;
-      hsFig.style.setProperty("--rx", `${(-cy * 10).toFixed(2)}deg`);
-      hsFig.style.setProperty("--ry", `${(cx * 14).toFixed(2)}deg`);
-      hsFig.style.setProperty("--tx", `${(cx * 10).toFixed(1)}px`);
-      hsFig.style.setProperty("--ty", `${(cy * 8).toFixed(1)}px`);
-      if (Math.abs(txTarget - cx) > 0.004 || Math.abs(tyTarget - cy) > 0.004) {
-        hsRaf = requestAnimationFrame(stepStage);
-      } else {
-        hsRaf = 0;
-      }
-    };
-    heroStage.addEventListener("pointermove", (e) => {
-      const r = heroStage.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      txTarget = (e.clientX - r.left) / r.width - 0.5;
-      tyTarget = (e.clientY - r.top) / r.height - 0.5;
-      if (!hsRaf) hsRaf = requestAnimationFrame(stepStage);
+
+    stepBtn?.addEventListener("click", () => {
+      rtState.boost = rtState.boost >= 100 ? 65 : rtState.boost + 5;
+      if (boostLbl) boostLbl.textContent = `${rtState.boost}%`;
+      if (boostFill) boostFill.style.width = `${rtState.boost}%`;
+      if (rtState.sfx) chirp(520 + rtState.boost * 3, 0.04);
+      syncRuntimeUi(true);
     });
-    heroStage.addEventListener("pointerleave", () => {
-      txTarget = 0;
-      tyTarget = 0;
-      if (!hsRaf) hsRaf = requestAnimationFrame(stepStage);
+
+    sfxBtn?.addEventListener("click", () => {
+      rtState.sfx = !rtState.sfx;
+      sfxBtn.setAttribute("aria-pressed", String(rtState.sfx));
+      sfxBtn.textContent = rtState.sfx ? "SFX: On" : "SFX: Off";
+      if (rtState.sfx) playSynthCue("chime");
+      syncRuntimeUi(true);
     });
   }
+
+  rtSurfBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      rtState.surface = btn.dataset.rtSurface || "paper";
+      rtSurfBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      if (rtStage) rtStage.dataset.rtSurface = rtState.surface;
+      if (archHost) archHost.setAttribute("surface", rtState.surface);
+      if (rtState.sfx) chirp(700, 0.045);
+      syncRuntimeUi(true);
+    });
+  });
+
+  rtTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      rtState.stack = btn.dataset.rtStack || "html";
+      rtTabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+      syncRuntimeUi(false);
+    });
+  });
+
+  syncRuntimeUi(false);
 
   // 5c. Showcase Bento: Real Live Shadow DOM Isolation Sandbox
   const isoStage = document.getElementById("iso-stage");
@@ -995,9 +1101,10 @@
     if (randomBtn) randomBtn.addEventListener("click", () => pickRandomDock(true));
     if (shuffleBtn) shuffleBtn.addEventListener("click", () => pickRandomDock(false));
 
-    // Showcase Bento Control Explorer (in-place shuffle + load bench + docs link)
+    // Showcase Bento Control Explorer (collection filter + cycle + playground sync)
     const radarBtn = document.querySelector("[data-radar-ping]");
     const benchBtn = document.querySelector("[data-radar-bench]");
+    const expFilterBtns = Array.from(document.querySelectorAll("[data-exp-filter]"));
     const radarName = document.getElementById("radar-target-name");
     const radarMeta = document.getElementById("radar-target-meta");
     const expIdx = document.getElementById("exp-idx");
@@ -1006,15 +1113,19 @@
     const expCopy = document.getElementById("exp-copy-btn");
     const expLink = document.getElementById("exp-doc-link");
     const EXP_ITEMS = [
-      { idx: "#81", name: "Kanban Sprint", col: "Z-CAPSULE", tag: "shika-kanban", note: "Drag sprint cards across columns", cli: "npx shadcn add codewithevilxd/shikaui/kanban", href: "kanban/", dockId: "kanban" },
-      { idx: "#48", name: "Telepathy Chat Stream", col: "Z-SAKUGA", tag: "sakuga-chat-bubble", note: "Quick replies + King Kai typing echo", cli: "npx shadcn add codewithevilxd/shikaui/sakuga-chat-bubble", href: "z-sakuga/chat-bubble/", dockId: "sakuga-chat" },
-      { idx: "#49", name: "Capsule Pay Card Flip", col: "Z-SAKUGA", tag: "sakuga-checkout-card", note: "3D CVV card flip + live authorize", cli: "npx shadcn add codewithevilxd/shikaui/sakuga-checkout-card", href: "z-sakuga/checkout-card/" },
-      { idx: "#50", name: "Scouter REST Runner", col: "Z-SAKUGA", tag: "sakuga-api-tester", note: "HTTP method tester + latency bar", cli: "npx shadcn add codewithevilxd/shikaui/sakuga-api-tester", href: "z-sakuga/api-tester/" },
-      { idx: "#100", name: "ZenKai Pass", col: "Z-CAPSULE", tag: "shika-pass", note: "3D holographic member pass card", cli: "npx shadcn add codewithevilxd/shikaui/pass", href: "pass/" },
-      { idx: "#54", name: "Zen Code Diff Viewer", col: "Z-SAKUGA", tag: "sakuga-diff-view", note: "Unified/Split code diff + Apply Patch", cli: "npx shadcn add codewithevilxd/shikaui/sakuga-diff-view", href: "z-sakuga/diff-view/" },
+      { idx: "#81", folder: "z-capsule", name: "Kanban Sprint", col: "Z-CAPSULE", tag: "shika-kanban", note: "Drag cards across TODO / DOING / DONE", cli: '<script src="/shikaui/kanban.js"></script>', href: "kanban/", dockId: "kanban" },
+      { idx: "#30", folder: "z-sakuga", name: "Overdrive Dial", col: "Z-SAKUGA", tag: "sakuga-dial", note: "Physics tachometer with wind smear & spark", cli: '<script src="/z-sakuga/dial/dial.js"></script>', href: "z-sakuga/dial/", dockId: "dial" },
+      { idx: "#100", folder: "z-capsule", name: "ZenKai Pass", col: "Z-CAPSULE", tag: "shika-pass", note: "3D holographic member pass card", cli: '<script src="/shikaui/pass.js"></script>', href: "pass/", dockId: "unbox" },
+      { idx: "#20", folder: "z-sakuga", name: "Flash-Step Tier", col: "Z-SAKUGA", tag: "sakuga-segmented", note: "Torpedo segmented pill with heel braking", cli: '<script src="/z-sakuga/segmented/segmented.js"></script>', href: "z-sakuga/segmented/", dockId: "segmented" },
+      { idx: "#50", folder: "z-sakuga", name: "Scouter REST Runner", col: "Z-SAKUGA", tag: "sakuga-api-tester", note: "HTTP method runner + latency meter", cli: '<script src="/z-sakuga/api-tester/api-tester.js"></script>', href: "z-sakuga/api-tester/", dockId: "dial" },
+      { idx: "#08", folder: "z-capsule", name: "Capsule CardVault", col: "Z-CAPSULE", tag: "shika-cardvault", note: "Masked secret token reveal + copy chime", cli: '<script src="/shikaui/cardvault.js"></script>', href: "cardvault/", dockId: "cardvault" },
+      { idx: "#54", folder: "z-sakuga", name: "Zen Code Diff Viewer", col: "Z-SAKUGA", tag: "sakuga-diff-view", note: "Unified/Split code diff + Apply Patch", cli: '<script src="/z-sakuga/diff-view/diff-view.js"></script>', href: "z-sakuga/diff-view/", dockId: "terminal" },
     ];
+    let expFilter = "all";
     let rIdx = 0;
+    const getFilteredExp = () => (expFilter === "all" ? EXP_ITEMS : EXP_ITEMS.filter((x) => x.folder === expFilter));
     const renderExp = (item) => {
+      if (!item) return;
       if (expIdx) expIdx.textContent = item.idx;
       if (radarName) radarName.textContent = item.name;
       if (radarMeta) radarMeta.textContent = `<${item.tag}> · ${item.note}`;
@@ -1023,18 +1134,30 @@
       if (expCopy) expCopy.dataset.copyHome = item.cli;
       if (expLink) expLink.setAttribute("href", item.href);
     };
+    expFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        expFilter = btn.dataset.expFilter || "all";
+        expFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        rIdx = 0;
+        renderExp(getFilteredExp()[0]);
+        chirp(680, 0.04);
+      });
+    });
     if (radarBtn) {
       radarBtn.addEventListener("click", () => {
-        rIdx = (rIdx + 1) % EXP_ITEMS.length;
-        const item = EXP_ITEMS[rIdx];
+        const list = getFilteredExp();
+        rIdx = (rIdx + 1) % list.length;
+        const item = list[rIdx];
         renderExp(item);
         playSynthCue("chime");
-        showToast(`Previewing ${item.idx} ${item.name}`);
+        showToast(`Inspecting ${item.idx} ${item.name}`);
       });
     }
     if (benchBtn) {
       benchBtn.addEventListener("click", () => {
-        const pick = tabs[(rIdx) % tabs.length] || tabs[0];
+        const list = getFilteredExp();
+        const item = list[rIdx % list.length] || EXP_ITEMS[0];
+        const pick = tabs.find((t) => t.dataset.dockTab === item.dockId) || tabs[rIdx % tabs.length] || tabs[0];
         playSynthCue("ssj");
         showToast(`Loaded ${fmtNum(pick.dataset.dockNum)} ${pick.dataset.dockTitle}`);
         void activateTab(pick, false);
