@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/drumpad
+npx shadcn@latest add https://shikaui.vercel.app/r/drumpad.json
 ```
 
 Or copy [drumpad.js](drumpad.js) (1420 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

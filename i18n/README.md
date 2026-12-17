@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/i18n
+npx shadcn@latest add https://shikaui.vercel.app/r/i18n.json
 ```
 
 Or copy [i18n.js](i18n.js) (1081 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

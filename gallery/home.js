@@ -727,7 +727,7 @@
         const id = btn.dataset.tkId;
         const tag = btn.dataset.tkTag;
         tkTabs.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        const cli = btn.dataset.tkCli || `npx shadcn add codewithevilxd/shikaui/${id}`;
+        const cli = btn.dataset.tkCli || `npx shadcn@latest add https://shikaui.vercel.app/r/${id}.json`;
         const src = btn.dataset.tkSrc || `/shikaui/${id}.js`;
         const snippet = `<script src="${src}"></script><${tag}></${tag}>`;
         if (tkCli) tkCli.textContent = cli;

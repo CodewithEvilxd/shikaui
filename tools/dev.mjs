@@ -26,6 +26,7 @@ const MIME_TYPES = {
 }
 
 const API_MODULES = {
+  '/api/registry': '../api/registry.mjs',
   '/api/sponsor-checkout': '../api/sponsor-checkout.mjs',
   '/api/dodo-webhook': '../api/dodo-webhook.mjs',
   '/api/sponsor-claim': '../api/sponsor-claim.mjs',
@@ -139,7 +140,13 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
-  const normalizedApi = pathname.endsWith('/') && pathname.length > 1 ? pathname.slice(0, -1) : pathname
+  const regMatch = pathname.match(/^\/r\/([a-z0-9-]+)\.json$/)
+  if (regMatch) {
+    reqUrl.pathname = '/api/registry'
+    reqUrl.searchParams.set('slug', regMatch[1])
+  }
+  const effectivePath = regMatch ? '/api/registry' : pathname
+  const normalizedApi = effectivePath.endsWith('/') && effectivePath.length > 1 ? effectivePath.slice(0, -1) : effectivePath
   if (Object.hasOwn(API_MODULES, normalizedApi)) {
     try {
       const mod = await import(API_MODULES[normalizedApi])

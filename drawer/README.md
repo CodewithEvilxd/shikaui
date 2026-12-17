@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/drawer
+npx shadcn@latest add https://shikaui.vercel.app/r/drawer.json
 ```
 
 Or copy [drawer.js](drawer.js) (687 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

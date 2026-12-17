@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/themestudio
+npx shadcn@latest add https://shikaui.vercel.app/r/themestudio.json
 ```
 
 Or copy [themestudio.js](themestudio.js) (912 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

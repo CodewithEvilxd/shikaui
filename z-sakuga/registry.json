@@ -1043,6 +1043,266 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "z-sakuga-api-tester",
+      "type": "registry:component",
+      "title": "Scouter REST Runner",
+      "description": "Pick HTTP verb & fire mock API requests with kutsunaBolt + latency meter.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/api-tester/api-tester.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-calendar-mini",
+      "type": "registry:component",
+      "title": "Saga Schedule Mini-Cal",
+      "description": "Step months along smearTrail, pick dates & snap back Today with impactRays.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/calendar-mini/calendar-mini.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-chat-bubble",
+      "type": "registry:component",
+      "title": "Telepathy Chat Stream",
+      "description": "Send messages or quick replies to launch windSpear bubbles & King Kai ping.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/chat-bubble/chat-bubble.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-checkout-card",
+      "type": "registry:component",
+      "title": "Capsule Pay Card Flip",
+      "description": "Focus CVV for 3D card flip & authorize payment with starNova + beamJet.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/checkout-card/checkout-card.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-color-ramp",
+      "type": "registry:component",
+      "title": "Ki Palette Ramp Studio",
+      "description": "Swap 5-step DBZ theme ramps & click swatches to copy hex with inkBurst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/color-ramp/color-ramp.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-copy-chip",
+      "type": "registry:component",
+      "title": "Senju Token Copy Chip",
+      "description": "Compact monospace API key chip copying with burst & Copied lock.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/copy-chip/copy-chip.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-cropper",
+      "type": "registry:component",
+      "title": "Capsule Frame Cropper",
+      "description": "Switch 1:1 / 16:9 / 4:3 frames, zoom & Apply Cut for zSlash + seamSlash.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/cropper/cropper.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-diff-view",
+      "type": "registry:component",
+      "title": "Zen Code Diff Viewer",
+      "description": "Toggle Unified/Split diff & Apply Patch with katana seamSlash + starNova.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/diff-view/diff-view.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-empty-badge",
+      "type": "registry:component",
+      "title": "Live Ping Indicator",
+      "description": "Uptime heartbeat chip cycling Healthy, Degraded & Offline rings.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/empty-badge/empty-badge.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-fab-menu",
+      "type": "registry:component",
+      "title": "Capsule Speed-Dial FAB",
+      "description": "Floating + button fanning skewed Note/Task/Ping quick action chips.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/fab-menu/fab-menu.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-file-upload",
+      "type": "registry:component",
+      "title": "Capsule Cargo Queue",
+      "description": "Add or remove queued assets & launch batch upload via itanoContrail.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/file-upload/file-upload.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-link-preview",
+      "type": "registry:component",
+      "title": "Scroll Link Card",
+      "description": "Shareable link card with geometric crest, URL slug & Copy burst.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/link-preview/link-preview.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-metric-ring",
+      "type": "registry:component",
+      "title": "Scouter Donut Gauge",
+      "description": "Animated SVG radial progress gauge with 100% starburst & smoke ring.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/metric-ring/metric-ring.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-qty-row",
+      "type": "registry:component",
+      "title": "Capsule Cart Line Item",
+      "description": "E-commerce quantity row with live subtotal, -/+ steppers & remove.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/qty-row/qty-row.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-reaction-bar",
+      "type": "registry:component",
+      "title": "Ki Reaction Bar",
+      "description": "4 geometric vector reaction pills (zero emojis) with burst + shards.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/reaction-bar/reaction-bar.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-shortcut-pal",
+      "type": "registry:component",
+      "title": "Z-Hotkey Binder",
+      "description": "Click any row and press a key chord to rebind live with animeBolt.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/shortcut-pal/shortcut-pal.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-step-dots",
+      "type": "registry:component",
+      "title": "Nimbus Slide Dots",
+      "description": "Elastic pill-stretching carousel dots with Prev/Next & puff trails.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/step-dots/step-dots.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-strength-meter",
+      "type": "registry:component",
+      "title": "Vault Pass Strength",
+      "description": "Live passphrase tester filling 4 Saiyan power tiers up to God Ki.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/strength-meter/strength-meter.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-toggle-group",
+      "type": "registry:component",
+      "title": "Toolbar Format Group",
+      "description": "Multi-select editor formatting pills (B/I/</>/Quote) with ticks.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/toggle-group/toggle-group.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-sakuga-voice-memo",
+      "type": "registry:component",
+      "title": "Kame Voice Recorder",
+      "description": "Record live ticking audio memo with 14-bar SVG wave & auraSwirl glow.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-sakuga/voice-memo/voice-memo.js",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

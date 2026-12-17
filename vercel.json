@@ -23,6 +23,10 @@
       "status": 308,
       "headers": { "Location": "/$1/" }
     },
+    {
+      "src": "^/r/([a-z0-9-]+)\\.json$",
+      "dest": "/api/registry?slug=$1"
+    },
     { "handle": "filesystem" }
   ]
 }

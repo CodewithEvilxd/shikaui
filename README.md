@@ -136,8 +136,10 @@ Every demo also works on its own. Try [Paper Jam](http://localhost:8000/undo/) o
 ## Use one
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/undo
+npx shadcn@latest add https://shikaui.vercel.app/r/undo.json
 ```
+
+For Z-Sakuga VFX controls, prefix with `z-sakuga-` (for example `https://shikaui.vercel.app/r/z-sakuga-button.json`). You can also install all 200 standalone files from npm with `npm i @rajdevxd/shikaui`.
 
 Replace `undo` with any directory name in the table. Or copy [undo.js](undo/undo.js) to `public/shikaui/`. Your page needs the script and the element.
 

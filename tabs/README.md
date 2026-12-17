@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/tabs
+npx shadcn@latest add https://shikaui.vercel.app/r/tabs.json
 ```
 
 Or copy [tabs.js](tabs.js) (587 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/zenkai
+npx shadcn@latest add https://shikaui.vercel.app/r/zenkai.json
 ```
 
 Or copy [zenkai.js](zenkai.js) (919 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

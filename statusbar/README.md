@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/statusbar
+npx shadcn@latest add https://shikaui.vercel.app/r/statusbar.json
 ```
 
 Or copy [statusbar.js](statusbar.js) (992 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

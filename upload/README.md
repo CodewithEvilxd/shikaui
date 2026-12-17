@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/upload
+npx shadcn@latest add https://shikaui.vercel.app/r/upload.json
 ```
 
 Or copy [upload.js](upload.js) (927 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

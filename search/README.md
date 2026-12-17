@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/search
+npx shadcn@latest add https://shikaui.vercel.app/r/search.json
 ```
 
 Or copy [search.js](search.js) (926 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

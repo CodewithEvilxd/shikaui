@@ -88,3 +88,23 @@
 - [Bento Feature Tilt Card](z-sakuga/spotlight/): 3D perspective cursor spotlight card firing bolt & starNova on Inspect.
 - [Chamber Resizable Split Pane](z-sakuga/split-pane/): Draggable IDE split panel locking ratios with vertical seamSlash.
 - [Capsule Waitlist Signup](z-sakuga/newsletter/): Waitlist email signup with Spring shake recoil & Join beamJet launch.
+- [Scouter REST Runner](z-sakuga/api-tester/): Pick HTTP verb & fire mock API requests with kutsunaBolt + latency meter.
+- [Saga Schedule Mini-Cal](z-sakuga/calendar-mini/): Step months along smearTrail, pick dates & snap back Today with impactRays.
+- [Telepathy Chat Stream](z-sakuga/chat-bubble/): Send messages or quick replies to launch windSpear bubbles & King Kai ping.
+- [Capsule Pay Card Flip](z-sakuga/checkout-card/): Focus CVV for 3D card flip & authorize payment with starNova + beamJet.
+- [Ki Palette Ramp Studio](z-sakuga/color-ramp/): Swap 5-step DBZ theme ramps & click swatches to copy hex with inkBurst.
+- [Senju Token Copy Chip](z-sakuga/copy-chip/): Compact monospace API key chip copying with burst & Copied lock.
+- [Capsule Frame Cropper](z-sakuga/cropper/): Switch 1:1 / 16:9 / 4:3 frames, zoom & Apply Cut for zSlash + seamSlash.
+- [Zen Code Diff Viewer](z-sakuga/diff-view/): Toggle Unified/Split diff & Apply Patch with katana seamSlash + starNova.
+- [Live Ping Indicator](z-sakuga/empty-badge/): Uptime heartbeat chip cycling Healthy, Degraded & Offline rings.
+- [Capsule Speed-Dial FAB](z-sakuga/fab-menu/): Floating + button fanning skewed Note/Task/Ping quick action chips.
+- [Capsule Cargo Queue](z-sakuga/file-upload/): Add or remove queued assets & launch batch upload via itanoContrail.
+- [Scroll Link Card](z-sakuga/link-preview/): Shareable link card with geometric crest, URL slug & Copy burst.
+- [Scouter Donut Gauge](z-sakuga/metric-ring/): Animated SVG radial progress gauge with 100% starburst & smoke ring.
+- [Capsule Cart Line Item](z-sakuga/qty-row/): E-commerce quantity row with live subtotal, -/+ steppers & remove.
+- [Ki Reaction Bar](z-sakuga/reaction-bar/): 4 geometric vector reaction pills (zero emojis) with burst + shards.
+- [Z-Hotkey Binder](z-sakuga/shortcut-pal/): Click any row and press a key chord to rebind live with animeBolt.
+- [Nimbus Slide Dots](z-sakuga/step-dots/): Elastic pill-stretching carousel dots with Prev/Next & puff trails.
+- [Vault Pass Strength](z-sakuga/strength-meter/): Live passphrase tester filling 4 Saiyan power tiers up to God Ki.
+- [Toolbar Format Group](z-sakuga/toggle-group/): Multi-select editor formatting pills (B/I/</>/Quote) with ticks.
+- [Kame Voice Recorder](z-sakuga/voice-memo/): Record live ticking audio memo with 14-bar SVG wave & auraSwirl glow.

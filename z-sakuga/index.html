@@ -633,7 +633,7 @@ function mountItems(list, container, isNew, startNum) {
       <p class="said" aria-live="polite"></p>
       <div class="acts"><a class="pill" href="${it.id}/"><span class="para-in">Docs &amp; Demo</span></a><button class="pill" type="button" data-copy="cmd"><span class="para-in">Copy Install</span></button><button class="pill" type="button" data-copy="prompt"><span class="para-in">Copy Agent Prompt</span></button></div>`;
     const said = card.querySelector('.said');
-    card.querySelector('[data-copy=cmd]').addEventListener('click', (e) => copy(`npx shadcn add ${REPO}/z-sakuga/${it.id}`, e.currentTarget, said));
+    card.querySelector('[data-copy=cmd]').addEventListener('click', (e) => copy(`npx shadcn@latest add https://shikaui.vercel.app/r/z-sakuga-${it.id}.json`, e.currentTarget, said));
     card.querySelector('[data-copy=prompt]').addEventListener('click', (e) => copy(makePrompt(it), e.currentTarget, said));
     container.append(card);
 

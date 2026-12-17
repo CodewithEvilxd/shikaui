@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/scratch
+npx shadcn@latest add https://shikaui.vercel.app/r/scratch.json
 ```
 
 Or copy [scratch.js](scratch.js) (831 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

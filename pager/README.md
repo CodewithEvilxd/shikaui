@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/pager
+npx shadcn@latest add https://shikaui.vercel.app/r/pager.json
 ```
 
 Or copy [pager.js](pager.js) (613 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

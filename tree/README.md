@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/tree
+npx shadcn@latest add https://shikaui.vercel.app/r/tree.json
 ```
 
 Or copy [tree.js](tree.js) (1339 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

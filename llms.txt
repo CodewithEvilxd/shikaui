@@ -9,7 +9,7 @@ Source and license: https://github.com/codewithevilxd/shikaui
 
 ## Z-Capsule Controls
 
-Run npx shadcn add codewithevilxd/shikaui/<slug> using the directory name as slug. Each file registers a custom element with an open shadow root. Preserve the font licenses. For more controls read https://github.com/codewithevilxd/shikaui/blob/main/skills/shikaui/SKILL.md.
+Run npx shadcn@latest add https://shikaui.vercel.app/r/<slug>.json (or https://shikaui.vercel.app/r/z-sakuga-<slug>.json for Z-Sakuga VFX controls). Each file registers a custom element with an open shadow root. Preserve the font licenses. For more controls read https://github.com/codewithevilxd/shikaui/blob/main/skills/shikaui/SKILL.md.
 
 - [Cast Call](https://github.com/codewithevilxd/shikaui/tree/main/assignee) — Click a name or drag to choose a fighter. Load /shikaui/assignee.js as a classic script. Insert <shika-assignee></shika-assignee> and listen for change. Read event.detail.value. Three fixed sample fighters.
 - [No Peeking](https://github.com/codewithevilxd/shikaui/tree/main/password) — Type a sample password and slide the star to reveal it. Load /shikaui/password.js as a classic script. Insert <shika-password></shika-password> and listen for change. Read event.detail.value. Use sample text only. The value is the visibility flag. The control never emits the password in change events.

@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/mood
+npx shadcn@latest add https://shikaui.vercel.app/r/mood.json
 ```
 
 Or copy [mood.js](mood.js) (1106 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

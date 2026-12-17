@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/sparkline
+npx shadcn@latest add https://shikaui.vercel.app/r/sparkline.json
 ```
 
 Or copy [sparkline.js](sparkline.js) (1061 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/confirm
+npx shadcn@latest add https://shikaui.vercel.app/r/confirm.json
 ```
 
 Or copy [confirm.js](confirm.js) (960 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

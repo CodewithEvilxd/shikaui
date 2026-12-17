@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/facet
+npx shadcn@latest add https://shikaui.vercel.app/r/facet.json
 ```
 
 Or copy [facet.js](facet.js) (960 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.

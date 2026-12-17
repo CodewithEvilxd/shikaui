@@ -9,7 +9,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the demo](
 ## Use it
 
 ```sh
-npx shadcn add codewithevilxd/shikaui/ticker
+npx shadcn@latest add https://shikaui.vercel.app/r/ticker.json
 ```
 
 Or copy [ticker.js](ticker.js) (891 KiB) into `public/shikaui/`. Keep the [license](../LICENSE) and font notices with your distribution.
