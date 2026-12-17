@@ -7,17 +7,18 @@
  <meta name="description" content="Personalize your permanent ShikaUI Orbit Sponsor seat with display name, link, and logo.">
  <meta name="robots" content="noindex">
  <link rel="icon" type="image/webp" href="../../gallery/nano/nb-shikaui-logo.webp">
- <link rel="stylesheet" href="../../gallery/sponsor.css?v=2">
+ <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
+ <link rel="stylesheet" href="../../gallery/sponsor.css?v=6">
 </head>
 <body>
  <nav class="sp-nav" aria-label="Sponsor navigation">
   <div class="sp-nav-in">
    <a class="sp-brand" href="../../" aria-label="ShikaUI Home"><img src="../../gallery/nano/nb-shikaui-lockup.webp" alt="ShikaUI" width="600" height="354"></a>
    <div class="sp-nav-r">
-    <a class="sp-pill" href="../../"><span class="para-in">← Home</span></a>
-    <a class="sp-pill" href="../../z-capsule/"><span class="para-in">Z-Capsule</span></a>
-    <a class="sp-pill" href="../../z-sakuga/"><span class="para-in">Z-Sakuga</span></a>
-    <button class="sp-pill is-dark" type="button" data-sp-theme aria-pressed="false"><span class="para-in">Night Ink</span></button>
+    <a class="sp-nav-link" href="../../">Home</a>
+    <a class="sp-nav-link sp-nav-opt" href="../../z-capsule/">Z-Capsule</a>
+    <a class="sp-nav-link sp-nav-opt" href="../../z-sakuga/">Z-Sakuga</a>
+    <button class="sp-theme-btn" type="button" data-sp-theme aria-pressed="false">Night Ink</button>
    </div>
   </div>
  </nav>
@@ -92,13 +93,18 @@
      </div>
 
      <aside class="claim-preview-card" aria-label="Live Hero Orbit Tile preview">
+      <img class="claim-pv-seal" src="../../gallery/nano/nb-sp-stamp-seal.webp" alt="" width="50" height="50" aria-hidden="true">
       <span class="claim-preview-lbl">Live Orbit Preview</span>
       <div class="claim-preview-tip">
        <strong id="pv-tip-name">Your Brand</strong>
        <span id="pv-tip-url" style="opacity:.75;font-size:11px">Orbit Seat · Permanent</span>
       </div>
-      <div class="claim-preview-tile" id="pv-tile"></div>
-      <p class="claim-help" style="margin:0;max-width:24ch">Exact look beside the ShikaUI 200 core. Updates live as you type.</p>
+      <div class="claim-pv-orbit">
+       <span class="claim-pv-core" aria-hidden="true">200</span>
+       <div class="claim-preview-tile" id="pv-tile"></div>
+      </div>
+      <span class="orbit-hand-tag" style="position:static;transform:rotate(-2deg)">Updates live as you type!</span>
+      <p class="claim-help" style="margin:0;max-width:24ch">Exact look beside the ShikaUI 200 core on the homepage hero.</p>
      </aside>
     </div>
 
@@ -124,6 +130,6 @@
    </section>
   </div>
  </main>
- <script defer src="../../gallery/sponsor.js?v=2"></script>
+ <script defer src="../../gallery/sponsor.js?v=4"></script>
 </body>
 </html>

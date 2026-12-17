@@ -13,7 +13,7 @@
     const isNight = root.dataset.day === 'night';
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', String(isNight));
-      const lbl = themeBtn.querySelector('.para-in');
+      const lbl = themeBtn.querySelector('.para-in') || themeBtn;
       if (lbl) lbl.textContent = isNight ? 'Day Paper' : 'Night Ink';
     }
   };

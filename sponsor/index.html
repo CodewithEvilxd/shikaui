@@ -6,120 +6,224 @@
  <title>Sponsor · ShikaUI Orbit Seats</title>
  <meta name="description" content="All 200 Z-Capsule and Z-Sakuga components are hand-crafted with bundled WOFF2 fonts, Trazo vector SVGs, Canvas Sakuga physics, and procedural Web Audio — free and open under MIT. Five dollars once puts your brand or profile permanently in the Orbit Ring.">
  <link rel="icon" type="image/webp" href="../gallery/nano/nb-shikaui-logo.webp">
- <link rel="stylesheet" href="../gallery/sponsor.css?v=2">
+ <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
+ <link rel="stylesheet" href="../gallery/sponsor.css?v=6">
 </head>
 <body>
  <nav class="sp-nav" aria-label="Sponsor navigation">
   <div class="sp-nav-in">
    <a class="sp-brand" href="../" aria-label="ShikaUI Home"><img src="../gallery/nano/nb-shikaui-lockup.webp" alt="ShikaUI" width="600" height="354"></a>
    <div class="sp-nav-r">
-    <a class="sp-pill" href="../"><span class="para-in">← Home</span></a>
-    <a class="sp-pill" href="../z-capsule/"><span class="para-in">Z-Capsule</span></a>
-    <a class="sp-pill" href="../z-sakuga/"><span class="para-in">Z-Sakuga</span></a>
-    <button class="sp-pill is-dark" type="button" data-sp-theme aria-pressed="false"><span class="para-in">Night Ink</span></button>
+    <a class="sp-nav-link" href="../">Home</a>
+    <a class="sp-nav-link sp-nav-opt" href="../z-capsule/">Z-Capsule</a>
+    <a class="sp-nav-link sp-nav-opt" href="../z-sakuga/">Z-Sakuga</a>
+    <button class="sp-theme-btn" type="button" data-sp-theme aria-pressed="false">Night Ink</button>
    </div>
   </div>
  </nav>
- <main class="sp-wrap">
-  <div class="sp-card">
-   <section class="sp-sec" id="take-seat">
-    <div class="sp-hero-grid">
-     <div>
-      <span class="sp-eyebrow"><span class="para-in">Orbit Supporters · $5 ONCE</span></span>
-      <h1 class="sp-h1">Sponsor <span class="hl">the work.</span></h1>
-      <p class="sp-tagline">Take an Orbit Seat around ShikaUI.</p>
-      <p class="sp-desc">All 200 Z-Capsule and Z-Sakuga components are hand-crafted with bundled WOFF2 fonts, Trazo vector SVGs, Canvas Sakuga physics, and procedural Web Audio — free and open under MIT. Five dollars once puts your brand or profile permanently in the Orbit Ring.</p>
-      <div class="sp-cta-row">
-       <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link><span class="para-in">Take an Orbit Seat · $5 ↗</span></a>
-       <a class="sp-btn-sec" href="claim/"><span class="para-in">Already paid? Claim seat →</span></a>
-      </div>
-      <div class="sp-notice" id="sp-setup-notice" hidden>
-       <b>Dodo checkout is not enabled in this preview.</b> Live $5 Orbit seats require deployed payment and webhook configuration. Meanwhile, direct support links below work immediately.
-      </div>
-     </div>
+ <main class="sp-page">
+  <section class="sp-hero-split" id="take-seat">
+   <div class="sp-hero-copy">
+    <div class="sp-status-row">
+     <span class="sp-tag-dark">ORBIT SUPPORTERS &middot; $5 ONCE</span>
+     <span class="sp-status"><i aria-hidden="true"></i>6 of 6 open</span>
+    </div>
+    <h1 class="sp-h1">Back <span class="sp-hl">indie craft.</span><br><span>Orbit ShikaUI forever.</span></h1>
+    <p class="sp-lead">All 200 Z-Capsule and Z-Sakuga Web Components ship free under MIT. One $5 payment pins your brand permanently around the hero 200 core &mdash; zero subscriptions.</p>
+    <div class="sp-cta-row sp-cta-left">
+     <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link>Take an Orbit Seat &middot; $5 &#8599;</a>
+     <a class="sp-btn-sec" href="claim/">Already paid? Claim seat &rarr;</a>
+    </div>
+    <div class="sp-trust-row">
+     <span><i aria-hidden="true"></i>Dodo Checkout</span>
+     <span><i aria-hidden="true"></i>Card &amp; UPI</span>
+     <span><i aria-hidden="true"></i>Permanent &middot; MIT</span>
+    </div>
+    <div class="sp-notice" id="sp-setup-notice" hidden>
+     <b>Dodo checkout is not enabled in this preview.</b> Live $5 Orbit seats require deployed payment and webhook configuration. Meanwhile, direct support links below work immediately.
+    </div>
+   </div>
 
-     <div class="orbit-stage" aria-label="Interactive Orbit Ring preview">
-      <div class="orbit-ring-box">
-       <div class="orbit-ring-track" aria-hidden="true"></div>
-       <div class="orbit-core-badge">
-        <img src="../gallery/nano/nb-shikaui-logo.webp" alt="ShikaUI Core" width="128" height="128">
-        <span>200</span>
-       </div>
-       <a class="orbit-sat" href="#orbit-seats" data-sat-idx="0" data-open-preview="true" style="--ox:-86px;--oy:-46px;--or:-10deg;--slot-bg:#FFE9EE;background:#FFE9EE" title="Orbit Seat #01 · $5" aria-label="Open Orbit Seat #01">+</a>
+   <div class="orbit-stage" aria-label="Interactive Orbit Ring preview">
+    <img class="sp-corner sp-c-l" src="../gallery/nano/nb-sp-orbit-globe.webp" alt="" width="62" height="62" aria-hidden="true">
+    <img class="sp-corner sp-c-r" src="../gallery/nano/nb-sp-trophy.webp" alt="" width="62" height="62" aria-hidden="true">
+    <span class="orbit-hand">Your logo orbits here!</span>
+    <div class="orbit-ring-box">
+     <div class="orbit-ring-track" aria-hidden="true"></div>
+     <div class="orbit-core-badge">
+      <img src="../gallery/nano/nb-shikaui-logo.webp" alt="ShikaUI Core" width="128" height="128">
+      <span>200</span>
+     </div>
+     <a class="orbit-sat" href="#orbit-seats" data-sat-idx="0" data-open-preview="true" style="--ox:-86px;--oy:-46px;--or:-10deg;--slot-bg:#FFE9EE;background:#FFE9EE" title="Orbit Seat #01 · $5" aria-label="Open Orbit Seat #01">+</a>
        <a class="orbit-sat" href="#orbit-seats" data-sat-idx="1" style="--ox:0px;--oy:-94px;--or:4deg;--slot-bg:#F8F1E3;background:#F8F1E3" title="Orbit Seat #02 · $5" aria-label="Open Orbit Seat #02">+</a>
        <a class="orbit-sat" href="#orbit-seats" data-sat-idx="2" style="--ox:86px;--oy:-46px;--or:10deg;--slot-bg:#FEF3B8;background:#FEF3B8" title="Orbit Seat #03 · $5" aria-label="Open Orbit Seat #03">+</a>
        <a class="orbit-sat" href="#orbit-seats" data-sat-idx="3" style="--ox:86px;--oy:48px;--or:-8deg;--slot-bg:#FCE2F3;background:#FCE2F3" title="Orbit Seat #04 · $5" aria-label="Open Orbit Seat #04">+</a>
        <a class="orbit-sat" href="#orbit-seats" data-sat-idx="4" style="--ox:0px;--oy:94px;--or:5deg;--slot-bg:#DCEBFF;background:#DCEBFF" title="Orbit Seat #05 · $5" aria-label="Open Orbit Seat #05">+</a>
        <a class="orbit-sat" href="#orbit-seats" data-sat-idx="5" style="--ox:-86px;--oy:48px;--or:8deg;--slot-bg:#FFEEC2;background:#FFEEC2" title="Orbit Seat #06 · $5" aria-label="Open Orbit Seat #06">+</a>
-      </div>
-      <div class="orbit-try-bar">
-       <input class="orbit-try-in" id="orbit-try-name" type="text" maxlength="28" placeholder="Preview your brand in Orbit..." aria-label="Preview your brand name on an Orbit seat">
-      </div>
-      <span class="orbit-stage-cap" id="orbit-stage-cap">Type your brand above to test a live seat</span>
-     </div>
     </div>
-   </section>
+    <input class="orbit-try-in" id="orbit-try-name" type="text" maxlength="28" placeholder="Preview your brand in Orbit..." aria-label="Preview your brand name on an Orbit seat">
+    <span class="orbit-stage-cap" id="orbit-stage-cap">Type a name above to test Seat #1 live</span>
+   </div>
+  </section>
 
-   <section class="sp-sec" id="orbit-seats">
-    <h2 class="sp-h2">Sponsors</h2>
-    <p class="sp-sub">ShikaUI ships zero-dependency web components free forever. Orbit supporters keep builds, sprites, and hosting running:</p>
-    <div class="orbit-grid">
-      <a class="orbit-seat-card is-open" id="orbit-card-0" data-orbit-card="0" href="/api/sponsor-checkout?seat=0" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:#FFE9EE">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #01 · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$5 one-time · Claim</span></span></a>
+  <section class="sp-band" aria-labelledby="sp-places-h">
+   <div class="sp-band-head">
+    <div>
+     <span class="sp-kicker">VISIBILITY &middot; PERMANENT</span>
+     <h2 class="sp-h2" id="sp-places-h">Where your badge lives</h2>
+    </div>
+    <span class="sp-hand">Zero rotation!</span>
+   </div>
+   <div class="sp-places-grid">
+    <article class="sp-place-card">
+     <div class="sp-mini-ui is-hero" aria-hidden="true">
+      <span class="mu-dot"></span><span class="mu-dot"></span><span class="mu-dot is-you"></span>
+      <span class="mu-core">200</span>
+      <span class="mu-dot"></span><span class="mu-dot"></span><span class="mu-dot"></span>
+     </div>
+     <strong>01 &middot; Hero Orbit Ring</strong>
+     <p>Flanks the main ShikaUI 200 core right above the fold with tooltip and direct link.</p>
+    </article>
+    <article class="sp-place-card">
+     <div class="sp-mini-ui is-wall" aria-hidden="true">
+      <span class="mu-tile is-you"></span><span class="mu-tile"></span><span class="mu-tile"></span>
+      <span class="mu-tile"></span><span class="mu-tile"></span><span class="mu-tile"></span>
+     </div>
+     <strong>02 &middot; /sponsor/ Wall</strong>
+     <p>Permanent collector tile inside the 6-seat showcase grid with referral attribution.</p>
+    </article>
+    <article class="sp-place-card">
+     <div class="sp-mini-ui is-docs" aria-hidden="true">
+      <span class="mu-bar"></span>
+      <span class="mu-docs-row"><span class="mu-chip is-you">YOU</span><span class="mu-line"></span></span>
+      <span class="mu-docs-row"><span class="mu-line is-sm"></span><span class="mu-line"></span></span>
+     </div>
+     <strong>03 &middot; Vol. 01 &amp; 02 Vaults</strong>
+     <p>Surfaced across all 100 Z-Capsule and 100 Z-Sakuga interactive demos and docs.</p>
+    </article>
+   </div>
+  </section>
+
+  <section class="sp-band" id="orbit-seats">
+   <div class="sp-band-head">
+    <div>
+     <span class="sp-kicker">ORBIT RING</span>
+     <h2 class="sp-h2">6 permanent seats</h2>
+    </div>
+    <span class="sp-count">0 claimed &middot; 6 open</span>
+   </div>
+   <div class="orbit-grid">
+     <a class="orbit-seat-card is-open" id="orbit-card-0" data-orbit-card="0" href="/api/sponsor-checkout?seat=0" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:#FFE9EE">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #01 · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$5 one-time · Claim</span></span></a>
       <a class="orbit-seat-card is-open" id="orbit-card-1" data-orbit-card="1" href="/api/sponsor-checkout?seat=1" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:#F8F1E3">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #02 · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$5 one-time · Claim</span></span></a>
       <a class="orbit-seat-card is-open" id="orbit-card-2" data-orbit-card="2" href="/api/sponsor-checkout?seat=2" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:#FEF3B8">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #03 · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$5 one-time · Claim</span></span></a>
       <a class="orbit-seat-card is-open" id="orbit-card-3" data-orbit-card="3" href="/api/sponsor-checkout?seat=3" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:#FCE2F3">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #04 · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$5 one-time · Claim</span></span></a>
       <a class="orbit-seat-card is-open" id="orbit-card-4" data-orbit-card="4" href="/api/sponsor-checkout?seat=4" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:#DCEBFF">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #05 · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$5 one-time · Claim</span></span></a>
       <a class="orbit-seat-card is-open" id="orbit-card-5" data-orbit-card="5" href="/api/sponsor-checkout?seat=5" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:#FFEEC2">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #06 · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$5 one-time · Claim</span></span></a>
-    </div>
-    <div class="sp-support-row">
-     <a class="sp-pill" href="https://buymeacoffee.com/codewithevilxd" target="_blank" rel="noopener noreferrer"><span class="para-in">Buy me a coffee ↗</span></a>
-     <a class="sp-pill" href="https://github.com/codewithevilxd/shikaui" target="_blank" rel="noopener noreferrer"><span class="para-in">Star on GitHub ↗</span></a>
-    </div>
-   </section>
+   </div>
+   <div class="sp-support-row">
+    <a class="sp-sup-link" href="https://buymeacoffee.com/codewithevilxd" target="_blank" rel="noopener noreferrer"><img src="../gallery/nano/nb-sp-coffee.webp" alt="" width="24" height="24"><span>Buy me a coffee</span><span aria-hidden="true">&#8599;</span></a>
+    <a class="sp-sup-link" href="https://github.com/codewithevilxd/shikaui" target="_blank" rel="noopener noreferrer"><img src="../gallery/nano/nb-nav-github.webp" alt="" width="24" height="24"><span>Star on GitHub</span><span aria-hidden="true">&#8599;</span></a>
+   </div>
+  </section>
 
-   <section class="sp-sec">
-    <h2 class="sp-h2">One tier, one price</h2>
-    <p class="sp-sub">Simple transparent pricing — one payment, permanent spot in the Orbit Ring.</p>
-    <div class="sp-ticket">
-     <div class="sp-ticket-main">
-      <strong style="font:800 19px/1.2 var(--display)">Orbit Supporter Spot</strong>
-      <p class="sp-desc" style="margin-top:6px">Five dollars, once. Your logo (or geometric emblem) sits permanently in the hero Orbit Ring around the ShikaUI 200 core, plus /sponsor, /z-capsule, and /z-sakuga.</p>
-      <ul class="sp-perks">
-       <li>Featured in one of 6 Orbit slots flanking the hero 200 core (and permanently listed on /sponsor)</li>
-       <li>Direct clickable link to your site, repo, or profile with referral attribution</li>
-       <li>One-time payment — zero subscriptions, never rotated out</li>
-      </ul>
+  <section class="sp-band sp-band-ticket">
+   <div class="sp-ticket">
+    <div class="sp-ticket-sheen" aria-hidden="true"></div>
+    <div class="sp-ticket-main">
+     <div class="sp-ticket-top">
+      <div>
+       <span class="sp-serial">SHIKA-ORBIT-FOUNDER &middot; MIT</span>
+       <h2 class="sp-ticket-title">Orbit Supporter Spot</h2>
+      </div>
+      <img class="sp-ticket-seal" src="../gallery/nano/nb-sp-stamp-seal.webp" alt="Official Orbit Supporter Seal" width="62" height="62">
      </div>
-     <div class="sp-ticket-perf" aria-hidden="true"></div>
-     <div class="sp-ticket-stub">
-      <div class="sp-tier-price">$5</div>
-      <span class="sp-tier-dur">One-time, permanent</span>
-      <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link style="margin-top:8px;height:40px;padding:0 16px;font-size:13.5px"><span class="para-in">Take Seat ↗</span></a>
+     <p class="sp-ticket-desc">One payment pins your logo (or geometric monogram) permanently beside the 200 core, plus <code>/sponsor</code>, <code>/z-capsule</code>, and <code style="white-space:nowrap">/z-sakuga</code>.</p>
+     <ul class="sp-perks">
+      <li>Featured in one of 6 Orbit slots flanking the hero 200 core (and permanently listed on /sponsor)</li>
+      <li>Direct clickable link to your site, repo, or profile with referral attribution</li>
+      <li>One-time payment — zero subscriptions, never rotated out</li>
+     </ul>
+     <div class="sp-ticket-bar" aria-hidden="true">
+      <span class="sp-barcode"><i style="--bw:2px"></i><i style="--bw:1px"></i><i style="--bw:3px"></i><i style="--bw:1px"></i><i style="--bw:2px"></i><i style="--bw:2px"></i><i style="--bw:1px"></i><i style="--bw:3px"></i><i style="--bw:1px"></i><i style="--bw:2px"></i><i style="--bw:2px"></i><i style="--bw:1px"></i><i style="--bw:3px"></i><i style="--bw:1px"></i><i style="--bw:2px"></i></span>
+      <span>PERMANENT &middot; CARD &amp; UPI &middot; DODO CHECKOUT</span>
      </div>
     </div>
-   </section>
+    <div class="sp-ticket-perf" aria-hidden="true"></div>
+    <div class="sp-ticket-stub">
+     <span class="sp-stub-k">FOUNDING PASS</span>
+     <div class="sp-tier-price">$5</div>
+     <span class="sp-tier-dur">One-time &middot; Forever</span>
+     <a class="sp-btn-pri sp-btn-sm" href="/api/sponsor-checkout" data-checkout-link>Take Seat &#8599;</a>
+    </div>
+   </div>
+  </section>
 
-   <section class="sp-sec">
-    <h2 class="sp-h2">What a seat does</h2>
-    <p class="sp-sub">One payment, zero subscription. Your Orbit seat stays up as long as ShikaUI does.</p>
-    <ol class="sp-ol">
-     <li><div class="sp-ol-top"><span class="sp-ol-num">01</span><img src="../gallery/nano/nb-dragon-ball.webp" alt="" width="32" height="32"></div><strong>Keeps all 200 controls MIT &amp; free</strong><p>Single-file Web Components you copy cleanly into any HTML, React, or Vue app with zero lock-in or ads.</p></li>
-     <li><div class="sp-ol-top"><span class="sp-ol-num">02</span><img src="../gallery/nano/nb-scouter.webp" alt="" width="32" height="32"></div><strong>Funds custom art &amp; sound craft</strong><p>Covers sprite tooling, WOFF2 bundling, Web Audio synth engineering, domain, and CDN bills.</p></li>
-     <li><div class="sp-ol-top"><span class="sp-ol-num">03</span><img src="../gallery/nano/nb-shenron.webp" alt="" width="32" height="32"></div><strong>Accelerates Vol. 03 drops</strong><p>Direct indie backing keeps new visual packs and experimental interactive components shipping.</p></li>
-    </ol>
-   </section>
+  <section class="sp-band">
+   <div class="sp-band-head is-center">
+    <span class="sp-kicker">WHAT IT FUNDS</span>
+    <h2 class="sp-h2">Built indie. Kept open.</h2>
+   </div>
+   <ol class="sp-pillars">
+    <li class="sp-pillar-card is-p1"><div class="sp-pillar-art"><img src="../gallery/nano/nb-sp-heart-gem.webp" alt="" width="68" height="68"></div><strong>Keeps all 200 controls MIT &amp; free</strong><p>Single-file Web Components you copy cleanly into any HTML, React, or Vue app with zero lock-in or ads.</p></li>
+    <li class="sp-pillar-card is-p2"><div class="sp-pillar-art"><img src="../gallery/nano/nb-sp-craft-kit.webp" alt="" width="68" height="68"></div><strong>Funds custom art &amp; sound craft</strong><p>Covers sprite tooling, WOFF2 bundling, Web Audio synth engineering, domain, and CDN bills.</p></li>
+    <li class="sp-pillar-card is-p3"><div class="sp-pillar-art"><img src="../gallery/nano/nb-sp-rocket.webp" alt="" width="68" height="68"></div><strong>Accelerates Vol. 03 drops</strong><p>Direct indie backing keeps new visual packs and experimental interactive components shipping.</p></li>
+   </ol>
+   <ol class="sp-flow">
+    <li><span class="sp-flow-num">01</span><div><strong>Take an Orbit seat</strong><p>Dodo hosted checkout takes about a minute. $5 once, nothing recurring.</p></div></li>
+    <li><span class="sp-flow-num">02</span><div><strong>Customize your badge</strong><p>Right after checkout, add your display name, site link, and square logo on /sponsor/claim/.</p></div></li>
+    <li><span class="sp-flow-num">03</span><div><strong>Go live across ShikaUI</strong><p>A GitHub commit triggers a deploy and your tile lands permanently beside the 200 core.</p></div></li>
+   </ol>
+  </section>
 
-   <section class="sp-sec">
-    <h2 class="sp-h2">How it works</h2>
-    <p class="sp-sub">Ready when you are. One payment, zero subscription. Your Orbit seat stays up as long as ShikaUI does.</p>
-    <ol class="sp-ol">
-     <li><div class="sp-ol-top"><span class="sp-ol-num">01</span><img src="../gallery/nano/nb-capsule.webp" alt="" width="32" height="32"></div><strong>Take an Orbit seat</strong><p>Dodo hosted checkout takes about a minute. $5 once, nothing recurring.</p></li>
-     <li><div class="sp-ol-top"><span class="sp-ol-num">02</span><img src="../gallery/nano/nb-potara-scroll.webp" alt="" width="32" height="32"></div><strong>Customize your badge</strong><p>Right after checkout, add your display name, site link, and square logo on /sponsor/claim/.</p></li>
-     <li><div class="sp-ol-top"><span class="sp-ol-num">03</span><img src="../gallery/nano/nb-ki-orb.webp" alt="" width="32" height="32"></div><strong>Go live across ShikaUI</strong><p>A GitHub commit triggers a deploy and your tile lands permanently beside the 200 core.</p></li>
-    </ol>
-   </section>
-  </div>
+  <section class="sp-band sp-band-faq" id="faq">
+   <div class="sp-faq-layout">
+    <div>
+     <span class="sp-kicker">FAQ</span>
+     <h2 class="sp-h2">Quick answers</h2>
+     <p class="sp-faq-sub">Everything clear before you claim a seat.</p>
+    </div>
+    <div class="sp-faq-list">
+     <details class="sp-faq" open>
+      <summary>Is it really a one-time $5 payment?</summary>
+      <p>Yes &mdash; $5 once via Dodo hosted checkout (Card or UPI). No renewals, no subscriptions, and your tile stays permanently in the Orbit Ring.</p>
+     </details>
+     <details class="sp-faq">
+      <summary>How fast does my logo go live?</summary>
+      <p>Add your name, link, and square logo on <code>/sponsor/claim/</code> right after payment. Your tile deploys automatically within 1&ndash;2 minutes.</p>
+     </details>
+     <details class="sp-faq">
+      <summary>What if I don&rsquo;t have a logo ready?</summary>
+      <p>ShikaUI generates a color-matched geometric monogram emblem automatically from your display name.</p>
+     </details>
+     <details class="sp-faq">
+      <summary>Which links are allowed?</summary>
+      <p>Personal sites, SaaS products, dev tools, GitHub repos, and X profiles. Unsafe or misleading URLs are blocked automatically.</p>
+     </details>
+    </div>
+   </div>
+  </section>
+
+  <section class="sp-band sp-closer">
+   <div class="sp-closer-box">
+    <img class="sp-closer-stk is-l" src="../gallery/nano/nb-sp-trophy.webp" alt="" width="74" height="74" aria-hidden="true">
+    <div class="sp-closer-mid">
+     <span class="sp-hand">Ready to orbit?</span>
+     <h2>Claim one of 6 open permanent seats.</h2>
+     <p>Back indie web components once and stay visible across all 200 ShikaUI controls.</p>
+     <div class="sp-cta-row">
+      <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link>Take an Orbit Seat &middot; $5 &#8599;</a>
+      <a class="sp-btn-sec" href="../">&larr; Back to ShikaUI</a>
+     </div>
+    </div>
+    <img class="sp-closer-stk is-r" src="../gallery/nano/nb-sp-coffee.webp" alt="" width="74" height="74" aria-hidden="true">
+   </div>
+  </section>
+
+  <footer class="sp-foot">
+   <span>ShikaUI &middot; Built by codewithevilxd &middot; MIT Open Source</span>
+   <a class="sp-btn-quiet" href="claim/">Claim a seat &rarr;</a>
+  </footer>
  </main>
- <script defer src="../gallery/sponsor.js?v=2"></script>
+ <script defer src="../gallery/sponsor.js?v=4"></script>
 </body>
 </html>
