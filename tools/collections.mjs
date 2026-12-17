@@ -20,10 +20,10 @@ export const collections = [
   vaultTitle: 'Z-Capsule Vault',
   vaultSub: '100 live Web Components + 16-bit SFX',
   miniFeatures: [
-   { icon: 'nb-radar.webp', label: 'Forms, Auth & Inputs' },
-   { icon: 'nb-space-pod.webp', label: 'SaaS, Kanban & Data' },
-   { icon: 'nb-west-city.webp', label: 'Command & Dev IDE' },
-   { icon: 'nb-studio-mic.webp', label: 'Audio Decks & Toys' }
+   { icon: 'nb-radar.webp', label: 'Forms & Auth' },
+   { icon: 'nb-space-pod.webp', label: 'Kanban & Data' },
+   { icon: 'nb-west-city.webp', label: 'Command & CLI' },
+   { icon: 'nb-studio-mic.webp', label: 'Audio & Toys' }
   ],
   foilCards: [
    { sheet: 'assets/heroes-z2.webp', idx: 1, tag: 'SSJ3', r: -12, ty: 12, hx: -14, acc: '#FACC15', bg: 'radial-gradient(circle at 50% 34%,rgba(250,204,21,.48),transparent 68%),linear-gradient(155deg,#2E230B 0%,#120E05 100%)' },

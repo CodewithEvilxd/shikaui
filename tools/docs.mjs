@@ -261,7 +261,7 @@ put('index.html',`<!doctype html>
  <meta name="description" content="${summary}">
  <meta property="og:image" content="gallery/title.jpg">
  <link rel="icon" type="image/webp" href="gallery/nano/nb-shikaui-logo.webp">
- <link rel="stylesheet" href="gallery/home.css?v=ticket6">
+ <link rel="stylesheet" href="gallery/home.css?v=why1">
 </head>
 <body>
  <div class="topbar" role="region" aria-label="Release announcement">
@@ -459,163 +459,92 @@ put('index.html',`<!doctype html>
   </div>
 
   <section id="showcase" class="wrap sec" aria-labelledby="bento-heading">
-   <div class="sec-head pro-head">
-    <div>
-     <div class="sec-eyebrow">Architecture &middot; ${totalControls} Portable Controls</div>
-     <h2 id="bento-heading">Two engines. <span class="muted">One portable tag.</span></h2>
-     <p class="sec-sub">Production-grade Custom Elements uniting <b>Z-Capsule (${specs.length} UI controls)</b> and <b>Z-Sakuga (${sakugaCount} Canvas VFX + 38 Katakana SFX)</b> inside native Shadow DOM isolation.</p>
-    </div>
-    <div class="pro-kpis" aria-label="Library metrics">
-     <div class="pro-kpi"><b>${totalControls}</b><span>Controls</span></div>
-     <div class="pro-kpi"><b>0</b><span>Dependencies</span></div>
-     <div class="pro-kpi"><b>~14 KB</b><span>Avg File</span></div>
-     <div class="pro-kpi"><b>38</b><span>Synth SFX</span></div>
-    </div>
+   <div class="sec-head center why-head">
+    <div class="sec-eyebrow">Built Different &middot; Zero Bloat</div>
+    <h2 id="bento-heading">Small file. <span class="muted">Zero leaks. Real feel.</span></h2>
+    <p class="sec-sub">Why builders drop one <b>~14 KB</b> file instead of a 480 KB component kit.</p>
    </div>
 
-   <div class="bento-grid pro-bento">
-    <div class="bento-card pro-card pro-runtime">
-     <div class="pro-card-head">
-      <span class="pro-kicker">DROP-IN RUNTIME &middot; ES2022</span>
-      <span class="pro-status-pill"><i aria-hidden="true"></i>#shadow-root attached</span>
+   <div class="why-grid">
+    <article class="why-card">
+     <div class="why-stage why-iso-stage" id="iso-stage" data-iso="clean">
+      <span class="why-note">0 leaks!</span>
+      <div class="why-iso-pair">
+       <div class="why-iso-slot">
+        <span class="why-slot-k">Host DOM</span>
+        <button class="why-native-btn" type="button">Submit</button>
+       </div>
+       <div class="why-iso-slot is-safe">
+        <span class="why-slot-k">#shadow-root</span>
+        <div id="iso-shadow-host"></div>
+       </div>
+      </div>
+      <div class="why-toggle" role="group" aria-label="Simulate host stylesheet">
+       <button class="iso-btn why-tbtn" type="button" aria-pressed="true" data-iso-mode="clean"><span class="para-in">Clean CSS</span></button>
+       <button class="iso-btn why-tbtn" type="button" aria-pressed="false" data-iso-mode="brutal"><span class="para-in">Break Page CSS</span></button>
+      </div>
      </div>
-     <div class="bento-meta">
-      <h3>One &lt;script&gt;. Any framework.</h3>
-      <p>No npm tree, no Vite plugin, no CSS import. Drop the HTML element anywhere, bind attributes live, and listen to standard <code>CustomEvent</code> callbacks.</p>
+     <div class="why-copy">
+      <div class="why-title-row">
+       <h3>Immune to host CSS</h3>
+       <span class="why-tag"><span class="para-in">Shadow DOM</span></span>
+      </div>
+      <p>Host resets wreck plain DOM buttons while every ShikaUI tag stays pixel-exact inside <code>#shadow-root</code> isolation.</p>
      </div>
+    </article>
 
-     <div class="rt-stage" id="rt-stage" data-rt-surface="paper">
-      <div class="rt-stage-bar">
-       <span class="rt-stage-label">LIVE SHADOW DOM WIDGET</span>
-       <div class="rt-attr-group" role="group" aria-label="Live widget surface theme">
-        <button class="rt-attr-btn" type="button" aria-pressed="true" data-rt-surface="paper">paper</button>
-        <button class="rt-attr-btn" type="button" aria-pressed="false" data-rt-surface="night">night</button>
-        <button class="rt-attr-btn" type="button" aria-pressed="false" data-rt-surface="gold">gold</button>
+    <article class="why-card">
+     <div class="why-stage why-wt-stage" id="wt-stage" data-wt="1">
+      <span class="why-note" id="wt-note">34&times; lighter!</span>
+      <div class="why-bars">
+       <div class="why-bar-row">
+        <div class="why-bar-meta"><span>ShikaUI</span><b id="wt-shika-kb">~14 KB</b></div>
+        <div class="why-track"><i class="why-fill-shika" id="wt-shika-bar" style="width:6%"></i></div>
+       </div>
+       <div class="why-bar-row">
+        <div class="why-bar-meta"><span>Typical Kit</span><b id="wt-kit-kb">480 KB+</b></div>
+        <div class="why-track"><i class="why-fill-kit" id="wt-kit-bar" style="width:94%"></i></div>
        </div>
       </div>
-      <div id="arch-studio-host"></div>
-      <div class="rt-event-bus" aria-live="polite">
-       <span class="rt-bus-dot" id="rt-bus-dot" aria-hidden="true"></span>
-       <span class="rt-bus-tag">event.detail</span>
-       <code id="arch-event-log">{ &quot;channel&quot;: &quot;prod&quot;, &quot;sfx&quot;: true, &quot;boost&quot;: 85 }</code>
+      <div class="why-toggle" role="group" aria-label="Compare bundle count">
+       <button class="why-tbtn" type="button" aria-pressed="true" data-wt-mode="1"><span class="para-in">1 Control</span></button>
+       <button class="why-tbtn" type="button" aria-pressed="false" data-wt-mode="10"><span class="para-in">10 Controls</span></button>
       </div>
      </div>
+     <div class="why-copy">
+      <div class="why-title-row">
+       <h3>One portable file</h3>
+       <span class="why-tag warm"><span class="para-in">0 npm deps</span></span>
+      </div>
+      <p>Class logic, scoped CSS, Trazo SVGs, and synthesized Web Audio cues ship together — zero bundler config.</p>
+     </div>
+    </article>
 
-     <div class="rt-code-shell">
-      <div class="rt-code-bar">
-       <div class="rt-stack-tabs" role="tablist" aria-label="Select host framework snippet">
-        <button class="rt-tab" type="button" role="tab" aria-selected="true" data-rt-stack="html">HTML</button>
-        <button class="rt-tab" type="button" role="tab" aria-selected="false" data-rt-stack="react">React 19</button>
-        <button class="rt-tab" type="button" role="tab" aria-selected="false" data-rt-stack="next">Next.js</button>
-        <button class="rt-tab" type="button" role="tab" aria-selected="false" data-rt-stack="vue">Vue 3</button>
+    <article class="why-card">
+     <div class="why-stage why-feel-stage" id="feel-stage" data-feel="0">
+      <span class="why-note" id="feel-note">Tap to race!</span>
+      <div class="why-lanes">
+       <div class="why-lane">
+        <span class="why-lane-k">Flat CSS</span>
+        <div class="why-rail"><span class="why-puck is-flat" aria-hidden="true"></span></div>
+        <b class="why-ms">340ms</b>
        </div>
-       <button class="exp-copy" type="button" id="rt-copy-btn" data-copy-home="&lt;script defer src=&quot;/shikaui/kanban.js&quot;&gt;&lt;/script&gt;&#10;&lt;shika-kanban surface=&quot;paper&quot; sound=&quot;on&quot;&gt;&lt;/shika-kanban&gt;">Copy</button>
+       <div class="why-lane">
+        <span class="why-lane-k is-hi">ShikaUI</span>
+        <div class="why-rail is-hi"><span class="why-puck is-spring" aria-hidden="true"></span></div>
+        <b class="why-ms is-hi">Spring</b>
+       </div>
       </div>
-      <pre class="rt-pre"><code id="arch-code-pre">&lt;script defer src=&quot;/shikaui/kanban.js&quot;&gt;&lt;/script&gt;
-&lt;shika-kanban surface=&quot;paper&quot; sound=&quot;on&quot;&gt;&lt;/shika-kanban&gt;</code></pre>
+      <button class="why-race-btn" type="button" data-feel-trigger><span class="para-in">Test Snap Feel &#9656;</span></button>
      </div>
-    </div>
-
-    <div class="bento-col-stack">
-     <div class="bento-card pro-card">
-      <div class="pro-card-head">
-       <span class="pro-kicker">ISOLATION &middot; SHADOW DOM</span>
-       <span class="pro-status-pill"><i aria-hidden="true"></i>0 Style Leaks</span>
+     <div class="why-copy">
+      <div class="why-title-row">
+       <h3>Feels alive, not flat</h3>
+       <span class="why-tag live"><span class="para-in">60fps + SFX</span></span>
       </div>
-      <div class="bento-meta">
-       <h3>Immune to host CSS.</h3>
-       <p>Toggle aggressive host page rules below. Plain DOM controls break immediately while the live <code>#shadow-root</code> tag stays pixel-exact.</p>
-      </div>
-      <div class="bento-iso-stage pro-iso" id="iso-stage" data-iso="clean">
-       <div class="iso-bar">
-        <span class="iso-host-tag">HOST: <b id="iso-host-lbl">Clean Editorial</b></span>
-        <code class="iso-rule" id="iso-rule-code">/* default page tokens */</code>
-       </div>
-       <div class="iso-compare">
-        <div class="iso-cell">
-         <span class="iso-cell-lbl">Host DOM &lt;button&gt;</span>
-         <button class="iso-native-btn" type="button">Submit order</button>
-        </div>
-        <div class="iso-cell is-isolated">
-         <span class="iso-cell-lbl">ShikaUI #shadow-root</span>
-         <div id="iso-shadow-host"></div>
-        </div>
-       </div>
-      </div>
-      <div class="pro-seg" role="group" aria-label="Simulate host stylesheet">
-       <button class="iso-btn" type="button" aria-pressed="true" data-iso-mode="clean" data-iso-lbl="Clean Editorial" data-iso-rule="/* default page tokens */">Clean CSS</button>
-       <button class="iso-btn" type="button" aria-pressed="false" data-iso-mode="brutal" data-iso-lbl="Aggressive Reset" data-iso-rule="button { all: unset; color: red; }">Host Reset</button>
-       <button class="iso-btn" type="button" aria-pressed="false" data-iso-mode="night" data-iso-lbl="Hostile Dark" data-iso-rule="body { background: #09090b; }">Dark Host</button>
-      </div>
+      <p>Tactile spring overshoot, 38 Katakana audio cues, and keyboard-ready states respond the instant you touch.</p>
      </div>
-
-     <div class="bento-card pro-card">
-      <div class="pro-card-head">
-       <span class="pro-kicker">CATALOG &middot; ${totalControls} CONTROLS</span>
-       <div class="exp-filter-pills" role="group" aria-label="Filter catalog engine">
-        <button class="exp-flt-btn" type="button" aria-pressed="true" data-exp-filter="all">All</button>
-        <button class="exp-flt-btn" type="button" aria-pressed="false" data-exp-filter="z-capsule">Capsule</button>
-        <button class="exp-flt-btn" type="button" aria-pressed="false" data-exp-filter="z-sakuga">Sakuga</button>
-       </div>
-      </div>
-      <div class="bento-meta">
-       <h3>Inspect &amp; load any tag.</h3>
-       <p>Step through featured controls across <b>Z-Capsule</b> and <b>Z-Sakuga</b>, copy the standalone tag, or launch directly inside the playground.</p>
-      </div>
-      <div class="exp-box">
-       <div class="exp-row">
-        <span class="exp-idx" id="exp-idx">#81</span>
-        <div class="exp-info">
-         <b id="radar-target-name">Kanban Sprint</b>
-         <span id="radar-target-meta">&lt;shika-kanban&gt; &middot; Drag cards across TODO / DOING / DONE</span>
-        </div>
-        <span class="pro-col-pill exp-col-badge" id="exp-col-badge">Z-CAPSULE</span>
-       </div>
-       <div class="exp-cli">
-        <code id="exp-cli-code">&lt;script src=&quot;/shikaui/kanban.js&quot;&gt;&lt;/script&gt;</code>
-        <button class="exp-copy" type="button" data-copy-home="&lt;script src=&quot;/shikaui/kanban.js&quot;&gt;&lt;/script&gt;" id="exp-copy-btn">Copy</button>
-       </div>
-      </div>
-      <div class="exp-actions">
-       <button class="pro-btn-pri" type="button" data-radar-ping>Next Control</button>
-       <button class="pro-btn-sec" type="button" data-radar-bench>Open in Playground</button>
-       <a class="pro-btn-link" href="kanban/" id="exp-doc-link">Docs &rarr;</a>
-      </div>
-     </div>
-    </div>
-
-    <div class="bento-card bento-wide pro-card pro-anatomy">
-     <div class="pro-wide-head">
-      <div class="bento-meta">
-       <span class="pro-kicker">FOOTPRINT &middot; SINGLE-FILE ANATOMY</span>
-       <h3>Zero runtime bloat. ~14 KB per file.</h3>
-       <p>Every file bundles class logic, scoped Shadow DOM CSS, vector artwork, and Web Audio cues — roughly 34&times; lighter than a typical component kit.</p>
-      </div>
-      <div class="weight-bars pro-weights">
-       <div class="w-row">
-        <span>ShikaUI File</span>
-        <div class="w-track w-track-split" aria-label="14 KB split: 6 KB JS, 4 KB CSS, 4 KB SVG and WebAudio">
-         <i style="width:4%;background:#16A34A" title="ES2022 Class ~6 KB"></i>
-         <i style="width:3%;background:#2F6BFF" title="Scoped CSS ~4 KB"></i>
-         <i style="width:3%;background:#D97706" title="Trazo SVG &amp; Audio ~4 KB"></i>
-        </div>
-        <b>~14 KB</b>
-       </div>
-       <div class="w-row"><span>Typical Kit</span><div class="w-track"><i style="width:94%;background:#DC2626"></i></div><b>480 KB+</b></div>
-       <div class="w-legend">
-        <span><i style="background:#16A34A"></i>ES Class 6 KB</span>
-        <span><i style="background:#2F6BFF"></i>Shadow CSS 4 KB</span>
-        <span><i style="background:#D97706"></i>SVG + SFX 4 KB</span>
-       </div>
-      </div>
-     </div>
-     <div class="fleet-row pro-fleet">
-      <a class="fleet-tile" href="#playground"><span class="ft-ico" aria-hidden="true">${ico('grid',15)}</span><div><b>Live Playground</b><span>Swap palettes &amp; test 6 live tags</span></div><span class="ft-arr">&rarr;</span></a>
-      <a class="fleet-tile" href="#craft"><span class="ft-ico" aria-hidden="true">${ico('terminal',15)}</span><div><b>Web Audio Synth</b><span>Trigger procedural SFX waveforms</span></div><span class="ft-arr">&rarr;</span></a>
-      <a class="fleet-tile" href="z-capsule/"><span class="ft-ico" aria-hidden="true">${ico('code',15)}</span><div><b>Z-Capsule (${specs.length})</b><span>Kanban, tables, auth &amp; passes</span></div><span class="ft-arr">&rarr;</span></a>
-      <a class="fleet-tile" href="z-sakuga/"><span class="ft-ico" aria-hidden="true">${ico('sparkles',15)}</span><div><b>Z-Sakuga (${sakugaCount})</b><span>Canvas physics + 38 Katakana SFX</span></div><span class="ft-arr">&rarr;</span></a>
-     </div>
-    </div>
+    </article>
    </div>
   </section>
 
@@ -917,7 +846,7 @@ board.addEventListener(<span class="tk-st">"change"</span>, (event) =&gt; {
  <div class="shika-toast-wrap" aria-live="polite" aria-atomic="true">
   <div class="shika-toast" id="shika-toast"><span class="para-in"><i class="toast-dot" aria-hidden="true"></i><span id="shika-toast-msg">Copied</span></span></div>
  </div>
- <script defer src="gallery/home.js?v=orbit1"></script>
+ <script defer src="gallery/home.js?v=why1"></script>
  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>${tzSymbols.join('')}</defs></svg>
 </body>
 </html>

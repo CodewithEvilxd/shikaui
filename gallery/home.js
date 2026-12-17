@@ -370,214 +370,95 @@
     });
   }
 
-  // 5b. Showcase Bento: Interactive Drop-In Runtime Studio (#arch-studio-host Shadow DOM)
-  const rtStage = document.getElementById("rt-stage");
-  const archHost = document.getElementById("arch-studio-host");
-  const rtLog = document.getElementById("arch-event-log");
-  const rtDot = document.getElementById("rt-bus-dot");
-  const rtCodePre = document.getElementById("arch-code-pre");
-  const rtCopyBtn = document.getElementById("rt-copy-btn");
-  const rtSurfBtns = Array.from(document.querySelectorAll(".rt-attr-btn[data-rt-surface]"));
-  const rtTabBtns = Array.from(document.querySelectorAll(".rt-tab[data-rt-stack]"));
-
-  const rtState = { surface: "paper", stack: "html", channel: "prod", sfx: true, boost: 85 };
-
-  const buildStackSnippet = () => {
-    const s = rtState.surface;
-    const snd = rtState.sfx ? "on" : "off";
-    const ch = rtState.channel;
-    if (rtState.stack === "react") {
-      return `import "@shikaui/kanban.js";\n\nexport function Board() {\n  return <shika-kanban surface="${s}" sound="${snd}" channel="${ch}" />;\n}`;
-    }
-    if (rtState.stack === "next") {
-      return `<Script src="/shikaui/kanban.js" strategy="afterInteractive" />\n<shika-kanban surface="${s}" sound="${snd}" channel="${ch}" />`;
-    }
-    if (rtState.stack === "vue") {
-      return `<template>\n  <shika-kanban surface="${s}" sound="${snd}" channel="${ch}" />\n</template>\n<script setup>\nimport "/shikaui/kanban.js";\n</script>`;
-    }
-    return `<script defer src="/shikaui/kanban.js"></script>\n<shika-kanban\n  surface="${s}"\n  sound="${snd}"\n  channel="${ch}"\n></shika-kanban>`;
-  };
-
-  const syncRuntimeUi = (emitEvent = false) => {
-    const snip = buildStackSnippet();
-    if (rtCodePre) rtCodePre.textContent = snip;
-    if (rtCopyBtn) rtCopyBtn.dataset.copyHome = snip;
-    if (rtLog) {
-      rtLog.textContent = JSON.stringify({
-        channel: rtState.channel,
-        sfx: rtState.sfx,
-        boost: rtState.boost,
-        surface: rtState.surface,
-      });
-    }
-    if (emitEvent && rtDot) {
-      rtDot.classList.remove("is-flash");
-      void rtDot.offsetWidth;
-      rtDot.classList.add("is-flash");
-      setTimeout(() => rtDot.classList.remove("is-flash"), 220);
-    }
-  };
-
-  if (archHost && !archHost.shadowRoot && archHost.attachShadow) {
-    const sr = archHost.attachShadow({ mode: "open" });
-    sr.innerHTML = `<style>
-      :host { display: block; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
-      .panel {
-        border-radius: 11px;
-        border: 1.5px solid #17150F;
-        background: #FFFFFF;
-        color: #17150F;
-        padding: 12px;
-        box-shadow: 3px 3px 0 #FFC629;
-        display: grid;
-        gap: 10px;
-        transition: background .18s, color .18s, border-color .18s;
-      }
-      :host([surface="night"]) .panel {
-        background: #18181B;
-        color: #F4F4F5;
-        border-color: #3F3F46;
-        box-shadow: 3px 3px 0 #FFC629;
-      }
-      :host([surface="gold"]) .panel {
-        background: #FEF3C7;
-        color: #17150F;
-        border-color: #B45309;
-        box-shadow: 3px 3px 0 #17150F;
-      }
-      .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-      .tag { font: 700 11px/1 ui-monospace, SFMono-Regular, monospace; opacity: .72; letter-spacing: .04em; }
-      .ch-group { display: inline-flex; gap: 3px; padding: 2px; border-radius: 7px; background: rgba(23,21,15,.07); }
-      :host([surface="night"]) .ch-group { background: rgba(255,255,255,.08); }
-      .btn {
-        border: 0; background: transparent; color: inherit; cursor: pointer;
-        font: 700 11px/1 ui-monospace, SFMono-Regular, monospace; padding: 5px 8px; border-radius: 5px;
-      }
-      .btn[aria-pressed="true"] { background: #17150F; color: #FFC629; }
-      :host([surface="night"]) .btn[aria-pressed="true"] { background: #FFC629; color: #17150F; }
-      .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-      .meter { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; }
-      .track { flex: 1; height: 7px; border-radius: 999px; background: rgba(23,21,15,.1); overflow: hidden; }
-      :host([surface="night"]) .track { background: rgba(255,255,255,.12); }
-      .fill { height: 100%; background: #16A34A; border-radius: 999px; transition: width .18s ease; }
-      .step-btn {
-        border: 1px solid rgba(23,21,15,.22); background: rgba(255,255,255,.7); color: #17150F;
-        border-radius: 6px; padding: 4px 8px; font: 700 11px/1 ui-monospace, SFMono-Regular, monospace; cursor: pointer;
-      }
-      :host([surface="night"]) .step-btn { background: #27272A; color: #F4F4F5; border-color: #3F3F46; }
-    </style>
-    <div class="panel">
-      <div class="top">
-        <span class="tag">&lt;shika-deploy-bar&gt;</span>
-        <div class="ch-group" role="group" aria-label="Release channel">
-          <button type="button" class="btn" data-ch="prod" aria-pressed="true">prod</button>
-          <button type="button" class="btn" data-ch="canary" aria-pressed="false">canary</button>
-        </div>
-      </div>
-      <div class="row">
-        <div class="meter">
-          <span class="tag" id="w-boost">85%</span>
-          <div class="track"><div class="fill" id="w-fill" style="width:85%"></div></div>
-        </div>
-        <button type="button" class="step-btn" id="w-step">+5% Spring</button>
-        <button type="button" class="step-btn" id="w-sfx" aria-pressed="true">SFX: On</button>
-      </div>
-    </div>`;
-
-    const chBtns = Array.from(sr.querySelectorAll("[data-ch]"));
-    const boostLbl = sr.getElementById("w-boost");
-    const boostFill = sr.getElementById("w-fill");
-    const stepBtn = sr.getElementById("w-step");
-    const sfxBtn = sr.getElementById("w-sfx");
-
-    chBtns.forEach((b) => {
-      b.addEventListener("click", () => {
-        rtState.channel = b.dataset.ch;
-        chBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        if (rtState.sfx) chirp(rtState.channel === "canary" ? 780 : 620, 0.045);
-        syncRuntimeUi(true);
-      });
-    });
-
-    stepBtn?.addEventListener("click", () => {
-      rtState.boost = rtState.boost >= 100 ? 65 : rtState.boost + 5;
-      if (boostLbl) boostLbl.textContent = `${rtState.boost}%`;
-      if (boostFill) boostFill.style.width = `${rtState.boost}%`;
-      if (rtState.sfx) chirp(520 + rtState.boost * 3, 0.04);
-      syncRuntimeUi(true);
-    });
-
-    sfxBtn?.addEventListener("click", () => {
-      rtState.sfx = !rtState.sfx;
-      sfxBtn.setAttribute("aria-pressed", String(rtState.sfx));
-      sfxBtn.textContent = rtState.sfx ? "SFX: On" : "SFX: Off";
-      if (rtState.sfx) playSynthCue("chime");
-      syncRuntimeUi(true);
-    });
-  }
-
-  rtSurfBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      rtState.surface = btn.dataset.rtSurface || "paper";
-      rtSurfBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      if (rtStage) rtStage.dataset.rtSurface = rtState.surface;
-      if (archHost) archHost.setAttribute("surface", rtState.surface);
-      if (rtState.sfx) chirp(700, 0.045);
-      syncRuntimeUi(true);
-    });
-  });
-
-  rtTabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      rtState.stack = btn.dataset.rtStack || "html";
-      rtTabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-      syncRuntimeUi(false);
-    });
-  });
-
-  syncRuntimeUi(false);
-
-  // 5c. Showcase Bento: Real Live Shadow DOM Isolation Sandbox
+  // 5b. Editorial 3-Card Proof Spread (#showcase): Shadow DOM + Weight + Spring Feel
   const isoStage = document.getElementById("iso-stage");
-  const isoLbl = document.getElementById("iso-host-lbl");
-  const isoRule = document.getElementById("iso-rule-code");
   const isoShadowHost = document.getElementById("iso-shadow-host");
   if (isoShadowHost && !isoShadowHost.shadowRoot && isoShadowHost.attachShadow) {
     const sr = isoShadowHost.attachShadow({ mode: "open" });
     sr.innerHTML = `<style>
       :host { display: block; }
       button {
-        display: inline-flex; align-items: center; gap: 7px;
-        padding: 7px 12px; border-radius: 7px;
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 6px 9px; border-radius: 6px;
         border: 1.5px solid #17150f; background: #17150f; color: #fffdf7;
-        font: 700 12px/1 ui-sans-serif, system-ui, sans-serif;
-        box-shadow: 2px 2px 0 #ffc629; cursor: pointer;
+        font: 700 11px/1 ui-sans-serif, system-ui, sans-serif;
+        box-shadow: 2px 2px 0 #ffc629; cursor: pointer; white-space: nowrap;
         transition: transform .12s, background .12s, color .12s;
       }
       button:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #ffc629; }
       button[aria-pressed="true"] { background: #ffc629; color: #17150f; box-shadow: 2px 2px 0 #17150f; }
-      i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+      i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; flex: none; }
       button[aria-pressed="true"] i { background: #17150f; }
-    </style><button type="button" aria-pressed="false"><i></i><span>Locked &middot; Safe</span></button>`;
+    </style><button type="button" aria-pressed="false"><i></i><span>Locked · Safe</span></button>`;
     const sb = sr.querySelector("button");
     const sl = sr.querySelector("span");
     sb.addEventListener("click", () => {
       const on = sb.getAttribute("aria-pressed") !== "true";
       sb.setAttribute("aria-pressed", String(on));
-      sl.textContent = on ? "Verified · 0 leaks" : "Locked · Safe";
+      sl.textContent = on ? "0 leaks ✓" : "Locked · Safe";
       chirp(on ? 880 : 620, 0.045);
     });
   }
   const isoBtns = Array.from(document.querySelectorAll(".iso-btn[data-iso-mode]"));
   if (isoBtns.length && isoStage) {
+    const isoNote = isoStage.querySelector(".why-note");
     isoBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
+        const mode = btn.dataset.isoMode;
         isoBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        isoStage.dataset.iso = btn.dataset.isoMode;
-        if (isoLbl && btn.dataset.isoLbl) isoLbl.textContent = btn.dataset.isoLbl;
-        if (isoRule && btn.dataset.isoRule) isoRule.textContent = btn.dataset.isoRule;
-        chirp(660, 0.05);
+        isoStage.dataset.iso = mode;
+        if (isoNote) isoNote.textContent = mode === "brutal" ? "Still exact!" : "0 leaks!";
+        chirp(mode === "brutal" ? 420 : 680, 0.045);
       });
+    });
+  }
+
+  // Card 2: File Weight Comparison (1 vs 10 Controls)
+  const wtBtns = Array.from(document.querySelectorAll("[data-wt-mode]"));
+  const wtStage = document.getElementById("wt-stage");
+  const wtShikaKb = document.getElementById("wt-shika-kb");
+  const wtKitKb = document.getElementById("wt-kit-kb");
+  const wtShikaBar = document.getElementById("wt-shika-bar");
+  const wtKitBar = document.getElementById("wt-kit-bar");
+  const wtNote = document.getElementById("wt-note");
+  if (wtBtns.length && wtStage) {
+    const WT_DATA = {
+      "1": { sk: "~14 KB", kk: "480 KB+", sw: "6%", kw: "94%", note: "34× lighter!" },
+      "10": { sk: "~140 KB", kk: "620 KB+", sw: "23%", kw: "100%", note: "4.4× lighter!" },
+    };
+    wtBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = WT_DATA[btn.dataset.wtMode] || WT_DATA["1"];
+        wtBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        wtStage.dataset.wt = btn.dataset.wtMode;
+        if (wtShikaKb) wtShikaKb.textContent = d.sk;
+        if (wtKitKb) wtKitKb.textContent = d.kk;
+        if (wtShikaBar) wtShikaBar.style.width = d.sw;
+        if (wtKitBar) wtKitBar.style.width = d.kw;
+        if (wtNote) wtNote.textContent = d.note;
+        chirp(btn.dataset.wtMode === "10" ? 740 : 600, 0.04);
+      });
+    });
+  }
+
+  // Card 3: Spring vs Flat CSS Track Race
+  const feelStage = document.getElementById("feel-stage");
+  const feelBtn = document.querySelector("[data-feel-trigger]");
+  const feelNote = document.getElementById("feel-note");
+  const feelRail = feelStage?.querySelector(".why-rail");
+  if (feelStage && feelBtn && feelRail) {
+    const syncLaneDist = () => {
+      const dist = Math.max(40, Math.round(feelRail.clientWidth - 22));
+      feelStage.style.setProperty("--lane-dist", `${dist}px`);
+    };
+    syncLaneDist();
+    window.addEventListener("resize", syncLaneDist);
+    feelBtn.addEventListener("click", () => {
+      syncLaneDist();
+      const on = feelStage.dataset.feel !== "1";
+      feelStage.dataset.feel = on ? "1" : "0";
+      if (feelNote) feelNote.textContent = on ? "Snappy overshoot!" : "Tap again!";
+      playSynthCue(on ? "chime" : "scouter");
     });
   }
 
@@ -1101,69 +982,7 @@
     if (randomBtn) randomBtn.addEventListener("click", () => pickRandomDock(true));
     if (shuffleBtn) shuffleBtn.addEventListener("click", () => pickRandomDock(false));
 
-    // Showcase Bento Control Explorer (collection filter + cycle + playground sync)
-    const radarBtn = document.querySelector("[data-radar-ping]");
-    const benchBtn = document.querySelector("[data-radar-bench]");
-    const expFilterBtns = Array.from(document.querySelectorAll("[data-exp-filter]"));
-    const radarName = document.getElementById("radar-target-name");
-    const radarMeta = document.getElementById("radar-target-meta");
-    const expIdx = document.getElementById("exp-idx");
-    const expCol = document.getElementById("exp-col-badge");
-    const expCli = document.getElementById("exp-cli-code");
-    const expCopy = document.getElementById("exp-copy-btn");
-    const expLink = document.getElementById("exp-doc-link");
-    const EXP_ITEMS = [
-      { idx: "#81", folder: "z-capsule", name: "Kanban Sprint", col: "Z-CAPSULE", tag: "shika-kanban", note: "Drag cards across TODO / DOING / DONE", cli: '<script src="/shikaui/kanban.js"></script>', href: "kanban/", dockId: "kanban" },
-      { idx: "#30", folder: "z-sakuga", name: "Overdrive Dial", col: "Z-SAKUGA", tag: "sakuga-dial", note: "Physics tachometer with wind smear & spark", cli: '<script src="/z-sakuga/dial/dial.js"></script>', href: "z-sakuga/dial/", dockId: "dial" },
-      { idx: "#100", folder: "z-capsule", name: "ZenKai Pass", col: "Z-CAPSULE", tag: "shika-pass", note: "3D holographic member pass card", cli: '<script src="/shikaui/pass.js"></script>', href: "pass/", dockId: "unbox" },
-      { idx: "#20", folder: "z-sakuga", name: "Flash-Step Tier", col: "Z-SAKUGA", tag: "sakuga-segmented", note: "Torpedo segmented pill with heel braking", cli: '<script src="/z-sakuga/segmented/segmented.js"></script>', href: "z-sakuga/segmented/", dockId: "segmented" },
-      { idx: "#50", folder: "z-sakuga", name: "Scouter REST Runner", col: "Z-SAKUGA", tag: "sakuga-api-tester", note: "HTTP method runner + latency meter", cli: '<script src="/z-sakuga/api-tester/api-tester.js"></script>', href: "z-sakuga/api-tester/", dockId: "dial" },
-      { idx: "#08", folder: "z-capsule", name: "Capsule CardVault", col: "Z-CAPSULE", tag: "shika-cardvault", note: "Masked secret token reveal + copy chime", cli: '<script src="/shikaui/cardvault.js"></script>', href: "cardvault/", dockId: "cardvault" },
-      { idx: "#54", folder: "z-sakuga", name: "Zen Code Diff Viewer", col: "Z-SAKUGA", tag: "sakuga-diff-view", note: "Unified/Split code diff + Apply Patch", cli: '<script src="/z-sakuga/diff-view/diff-view.js"></script>', href: "z-sakuga/diff-view/", dockId: "terminal" },
-    ];
-    let expFilter = "all";
-    let rIdx = 0;
-    const getFilteredExp = () => (expFilter === "all" ? EXP_ITEMS : EXP_ITEMS.filter((x) => x.folder === expFilter));
-    const renderExp = (item) => {
-      if (!item) return;
-      if (expIdx) expIdx.textContent = item.idx;
-      if (radarName) radarName.textContent = item.name;
-      if (radarMeta) radarMeta.textContent = `<${item.tag}> · ${item.note}`;
-      if (expCol) expCol.textContent = item.col;
-      if (expCli) expCli.textContent = item.cli;
-      if (expCopy) expCopy.dataset.copyHome = item.cli;
-      if (expLink) expLink.setAttribute("href", item.href);
-    };
-    expFilterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        expFilter = btn.dataset.expFilter || "all";
-        expFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        rIdx = 0;
-        renderExp(getFilteredExp()[0]);
-        chirp(680, 0.04);
-      });
-    });
-    if (radarBtn) {
-      radarBtn.addEventListener("click", () => {
-        const list = getFilteredExp();
-        rIdx = (rIdx + 1) % list.length;
-        const item = list[rIdx];
-        renderExp(item);
-        playSynthCue("chime");
-        showToast(`Inspecting ${item.idx} ${item.name}`);
-      });
-    }
-    if (benchBtn) {
-      benchBtn.addEventListener("click", () => {
-        const list = getFilteredExp();
-        const item = list[rIdx % list.length] || EXP_ITEMS[0];
-        const pick = tabs.find((t) => t.dataset.dockTab === item.dockId) || tabs[rIdx % tabs.length] || tabs[0];
-        playSynthCue("ssj");
-        showToast(`Loaded ${fmtNum(pick.dataset.dockNum)} ${pick.dataset.dockTitle}`);
-        void activateTab(pick, false);
-        document.getElementById("playground")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-    }
+
 
     const initialTab = tabs[0];
     positionPill(initialTab);
