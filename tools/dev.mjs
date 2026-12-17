@@ -4,9 +4,12 @@ import { readFileSync, statSync } from 'node:fs'
 import { extname, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { specs } from './spec.mjs'
+
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const HOST = '127.0.0.1'
 const PORT = Number(process.env.PORT || 8000)
+const Z_CAPSULE_SLUGS = new Set(specs.map((s) => s.id))
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -136,6 +139,14 @@ const server = http.createServer(async (req, res) => {
 
   if (DIR_REDIRECTS.has(pathname)) {
     res.writeHead(308, { Location: `${pathname}/` })
+    res.end()
+    return
+  }
+
+  const legacyMatch = pathname.match(/^\/([a-z0-9-]+)(?:\/([a-z0-9-]+\.js)?)?$/)
+  if (legacyMatch && Z_CAPSULE_SLUGS.has(legacyMatch[1])) {
+    const dest = legacyMatch[2] ? `/z-capsule/${legacyMatch[1]}/${legacyMatch[2]}` : `/z-capsule/${legacyMatch[1]}/`
+    res.writeHead(308, { Location: dest })
     res.end()
     return
   }

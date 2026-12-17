@@ -308,7 +308,7 @@ try{
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:320,height:630})
  for(const s of specs){
-  await page.goto(new URL('../'+s.id+'/?embed=1',gallery).href)
+  await page.goto(new URL('../z-capsule/'+s.id+'/?embed=1',gallery).href)
   assert.equal(await page.locator('header').isVisible(),false)
   assert.ok(await control(s.id).evaluate(el=>el.shadowRoot.querySelector('button')!==null))
   await check()

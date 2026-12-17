@@ -16,17 +16,41 @@
       },
       "continue": true
     },
-    { "src": "^/(config|lib|tools|tests)/.*", "status": 404 },
-    { "src": "^/build\\.mjs$", "status": 404 },
+    {
+      "src": "^/(config|lib|tools|tests)/.*",
+      "status": 404
+    },
+    {
+      "src": "^/build\\.mjs$",
+      "status": 404
+    },
     {
       "src": "^/(sponsor|sponsor/claim|z-capsule|z-sakuga)$",
       "status": 308,
-      "headers": { "Location": "/$1/" }
+      "headers": {
+        "Location": "/$1/"
+      }
     },
     {
       "src": "^/r/([a-z0-9-]+)\\.json$",
       "dest": "/api/registry?slug=$1"
     },
-    { "handle": "filesystem" }
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/(accordion|apitester|assignee|avatar|banner|cardvault|carousel|changelog|checklist|checkout|command|compare|confirm|context|copy|crumb|date|diff|diffeditor|drawer|drumpad|facet|fileclone|filecreate|filedelete|fileperm|filerename|flip|footer|heatmap|herocta|hotkey|i18n|inbox|kanban|knob|layoutgrid|markdown|megamenu|mention|meter|mixer|modal|mood|mute|navbar|notfound|otp|pager|password|pattern|poll|popover|presence|pricing|privacy|progress|prompt|qrcode|queue|range|rating|save|scratch|search|select|share|sidebar|skeleton|slider|sparkline|splitpane|spoiler|statusbar|stepper|steps|stopwatch|swatch|table|tabs|tags|terminal|theme|themestudio|ticker|timeline|timer|toast|toaststack|tour|transfer|tree|unbox|undo|upload|uploadmulti|usagebar|voice|voicewave|zenkai)/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/z-capsule/$1/"
+      }
+    },
+    {
+      "src": "^/(accordion|apitester|assignee|avatar|banner|cardvault|carousel|changelog|checklist|checkout|command|compare|confirm|context|copy|crumb|date|diff|diffeditor|drawer|drumpad|facet|fileclone|filecreate|filedelete|fileperm|filerename|flip|footer|heatmap|herocta|hotkey|i18n|inbox|kanban|knob|layoutgrid|markdown|megamenu|mention|meter|mixer|modal|mood|mute|navbar|notfound|otp|pager|password|pattern|poll|popover|presence|pricing|privacy|progress|prompt|qrcode|queue|range|rating|save|scratch|search|select|share|sidebar|skeleton|slider|sparkline|splitpane|spoiler|statusbar|stepper|steps|stopwatch|swatch|table|tabs|tags|terminal|theme|themestudio|ticker|timeline|timer|toast|toaststack|tour|transfer|tree|unbox|undo|upload|uploadmulti|usagebar|voice|voicewave|zenkai)/([a-z0-9-]+\\.js)$",
+      "status": 308,
+      "headers": {
+        "Location": "/z-capsule/$1/$2"
+      }
+    }
   ]
 }

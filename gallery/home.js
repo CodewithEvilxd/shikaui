@@ -773,7 +773,7 @@
   function ensureComponentScript(id, src, tag) {
     if (tag && customElements.get(tag)) return Promise.resolve();
     if (!tag && customElements.get(`shika-${id}`)) return Promise.resolve();
-    const key = src || `${id}/${id}.js`;
+    const key = src || `z-capsule/${id}/${id}.js`;
     if (loadedScripts.has(key)) return loadedScripts.get(key);
     const p = new Promise((resolve, reject) => {
       const s = document.createElement("script");

@@ -108,6 +108,6 @@ for(const item of specs){
  ].join('\n')
  if(Buffer.byteLength(code)>=5*1024*1024)throw Error(id+' exceeds the shadcn registry file limit')
  new Script(code,{filename:id+'.js'})
- put(id+'/'+id+'.js',code)
+ put('z-capsule/'+id+'/'+id+'.js',code)
 }
 console.log(specs.length+' standalone elements checked')
