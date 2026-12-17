@@ -261,23 +261,34 @@ put('index.html',`<!doctype html>
  <meta name="description" content="${summary}">
  <meta property="og:image" content="gallery/title.jpg">
  <link rel="icon" type="image/webp" href="gallery/nano/nb-shikaui-logo.webp">
- <link rel="stylesheet" href="gallery/home.css?v=ticket1">
+ <link rel="stylesheet" href="gallery/home.css?v=ticket5">
 </head>
 <body>
  <div class="topbar" role="region" aria-label="Release announcement">
-  <div class="topbar-ticket">
-   <span class="topbar-stub">
-    <span class="topbar-tag"><span class="para-in">${String(collections.length).padStart(2,'0')} FOLDERS</span></span>
-    <span class="topbar-serial" aria-hidden="true">NO.&thinsp;${totalControls}</span>
-   </span>
-   <span class="topbar-perf-v" aria-hidden="true"></span>
-   <span class="topbar-in">
-    <b>Z-Capsule (${specs.length})</b> &amp; <b>Z-Sakuga (${sakugaCount} VFX)</b> <span class="topbar-sep" aria-hidden="true">·</span> <span class="topbar-sub">portable Dragon Ball UI &amp; motion controls</span>
-   </span>
-   <span class="topbar-perf-v topbar-perf-vr" aria-hidden="true"></span>
-   <a class="topbar-cta" href="#collections"><span class="para-in">Open Folders ↓</span></a>
+  <div class="topbar-band">
+   <div class="topbar-inner">
+    <span class="topbar-stub">
+     <img class="nb topbar-stk is-l" src="gallery/nano/nb-ticket-pass.webp" alt="" width="28" height="28">
+     <span class="topbar-tag"><span class="para-in">${String(collections.length).padStart(2,'0')} FOLDERS</span></span>
+     <span class="topbar-serial" aria-hidden="true">NO.${totalControls}</span>
+    </span>
+    <span class="topbar-perf-v" aria-hidden="true"></span>
+    <span class="topbar-in">
+     <img class="nb topbar-stk is-m1" src="gallery/nano/nb-z-lightning.webp" alt="" width="22" height="22">
+     <b>Z-Capsule <span class="topbar-cnt">(${specs.length})</span></b>
+     <span class="topbar-sep" aria-hidden="true">+</span>
+     <img class="nb topbar-stk is-m2" src="gallery/nano/nb-sakuga-spark.webp" alt="" width="22" height="22">
+     <b>Z-Sakuga <span class="topbar-cnt">(${sakugaCount}<span class="topbar-vfx"> VFX</span>)</span></b>
+     <span class="topbar-sub">— ${totalControls} portable DBZ UI &amp; motion controls</span>
+    </span>
+    <span class="topbar-perf-v topbar-perf-vr" aria-hidden="true"></span>
+    <span class="topbar-end">
+     <img class="nb topbar-stk is-r" src="gallery/nano/nb-dragon-seal.webp" alt="" width="25" height="25">
+     <a class="topbar-cta" href="#collections"><span class="para-in">Open <span class="topbar-cta-opt">Folders </span>↓</span></a>
+     <button class="topbar-x" type="button" aria-label="Dismiss announcement">×</button>
+    </span>
+   </div>
   </div>
-  <button class="topbar-x" type="button" aria-label="Dismiss announcement">×</button>
   <div class="topbar-scallop" aria-hidden="true"></div>
  </div>
 
