@@ -60,19 +60,36 @@
   }
 
   const setupNotice = document.getElementById('sp-setup-notice');
-  const showCheckoutNotice = (code) => {
-    if (!setupNotice) return;
+  const claimFormErr = document.getElementById('claim-form-err');
+  const getNoticeCopy = (code) => {
+    const bmcLink = ' <a href="https://buymeacoffee.com/codewithevilxd" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline">Buy me a coffee &#8599;</a>';
     if (code === 'pending' || code === 'merchant_not_live') {
-      setupNotice.innerHTML = '<b>Live Orbit checkout is awaiting Dodo merchant verification.</b> Live card/UPI checkouts turn on as soon as Dodo approves identity verification. Meanwhile, direct support links below work immediately.';
-    } else if (code === 'unavailable' || code === 'checkout_unavailable') {
-      setupNotice.innerHTML = '<b>Checkout is temporarily unavailable.</b> Please try again in a moment, or use the direct support links below.';
-    } else if (code === 'rate_limited') {
-      setupNotice.innerHTML = '<b>Too many checkout attempts.</b> Please wait a minute and try again.';
-    } else {
-      setupNotice.innerHTML = '<b>Dodo checkout is not enabled in this preview.</b> Live $5 Orbit seats require deployed payment and webhook configuration. Meanwhile, direct support links below work immediately.';
+      return `<b>Live Orbit checkout is awaiting Dodo verification.</b> Live card &amp; UPI checkouts activate automatically as soon as Dodo approves product verification. Meanwhile you can support via${bmcLink}.`;
     }
-    setupNotice.hidden = false;
-    setupNotice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (code === 'unavailable' || code === 'checkout_unavailable') {
+      return `<b>Checkout is temporarily unavailable.</b> Please try again in a moment, or support directly via${bmcLink}.`;
+    }
+    if (code === 'rate_limited') {
+      return '<b>Too many checkout attempts.</b> Please wait a minute and try again.';
+    }
+    return `<b>Dodo checkout is not enabled in this preview.</b> Live $5 Orbit seats require deployed payment and webhook configuration. Meanwhile direct support works via${bmcLink}.`;
+  };
+  const showCheckoutNotice = (code) => {
+    const htmlMsg = getNoticeCopy(code);
+    if (setupNotice) {
+      setupNotice.innerHTML = htmlMsg;
+      setupNotice.hidden = false;
+      setupNotice.classList.remove('is-flash');
+      void setupNotice.offsetWidth;
+      setupNotice.classList.add('is-flash');
+      setupNotice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (claimFormErr) {
+      claimFormErr.innerHTML = htmlMsg;
+      claimFormErr.hidden = false;
+      claimFormErr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   };
 
   const checkoutState = params.get('checkout');
@@ -110,8 +127,14 @@
     checkoutBtn.addEventListener('click', async (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      if (checkoutBtn.getAttribute('aria-busy') === 'true') return;
       const href = checkoutBtn.getAttribute('href') || '/api/sponsor-checkout';
       const probeUrl = `${href}${href.includes('?') ? '&' : '?'}format=json`;
+      const lbl = checkoutBtn.querySelector('.para-in');
+      const prevLabel = lbl ? lbl.textContent : '';
+      checkoutBtn.setAttribute('aria-busy', 'true');
+      checkoutBtn.classList.add('is-loading');
+      if (lbl) lbl.textContent = 'Opening checkout...';
       try {
         const res = await fetch(probeUrl, { method: 'GET', redirect: 'manual' });
         if (res.status === 404) {
@@ -127,7 +150,12 @@
           showCheckoutNotice(payload?.code || 'unavailable');
           return;
         }
-      } catch {}
+      } catch {
+      } finally {
+        checkoutBtn.removeAttribute('aria-busy');
+        checkoutBtn.classList.remove('is-loading');
+        if (lbl && prevLabel) lbl.textContent = prevLabel;
+      }
       window.location.assign(href);
     });
   });

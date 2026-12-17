@@ -327,11 +327,19 @@ html[data-day="night"] .sp-btn-pri:hover { box-shadow: 6px 6px 0 rgba(245, 241, 
   padding: 13px 16px;
   border-radius: 12px;
   background: var(--y-soft);
-  border: 1.5px solid rgba(217, 119, 6, .35);
+  color: var(--ink);
+  border: 1.5px solid rgba(217, 119, 6, .42);
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 1.55;
+}
+.sp-notice.is-flash { animation: spNoticeFlash .55s var(--ease-out); }
+@keyframes spNoticeFlash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--y) 65%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--y) 35%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 .sp-notice[hidden] { display: none; }
+[data-checkout-link].is-loading { opacity: .72; cursor: wait; }
 
 /* Blueprint Grid Orbit Stage — Only 2 Balanced Diagonal Stickers, Zero Overlap! */
 .orbit-stage {

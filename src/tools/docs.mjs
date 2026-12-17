@@ -943,7 +943,7 @@ const spHead=(title,desc,depth='../',extraMeta='')=>`<!doctype html>
  <meta name="description" content="${html(desc)}">
  ${extraMeta}<link rel="icon" type="image/webp" href="${depth}gallery/nano/nb-shikaui-logo.webp">
  <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
- <link rel="stylesheet" href="${depth}gallery/sponsor.css?v=10">
+ <link rel="stylesheet" href="${depth}gallery/sponsor.css?v=11">
 </head>
 <body>
  <nav class="sp-nav" aria-label="Sponsor navigation">
@@ -1147,7 +1147,7 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
    <a class="sp-btn-quiet" href="claim/">Claim a seat &rarr;</a>
   </footer>
  </main>
- <script defer src="../gallery/sponsor.js?v=5"></script>
+ <script defer src="../gallery/sponsor.js?v=6"></script>
 </body>
 </html>
 `)
@@ -1285,7 +1285,7 @@ put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI',
    </section>
   </div>
  </main>
- <script defer src="../../gallery/sponsor.js?v=5"></script>
+ <script defer src="../../gallery/sponsor.js?v=6"></script>
 </body>
 </html>
 `)
