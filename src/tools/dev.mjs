@@ -35,8 +35,8 @@ const API_MODULES = {
   '/api/sponsor-claim': '../../api/sponsor-claim.mjs',
 }
 
-const BLOCKED_PREFIXES = ['/config/', '/src/', '/.git/']
-const BLOCKED_EXACT = new Set(['/build.mjs', '/.env', '/.env.local', '/vercel.json'])
+const BLOCKED_PREFIXES = ['/src/config/', '/src/engine/', '/src/lib/', '/src/tests/', '/src/tools/', '/.git/']
+const BLOCKED_EXACT = new Set(['/.env', '/.env.local', '/vercel.json'])
 const DIR_REDIRECTS = new Set(['/sponsor', '/sponsor/claim', '/z-capsule', '/z-sakuga'])
 
 function loadDotEnv() {
@@ -179,14 +179,18 @@ const server = http.createServer(async (req, res) => {
 
   let mappedPath = pathname
   const siteAssetMatch = pathname.match(/^\/(assets|fonts|gallery|sounds)\/(.*)$/)
-  if (siteAssetMatch) {
-    mappedPath = `/site/${siteAssetMatch[1]}/${siteAssetMatch[2]}`
+  if (pathname === '/' || pathname === '/index.html') {
+    mappedPath = '/src/site/index.html'
+  } else if (pathname === '/registry.json' || pathname === '/llms.txt') {
+    mappedPath = `/src/site${pathname}`
+  } else if (siteAssetMatch) {
+    mappedPath = `/src/site/${siteAssetMatch[1]}/${siteAssetMatch[2]}`
   } else if (pathname === '/sponsor/' || pathname === '/sponsor/claim/' || pathname.startsWith('/sponsor/')) {
-    mappedPath = `/site${pathname}`
+    mappedPath = `/src/site${pathname}`
   } else if (pathname === '/z-capsule/' || pathname.startsWith('/z-capsule/')) {
-    mappedPath = `/components${pathname}`
+    mappedPath = `/packages${pathname}`
   } else if (pathname === '/z-sakuga/' || pathname.startsWith('/z-sakuga/')) {
-    mappedPath = `/components${pathname}`
+    mappedPath = `/packages${pathname}`
   }
 
   const filePath = resolveStaticFile(mappedPath)

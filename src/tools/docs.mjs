@@ -2,7 +2,7 @@ import {specs} from './spec.mjs'
 import {collections} from './collections.mjs'
 import {read,put} from './files.mjs'
 import {Script} from 'node:vm'
-import {getHeroOrbitSlots,getEnabledSponsors,getEnabledSupportLinks,sponsorTiers,sponsorPageConfig,sponsorsSectionConfig,renderGeometricAvatarSvg,withSponsorReferral} from '../../config/sponsors.mjs'
+import {getHeroOrbitSlots,getEnabledSponsors,getEnabledSupportLinks,sponsorTiers,sponsorPageConfig,sponsorsSectionConfig,renderGeometricAvatarSvg,withSponsorReferral} from '../config/sponsors.mjs'
 
 const repo='https://github.com/codewithevilxd/shikaui'
 const site='https://shikaui.vercel.app/'
@@ -45,7 +45,7 @@ const md=(...lines)=>lines.join('\n')+'\n'
 
 for(const s of specs){
  const {id,name,hint,tag,num,use,limits,motion}=s
- const file='components/z-capsule/'+id+'/'+id+'.js'
+ const file='packages/z-capsule/'+id+'/'+id+'.js'
  const size=Math.ceil(Buffer.byteLength(read(file))/1024)
  const element='<'+tag+'></'+tag+'>'
  const install='npx shadcn@latest add '+site+'r/'+id+'.json'
@@ -66,12 +66,12 @@ for(const s of specs){
  <p>${hint}</p>${controls}</div>
 </article>`
  cards.push(card)
- put('components/z-capsule/'+id+'/index.html',head(name+' · Z-Capsule · ShikaUI','../../')+`
-<body class="solo"><header><div class="h-links"><a class="h-pill" href="../">${ico('arrowL',14)} Z-Capsule (${specs.length})</a><a href="../../">Home</a></div><a href="${repo}/tree/main/components/z-capsule/${id}">Source</a></header>
+ put('packages/z-capsule/'+id+'/index.html',head(name+' · Z-Capsule · ShikaUI','../../')+`
+<body class="solo"><header><div class="h-links"><a class="h-pill" href="../">${ico('arrowL',14)} Z-Capsule (${specs.length})</a><a href="../../">Home</a></div><a href="${repo}/tree/main/packages/z-capsule/${id}">Source</a></header>
 <main>${soloCard}</main><footer>${credit}</footer>
 <script defer src="${id}.js"></script>\n${foot('../../')}`)
- put('components/z-capsule/'+id+'/README.md',md('# '+name,'',hint+' '+use,'','## Run it','',
- 'From the repository root, run `python3 -m http.server 8000` and open [the demo](http://localhost:8000/z-capsule/'+id+'/) or browse [Z-Capsule collection](http://localhost:8000/z-capsule/). Add `?embed=1` to hide the page controls.','',
+ put('packages/z-capsule/'+id+'/README.md',md('# '+name,'',hint+' '+use,'','## Run it','',
+ 'From the repository root, run `node src/tools/dev.mjs` and open [the demo](http://localhost:8000/z-capsule/'+id+'/) or browse [Z-Capsule collection](http://localhost:8000/z-capsule/). Add `?embed=1` to hide the page controls.','',
  '## Use it','','```sh',install,'```','',
  'Or copy ['+id+'.js]('+id+'.js) ('+size+' KiB) into `public/shikaui/`. Keep the [license](../../../LICENSE) and font notices with your distribution.','',
  '```html',example,'<script>',"  document.querySelector('"+tag+"').addEventListener('change', event => {",
@@ -81,11 +81,11 @@ for(const s of specs){
  'The host emits a bubbling `change` event. It has no custom configuration attributes or automatic form submission.','',
  '## What happens','',motion,'','## Limits','',limits))
  items.push({name:id,type:'registry:file',title:name,description:hint+' '+motion,author:'codewithevilxd <https://github.com/codewithevilxd>',categories:[id,'z-capsule','animation'],files:[{path:file,type:'registry:file',target:'~/public/shikaui/'+id+'.js'}],docs})
- toc.push('- ['+name+']('+repo+'/tree/main/components/z-capsule/'+id+') — '+hint+' '+docs)
+ toc.push('- ['+name+']('+repo+'/tree/main/packages/z-capsule/'+id+') — '+hint+' '+docs)
 }
 
-put('registry.json',JSON.stringify({$schema:'https://ui.shadcn.com/schema/registry.json',name:'shikaui',homepage:site,items},null,2)+'\n')
-const sakugaReg=JSON.parse(read('components/z-sakuga/registry.json'))
+put('src/site/registry.json',JSON.stringify({$schema:'https://ui.shadcn.com/schema/registry.json',name:'shikaui',homepage:site,items},null,2)+'\n')
+const sakugaReg=JSON.parse(read('packages/z-sakuga/registry.json'))
 const registryMap={}
 for(const it of items){
  if(Object.hasOwn(registryMap,it.name))throw Error('Duplicate registry key: '+it.name)
@@ -94,12 +94,12 @@ for(const it of items){
 for(const it of sakugaReg.items){
  const slug=it.name.replace(/^z-sakuga-/,'')
  if(Object.hasOwn(registryMap,it.name))throw Error('Duplicate registry key: '+it.name)
- const sakPath=it.files[0].path.startsWith('components/')?it.files[0].path:'components/'+it.files[0].path
+ const sakPath='packages/'+it.files[0].path.replace(/^(?:components|packages)\//,'')
  registryMap[it.name]={name:it.name,type:'registry:file',title:it.title,description:it.description,author:'codewithevilxd <https://github.com/codewithevilxd>',categories:[slug,'z-sakuga','vfx','animation'],path:sakPath,target:'~/public/shikaui/z-sakuga/'+slug+'.js',docs:'Load /shikaui/z-sakuga/'+slug+'.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available).'}
 }
 put('src/lib/registry-map.mjs','// Generated by src/tools/docs.mjs — do not edit by hand.\nexport const REGISTRY_MAP = '+JSON.stringify(registryMap,null,2)+'\n')
-put('llms.txt',md('# ShikaUI','','> '+summary,'','Homepage: '+site,'Z-Capsule Collection (Vol. 01 · '+specs.length+' Controls): '+site+'z-capsule/','Z-Sakuga Collection (Vol. 02 · '+(collections.find(c=>c.id==='z-sakuga')?.count??36)+' VFX Controls): '+site+'z-sakuga/','Source and license: '+repo,'','## Z-Capsule Controls','',
- 'Run npx shadcn@latest add '+site+'r/<slug>.json (or '+site+'r/z-sakuga-<slug>.json for Z-Sakuga VFX controls). Each file registers a custom element with an open shadow root. Preserve the font licenses. For more controls read '+repo+'/blob/main/docs/skills/shikaui/SKILL.md.','',...toc))
+put('src/site/llms.txt',md('# ShikaUI','','> '+summary,'','Homepage: '+site,'Z-Capsule Collection (Vol. 01 · '+specs.length+' Controls): '+site+'z-capsule/','Z-Sakuga Collection (Vol. 02 · '+(collections.find(c=>c.id==='z-sakuga')?.count??36)+' VFX Controls): '+site+'z-sakuga/','Source and license: '+repo,'','## Z-Capsule Controls','',
+ 'Run npx shadcn@latest add '+site+'r/<slug>.json (or '+site+'r/z-sakuga-<slug>.json for Z-Sakuga VFX controls). Each file registers a custom element with an open shadow root. Preserve the font licenses. For more controls read '+repo+'/blob/main/src/docs/skills/shikaui/SKILL.md.','',...toc))
 
 const totalControls=collections.reduce((sum,c)=>sum+c.count,0)
 const sakugaCount=collections.find(c=>c.id==='z-sakuga')?.count??36
@@ -270,7 +270,7 @@ const orbitRightHtml=orbitSlots.slice(3,6).map(s=>renderOrbitTile(s,'')).join('\
 const renderMq=items=>[...items,...items].map(m=>`<a class="mq-chip" href="${m.href||`z-capsule/#${m.id}`}"><span class="para-in">${nbImg(m.icon)}<span class="mq-num">${String(m.num).startsWith('SFX')?m.num:`#${m.num}`}</span><span>${html(m.name)}</span></span></a>`).join('')
 
 // 1. Editorial Homepage Portal (/) matching theweekendproject.club font/UI aesthetic + Trazo multi-color stickers
-put('index.html',`<!doctype html>
+put('src/site/index.html',`<!doctype html>
 <html lang="en">
 <head>
  <meta charset="utf-8">
@@ -871,7 +871,7 @@ board.addEventListener(<span class="tk-st">"change"</span>, (event) =&gt; {
 `)
 
 // 2. Z-Capsule Collection Page (/z-capsule/ -> all 100 controls inside collection #1)
-put('components/z-capsule/index.html',head('Z-Capsule · Vol. 01 · ShikaUI')+`
+put('packages/z-capsule/index.html',head('Z-Capsule · Vol. 01 · ShikaUI')+`
 <body><header><div class="h-links"><a class="h-pill" href="../">${ico('arrowL',14)} All Collections</a><strong>SHIKAKE FM</strong></div><div class="h-links"><a href="../dist/">FM Player</a><a href="${repo}">GitHub</a></div></header>
 <div class="mast"><h1 aria-label="Z-Capsule">${[...'Z-CAPSULE'].map(c=>'<span aria-hidden="true">'+c+'</span>').join('')}</h1>
 <p>VOL. 01 · ${specs.length} WEB CONTROLS</p></div>
@@ -880,7 +880,7 @@ put('components/z-capsule/index.html',head('Z-Capsule · Vol. 01 · ShikaUI')+`
  <a class="h-pill" href="../">${ico('grid',14)} Back to Folders</a>
 </div>
 <main>${cards.join('\n')}</main>
-<footer><a href="../">${ico('arrowL',13)} Back to Homepage</a> <a href="../sponsor/">Orbit Sponsor ($${orbitSeatPrice})</a> ${credit} <a href="${repo}/tree/main/docs/making-of">Making of</a></footer>
+<footer><a href="../">${ico('arrowL',13)} Back to Homepage</a> <a href="../sponsor/">Orbit Sponsor ($${orbitSeatPrice})</a> ${credit} <a href="${repo}/tree/main/src/docs/making-of">Making of</a></footer>
 ${scripts.join('\n')}\n${foot()}`)
 
 // 3. Dedicated Sponsor Page (/sponsor/) & Post-Checkout Claim Page (/sponsor/claim/)
@@ -958,7 +958,7 @@ const spHead=(title,desc,depth='../',extraMeta='')=>`<!doctype html>
   </div>
  </nav>`
 
-put('site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',sponsorPageConfig.description,'../')}
+put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',sponsorPageConfig.description,'../')}
  <main class="sp-page">
   <section class="sp-hero-split" id="take-seat">
    <div class="sp-hero-copy">
@@ -1152,7 +1152,7 @@ put('site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',sponsor
 </html>
 `)
 
-put('site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI','Personalize your permanent ShikaUI Orbit Sponsor seat with display name, link, and logo.','../../','<meta name="robots" content="noindex">\n ')}
+put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI','Personalize your permanent ShikaUI Orbit Sponsor seat with display name, link, and logo.','../../','<meta name="robots" content="noindex">\n ')}
  <main class="sp-wrap">
   <div class="sp-card">
    <section class="sp-sec">
@@ -1273,7 +1273,7 @@ put('site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI','Per
       <div class="claim-row"><dt>Logo</dt><dd id="rc-logo">—</dd></div>
      </dl>
      <ol class="claim-timeline">
-      <li><span class="claim-dot is-done">✓</span><div><strong>Seat details committed</strong><p class="claim-help" style="margin:2px 0 0">Saved cleanly to <code>config/sponsors.generated.json</code>.</p></div></li>
+      <li><span class="claim-dot is-done">✓</span><div><strong>Seat details committed</strong><p class="claim-help" style="margin:2px 0 0">Saved cleanly to <code>src/config/sponsors.generated.json</code>.</p></div></li>
       <li><span class="claim-dot is-active">•</span><div><strong>Deploy running</strong><p class="claim-help" style="margin:2px 0 0">Vercel is building the updated static bundle.</p></div></li>
       <li><span class="claim-dot">3</span><div><strong>Live in Orbit Ring</strong><p class="claim-help" style="margin:2px 0 0">Visible on the homepage hero around 200 within a minute or two.</p></div></li>
      </ol>
@@ -1291,7 +1291,7 @@ put('site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI','Per
 `)
 
 // 4. Keep /gallery/ forwarding seamlessly into /z-capsule/
-put('site/gallery/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>Z-Capsule · ShikaUI</title><meta http-equiv="refresh" content="0;url=../z-capsule/"><a href="../z-capsule/">Open Z-Capsule Collection (100 Controls)</a></html>\n')
+put('src/site/gallery/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>Z-Capsule · ShikaUI</title><meta http-equiv="refresh" content="0;url=../z-capsule/"><a href="../z-capsule/">Open Z-Capsule Collection (100 Controls)</a></html>\n')
 
-put('docs/skills/shikaui/core.js',read('core.js'))
+put('src/docs/skills/shikaui/core.js',read('src/engine/core.js'))
 console.log(specs.length+' demos, guides, Weekend-Project homepage, and z-capsule collection verified')

@@ -11,7 +11,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/assignee/assignee.js",
+    "path": "packages/z-capsule/assignee/assignee.js",
     "target": "~/public/shikaui/assignee.js",
     "docs": "Load /shikaui/assignee.js as a classic script. Insert <shika-assignee></shika-assignee> and listen for change. Read event.detail.value. Three fixed sample fighters."
   },
@@ -26,7 +26,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/password/password.js",
+    "path": "packages/z-capsule/password/password.js",
     "target": "~/public/shikaui/password.js",
     "docs": "Load /shikaui/password.js as a classic script. Insert <shika-password></shika-password> and listen for change. Read event.detail.value. Use sample text only. The value is the visibility flag. The control never emits the password in change events."
   },
@@ -41,7 +41,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/save/save.js",
+    "path": "packages/z-capsule/save/save.js",
     "target": "~/public/shikaui/save.js",
     "docs": "Load /shikaui/save.js as a classic script. Insert <shika-save></shika-save> and listen for change. Read event.detail.value. The host app handles saving."
   },
@@ -56,7 +56,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/scratch/scratch.js",
+    "path": "packages/z-capsule/scratch/scratch.js",
     "target": "~/public/shikaui/scratch.js",
     "docs": "Load /shikaui/scratch.js as a classic script. Insert <shika-scratch></shika-scratch> and listen for change. Read event.detail.value. AudioWorklet needs HTTPS or localhost. The value is a mix number from 1 to 5."
   },
@@ -71,7 +71,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/mute/mute.js",
+    "path": "packages/z-capsule/mute/mute.js",
     "target": "~/public/shikaui/mute.js",
     "docs": "Load /shikaui/mute.js as a classic script. Insert <shika-mute></shika-mute> and listen for change. Read event.detail.value. True means alerts are on. This switch only plays a test sound."
   },
@@ -86,7 +86,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/undo/undo.js",
+    "path": "packages/z-capsule/undo/undo.js",
     "target": "~/public/shikaui/undo.js",
     "docs": "Load /shikaui/undo.js as a classic script. Insert <shika-undo></shika-undo> and listen for change. Read event.detail.value. True means shredded. The ticket is a sample track and no files are deleted."
   },
@@ -101,7 +101,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/copy/copy.js",
+    "path": "packages/z-capsule/copy/copy.js",
     "target": "~/public/shikaui/copy.js",
     "docs": "Load /shikaui/copy.js as a classic script. Insert <shika-copy></shika-copy> and listen for change. Read event.detail.value. Copies an example.org link. A selectable fallback appears when access is denied."
   },
@@ -116,7 +116,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/voice/voice.js",
+    "path": "packages/z-capsule/voice/voice.js",
     "target": "~/public/shikaui/voice.js",
     "docs": "Load /shikaui/voice.js as a classic script. Insert <shika-voice></shika-voice> and listen for change. Read event.detail.value. Needs microphone permission on HTTPS or localhost. The value is a local audio Blob or null. Recordings stop after 60 seconds."
   },
@@ -131,7 +131,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/queue/queue.js",
+    "path": "packages/z-capsule/queue/queue.js",
     "target": "~/public/shikaui/queue.js",
     "docs": "Load /shikaui/queue.js as a classic script. Insert <shika-queue></shika-queue> and listen for change. Read event.detail.value. Three sample tracks. The value lists their zero-based indices in playback order."
   },
@@ -146,7 +146,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/avatar/avatar.js",
+    "path": "packages/z-capsule/avatar/avatar.js",
     "target": "~/public/shikaui/avatar.js",
     "docs": "Load /shikaui/avatar.js as a classic script. Insert <shika-avatar></shika-avatar> and listen for change. Read event.detail.value. Zero-based carousel index, or null for a local photo. Exports a 512 × 512 PNG."
   },
@@ -161,7 +161,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/rating/rating.js",
+    "path": "packages/z-capsule/rating/rating.js",
     "target": "~/public/shikaui/rating.js",
     "docs": "Load /shikaui/rating.js as a classic script. Insert <shika-rating></shika-rating> and listen for change. Read event.detail.value. Whole scores from 1 to 5."
   },
@@ -176,7 +176,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/theme/theme.js",
+    "path": "packages/z-capsule/theme/theme.js",
     "target": "~/public/shikaui/theme.js",
     "docs": "Load /shikaui/theme.js as a classic script. Insert <shika-theme></shika-theme> and listen for change. Read event.detail.value. True means night. Set the surrounding theme in your change listener."
   },
@@ -191,7 +191,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/search/search.js",
+    "path": "packages/z-capsule/search/search.js",
     "target": "~/public/shikaui/search.js",
     "docs": "Load /shikaui/search.js as a classic script. Insert <shika-search></shika-search> and listen for change. Read event.detail.value. Set placeholder on the host element if needed. Value emits { query, scope }."
   },
@@ -206,7 +206,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/stepper/stepper.js",
+    "path": "packages/z-capsule/stepper/stepper.js",
     "target": "~/public/shikaui/stepper.js",
     "docs": "Load /shikaui/stepper.js as a classic script. Insert <shika-stepper></shika-stepper> and listen for change. Read event.detail.value. Supports min, max and value attributes (default 1 to 10). Value is an integer."
   },
@@ -221,7 +221,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/upload/upload.js",
+    "path": "packages/z-capsule/upload/upload.js",
     "target": "~/public/shikaui/upload.js",
     "docs": "Load /shikaui/upload.js as a classic script. Insert <shika-upload></shika-upload> and listen for change. Read event.detail.value. Accepts standard accept attribute. Value is { name, size, type } (with .file) or null."
   },
@@ -236,7 +236,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/tabs/tabs.js",
+    "path": "packages/z-capsule/tabs/tabs.js",
     "target": "~/public/shikaui/tabs.js",
     "docs": "Load /shikaui/tabs.js as a classic script. Insert <shika-tabs></shika-tabs> and listen for change. Read event.detail.value. Set options=\"A,B,C\" on the host for custom three-tab labels. Emits zero-based index."
   },
@@ -251,7 +251,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/confirm/confirm.js",
+    "path": "packages/z-capsule/confirm/confirm.js",
     "target": "~/public/shikaui/confirm.js",
     "docs": "Load /shikaui/confirm.js as a classic script. Insert <shika-confirm></shika-confirm> and listen for change. Read event.detail.value. Set label on the host to customize button text. Emits true on confirmation and false on reset."
   },
@@ -266,7 +266,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/slider/slider.js",
+    "path": "packages/z-capsule/slider/slider.js",
     "target": "~/public/shikaui/slider.js",
     "docs": "Load /shikaui/slider.js as a classic script. Insert <shika-slider></shika-slider> and listen for change. Read event.detail.value. Supports min, max, step and value attributes (default 0 to 10000). Value is numeric."
   },
@@ -281,7 +281,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/accordion/accordion.js",
+    "path": "packages/z-capsule/accordion/accordion.js",
     "target": "~/public/shikaui/accordion.js",
     "docs": "Load /shikaui/accordion.js as a classic script. Insert <shika-accordion></shika-accordion> and listen for change. Read event.detail.value. Supports title, body and open attributes. Value is the expanded boolean."
   },
@@ -296,7 +296,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/toast/toast.js",
+    "path": "packages/z-capsule/toast/toast.js",
     "target": "~/public/shikaui/toast.js",
     "docs": "Load /shikaui/toast.js as a classic script. Insert <shika-toast></shika-toast> and listen for change. Read event.detail.value. Supports message and duration attributes in milliseconds. Value is true while open."
   },
@@ -311,7 +311,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/otp/otp.js",
+    "path": "packages/z-capsule/otp/otp.js",
     "target": "~/public/shikaui/otp.js",
     "docs": "Load /shikaui/otp.js as a classic script. Insert <shika-otp></shika-otp> and listen for change. Read event.detail.value. Optional code attribute validates a fixed PIN; otherwise any 4 digits unlock. Value is the string code."
   },
@@ -326,7 +326,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/steps/steps.js",
+    "path": "packages/z-capsule/steps/steps.js",
     "target": "~/public/shikaui/steps.js",
     "docs": "Load /shikaui/steps.js as a classic script. Insert <shika-steps></shika-steps> and listen for change. Read event.detail.value. Supports comma-separated four-stage options attribute. Value is zero-based stage index."
   },
@@ -341,7 +341,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/tags/tags.js",
+    "path": "packages/z-capsule/tags/tags.js",
     "target": "~/public/shikaui/tags.js",
     "docs": "Load /shikaui/tags.js as a classic script. Insert <shika-tags></shika-tags> and listen for change. Read event.detail.value. Supports comma-separated four-tag options attribute. Value is an array of active lowercase tags."
   },
@@ -356,7 +356,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/timer/timer.js",
+    "path": "packages/z-capsule/timer/timer.js",
     "target": "~/public/shikaui/timer.js",
     "docs": "Load /shikaui/timer.js as a classic script. Insert <shika-timer></shika-timer> and listen for change. Read event.detail.value. Supports optional duration attribute in seconds (5 to 3600). Emits { running, remaining, duration }."
   },
@@ -371,7 +371,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/swatch/swatch.js",
+    "path": "packages/z-capsule/swatch/swatch.js",
     "target": "~/public/shikaui/swatch.js",
     "docs": "Load /shikaui/swatch.js as a classic script. Insert <shika-swatch></shika-swatch> and listen for change. Read event.detail.value. Read event.detail.value.hex and apply it to your accent CSS variable."
   },
@@ -386,7 +386,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/pricing/pricing.js",
+    "path": "packages/z-capsule/pricing/pricing.js",
     "target": "~/public/shikaui/pricing.js",
     "docs": "Load /shikaui/pricing.js as a classic script. Insert <shika-pricing></shika-pricing> and listen for change. Read event.detail.value. Emits { cycle, price, selected } on every billing or selection change."
   },
@@ -401,7 +401,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/pager/pager.js",
+    "path": "packages/z-capsule/pager/pager.js",
     "target": "~/public/shikaui/pager.js",
     "docs": "Load /shikaui/pager.js as a classic script. Insert <shika-pager></shika-pager> and listen for change. Read event.detail.value. Supports optional total attribute (3 to 7 pages). Emits integer page number."
   },
@@ -416,7 +416,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/range/range.js",
+    "path": "packages/z-capsule/range/range.js",
     "target": "~/public/shikaui/range.js",
     "docs": "Load /shikaui/range.js as a classic script. Insert <shika-range></shika-range> and listen for change. Read event.detail.value. Supports min and max host attributes (default 0 to 100). Emits { min, max }."
   },
@@ -431,7 +431,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/modal/modal.js",
+    "path": "packages/z-capsule/modal/modal.js",
     "target": "~/public/shikaui/modal.js",
     "docs": "Load /shikaui/modal.js as a classic script. Insert <shika-modal></shika-modal> and listen for change. Read event.detail.value. Supports heading, text and open attributes. Value is dialog open boolean."
   },
@@ -446,7 +446,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/command/command.js",
+    "path": "packages/z-capsule/command/command.js",
     "target": "~/public/shikaui/command.js",
     "docs": "Load /shikaui/command.js as a classic script. Insert <shika-command></shika-command> and listen for change. Read event.detail.value. Read event.detail.value for the last executed command slug."
   },
@@ -461,7 +461,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/carousel/carousel.js",
+    "path": "packages/z-capsule/carousel/carousel.js",
     "target": "~/public/shikaui/carousel.js",
     "docs": "Load /shikaui/carousel.js as a classic script. Insert <shika-carousel></shika-carousel> and listen for change. Read event.detail.value. Emits zero-based slide index (0 to 3)."
   },
@@ -476,7 +476,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/progress/progress.js",
+    "path": "packages/z-capsule/progress/progress.js",
     "target": "~/public/shikaui/progress.js",
     "docs": "Load /shikaui/progress.js as a classic script. Insert <shika-progress></shika-progress> and listen for change. Read event.detail.value. Emits { percent, stage } on every stage change."
   },
@@ -491,7 +491,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/share/share.js",
+    "path": "packages/z-capsule/share/share.js",
     "target": "~/public/shikaui/share.js",
     "docs": "Load /shikaui/share.js as a classic script. Insert <shika-share></shika-share> and listen for change. Read event.detail.value. Emits { open, channel } where channel is link, post, mail or code."
   },
@@ -506,7 +506,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/date/date.js",
+    "path": "packages/z-capsule/date/date.js",
     "target": "~/public/shikaui/date.js",
     "docs": "Load /shikaui/date.js as a classic script. Insert <shika-date></shika-date> and listen for change. Read event.detail.value. Emits { day, slot, booked }. Supply your own backend booking call in the listener."
   },
@@ -521,7 +521,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/banner/banner.js",
+    "path": "packages/z-capsule/banner/banner.js",
     "target": "~/public/shikaui/banner.js",
     "docs": "Load /shikaui/banner.js as a classic script. Insert <shika-banner></shika-banner> and listen for change. Read event.detail.value. Emits { status, code }. Great for cookie consent or sitewide promo banners."
   },
@@ -536,7 +536,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/knob/knob.js",
+    "path": "packages/z-capsule/knob/knob.js",
     "target": "~/public/shikaui/knob.js",
     "docs": "Load /shikaui/knob.js as a classic script. Insert <shika-knob></shika-knob> and listen for change. Read event.detail.value. Supports optional max attribute (default 500) and value attribute. Emits integer gravity value."
   },
@@ -551,7 +551,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/compare/compare.js",
+    "path": "packages/z-capsule/compare/compare.js",
     "target": "~/public/shikaui/compare.js",
     "docs": "Load /shikaui/compare.js as a classic script. Insert <shika-compare></shika-compare> and listen for change. Read event.detail.value. Emits percentage integer 5 to 95. Great for before/after visuals."
   },
@@ -566,7 +566,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/drawer/drawer.js",
+    "path": "packages/z-capsule/drawer/drawer.js",
     "target": "~/public/shikaui/drawer.js",
     "docs": "Load /shikaui/drawer.js as a classic script. Insert <shika-drawer></shika-drawer> and listen for change. Read event.detail.value. Emits boolean open state. Clickable route links highlight the active page cleanly."
   },
@@ -581,7 +581,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/meter/meter.js",
+    "path": "packages/z-capsule/meter/meter.js",
     "target": "~/public/shikaui/meter.js",
     "docs": "Load /shikaui/meter.js as a classic script. Insert <shika-meter></shika-meter> and listen for change. Read event.detail.value. Emits integer 0 to 100. Fits CPU, quota, or audio level meters."
   },
@@ -596,7 +596,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/select/select.js",
+    "path": "packages/z-capsule/select/select.js",
     "target": "~/public/shikaui/select.js",
     "docs": "Load /shikaui/select.js as a classic script. Insert <shika-select></shika-select> and listen for change. Read event.detail.value. Emits selected fighter id string. WAI-ARIA listbox markup inside shadow DOM."
   },
@@ -611,7 +611,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/spoiler/spoiler.js",
+    "path": "packages/z-capsule/spoiler/spoiler.js",
     "target": "~/public/shikaui/spoiler.js",
     "docs": "Load /shikaui/spoiler.js as a classic script. Insert <shika-spoiler></shika-spoiler> and listen for change. Read event.detail.value. Optional code attribute customizes revealed text. Emits boolean revealed state and copies cleanly."
   },
@@ -626,7 +626,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/popover/popover.js",
+    "path": "packages/z-capsule/popover/popover.js",
     "target": "~/public/shikaui/popover.js",
     "docs": "Load /shikaui/popover.js as a classic script. Insert <shika-popover></shika-popover> and listen for change. Read event.detail.value. Emits boolean popover open state with clear accessible expansion state."
   },
@@ -641,7 +641,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/flip/flip.js",
+    "path": "packages/z-capsule/flip/flip.js",
     "target": "~/public/shikaui/flip.js",
     "docs": "Load /shikaui/flip.js as a classic script. Insert <shika-flip></shika-flip> and listen for change. Read event.detail.value. Emits { index, flipped } across three collectible cards."
   },
@@ -656,7 +656,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/ticker/ticker.js",
+    "path": "packages/z-capsule/ticker/ticker.js",
     "target": "~/public/shikaui/ticker.js",
     "docs": "Load /shikaui/ticker.js as a classic script. Insert <shika-ticker></shika-ticker> and listen for change. Read event.detail.value. Emits { playing, speed } where speed is 1 or 2."
   },
@@ -671,7 +671,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/mood/mood.js",
+    "path": "packages/z-capsule/mood/mood.js",
     "target": "~/public/shikaui/mood.js",
     "docs": "Load /shikaui/mood.js as a classic script. Insert <shika-mood></shika-mood> and listen for change. Read event.detail.value. Emits bad, okay, great or legend for CSAT and user sentiment widgets."
   },
@@ -686,7 +686,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/table/table.js",
+    "path": "packages/z-capsule/table/table.js",
     "target": "~/public/shikaui/table.js",
     "docs": "Load /shikaui/table.js as a classic script. Insert <shika-table></shika-table> and listen for change. Read event.detail.value. Emits { sort, dir, row }. Built with semantic roles and sortable state."
   },
@@ -701,7 +701,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/skeleton/skeleton.js",
+    "path": "packages/z-capsule/skeleton/skeleton.js",
     "target": "~/public/shikaui/skeleton.js",
     "docs": "Load /shikaui/skeleton.js as a classic script. Insert <shika-skeleton></shika-skeleton> and listen for change. Read event.detail.value. Emits boolean hydrated state. Ideal for async profile and feed loading states."
   },
@@ -716,7 +716,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/hotkey/hotkey.js",
+    "path": "packages/z-capsule/hotkey/hotkey.js",
     "target": "~/public/shikaui/hotkey.js",
     "docs": "Load /shikaui/hotkey.js as a classic script. Insert <shika-hotkey></shika-hotkey> and listen for change. Read event.detail.value. Emits combo string slug. Captures keyboard shortcuts while focused cleanly."
   },
@@ -731,7 +731,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/transfer/transfer.js",
+    "path": "packages/z-capsule/transfer/transfer.js",
     "target": "~/public/shikaui/transfer.js",
     "docs": "Load /shikaui/transfer.js as a classic script. Insert <shika-transfer></shika-transfer> and listen for change. Read event.detail.value. Emits array of active squad fighter IDs. Supports single-click item move and bulk draft."
   },
@@ -746,7 +746,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/context/context.js",
+    "path": "packages/z-capsule/context/context.js",
     "target": "~/public/shikaui/context.js",
     "docs": "Load /shikaui/context.js as a classic script. Insert <shika-context></shika-context> and listen for change. Read event.detail.value. Emits last executed action slug (scan, copy or berserk). Anchors popup cleanly at pointer."
   },
@@ -761,7 +761,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/splitpane/splitpane.js",
+    "path": "packages/z-capsule/splitpane/splitpane.js",
     "target": "~/public/shikaui/splitpane.js",
     "docs": "Load /shikaui/splitpane.js as a classic script. Insert <shika-splitpane></shika-splitpane> and listen for change. Read event.detail.value. Emits integer percentage 20 to 80. Preserves responsive layout breakpoints."
   },
@@ -776,7 +776,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/tree/tree.js",
+    "path": "packages/z-capsule/tree/tree.js",
     "target": "~/public/shikaui/tree.js",
     "docs": "Load /shikaui/tree.js as a classic script. Insert <shika-tree></shika-tree> and listen for change. Read event.detail.value. Emits selected file node slug. Accessible WAI-ARIA treeitem hierarchy."
   },
@@ -791,7 +791,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/tour/tour.js",
+    "path": "packages/z-capsule/tour/tour.js",
     "target": "~/public/shikaui/tour.js",
     "docs": "Load /shikaui/tour.js as a classic script. Insert <shika-tour></shika-tour> and listen for change. Read event.detail.value. Emits zero-based spotlight step index (0 to 3)."
   },
@@ -806,7 +806,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/poll/poll.js",
+    "path": "packages/z-capsule/poll/poll.js",
     "target": "~/public/shikaui/poll.js",
     "docs": "Load /shikaui/poll.js as a classic script. Insert <shika-poll></shika-poll> and listen for change. Read event.detail.value. Emits winning/voted contender slug. Animates proportional bar widths smoothly."
   },
@@ -821,7 +821,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/mention/mention.js",
+    "path": "packages/z-capsule/mention/mention.js",
     "target": "~/public/shikaui/mention.js",
     "docs": "Load /shikaui/mention.js as a classic script. Insert <shika-mention></shika-mention> and listen for change. Read event.detail.value. Emits array of active mentioned fighter slugs. Includes filtered suggestion popup."
   },
@@ -836,7 +836,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/prompt/prompt.js",
+    "path": "packages/z-capsule/prompt/prompt.js",
     "target": "~/public/shikaui/prompt.js",
     "docs": "Load /shikaui/prompt.js as a classic script. Insert <shika-prompt></shika-prompt> and listen for change. Read event.detail.value. Emits { mode, text, runs } on tier switch or prompt execution."
   },
@@ -851,7 +851,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/timeline/timeline.js",
+    "path": "packages/z-capsule/timeline/timeline.js",
     "target": "~/public/shikaui/timeline.js",
     "docs": "Load /shikaui/timeline.js as a classic script. Insert <shika-timeline></shika-timeline> and listen for change. Read event.detail.value. Emits { pct, playing }. Great for video scrubbers and keyframes."
   },
@@ -866,7 +866,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/checkout/checkout.js",
+    "path": "packages/z-capsule/checkout/checkout.js",
     "target": "~/public/shikaui/checkout.js",
     "docs": "Load /shikaui/checkout.js as a classic script. Insert <shika-checkout></shika-checkout> and listen for change. Read event.detail.value. Emits { promo, method, paid }. Supply your own checkout backend listener."
   },
@@ -881,7 +881,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/inbox/inbox.js",
+    "path": "packages/z-capsule/inbox/inbox.js",
     "target": "~/public/shikaui/inbox.js",
     "docs": "Load /shikaui/inbox.js as a classic script. Insert <shika-inbox></shika-inbox> and listen for change. Read event.detail.value. Emits array of remaining unread alert IDs. Emits empty array on Inbox Zero."
   },
@@ -896,7 +896,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/crumb/crumb.js",
+    "path": "packages/z-capsule/crumb/crumb.js",
     "target": "~/public/shikaui/crumb.js",
     "docs": "Load /shikaui/crumb.js as a classic script. Insert <shika-crumb></shika-crumb> and listen for change. Read event.detail.value. Emits { line, step }. Fits nested docs, categories and multi-variant explorers."
   },
@@ -911,7 +911,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/diff/diff.js",
+    "path": "packages/z-capsule/diff/diff.js",
     "target": "~/public/shikaui/diff.js",
     "docs": "Load /shikaui/diff.js as a classic script. Insert <shika-diff></shika-diff> and listen for change. Read event.detail.value. Emits { split, applied } on layout toggle or commit action."
   },
@@ -926,7 +926,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/checklist/checklist.js",
+    "path": "packages/z-capsule/checklist/checklist.js",
     "target": "~/public/shikaui/checklist.js",
     "docs": "Load /shikaui/checklist.js as a classic script. Insert <shika-checklist></shika-checklist> and listen for change. Read event.detail.value. Emits array of completed trial IDs. Accessible tri-state indeterminate support."
   },
@@ -941,7 +941,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/pattern/pattern.js",
+    "path": "packages/z-capsule/pattern/pattern.js",
     "target": "~/public/shikaui/pattern.js",
     "docs": "Load /shikaui/pattern.js as a classic script. Insert <shika-pattern></shika-pattern> and listen for change. Read event.detail.value. Emits array of active connected matrix node indices."
   },
@@ -956,7 +956,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/mixer/mixer.js",
+    "path": "packages/z-capsule/mixer/mixer.js",
     "target": "~/public/shikaui/mixer.js",
     "docs": "Load /shikaui/mixer.js as a classic script. Insert <shika-mixer></shika-mixer> and listen for change. Read event.detail.value. Emits { bass, mid, treble } across 0 to 100 per band."
   },
@@ -971,7 +971,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/unbox/unbox.js",
+    "path": "packages/z-capsule/unbox/unbox.js",
     "target": "~/public/shikaui/unbox.js",
     "docs": "Load /shikaui/unbox.js as a classic script. Insert <shika-unbox></shika-unbox> and listen for change. Read event.detail.value. Emits { taps, rarity } cycling across five SSR champions."
   },
@@ -986,7 +986,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/filecreate/filecreate.js",
+    "path": "packages/z-capsule/filecreate/filecreate.js",
     "target": "~/public/shikaui/filecreate.js",
     "docs": "Load /shikaui/filecreate.js as a classic script. Insert <shika-filecreate></shika-filecreate> and listen for change. Read event.detail.value. Emits { ext, files } matching active typed filenames."
   },
@@ -1001,7 +1001,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/filedelete/filedelete.js",
+    "path": "packages/z-capsule/filedelete/filedelete.js",
     "target": "~/public/shikaui/filedelete.js",
     "docs": "Load /shikaui/filedelete.js as a classic script. Insert <shika-filedelete></shika-filedelete> and listen for change. Read event.detail.value. Emits { view, files, trash } tracking live workspace and bin arrays."
   },
@@ -1016,7 +1016,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/filerename/filerename.js",
+    "path": "packages/z-capsule/filerename/filerename.js",
     "target": "~/public/shikaui/filerename.js",
     "docs": "Load /shikaui/filerename.js as a classic script. Insert <shika-filerename></shika-filerename> and listen for change. Read event.detail.value. Emits { editing, name } holding the current committed filename."
   },
@@ -1031,7 +1031,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/fileclone/fileclone.js",
+    "path": "packages/z-capsule/fileclone/fileclone.js",
     "target": "~/public/shikaui/fileclone.js",
     "docs": "Load /shikaui/fileclone.js as a classic script. Insert <shika-fileclone></shika-fileclone> and listen for change. Read event.detail.value. Emits { copies } counting active duplicated variants from 0 to 3."
   },
@@ -1046,7 +1046,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/fileperm/fileperm.js",
+    "path": "packages/z-capsule/fileperm/fileperm.js",
     "target": "~/public/shikaui/fileperm.js",
     "docs": "Load /shikaui/fileperm.js as a classic script. Insert <shika-fileperm></shika-fileperm> and listen for change. Read event.detail.value. Emits { vis, r, w, x } permission flags."
   },
@@ -1061,7 +1061,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/navbar/navbar.js",
+    "path": "packages/z-capsule/navbar/navbar.js",
     "target": "~/public/shikaui/navbar.js",
     "docs": "Load /shikaui/navbar.js as a classic script. Insert <shika-navbar></shika-navbar> and listen for change. Read event.detail.value. Emits { route, mobile, dark, menuOpen } for responsive navbar state."
   },
@@ -1076,7 +1076,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/footer/footer.js",
+    "path": "packages/z-capsule/footer/footer.js",
     "target": "~/public/shikaui/footer.js",
     "docs": "Load /shikaui/footer.js as a classic script. Insert <shika-footer></shika-footer> and listen for change. Read event.detail.value. Emits { link, subscribed } reflecting selected footer route and opt-in status."
   },
@@ -1091,7 +1091,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/herocta/herocta.js",
+    "path": "packages/z-capsule/herocta/herocta.js",
     "target": "~/public/shikaui/herocta.js",
     "docs": "Load /shikaui/herocta.js as a classic script. Insert <shika-herocta></shika-herocta> and listen for change. Read event.detail.value. Emits { layout, launched } for active hero variant and deployment state."
   },
@@ -1106,7 +1106,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/megamenu/megamenu.js",
+    "path": "packages/z-capsule/megamenu/megamenu.js",
     "target": "~/public/shikaui/megamenu.js",
     "docs": "Load /shikaui/megamenu.js as a classic script. Insert <shika-megamenu></shika-megamenu> and listen for change. Read event.detail.value. Emits currently expanded menu category key or null when collapsed."
   },
@@ -1121,7 +1121,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/sidebar/sidebar.js",
+    "path": "packages/z-capsule/sidebar/sidebar.js",
     "target": "~/public/shikaui/sidebar.js",
     "docs": "Load /shikaui/sidebar.js as a classic script. Insert <shika-sidebar></shika-sidebar> and listen for change. Read event.detail.value. Emits { collapsed, tab } for responsive admin shell state."
   },
@@ -1136,7 +1136,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/uploadmulti/uploadmulti.js",
+    "path": "packages/z-capsule/uploadmulti/uploadmulti.js",
     "target": "~/public/shikaui/uploadmulti.js",
     "docs": "Load /shikaui/uploadmulti.js as a classic script. Insert <shika-uploadmulti></shika-uploadmulti> and listen for change. Read event.detail.value. Emits { done, items } tracking queued filenames and upload percentages."
   },
@@ -1151,7 +1151,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/diffeditor/diffeditor.js",
+    "path": "packages/z-capsule/diffeditor/diffeditor.js",
     "target": "~/public/shikaui/diffeditor.js",
     "docs": "Load /shikaui/diffeditor.js as a classic script. Insert <shika-diffeditor></shika-diffeditor> and listen for change. Read event.detail.value. Emits { valid, saved, text } validating JSON syntax live on keystrokes."
   },
@@ -1166,7 +1166,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/toaststack/toaststack.js",
+    "path": "packages/z-capsule/toaststack/toaststack.js",
     "target": "~/public/shikaui/toaststack.js",
     "docs": "Load /shikaui/toaststack.js as a classic script. Insert <shika-toaststack></shika-toaststack> and listen for change. Read event.detail.value. Emits array of currently queued notification severity keys."
   },
@@ -1181,7 +1181,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/statusbar/statusbar.js",
+    "path": "packages/z-capsule/statusbar/statusbar.js",
     "target": "~/public/shikaui/statusbar.js",
     "docs": "Load /shikaui/statusbar.js as a classic script. Insert <shika-statusbar></shika-statusbar> and listen for change. Read event.detail.value. Emits { branch, synced, drawer } mirroring live IDE status telemetry."
   },
@@ -1196,7 +1196,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/notfound/notfound.js",
+    "path": "packages/z-capsule/notfound/notfound.js",
     "target": "~/public/shikaui/notfound.js",
     "docs": "Load /shikaui/notfound.js as a classic script. Insert <shika-notfound></shika-notfound> and listen for change. Read event.detail.value. Emits { route, warped } representing chosen destination and recovery status."
   },
@@ -1211,7 +1211,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/kanban/kanban.js",
+    "path": "packages/z-capsule/kanban/kanban.js",
     "target": "~/public/shikaui/kanban.js",
     "docs": "Load /shikaui/kanban.js as a classic script. Insert <shika-kanban></shika-kanban> and listen for change. Read event.detail.value. Emits { tasks, pct } holding current sprint columns and completion percentage."
   },
@@ -1226,7 +1226,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/sparkline/sparkline.js",
+    "path": "packages/z-capsule/sparkline/sparkline.js",
     "target": "~/public/shikaui/sparkline.js",
     "docs": "Load /shikaui/sparkline.js as a classic script. Insert <shika-sparkline></shika-sparkline> and listen for change. Read event.detail.value. Emits { metric, range, pt, val } on metric switches or node inspection."
   },
@@ -1241,7 +1241,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/qrcode/qrcode.js",
+    "path": "packages/z-capsule/qrcode/qrcode.js",
     "target": "~/public/shikaui/qrcode.js",
     "docs": "Load /shikaui/qrcode.js as a classic script. Insert <shika-qrcode></shika-qrcode> and listen for change. Read event.detail.value. Emits { text, style, copied } for live ticket encoding."
   },
@@ -1256,7 +1256,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/facet/facet.js",
+    "path": "packages/z-capsule/facet/facet.js",
     "target": "~/public/shikaui/facet.js",
     "docs": "Load /shikaui/facet.js as a classic script. Insert <shika-facet></shika-facet> and listen for change. Read event.detail.value. Emits { cat, ship, max, count } matching active storefront filters."
   },
@@ -1271,7 +1271,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/cardvault/cardvault.js",
+    "path": "packages/z-capsule/cardvault/cardvault.js",
     "target": "~/public/shikaui/cardvault.js",
     "docs": "Load /shikaui/cardvault.js as a classic script. Insert <shika-cardvault></shika-cardvault> and listen for change. Read event.detail.value. Emits { tier, flipped, holder } for 3D card checkout previews."
   },
@@ -1286,7 +1286,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/apitester/apitester.js",
+    "path": "packages/z-capsule/apitester/apitester.js",
     "target": "~/public/shikaui/apitester.js",
     "docs": "Load /shikaui/apitester.js as a classic script. Insert <shika-apitester></shika-apitester> and listen for change. Read event.detail.value. Emits { method, ep, status, runs } after method selection or endpoint requests."
   },
@@ -1301,7 +1301,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/layoutgrid/layoutgrid.js",
+    "path": "packages/z-capsule/layoutgrid/layoutgrid.js",
     "target": "~/public/shikaui/layoutgrid.js",
     "docs": "Load /shikaui/layoutgrid.js as a classic script. Insert <shika-layoutgrid></shika-layoutgrid> and listen for change. Read event.detail.value. Emits { view, compact } for responsive container layout switches."
   },
@@ -1316,7 +1316,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/heatmap/heatmap.js",
+    "path": "packages/z-capsule/heatmap/heatmap.js",
     "target": "~/public/shikaui/heatmap.js",
     "docs": "Load /shikaui/heatmap.js as a classic script. Insert <shika-heatmap></shika-heatmap> and listen for change. Read event.detail.value. Emits { total, sel, lvl } tracking streak score and selected day tile."
   },
@@ -1331,7 +1331,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/stopwatch/stopwatch.js",
+    "path": "packages/z-capsule/stopwatch/stopwatch.js",
     "target": "~/public/shikaui/stopwatch.js",
     "docs": "Load /shikaui/stopwatch.js as a classic script. Insert <shika-stopwatch></shika-stopwatch> and listen for change. Read event.detail.value. Emits { running, elapsed, laps } with millisecond precision splits."
   },
@@ -1346,7 +1346,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/i18n/i18n.js",
+    "path": "packages/z-capsule/i18n/i18n.js",
     "target": "~/public/shikaui/i18n.js",
     "docs": "Load /shikaui/i18n.js as a classic script. Insert <shika-i18n></shika-i18n> and listen for change. Read event.detail.value. Emits { code, price } representing selected storefront locale."
   },
@@ -1361,7 +1361,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/terminal/terminal.js",
+    "path": "packages/z-capsule/terminal/terminal.js",
     "target": "~/public/shikaui/terminal.js",
     "docs": "Load /shikaui/terminal.js as a classic script. Insert <shika-terminal></shika-terminal> and listen for change. Read event.detail.value. Emits { cmd, tier, lines } logging executed shell commands."
   },
@@ -1376,7 +1376,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/voicewave/voicewave.js",
+    "path": "packages/z-capsule/voicewave/voicewave.js",
     "target": "~/public/shikaui/voicewave.js",
     "docs": "Load /shikaui/voicewave.js as a classic script. Insert <shika-voicewave></shika-voicewave> and listen for change. Read event.detail.value. Emits { playing, pct, spd } for audio/podcast scrubbing widgets."
   },
@@ -1391,7 +1391,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/presence/presence.js",
+    "path": "packages/z-capsule/presence/presence.js",
     "target": "~/public/shikaui/presence.js",
     "docs": "Load /shikaui/presence.js as a classic script. Insert <shika-presence></shika-presence> and listen for change. Read event.detail.value. Emits { online, invited, count } tracking multiplayer presence state."
   },
@@ -1406,7 +1406,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/markdown/markdown.js",
+    "path": "packages/z-capsule/markdown/markdown.js",
     "target": "~/public/shikaui/markdown.js",
     "docs": "Load /shikaui/markdown.js as a classic script. Insert <shika-markdown></shika-markdown> and listen for change. Read event.detail.value. Emits { raw, mode } with live XSS-escaped Markdown previewing."
   },
@@ -1421,7 +1421,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/privacy/privacy.js",
+    "path": "packages/z-capsule/privacy/privacy.js",
     "target": "~/public/shikaui/privacy.js",
     "docs": "Load /shikaui/privacy.js as a classic script. Insert <shika-privacy></shika-privacy> and listen for change. Read event.detail.value. Emits { analytics, personal, ads, saved, score } GDPR preference state."
   },
@@ -1436,7 +1436,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/usagebar/usagebar.js",
+    "path": "packages/z-capsule/usagebar/usagebar.js",
     "target": "~/public/shikaui/usagebar.js",
     "docs": "Load /shikaui/usagebar.js as a classic script. Insert <shika-usagebar></shika-usagebar> and listen for change. Read event.detail.value. Emits { seats, gb, monthly } pricing and quota metrics."
   },
@@ -1451,7 +1451,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/changelog/changelog.js",
+    "path": "packages/z-capsule/changelog/changelog.js",
     "target": "~/public/shikaui/changelog.js",
     "docs": "Load /shikaui/changelog.js as a classic script. Insert <shika-changelog></shika-changelog> and listen for change. Read event.detail.value. Emits { filter, exp, stars } for product release widgets."
   },
@@ -1466,7 +1466,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/themestudio/themestudio.js",
+    "path": "packages/z-capsule/themestudio/themestudio.js",
     "target": "~/public/shikaui/themestudio.js",
     "docs": "Load /shikaui/themestudio.js as a classic script. Insert <shika-themestudio></shika-themestudio> and listen for change. Read event.detail.value. Emits { preset, rad, bw } representing live CSS token configuration."
   },
@@ -1481,7 +1481,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/drumpad/drumpad.js",
+    "path": "packages/z-capsule/drumpad/drumpad.js",
     "target": "~/public/shikaui/drumpad.js",
     "docs": "Load /shikaui/drumpad.js as a classic script. Insert <shika-drumpad></shika-drumpad> and listen for change. Read event.detail.value. Emits { last, hits, kit } firing isolated Web Audio synthesis SFX."
   },
@@ -1496,7 +1496,7 @@ export const REGISTRY_MAP = {
       "z-capsule",
       "animation"
     ],
-    "path": "components/z-capsule/zenkai/zenkai.js",
+    "path": "packages/z-capsule/zenkai/zenkai.js",
     "target": "~/public/shikaui/zenkai.js",
     "docs": "Load /shikaui/zenkai.js as a classic script. Insert <shika-zenkai></shika-zenkai> and listen for change. Read event.detail.value. Emits { fighter, lvl, crowned } for ShikaUI’s 100th showcase widget."
   },
@@ -1512,7 +1512,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/button/button.js",
+    "path": "packages/z-sakuga/button/button.js",
     "target": "~/public/shikaui/z-sakuga/button.js",
     "docs": "Load /shikaui/z-sakuga/button.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1528,7 +1528,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/toggle/toggle.js",
+    "path": "packages/z-sakuga/toggle/toggle.js",
     "target": "~/public/shikaui/z-sakuga/toggle.js",
     "docs": "Load /shikaui/z-sakuga/toggle.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1544,7 +1544,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/slider/slider.js",
+    "path": "packages/z-sakuga/slider/slider.js",
     "target": "~/public/shikaui/z-sakuga/slider.js",
     "docs": "Load /shikaui/z-sakuga/slider.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1560,7 +1560,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/checkbox/checkbox.js",
+    "path": "packages/z-sakuga/checkbox/checkbox.js",
     "target": "~/public/shikaui/z-sakuga/checkbox.js",
     "docs": "Load /shikaui/z-sakuga/checkbox.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1576,7 +1576,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/radio/radio.js",
+    "path": "packages/z-sakuga/radio/radio.js",
     "target": "~/public/shikaui/z-sakuga/radio.js",
     "docs": "Load /shikaui/z-sakuga/radio.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1592,7 +1592,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/input/input.js",
+    "path": "packages/z-sakuga/input/input.js",
     "target": "~/public/shikaui/z-sakuga/input.js",
     "docs": "Load /shikaui/z-sakuga/input.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1608,7 +1608,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/tabs/tabs.js",
+    "path": "packages/z-sakuga/tabs/tabs.js",
     "target": "~/public/shikaui/z-sakuga/tabs.js",
     "docs": "Load /shikaui/z-sakuga/tabs.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1624,7 +1624,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/progress/progress.js",
+    "path": "packages/z-sakuga/progress/progress.js",
     "target": "~/public/shikaui/z-sakuga/progress.js",
     "docs": "Load /shikaui/z-sakuga/progress.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1640,7 +1640,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/rating/rating.js",
+    "path": "packages/z-sakuga/rating/rating.js",
     "target": "~/public/shikaui/z-sakuga/rating.js",
     "docs": "Load /shikaui/z-sakuga/rating.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1656,7 +1656,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/toast/toast.js",
+    "path": "packages/z-sakuga/toast/toast.js",
     "target": "~/public/shikaui/z-sakuga/toast.js",
     "docs": "Load /shikaui/z-sakuga/toast.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1672,7 +1672,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/tooltip/tooltip.js",
+    "path": "packages/z-sakuga/tooltip/tooltip.js",
     "target": "~/public/shikaui/z-sakuga/tooltip.js",
     "docs": "Load /shikaui/z-sakuga/tooltip.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1688,7 +1688,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/dropzone/dropzone.js",
+    "path": "packages/z-sakuga/dropzone/dropzone.js",
     "target": "~/public/shikaui/z-sakuga/dropzone.js",
     "docs": "Load /shikaui/z-sakuga/dropzone.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1704,7 +1704,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/command/command.js",
+    "path": "packages/z-sakuga/command/command.js",
     "target": "~/public/shikaui/z-sakuga/command.js",
     "docs": "Load /shikaui/z-sakuga/command.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1720,7 +1720,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/agent-status/agent-status.js",
+    "path": "packages/z-sakuga/agent-status/agent-status.js",
     "target": "~/public/shikaui/z-sakuga/agent-status.js",
     "docs": "Load /shikaui/z-sakuga/agent-status.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1736,7 +1736,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/select/select.js",
+    "path": "packages/z-sakuga/select/select.js",
     "target": "~/public/shikaui/z-sakuga/select.js",
     "docs": "Load /shikaui/z-sakuga/select.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1752,7 +1752,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/pull-refresh/pull-refresh.js",
+    "path": "packages/z-sakuga/pull-refresh/pull-refresh.js",
     "target": "~/public/shikaui/z-sakuga/pull-refresh.js",
     "docs": "Load /shikaui/z-sakuga/pull-refresh.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1768,7 +1768,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/swipe-deck/swipe-deck.js",
+    "path": "packages/z-sakuga/swipe-deck/swipe-deck.js",
     "target": "~/public/shikaui/z-sakuga/swipe-deck.js",
     "docs": "Load /shikaui/z-sakuga/swipe-deck.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1784,7 +1784,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/stepper/stepper.js",
+    "path": "packages/z-sakuga/stepper/stepper.js",
     "target": "~/public/shikaui/z-sakuga/stepper.js",
     "docs": "Load /shikaui/z-sakuga/stepper.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1800,7 +1800,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/copy/copy.js",
+    "path": "packages/z-sakuga/copy/copy.js",
     "target": "~/public/shikaui/z-sakuga/copy.js",
     "docs": "Load /shikaui/z-sakuga/copy.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1816,7 +1816,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/accordion/accordion.js",
+    "path": "packages/z-sakuga/accordion/accordion.js",
     "target": "~/public/shikaui/z-sakuga/accordion.js",
     "docs": "Load /shikaui/z-sakuga/accordion.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1832,7 +1832,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/segmented/segmented.js",
+    "path": "packages/z-sakuga/segmented/segmented.js",
     "target": "~/public/shikaui/z-sakuga/segmented.js",
     "docs": "Load /shikaui/z-sakuga/segmented.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1848,7 +1848,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/composer/composer.js",
+    "path": "packages/z-sakuga/composer/composer.js",
     "target": "~/public/shikaui/z-sakuga/composer.js",
     "docs": "Load /shikaui/z-sakuga/composer.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1864,7 +1864,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/otp/otp.js",
+    "path": "packages/z-sakuga/otp/otp.js",
     "target": "~/public/shikaui/z-sakuga/otp.js",
     "docs": "Load /shikaui/z-sakuga/otp.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1880,7 +1880,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/dialog/dialog.js",
+    "path": "packages/z-sakuga/dialog/dialog.js",
     "target": "~/public/shikaui/z-sakuga/dialog.js",
     "docs": "Load /shikaui/z-sakuga/dialog.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1896,7 +1896,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/hold-button/hold-button.js",
+    "path": "packages/z-sakuga/hold-button/hold-button.js",
     "target": "~/public/shikaui/z-sakuga/hold-button.js",
     "docs": "Load /shikaui/z-sakuga/hold-button.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1912,7 +1912,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/star-rating/star-rating.js",
+    "path": "packages/z-sakuga/star-rating/star-rating.js",
     "target": "~/public/shikaui/z-sakuga/star-rating.js",
     "docs": "Load /shikaui/z-sakuga/star-rating.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1928,7 +1928,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/notify-stack/notify-stack.js",
+    "path": "packages/z-sakuga/notify-stack/notify-stack.js",
     "target": "~/public/shikaui/z-sakuga/notify-stack.js",
     "docs": "Load /shikaui/z-sakuga/notify-stack.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1944,7 +1944,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/popover/popover.js",
+    "path": "packages/z-sakuga/popover/popover.js",
     "target": "~/public/shikaui/z-sakuga/popover.js",
     "docs": "Load /shikaui/z-sakuga/popover.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1960,7 +1960,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/sortable/sortable.js",
+    "path": "packages/z-sakuga/sortable/sortable.js",
     "target": "~/public/shikaui/z-sakuga/sortable.js",
     "docs": "Load /shikaui/z-sakuga/sortable.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1976,7 +1976,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/dial/dial.js",
+    "path": "packages/z-sakuga/dial/dial.js",
     "target": "~/public/shikaui/z-sakuga/dial.js",
     "docs": "Load /shikaui/z-sakuga/dial.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -1992,7 +1992,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/tags/tags.js",
+    "path": "packages/z-sakuga/tags/tags.js",
     "target": "~/public/shikaui/z-sakuga/tags.js",
     "docs": "Load /shikaui/z-sakuga/tags.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2008,7 +2008,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/pagination/pagination.js",
+    "path": "packages/z-sakuga/pagination/pagination.js",
     "target": "~/public/shikaui/z-sakuga/pagination.js",
     "docs": "Load /shikaui/z-sakuga/pagination.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2024,7 +2024,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/combobox/combobox.js",
+    "path": "packages/z-sakuga/combobox/combobox.js",
     "target": "~/public/shikaui/z-sakuga/combobox.js",
     "docs": "Load /shikaui/z-sakuga/combobox.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2040,7 +2040,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/timer/timer.js",
+    "path": "packages/z-sakuga/timer/timer.js",
     "target": "~/public/shikaui/z-sakuga/timer.js",
     "docs": "Load /shikaui/z-sakuga/timer.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2056,7 +2056,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/drawer/drawer.js",
+    "path": "packages/z-sakuga/drawer/drawer.js",
     "target": "~/public/shikaui/z-sakuga/drawer.js",
     "docs": "Load /shikaui/z-sakuga/drawer.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2072,7 +2072,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/password/password.js",
+    "path": "packages/z-sakuga/password/password.js",
     "target": "~/public/shikaui/z-sakuga/password.js",
     "docs": "Load /shikaui/z-sakuga/password.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2088,7 +2088,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/badge/badge.js",
+    "path": "packages/z-sakuga/badge/badge.js",
     "target": "~/public/shikaui/z-sakuga/badge.js",
     "docs": "Load /shikaui/z-sakuga/badge.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2104,7 +2104,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/textarea/textarea.js",
+    "path": "packages/z-sakuga/textarea/textarea.js",
     "target": "~/public/shikaui/z-sakuga/textarea.js",
     "docs": "Load /shikaui/z-sakuga/textarea.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2120,7 +2120,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/avatar/avatar.js",
+    "path": "packages/z-sakuga/avatar/avatar.js",
     "target": "~/public/shikaui/z-sakuga/avatar.js",
     "docs": "Load /shikaui/z-sakuga/avatar.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2136,7 +2136,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/breadcrumb/breadcrumb.js",
+    "path": "packages/z-sakuga/breadcrumb/breadcrumb.js",
     "target": "~/public/shikaui/z-sakuga/breadcrumb.js",
     "docs": "Load /shikaui/z-sakuga/breadcrumb.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2152,7 +2152,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/alert/alert.js",
+    "path": "packages/z-sakuga/alert/alert.js",
     "target": "~/public/shikaui/z-sakuga/alert.js",
     "docs": "Load /shikaui/z-sakuga/alert.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2168,7 +2168,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/skeleton/skeleton.js",
+    "path": "packages/z-sakuga/skeleton/skeleton.js",
     "target": "~/public/shikaui/z-sakuga/skeleton.js",
     "docs": "Load /shikaui/z-sakuga/skeleton.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2184,7 +2184,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/date-picker/date-picker.js",
+    "path": "packages/z-sakuga/date-picker/date-picker.js",
     "target": "~/public/shikaui/z-sakuga/date-picker.js",
     "docs": "Load /shikaui/z-sakuga/date-picker.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2200,7 +2200,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/color-picker/color-picker.js",
+    "path": "packages/z-sakuga/color-picker/color-picker.js",
     "target": "~/public/shikaui/z-sakuga/color-picker.js",
     "docs": "Load /shikaui/z-sakuga/color-picker.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2216,7 +2216,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/context-menu/context-menu.js",
+    "path": "packages/z-sakuga/context-menu/context-menu.js",
     "target": "~/public/shikaui/z-sakuga/context-menu.js",
     "docs": "Load /shikaui/z-sakuga/context-menu.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2232,7 +2232,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/split-button/split-button.js",
+    "path": "packages/z-sakuga/split-button/split-button.js",
     "target": "~/public/shikaui/z-sakuga/split-button.js",
     "docs": "Load /shikaui/z-sakuga/split-button.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2248,7 +2248,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/file-tree/file-tree.js",
+    "path": "packages/z-sakuga/file-tree/file-tree.js",
     "target": "~/public/shikaui/z-sakuga/file-tree.js",
     "docs": "Load /shikaui/z-sakuga/file-tree.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2264,7 +2264,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/range/range.js",
+    "path": "packages/z-sakuga/range/range.js",
     "target": "~/public/shikaui/z-sakuga/range.js",
     "docs": "Load /shikaui/z-sakuga/range.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2280,7 +2280,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/counter/counter.js",
+    "path": "packages/z-sakuga/counter/counter.js",
     "target": "~/public/shikaui/z-sakuga/counter.js",
     "docs": "Load /shikaui/z-sakuga/counter.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2296,7 +2296,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/kbd/kbd.js",
+    "path": "packages/z-sakuga/kbd/kbd.js",
     "target": "~/public/shikaui/z-sakuga/kbd.js",
     "docs": "Load /shikaui/z-sakuga/kbd.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2312,7 +2312,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/stat/stat.js",
+    "path": "packages/z-sakuga/stat/stat.js",
     "target": "~/public/shikaui/z-sakuga/stat.js",
     "docs": "Load /shikaui/z-sakuga/stat.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2328,7 +2328,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/chips/chips.js",
+    "path": "packages/z-sakuga/chips/chips.js",
     "target": "~/public/shikaui/z-sakuga/chips.js",
     "docs": "Load /shikaui/z-sakuga/chips.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2344,7 +2344,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/inline-edit/inline-edit.js",
+    "path": "packages/z-sakuga/inline-edit/inline-edit.js",
     "target": "~/public/shikaui/z-sakuga/inline-edit.js",
     "docs": "Load /shikaui/z-sakuga/inline-edit.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2360,7 +2360,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/audio-btn/audio-btn.js",
+    "path": "packages/z-sakuga/audio-btn/audio-btn.js",
     "target": "~/public/shikaui/z-sakuga/audio-btn.js",
     "docs": "Load /shikaui/z-sakuga/audio-btn.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2376,7 +2376,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/code-block/code-block.js",
+    "path": "packages/z-sakuga/code-block/code-block.js",
     "target": "~/public/shikaui/z-sakuga/code-block.js",
     "docs": "Load /shikaui/z-sakuga/code-block.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2392,7 +2392,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/compare/compare.js",
+    "path": "packages/z-sakuga/compare/compare.js",
     "target": "~/public/shikaui/z-sakuga/compare.js",
     "docs": "Load /shikaui/z-sakuga/compare.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2408,7 +2408,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/table/table.js",
+    "path": "packages/z-sakuga/table/table.js",
     "target": "~/public/shikaui/z-sakuga/table.js",
     "docs": "Load /shikaui/z-sakuga/table.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2424,7 +2424,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/dock/dock.js",
+    "path": "packages/z-sakuga/dock/dock.js",
     "target": "~/public/shikaui/z-sakuga/dock.js",
     "docs": "Load /shikaui/z-sakuga/dock.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2440,7 +2440,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/banner/banner.js",
+    "path": "packages/z-sakuga/banner/banner.js",
     "target": "~/public/shikaui/z-sakuga/banner.js",
     "docs": "Load /shikaui/z-sakuga/banner.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2456,7 +2456,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/pricing-switch/pricing-switch.js",
+    "path": "packages/z-sakuga/pricing-switch/pricing-switch.js",
     "target": "~/public/shikaui/z-sakuga/pricing-switch.js",
     "docs": "Load /shikaui/z-sakuga/pricing-switch.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2472,7 +2472,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/status-dot/status-dot.js",
+    "path": "packages/z-sakuga/status-dot/status-dot.js",
     "target": "~/public/shikaui/z-sakuga/status-dot.js",
     "docs": "Load /shikaui/z-sakuga/status-dot.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2488,7 +2488,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/vote/vote.js",
+    "path": "packages/z-sakuga/vote/vote.js",
     "target": "~/public/shikaui/z-sakuga/vote.js",
     "docs": "Load /shikaui/z-sakuga/vote.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2504,7 +2504,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/bookmark/bookmark.js",
+    "path": "packages/z-sakuga/bookmark/bookmark.js",
     "target": "~/public/shikaui/z-sakuga/bookmark.js",
     "docs": "Load /shikaui/z-sakuga/bookmark.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2520,7 +2520,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/spoiler/spoiler.js",
+    "path": "packages/z-sakuga/spoiler/spoiler.js",
     "target": "~/public/shikaui/z-sakuga/spoiler.js",
     "docs": "Load /shikaui/z-sakuga/spoiler.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2536,7 +2536,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/pulse-bar/pulse-bar.js",
+    "path": "packages/z-sakuga/pulse-bar/pulse-bar.js",
     "target": "~/public/shikaui/z-sakuga/pulse-bar.js",
     "docs": "Load /shikaui/z-sakuga/pulse-bar.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2552,7 +2552,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/avatar-stack/avatar-stack.js",
+    "path": "packages/z-sakuga/avatar-stack/avatar-stack.js",
     "target": "~/public/shikaui/z-sakuga/avatar-stack.js",
     "docs": "Load /shikaui/z-sakuga/avatar-stack.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2568,7 +2568,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/theme-btn/theme-btn.js",
+    "path": "packages/z-sakuga/theme-btn/theme-btn.js",
     "target": "~/public/shikaui/z-sakuga/theme-btn.js",
     "docs": "Load /shikaui/z-sakuga/theme-btn.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2584,7 +2584,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/filter-pill/filter-pill.js",
+    "path": "packages/z-sakuga/filter-pill/filter-pill.js",
     "target": "~/public/shikaui/z-sakuga/filter-pill.js",
     "docs": "Load /shikaui/z-sakuga/filter-pill.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2600,7 +2600,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/confirm-check/confirm-check.js",
+    "path": "packages/z-sakuga/confirm-check/confirm-check.js",
     "target": "~/public/shikaui/z-sakuga/confirm-check.js",
     "docs": "Load /shikaui/z-sakuga/confirm-check.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2616,7 +2616,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/countdown-chip/countdown-chip.js",
+    "path": "packages/z-sakuga/countdown-chip/countdown-chip.js",
     "target": "~/public/shikaui/z-sakuga/countdown-chip.js",
     "docs": "Load /shikaui/z-sakuga/countdown-chip.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2632,7 +2632,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/search-bar/search-bar.js",
+    "path": "packages/z-sakuga/search-bar/search-bar.js",
     "target": "~/public/shikaui/z-sakuga/search-bar.js",
     "docs": "Load /shikaui/z-sakuga/search-bar.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2648,7 +2648,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/timeline/timeline.js",
+    "path": "packages/z-sakuga/timeline/timeline.js",
     "target": "~/public/shikaui/z-sakuga/timeline.js",
     "docs": "Load /shikaui/z-sakuga/timeline.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2664,7 +2664,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/empty-state/empty-state.js",
+    "path": "packages/z-sakuga/empty-state/empty-state.js",
     "target": "~/public/shikaui/z-sakuga/empty-state.js",
     "docs": "Load /shikaui/z-sakuga/empty-state.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2680,7 +2680,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/wizard/wizard.js",
+    "path": "packages/z-sakuga/wizard/wizard.js",
     "target": "~/public/shikaui/z-sakuga/wizard.js",
     "docs": "Load /shikaui/z-sakuga/wizard.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2696,7 +2696,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/kanban/kanban.js",
+    "path": "packages/z-sakuga/kanban/kanban.js",
     "target": "~/public/shikaui/z-sakuga/kanban.js",
     "docs": "Load /shikaui/z-sakuga/kanban.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2712,7 +2712,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/transfer/transfer.js",
+    "path": "packages/z-sakuga/transfer/transfer.js",
     "target": "~/public/shikaui/z-sakuga/transfer.js",
     "docs": "Load /shikaui/z-sakuga/transfer.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2728,7 +2728,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/carousel/carousel.js",
+    "path": "packages/z-sakuga/carousel/carousel.js",
     "target": "~/public/shikaui/z-sakuga/carousel.js",
     "docs": "Load /shikaui/z-sakuga/carousel.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2744,7 +2744,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/spotlight/spotlight.js",
+    "path": "packages/z-sakuga/spotlight/spotlight.js",
     "target": "~/public/shikaui/z-sakuga/spotlight.js",
     "docs": "Load /shikaui/z-sakuga/spotlight.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2760,7 +2760,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/split-pane/split-pane.js",
+    "path": "packages/z-sakuga/split-pane/split-pane.js",
     "target": "~/public/shikaui/z-sakuga/split-pane.js",
     "docs": "Load /shikaui/z-sakuga/split-pane.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2776,7 +2776,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/newsletter/newsletter.js",
+    "path": "packages/z-sakuga/newsletter/newsletter.js",
     "target": "~/public/shikaui/z-sakuga/newsletter.js",
     "docs": "Load /shikaui/z-sakuga/newsletter.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2792,7 +2792,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/api-tester/api-tester.js",
+    "path": "packages/z-sakuga/api-tester/api-tester.js",
     "target": "~/public/shikaui/z-sakuga/api-tester.js",
     "docs": "Load /shikaui/z-sakuga/api-tester.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2808,7 +2808,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/calendar-mini/calendar-mini.js",
+    "path": "packages/z-sakuga/calendar-mini/calendar-mini.js",
     "target": "~/public/shikaui/z-sakuga/calendar-mini.js",
     "docs": "Load /shikaui/z-sakuga/calendar-mini.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2824,7 +2824,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/chat-bubble/chat-bubble.js",
+    "path": "packages/z-sakuga/chat-bubble/chat-bubble.js",
     "target": "~/public/shikaui/z-sakuga/chat-bubble.js",
     "docs": "Load /shikaui/z-sakuga/chat-bubble.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2840,7 +2840,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/checkout-card/checkout-card.js",
+    "path": "packages/z-sakuga/checkout-card/checkout-card.js",
     "target": "~/public/shikaui/z-sakuga/checkout-card.js",
     "docs": "Load /shikaui/z-sakuga/checkout-card.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2856,7 +2856,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/color-ramp/color-ramp.js",
+    "path": "packages/z-sakuga/color-ramp/color-ramp.js",
     "target": "~/public/shikaui/z-sakuga/color-ramp.js",
     "docs": "Load /shikaui/z-sakuga/color-ramp.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2872,7 +2872,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/copy-chip/copy-chip.js",
+    "path": "packages/z-sakuga/copy-chip/copy-chip.js",
     "target": "~/public/shikaui/z-sakuga/copy-chip.js",
     "docs": "Load /shikaui/z-sakuga/copy-chip.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2888,7 +2888,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/cropper/cropper.js",
+    "path": "packages/z-sakuga/cropper/cropper.js",
     "target": "~/public/shikaui/z-sakuga/cropper.js",
     "docs": "Load /shikaui/z-sakuga/cropper.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2904,7 +2904,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/diff-view/diff-view.js",
+    "path": "packages/z-sakuga/diff-view/diff-view.js",
     "target": "~/public/shikaui/z-sakuga/diff-view.js",
     "docs": "Load /shikaui/z-sakuga/diff-view.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2920,7 +2920,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/empty-badge/empty-badge.js",
+    "path": "packages/z-sakuga/empty-badge/empty-badge.js",
     "target": "~/public/shikaui/z-sakuga/empty-badge.js",
     "docs": "Load /shikaui/z-sakuga/empty-badge.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2936,7 +2936,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/fab-menu/fab-menu.js",
+    "path": "packages/z-sakuga/fab-menu/fab-menu.js",
     "target": "~/public/shikaui/z-sakuga/fab-menu.js",
     "docs": "Load /shikaui/z-sakuga/fab-menu.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2952,7 +2952,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/file-upload/file-upload.js",
+    "path": "packages/z-sakuga/file-upload/file-upload.js",
     "target": "~/public/shikaui/z-sakuga/file-upload.js",
     "docs": "Load /shikaui/z-sakuga/file-upload.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2968,7 +2968,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/link-preview/link-preview.js",
+    "path": "packages/z-sakuga/link-preview/link-preview.js",
     "target": "~/public/shikaui/z-sakuga/link-preview.js",
     "docs": "Load /shikaui/z-sakuga/link-preview.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -2984,7 +2984,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/metric-ring/metric-ring.js",
+    "path": "packages/z-sakuga/metric-ring/metric-ring.js",
     "target": "~/public/shikaui/z-sakuga/metric-ring.js",
     "docs": "Load /shikaui/z-sakuga/metric-ring.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -3000,7 +3000,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/qty-row/qty-row.js",
+    "path": "packages/z-sakuga/qty-row/qty-row.js",
     "target": "~/public/shikaui/z-sakuga/qty-row.js",
     "docs": "Load /shikaui/z-sakuga/qty-row.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -3016,7 +3016,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/reaction-bar/reaction-bar.js",
+    "path": "packages/z-sakuga/reaction-bar/reaction-bar.js",
     "target": "~/public/shikaui/z-sakuga/reaction-bar.js",
     "docs": "Load /shikaui/z-sakuga/reaction-bar.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -3032,7 +3032,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/shortcut-pal/shortcut-pal.js",
+    "path": "packages/z-sakuga/shortcut-pal/shortcut-pal.js",
     "target": "~/public/shikaui/z-sakuga/shortcut-pal.js",
     "docs": "Load /shikaui/z-sakuga/shortcut-pal.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -3048,7 +3048,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/step-dots/step-dots.js",
+    "path": "packages/z-sakuga/step-dots/step-dots.js",
     "target": "~/public/shikaui/z-sakuga/step-dots.js",
     "docs": "Load /shikaui/z-sakuga/step-dots.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -3064,7 +3064,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/strength-meter/strength-meter.js",
+    "path": "packages/z-sakuga/strength-meter/strength-meter.js",
     "target": "~/public/shikaui/z-sakuga/strength-meter.js",
     "docs": "Load /shikaui/z-sakuga/strength-meter.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -3080,7 +3080,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/toggle-group/toggle-group.js",
+    "path": "packages/z-sakuga/toggle-group/toggle-group.js",
     "target": "~/public/shikaui/z-sakuga/toggle-group.js",
     "docs": "Load /shikaui/z-sakuga/toggle-group.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   },
@@ -3096,7 +3096,7 @@ export const REGISTRY_MAP = {
       "vfx",
       "animation"
     ],
-    "path": "components/z-sakuga/voice-memo/voice-memo.js",
+    "path": "packages/z-sakuga/voice-memo/voice-memo.js",
     "target": "~/public/shikaui/z-sakuga/voice-memo.js",
     "docs": "Load /shikaui/z-sakuga/voice-memo.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
   }

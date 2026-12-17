@@ -1,7 +1,7 @@
 /* Creates a Dodo hosted checkout session for a $5 Orbit Supporter Spot and
    redirects the visitor directly (302) without bundling any client SDK. */
 
-import { getOrbitSeatProductId } from '../config/sponsors.mjs'
+import { getOrbitSeatProductId } from '../src/config/sponsors.mjs'
 import { checkRateLimit, getClientIp } from '../src/lib/rate-limit.mjs'
 import { getDodoBase } from '../src/lib/sponsor-store.mjs'
 

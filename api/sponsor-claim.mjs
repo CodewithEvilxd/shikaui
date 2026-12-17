@@ -2,7 +2,7 @@
    name, verified https URL, and magic-byte-checked square logo (PNG/JPEG/WebP).
    Never trusts the client: re-verifies payment directly with Dodo API. */
 
-import { getOrbitSeatProductId } from '../config/sponsors.mjs'
+import { getOrbitSeatProductId } from '../src/config/sponsors.mjs'
 import { checkRateLimit, getClientIp } from '../src/lib/rate-limit.mjs'
 import {
   commitLogo,

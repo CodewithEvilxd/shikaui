@@ -7,7 +7,7 @@ import {
   getHeroOrbitSlots,
   renderGeometricAvatarSvg,
   withSponsorReferral,
-} from '../../config/sponsors.mjs'
+} from '../config/sponsors.mjs'
 import { resetRateLimitsForTest } from '../lib/rate-limit.mjs'
 import {
   commitLogo,
@@ -212,7 +212,7 @@ describe('lib/sponsor-store', () => {
     let finalJson = ''
 
     const res = await putFileWithRetry(
-      'config/sponsors.generated.json',
+      'src/config/sponsors.generated.json',
       ({ contentBase64 }) => {
         const arr = JSON.parse(Buffer.from(contentBase64, 'base64').toString('utf8'))
         return {
@@ -328,7 +328,7 @@ describe('api endpoints end-to-end', () => {
     process.env.SPONSOR_GITHUB_TOKEN = 'ghp_test'
 
     const repoFiles = new Map([
-      ['config/sponsors.generated.json', { content: '[]\n', sha: 'sha-init' }],
+      ['src/config/sponsors.generated.json', { content: '[]\n', sha: 'sha-init' }],
     ])
     let seq = 1
     globalThis.fetch = async (url, init) => {
@@ -426,7 +426,7 @@ describe('api endpoints end-to-end', () => {
     const okClaim = await claimPost(new Request('https://shikaui.vercel.app/api/sponsor-claim', { method: 'POST', body: okFd }))
     assert.equal(okClaim.status, 200)
 
-    const saved = JSON.parse(repoFiles.get('config/sponsors.generated.json').content)
+    const saved = JSON.parse(repoFiles.get('src/config/sponsors.generated.json').content)
     assert.equal(saved.length, 1)
     assert.equal(saved[0].name, 'Kame Studio Pro')
     assert.equal(saved[0].url, 'https://kamestudio.dev/')
@@ -451,7 +451,7 @@ describe('api endpoints end-to-end', () => {
     process.env.SPONSOR_GITHUB_TOKEN = 'ghp_test'
 
     const repoFiles = new Map([
-      ['config/sponsors.generated.json', { content: '[]\n', sha: 'sha-init' }],
+      ['src/config/sponsors.generated.json', { content: '[]\n', sha: 'sha-init' }],
     ])
     let seq = 1
     let sawCheckoutTestUrl = false
@@ -540,7 +540,7 @@ describe('api endpoints end-to-end', () => {
     )
     assert.equal(hookRes.status, 200)
 
-    const savedBeforeClaim = JSON.parse(repoFiles.get('config/sponsors.generated.json').content)
+    const savedBeforeClaim = JSON.parse(repoFiles.get('src/config/sponsors.generated.json').content)
     assert.equal(savedBeforeClaim[0].seat, 3)
 
     const claimFd = new FormData()
@@ -551,7 +551,7 @@ describe('api endpoints end-to-end', () => {
     assert.equal(claimRes.status, 200)
     assert.equal(sawPageSizeAndProductFilter, true)
 
-    const savedAfterClaim = JSON.parse(repoFiles.get('config/sponsors.generated.json').content)
+    const savedAfterClaim = JSON.parse(repoFiles.get('src/config/sponsors.generated.json').content)
     assert.equal(savedAfterClaim[0].claimed, true)
     assert.equal(savedAfterClaim[0].name, 'Capsule Labs')
     assert.equal(savedAfterClaim[0].seat, 3)

@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '../../components/z-sakuga');
+const root = join(dirname(fileURLToPath(import.meta.url)), '../../packages/z-sakuga');
 export const NAMES = [
   'button', 'toggle', 'slider', 'checkbox', 'radio', 'input', 'tabs', 'progress', 'rating', 'toast', 'tooltip',
   'badge', 'textarea', 'avatar', 'breadcrumb', 'alert', 'skeleton',

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Claim Orbit Seat · ShikaUI</title>
+ <meta name="description" content="Personalize your permanent ShikaUI Orbit Sponsor seat with display name, link, and logo.">
+ <meta name="robots" content="noindex">
+ <link rel="icon" type="image/webp" href="../../gallery/nano/nb-shikaui-logo.webp">
+ <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
+ <link rel="stylesheet" href="../../gallery/sponsor.css?v=10">
+</head>
+<body>
+ <nav class="sp-nav" aria-label="Sponsor navigation">
+  <div class="sp-nav-in">
+   <a class="sp-brand" href="../../" aria-label="ShikaUI Home"><img src="../../gallery/nano/nb-shikaui-lockup.webp" alt="ShikaUI" width="600" height="354"></a>
+   <div class="sp-nav-r">
+    <a class="sp-nav-link" href="../../"><span class="para-in">Home</span></a>
+    <a class="sp-nav-link sp-nav-opt" href="../../z-capsule/"><span class="para-in">Z-Capsule</span></a>
+    <a class="sp-nav-link sp-nav-opt" href="../../z-sakuga/"><span class="para-in">Z-Sakuga</span></a>
+    <button class="sp-theme-btn" type="button" data-sp-theme aria-pressed="false"><span class="para-in">Night Ink</span></button>
+   </div>
+  </div>
+ </nav>
+ <main class="sp-wrap">
+  <div class="sp-card">
+   <section class="sp-sec">
+    <a class="sp-pill" href="../" style="margin-bottom:20px"><span class="para-in">← Back to Sponsor</span></a>
+    <div class="claim-layout">
+     <div id="claim-form-wrap">
+      <h1 class="sp-h1" style="font-size:clamp(28px,3.8vw,38px)">Claim your <span class="sp-hl">Orbit seat</span></h1>
+      <p class="sp-desc" style="margin-bottom:22px">Add your display name, website link, and optional square logo so your badge goes live on the homepage Orbit Ring.</p>
+
+      <form id="sp-claim-form" novalidate>
+       <div class="claim-field">
+        <p class="claim-step-k"><span>01</span> Find your payment</p>
+        <p class="claim-help" style="margin:0 0 14px">Enter the email you paid with, or expand to paste the receipt Payment ID.</p>
+        <label class="claim-lbl" for="claim-email">Checkout email</label>
+        <input class="claim-input" id="claim-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="none" placeholder="you@example.com" required>
+        <p class="claim-help">Used solely for Dodo payment verification — never stored or shown publicly.</p>
+        <details id="claim-pay-details" style="margin-top:12px">
+         <summary style="cursor:pointer;font-size:12.5px;color:var(--muted)">Have a receipt Payment ID instead?</summary>
+         <div style="padding-top:12px">
+          <label class="claim-lbl" for="claim-payment-id">Payment ID <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <input class="claim-input is-mono" id="claim-payment-id" name="paymentId" maxlength="100" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="pay_...">
+         </div>
+        </details>
+       </div>
+
+       <div class="claim-field" style="margin-top:26px">
+        <p class="claim-step-k"><span>02</span> Personalize your seat</p>
+        <p class="claim-help" style="margin:0 0 14px">All fields are optional. Empty fields keep checkout defaults or a geometric emblem.</p>
+
+        <div class="claim-field">
+         <label class="claim-lbl" for="claim-name">Display name</label>
+         <input class="claim-input" id="claim-name" name="name" type="text" maxlength="60" placeholder="Your name or brand...">
+        </div>
+
+        <div class="claim-field">
+         <label class="claim-lbl" for="claim-url">Your link</label>
+         <div class="claim-url-wrap">
+          <span class="claim-url-pre" aria-hidden="true">https://</span>
+          <input class="claim-url-in" id="claim-url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="none" maxlength="292" placeholder="your-site.dev">
+         </div>
+         <p class="claim-help">Website, GitHub repo, or X profile. https:// is prefixed automatically.</p>
+        </div>
+
+        <div class="claim-field" style="margin-bottom:0">
+         <label class="claim-lbl" for="claim-logo">Square logo</label>
+         <input id="claim-logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+         <label class="claim-upload" for="claim-logo">
+          <span class="claim-thumb" id="claim-thumb">+</span>
+          <span style="min-width:0">
+           <span id="claim-logo-name" style="display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Choose square logo</span>
+           <span style="display:block;font-size:11.5px;color:var(--muted)">PNG, JPEG or WebP · Up to 512 KB</span>
+          </span>
+         </label>
+         <button type="button" id="claim-logo-remove" hidden style="margin-top:8px;background:none;border:0;padding:0;font-size:12.5px;text-decoration:underline;cursor:pointer">Remove logo</button>
+         <p class="claim-err" id="claim-logo-err" role="alert" hidden style="margin-top:8px"></p>
+        </div>
+       </div>
+
+       <p class="claim-err" id="claim-form-err" role="alert" hidden></p>
+       <div id="claim-not-reg" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:14px;background:var(--sunken);border:1.5px solid var(--line)">
+        <strong style="display:block;font:700 14px/1.3 var(--display)">Already paid, or still need a seat?</strong>
+        <p class="claim-help" style="margin-top:4px">If you just paid, wait a minute for the webhook deploy and try again. Otherwise grab a $5 seat below.</p>
+        <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link style="margin-top:10px;height:38px"><span class="para-in">Take a $5 seat ↗</span></a>
+       </div>
+
+       <button class="sp-btn-pri" id="claim-submit" type="submit" style="width:calc(100% - 10px);margin-inline:5px"><span class="para-in">Claim My Orbit Seat →</span></button>
+       <p class="claim-help" style="margin-top:10px">Verify details carefully — each paid Orbit seat can only be claimed once.</p>
+      </form>
+     </div>
+
+     <aside class="claim-preview-card" aria-label="Live Sponsor Placement Previews">
+      <div class="claim-pv-head">
+       <span class="claim-preview-lbl">Live Preview</span>
+       <img class="claim-pv-seal" src="../../gallery/nano/nb-sp-stamp-seal.webp" alt="" width="40" height="40" aria-hidden="true">
+      </div>
+
+      <div class="claim-pv-scene">
+       <span class="claim-pv-tag">01 &middot; Homepage Hero Orbit</span>
+       <div class="claim-pv-arc">
+        <span class="claim-pv-ghost" aria-hidden="true">+</span>
+        <div class="claim-pv-core" aria-hidden="true">
+         <img src="../../gallery/nano/nb-shikaui-logo.webp" alt="" width="48" height="48">
+         <b><span class="para-in">200</span></b>
+        </div>
+        <div class="claim-pv-you-wrap">
+         <div class="claim-preview-tip">
+          <strong id="pv-tip-name">Your Brand</strong>
+          <span id="pv-tip-url">Orbit Seat &middot; Permanent</span>
+         </div>
+         <div class="claim-preview-tile" id="pv-tile"></div>
+        </div>
+       </div>
+      </div>
+
+      <div class="claim-pv-scene is-wall">
+       <span class="claim-pv-tag">02 &middot; /sponsor/ Wall Card</span>
+       <div class="claim-pv-wallcard">
+        <span class="claim-pv-wallico" id="pv-wall-ico"></span>
+        <span class="claim-pv-wallmeta">
+         <span class="claim-pv-wallidx">ORBIT SEAT &middot; PERMANENT</span>
+         <strong id="pv-wall-name">Your Brand</strong>
+         <span id="pv-wall-url">Visit supporter &#8599;</span>
+        </span>
+       </div>
+      </div>
+
+      <span class="orbit-hand-tag">Updates live as you type!</span>
+     </aside>
+    </div>
+
+    <section id="claim-success" hidden>
+     <span class="sp-eyebrow"><span class="para-in">✓ Seat Claimed</span></span>
+     <h2 class="sp-h2" style="margin-top:14px">You’re in Orbit.</h2>
+     <p class="sp-desc">Your details and logo were committed to the repository and a rebuild is already on its way.</p>
+     <dl class="claim-receipt">
+      <div class="claim-row"><dt>Display name</dt><dd id="rc-name">—</dd></div>
+      <div class="claim-row"><dt>Link</dt><dd id="rc-url">—</dd></div>
+      <div class="claim-row"><dt>Logo</dt><dd id="rc-logo">—</dd></div>
+     </dl>
+     <ol class="claim-timeline">
+      <li><span class="claim-dot is-done">✓</span><div><strong>Seat details committed</strong><p class="claim-help" style="margin:2px 0 0">Saved cleanly to <code>src/config/sponsors.generated.json</code>.</p></div></li>
+      <li><span class="claim-dot is-active">•</span><div><strong>Deploy running</strong><p class="claim-help" style="margin:2px 0 0">Vercel is building the updated static bundle.</p></div></li>
+      <li><span class="claim-dot">3</span><div><strong>Live in Orbit Ring</strong><p class="claim-help" style="margin:2px 0 0">Visible on the homepage hero around 200 within a minute or two.</p></div></li>
+     </ol>
+     <div class="sp-cta-row">
+      <a class="sp-btn-pri" href="../../"><span class="para-in">See the Orbit Ring →</span></a>
+      <a class="sp-btn-sec" href="../"><span class="para-in">Back to /sponsor</span></a>
+     </div>
+    </section>
+   </section>
+  </div>
+ </main>
+ <script defer src="../../gallery/sponsor.js?v=5"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
    claimed:false record into `config/sponsors.generated.json` via GitHub API.
    Returns 500 on missing config or transient GitHub failures so Dodo retries. */
 
-import { getOrbitSeatProductId } from '../config/sponsors.mjs'
+import { getOrbitSeatProductId } from '../src/config/sponsors.mjs'
 import {
   commitSponsor,
   isValidPaymentId,

@@ -6,7 +6,7 @@
 import crypto from 'node:crypto'
 
 const BRANCH = 'main'
-const SPONSORS_JSON_PATH = 'config/sponsors.generated.json'
+const SPONSORS_JSON_PATH = 'src/config/sponsors.generated.json'
 const LOGO_DIR = 'sponsors/logos'
 const MAX_PUT_ATTEMPTS = 3
 

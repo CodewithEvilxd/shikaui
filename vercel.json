@@ -17,7 +17,11 @@
       "continue": true
     },
     {
-      "src": "^/(config|src|tools|tests)/.*",
+      "src": "^/src/(config|engine|lib|tests|tools)/.*",
+      "status": 404
+    },
+    {
+      "src": "^/(config|tools|tests)/.*",
       "status": 404
     },
     {
@@ -36,44 +40,52 @@
       "dest": "/api/registry?slug=$1"
     },
     {
+      "src": "^/$",
+      "dest": "/src/site/index.html"
+    },
+    {
+      "src": "^/(registry\\.json|llms\\.txt)$",
+      "dest": "/src/site/$1"
+    },
+    {
       "src": "^/(assets|fonts|gallery|sounds)/(.*)$",
-      "dest": "/site/$1/$2"
+      "dest": "/src/site/$1/$2"
     },
     {
       "src": "^/sponsor/$",
-      "dest": "/site/sponsor/index.html"
+      "dest": "/src/site/sponsor/index.html"
     },
     {
       "src": "^/sponsor/claim/$",
-      "dest": "/site/sponsor/claim/index.html"
+      "dest": "/src/site/sponsor/claim/index.html"
     },
     {
       "src": "^/sponsor/(.*)$",
-      "dest": "/site/sponsor/$1"
+      "dest": "/src/site/sponsor/$1"
     },
     {
       "src": "^/z-capsule/$",
-      "dest": "/components/z-capsule/index.html"
+      "dest": "/packages/z-capsule/index.html"
     },
     {
       "src": "^/z-capsule/([^/]+)/$",
-      "dest": "/components/z-capsule/$1/index.html"
+      "dest": "/packages/z-capsule/$1/index.html"
     },
     {
       "src": "^/z-capsule/(.*)$",
-      "dest": "/components/z-capsule/$1"
+      "dest": "/packages/z-capsule/$1"
     },
     {
       "src": "^/z-sakuga/$",
-      "dest": "/components/z-sakuga/index.html"
+      "dest": "/packages/z-sakuga/index.html"
     },
     {
       "src": "^/z-sakuga/([^/]+)/$",
-      "dest": "/components/z-sakuga/$1/index.html"
+      "dest": "/packages/z-sakuga/$1/index.html"
     },
     {
       "src": "^/z-sakuga/(.*)$",
-      "dest": "/components/z-sakuga/$1"
+      "dest": "/packages/z-sakuga/$1"
     },
     {
       "handle": "filesystem"

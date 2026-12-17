@@ -1,0 +1,2007 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "shikaui",
+  "homepage": "https://shikaui.vercel.app/",
+  "items": [
+    {
+      "name": "assignee",
+      "type": "registry:file",
+      "title": "Cast Call",
+      "description": "Click a name or drag to choose a fighter. The card lifts, each fighter powers up into Super Saiyan or Orange form, then the matching portrait slides into place within the header.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "assignee",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/assignee/assignee.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/assignee.js"
+        }
+      ],
+      "docs": "Load /shikaui/assignee.js as a classic script. Insert <shika-assignee></shika-assignee> and listen for change. Read event.detail.value. Three fixed sample fighters."
+    },
+    {
+      "name": "password",
+      "type": "registry:file",
+      "title": "No Peeking",
+      "description": "Type a sample password and slide the star to reveal it. One wipe exchanges two prints as the password becomes readable.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "password",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/password/password.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/password.js"
+        }
+      ],
+      "docs": "Load /shikaui/password.js as a classic script. Insert <shika-password></shika-password> and listen for change. Read event.detail.value. Use sample text only. The value is the visibility flag. The control never emits the password in change events."
+    },
+    {
+      "name": "save",
+      "type": "registry:file",
+      "title": "Save for Later",
+      "description": "Pull the bookmark to save the record sleeve. The sleeve flips to its masked cover and the vinyl slides out. A check marks the saved state.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "save",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/save/save.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/save.js"
+        }
+      ],
+      "docs": "Load /shikaui/save.js as a classic script. Insert <shika-save></shika-save> and listen for change. Read event.detail.value. The host app handles saving."
+    },
+    {
+      "name": "scratch",
+      "type": "registry:file",
+      "title": "Night Circuit",
+      "description": "Play the beat and scratch the vinyl in either direction. The hand becomes a glove. Playback follows the direction and speed of the drag.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "scratch",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/scratch/scratch.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/scratch.js"
+        }
+      ],
+      "docs": "Load /shikaui/scratch.js as a classic script. Insert <shika-scratch></shika-scratch> and listen for change. Read event.detail.value. AudioWorklet needs HTTPS or localhost. The value is a mix number from 1 to 5."
+    },
+    {
+      "name": "mute",
+      "type": "registry:file",
+      "title": "Sound Check",
+      "description": "Slide the switch to ring the bell. The singer leans into a note as the bell rings.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "mute",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/mute/mute.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/mute.js"
+        }
+      ],
+      "docs": "Load /shikaui/mute.js as a classic script. Insert <shika-mute></shika-mute> and listen for change. Read event.detail.value. True means alerts are on. This switch only plays a test sound."
+    },
+    {
+      "name": "undo",
+      "type": "registry:file",
+      "title": "Paper Jam",
+      "description": "Shred Take 07 and wind the five pieces back together. The rollers feed the paper through five slits. Turn the crank to line the strips up again.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "undo",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/undo/undo.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/undo.js"
+        }
+      ],
+      "docs": "Load /shikaui/undo.js as a classic script. Insert <shika-undo></shika-undo> and listen for change. Read event.detail.value. True means shredded. The ticket is a sample track and no files are deleted."
+    },
+    {
+      "name": "copy",
+      "type": "registry:file",
+      "title": "Carbon Copy",
+      "description": "Pull a duplicate ticket to copy the link. A second ink print peels away. A receipt confirms the clipboard write.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "copy",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/copy/copy.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/copy.js"
+        }
+      ],
+      "docs": "Load /shikaui/copy.js as a classic script. Insert <shika-copy></shika-copy> and listen for change. Read event.detail.value. Copies an example.org link. A selectable fallback appears when access is denied."
+    },
+    {
+      "name": "voice",
+      "type": "registry:file",
+      "title": "Hot Mic",
+      "description": "Hold the microphone to record a voice message. The speech balloon grows out of Goku’s mouth. Its bars follow the input level.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "voice",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/voice/voice.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/voice.js"
+        }
+      ],
+      "docs": "Load /shikaui/voice.js as a classic script. Insert <shika-voice></shika-voice> and listen for change. Read event.detail.value. Needs microphone permission on HTTPS or localhost. The value is a local audio Blob or null. Recordings stop after 60 seconds."
+    },
+    {
+      "name": "queue",
+      "type": "registry:file",
+      "title": "Cut in Line",
+      "description": "Lift a track to reorder the queue. A claw pulls the row out. Pause in a gap to hear two beats before dropping it.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "queue",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/queue/queue.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/queue.js"
+        }
+      ],
+      "docs": "Load /shikaui/queue.js as a classic script. Insert <shika-queue></shika-queue> and listen for change. Read event.detail.value. Three sample tracks. The value lists their zero-based indices in playback order."
+    },
+    {
+      "name": "avatar",
+      "type": "registry:file",
+      "title": "Close Up",
+      "description": "Swipe through the fighters or crop your own photo. Each preview slides into the center and powers up. Set prints the circular crop.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "avatar",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/avatar/avatar.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/avatar.js"
+        }
+      ],
+      "docs": "Load /shikaui/avatar.js as a classic script. Insert <shika-avatar></shika-avatar> and listen for change. Read event.detail.value. Zero-based carousel index, or null for a local photo. Exports a 512 × 512 PNG."
+    },
+    {
+      "name": "rating",
+      "type": "registry:file",
+      "title": "Star Power",
+      "description": "Slide across the row to rate the mix. The stars flip to gold and the score follows the pointer.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "rating",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/rating/rating.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/rating.js"
+        }
+      ],
+      "docs": "Load /shikaui/rating.js as a classic script. Insert <shika-rating></shika-rating> and listen for change. Read event.detail.value. Whole scores from 1 to 5."
+    },
+    {
+      "name": "theme",
+      "type": "registry:file",
+      "title": "Night Shift",
+      "description": "Pull the light cord to put Beerus to sleep. The shade closes in nine strips. Beerus lands on the desk, breathes and snores.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "theme",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/theme/theme.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/theme.js"
+        }
+      ],
+      "docs": "Load /shikaui/theme.js as a classic script. Insert <shika-theme></shika-theme> and listen for change. Read event.detail.value. True means night. Set the surrounding theme in your change listener."
+    },
+    {
+      "name": "search",
+      "type": "registry:file",
+      "title": "Radar Scan",
+      "description": "Type to scan the Dragon Radar or filter by scope. Android 18 raises a cyber scanner visor as the radar sweeps and locks target blips.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "search",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/search/search.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/search.js"
+        }
+      ],
+      "docs": "Load /shikaui/search.js as a classic script. Insert <shika-search></shika-search> and listen for change. Read event.detail.value. Set placeholder on the host element if needed. Value emits { query, scope }."
+    },
+    {
+      "name": "stepper",
+      "type": "registry:file",
+      "title": "Senzu Pack",
+      "description": "Tap plus or minus, or drag across the count to adjust. Krillin grins and tosses extra green Senzu beans beside Korin’s pouch as the counter grows.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "stepper",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/stepper/stepper.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/stepper.js"
+        }
+      ],
+      "docs": "Load /shikaui/stepper.js as a classic script. Insert <shika-stepper></shika-stepper> and listen for change. Read event.detail.value. Supports min, max and value attributes (default 1 to 10). Value is an integer."
+    },
+    {
+      "name": "upload",
+      "type": "registry:file",
+      "title": "Capsule Drop",
+      "description": "Drop any file onto the capsule or click to browse. Bulma cheers as a comic smoke burst reveals the loaded file card inside Capsule #09.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "upload",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/upload/upload.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/upload.js"
+        }
+      ],
+      "docs": "Load /shikaui/upload.js as a classic script. Insert <shika-upload></shika-upload> and listen for change. Read event.detail.value. Accepts standard accept attribute. Value is { name, size, type } (with .file) or null."
+    },
+    {
+      "name": "tabs",
+      "type": "registry:file",
+      "title": "Form Shift",
+      "description": "Slide the marker or tap to switch Majin Buu forms. Innocent Fat Buu, Super Buu and Kid Buu light up in turn as the selector glides across the track.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "tabs",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/tabs/tabs.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/tabs.js"
+        }
+      ],
+      "docs": "Load /shikaui/tabs.js as a classic script. Insert <shika-tabs></shika-tabs> and listen for change. Read event.detail.value. Set options=\"A,B,C\" on the host for custom three-tab labels. Emits zero-based index."
+    },
+    {
+      "name": "confirm",
+      "type": "registry:file",
+      "title": "Grant Wish",
+      "description": "Hold to light all seven Dragon Balls and summon Shenron. Each Dragon Ball ignites in sequence until Eternal Dragon Shenron rises behind the banner. Release early to cancel safely.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "confirm",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/confirm/confirm.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/confirm.js"
+        }
+      ],
+      "docs": "Load /shikaui/confirm.js as a classic script. Insert <shika-confirm></shika-confirm> and listen for change. Read event.detail.value. Set label on the host to customize button text. Emits true on confirmation and false on reset."
+    },
+    {
+      "name": "slider",
+      "type": "registry:file",
+      "title": "Power Level",
+      "description": "Slide the scouter reticle across Frieza’s power meter. Final Form Frieza shifts into Golden Frieza with an Over 9000 scouter burst at peak power.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "slider",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/slider/slider.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/slider.js"
+        }
+      ],
+      "docs": "Load /shikaui/slider.js as a classic script. Insert <shika-slider></shika-slider> and listen for change. Read event.detail.value. Supports min, max, step and value attributes (default 0 to 10000). Value is numeric."
+    },
+    {
+      "name": "accordion",
+      "type": "registry:file",
+      "title": "Sword Slice",
+      "description": "Tap the FAQ strip for Future Trunks to slice it open. Future Trunks transforms into Super Saiyan Trunks and slices his blade across the seal to unfold the answer drawer.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "accordion",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/accordion/accordion.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/accordion.js"
+        }
+      ],
+      "docs": "Load /shikaui/accordion.js as a classic script. Insert <shika-accordion></shika-accordion> and listen for change. Read event.detail.value. Supports title, body and open attributes. Value is the expanded boolean."
+    },
+    {
+      "name": "toast",
+      "type": "registry:file",
+      "title": "Kame Blast",
+      "description": "Launch a Kamehameha alert toast with an auto-dismiss timer. Max Power Roshi fires a comic beam into a timed notification card that dismisses automatically.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "toast",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/toast/toast.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/toast.js"
+        }
+      ],
+      "docs": "Load /shikaui/toast.js as a classic script. Insert <shika-toast></shika-toast> and listen for change. Read event.detail.value. Supports message and duration attributes in milliseconds. Value is true while open."
+    },
+    {
+      "name": "otp",
+      "type": "registry:file",
+      "title": "Vault Code",
+      "description": "Type a four-digit PIN into Whis’s Angelic Vault tiles. Whis raises his angel staff in golden glow when verified, or shakes on a mismatch.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "otp",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/otp/otp.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/otp.js"
+        }
+      ],
+      "docs": "Load /shikaui/otp.js as a classic script. Insert <shika-otp></shika-otp> and listen for change. Read event.detail.value. Optional code attribute validates a fixed PIN; otherwise any 4 digits unlock. Value is the string code."
+    },
+    {
+      "name": "steps",
+      "type": "registry:file",
+      "title": "Instant Hop",
+      "description": "Click a checkpoint or press Warp Next to teleport Goku. Goku locks two fingers to his forehead and teleports across each checkpoint with a crimson trail.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "steps",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/steps/steps.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/steps.js"
+        }
+      ],
+      "docs": "Load /shikaui/steps.js as a classic script. Insert <shika-steps></shika-steps> and listen for change. Read event.detail.value. Supports comma-separated four-stage options attribute. Value is zero-based stage index."
+    },
+    {
+      "name": "tags",
+      "type": "registry:file",
+      "title": "Fusion Sync",
+      "description": "Toggle two or more skill chips to spark a fusion. Both boys lean closer until Gotenks blasts onto the center showcase card.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "tags",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/tags/tags.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/tags.js"
+        }
+      ],
+      "docs": "Load /shikaui/tags.js as a classic script. Insert <shika-tags></shika-tags> and listen for change. Read event.detail.value. Supports comma-separated four-tag options attribute. Value is an array of active lowercase tags."
+    },
+    {
+      "name": "timer",
+      "type": "registry:file",
+      "title": "Cell Clock",
+      "description": "Pick a duration and start Perfect Cell’s tournament countdown. Perfect Cell’s ring gauge shifts toward crimson near zero and rings the gong on completion.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "timer",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/timer/timer.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/timer.js"
+        }
+      ],
+      "docs": "Load /shikaui/timer.js as a classic script. Insert <shika-timer></shika-timer> and listen for change. Read event.detail.value. Supports optional duration attribute in seconds (5 to 3600). Emits { running, remaining, duration }."
+    },
+    {
+      "name": "swatch",
+      "type": "registry:file",
+      "title": "Aura Palette",
+      "description": "Choose an aura swatch to change the UI accent color. The card switches across SSJ Gold, Kaio-Ken Crimson, Broly Emerald and Ultra Instinct Silver.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "swatch",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/swatch/swatch.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/swatch.js"
+        }
+      ],
+      "docs": "Load /shikaui/swatch.js as a classic script. Insert <shika-swatch></shika-swatch> and listen for change. Read event.detail.value. Read event.detail.value.hex and apply it to your accent CSS variable."
+    },
+    {
+      "name": "pricing",
+      "type": "registry:file",
+      "title": "Capsule Plan",
+      "description": "Switch Monthly or Yearly billing on the Capsule Corp plan card. The Capsule Jet transforms into Super Saiyan Blue Vegeta VIP as prices update between $19 and $15/mo.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "pricing",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/pricing/pricing.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/pricing.js"
+        }
+      ],
+      "docs": "Load /shikaui/pricing.js as a classic script. Insert <shika-pricing></shika-pricing> and listen for change. Read event.detail.value. Emits { cycle, price, selected } on every billing or selection change."
+    },
+    {
+      "name": "pager",
+      "type": "registry:file",
+      "title": "Page Warp",
+      "description": "Tap a Time-Skip crystal or Prev/Next to paginate. Hit leaps across fractured violet crystals with Time-Skip afterimage clones trailing behind.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "pager",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/pager/pager.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/pager.js"
+        }
+      ],
+      "docs": "Load /shikaui/pager.js as a classic script. Insert <shika-pager></shika-pager> and listen for change. Read event.detail.value. Supports optional total attribute (3 to 7 pages). Emits integer page number."
+    },
+    {
+      "name": "range",
+      "type": "registry:file",
+      "title": "Dual Bound",
+      "description": "Drag both energy handles independently to set a min/max range. Vegeta Blue and Goku Blue clash with growing energy aura flames as the beam compresses.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "range",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/range/range.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/range.js"
+        }
+      ],
+      "docs": "Load /shikaui/range.js as a classic script. Insert <shika-range></shika-range> and listen for change. Read event.detail.value. Supports min and max host attributes (default 0 to 100). Emits { min, max }."
+    },
+    {
+      "name": "modal",
+      "type": "registry:file",
+      "title": "Pod Hatch",
+      "description": "Open the Saiyan Space Pod cockpit dialog to confirm or dismiss. Super Saiyan Blue Vegeta bursts out of the open Saiyan Space Pod beside the dialog window.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "modal",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/modal/modal.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/modal.js"
+        }
+      ],
+      "docs": "Load /shikaui/modal.js as a classic script. Insert <shika-modal></shika-modal> and listen for change. Read event.detail.value. Supports heading, text and open attributes. Value is dialog open boolean."
+    },
+    {
+      "name": "command",
+      "type": "registry:file",
+      "title": "Kai Shortcut",
+      "description": "Filter and run commands from North Kai’s telepathy palette. North Kai erupts into Kaio-Ken Goku crimson lightning with a Kaio-Ken! stamp when commands run.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "command",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/command/command.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/command.js"
+        }
+      ],
+      "docs": "Load /shikaui/command.js as a classic script. Insert <shika-command></shika-command> and listen for change. Read event.detail.value. Read event.detail.value for the last executed command slug."
+    },
+    {
+      "name": "carousel",
+      "type": "registry:file",
+      "title": "Nimbus Glide",
+      "description": "Swipe through cards while Kid Goku banks along Flying Nimbus. Goku transforms across every slide from Kid Goku on Nimbus to Base, Super Saiyan and Ultra Instinct.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "carousel",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/carousel/carousel.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/carousel.js"
+        }
+      ],
+      "docs": "Load /shikaui/carousel.js as a classic script. Insert <shika-carousel></shika-carousel> and listen for change. Read event.detail.value. Emits zero-based slide index (0 to 3)."
+    },
+    {
+      "name": "progress",
+      "type": "registry:file",
+      "title": "Ki Charge",
+      "description": "Step through build stages along Goku Black Rosé’s scythe gauge. Base Goku Black ignites dark lightning and transforms into Super Saiyan Rosé wielding his Ki Scythe.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "progress",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/progress/progress.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/progress.js"
+        }
+      ],
+      "docs": "Load /shikaui/progress.js as a classic script. Insert <shika-progress></shika-progress> and listen for change. Read event.detail.value. Emits { percent, stage } on every stage change."
+    },
+    {
+      "name": "share",
+      "type": "registry:file",
+      "title": "Dende Pulse",
+      "description": "Open Namekian sharing petals and pick a share channel. Emerald lightning cracks open behind Dende to summon the giant Namekian dragon Porunga.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "share",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/share/share.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/share.js"
+        }
+      ],
+      "docs": "Load /shikaui/share.js as a classic script. Insert <shika-share></shika-share> and listen for change. Read event.detail.value. Emits { open, channel } where channel is link, post, mail or code."
+    },
+    {
+      "name": "date",
+      "type": "registry:file",
+      "title": "Time Machine",
+      "description": "Select a weekday and time slot to book the Time Machine. The Time Machine ignites wormhole stars and Future Trunks powers up into Super Saiyan Rage on booking.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "date",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/date/date.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/date.js"
+        }
+      ],
+      "docs": "Load /shikaui/date.js as a classic script. Insert <shika-date></shika-date> and listen for change. Read event.detail.value. Emits { day, slot, booked }. Supply your own backend booking call in the listener."
+    },
+    {
+      "name": "banner",
+      "type": "registry:file",
+      "title": "Champion Belt",
+      "description": "Accept, decline, or claim promo code SATAN25 on the consent bar. Mr. Satan erupts into golden Super Satan beside the gleaming World Champion belt.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "banner",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/banner/banner.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/banner.js"
+        }
+      ],
+      "docs": "Load /shikaui/banner.js as a classic script. Insert <shika-banner></shika-banner> and listen for change. Read event.detail.value. Emits { status, code }. Great for cookie consent or sitewide promo banners."
+    },
+    {
+      "name": "knob",
+      "type": "registry:file",
+      "title": "Gravity Dial",
+      "description": "Twist the rotary Capsule dial up to 500G. Goku climbs through Base, Super Saiyan, Super Saiyan 3 and Ultra Instinct as gravity rises.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "knob",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/knob/knob.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/knob.js"
+        }
+      ],
+      "docs": "Load /shikaui/knob.js as a classic script. Insert <shika-knob></shika-knob> and listen for change. Read event.detail.value. Supports optional max attribute (default 500) and value attribute. Emits integer gravity value."
+    },
+    {
+      "name": "compare",
+      "type": "registry:file",
+      "title": "Fusion Rift",
+      "description": "Slide the vertical curtain between Super Saiyan Vegito and Gogeta Blue. The vertical seam wipes live between potara Super Vegito and metamoran Gogeta Blue.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "compare",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/compare/compare.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/compare.js"
+        }
+      ],
+      "docs": "Load /shikaui/compare.js as a classic script. Insert <shika-compare></shika-compare> and listen for change. Read event.detail.value. Emits percentage integer 5 to 95. Great for before/after visuals."
+    },
+    {
+      "name": "drawer",
+      "type": "registry:file",
+      "title": "Kame Vault",
+      "description": "Pull open or drag the slide-out navigation spine menu. Android 17 powers up his rotating three-layer emerald hexagonal Barrier field while active nav routes switch sector themes.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "drawer",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/drawer/drawer.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/drawer.js"
+        }
+      ],
+      "docs": "Load /shikaui/drawer.js as a classic script. Insert <shika-drawer></shika-drawer> and listen for change. Read event.detail.value. Emits boolean open state. Clickable route links highlight the active page cleanly."
+    },
+    {
+      "name": "meter",
+      "type": "registry:file",
+      "title": "Spirit Gauge",
+      "description": "Sweep the analog VU needle or tap surge presets to measure load. Base Goku ascends through Kaio-Ken crimson, Super Saiyan gold, and crackling SSJ3 Overdrive as a live Spirit orb and peak-hold pin climb.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "meter",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/meter/meter.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/meter.js"
+        }
+      ],
+      "docs": "Load /shikaui/meter.js as a classic script. Insert <shika-meter></shika-meter> and listen for change. Read event.detail.value. Emits integer 0 to 100. Fits CPU, quota, or audio level meters."
+    },
+    {
+      "name": "select",
+      "type": "registry:file",
+      "title": "Scout Select",
+      "description": "Choose a fighter in the cascading cardex select menu. Quiet Glasses Gohan blasts into Gohan Beast, Orange Piccolo or Ultra Ego Vegeta.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "select",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/select/select.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/select.js"
+        }
+      ],
+      "docs": "Load /shikaui/select.js as a classic script. Insert <shika-select></shika-select> and listen for change. Read event.detail.value. Emits selected fighter id string. WAI-ARIA listbox markup inside shadow DOM."
+    },
+    {
+      "name": "spoiler",
+      "type": "registry:file",
+      "title": "Ink Wipe",
+      "description": "Scratch off the foil canvas or tap to reveal promo code VEGITO99. Future Trunks powers into Super Saiyan Trunks mid-scratch before fusing into Super Saiyan Vegito on full reveal.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "spoiler",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/spoiler/spoiler.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/spoiler.js"
+        }
+      ],
+      "docs": "Load /shikaui/spoiler.js as a classic script. Insert <shika-spoiler></shika-spoiler> and listen for change. Read event.detail.value. Optional code attribute customizes revealed text. Emits boolean revealed state and copies cleanly."
+    },
+    {
+      "name": "popover",
+      "type": "registry:file",
+      "title": "Kai Info",
+      "description": "Tap INFO ? to pop open an inked comic speech callout. Scholar Glasses Gohan awakens crimson-eyed Gohan Beast while the speech bubble pops in.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "popover",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/popover/popover.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/popover.js"
+        }
+      ],
+      "docs": "Load /shikaui/popover.js as a classic script. Insert <shika-popover></shika-popover> and listen for change. Read event.detail.value. Emits boolean popover open state with clear accessible expansion state."
+    },
+    {
+      "name": "flip",
+      "type": "registry:file",
+      "title": "Draft Cards",
+      "description": "Flip or cycle the comic collector trading cards. Base fighters flip 180 degrees onto holographic crimson-gold Ultra and Beast backs.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "flip",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/flip/flip.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/flip.js"
+        }
+      ],
+      "docs": "Load /shikaui/flip.js as a classic script. Insert <shika-flip></shika-flip> and listen for change. Read event.detail.value. Emits { index, flipped } across three collectible cards."
+    },
+    {
+      "name": "ticker",
+      "type": "registry:file",
+      "title": "FM Broadcast",
+      "description": "Control Shikake FM’s spinning reel-to-reel news marquee. At 2x Turbo speed, Goku erupts into Super Saiyan 3 as the broadcast marquee accelerates.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "ticker",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/ticker/ticker.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/ticker.js"
+        }
+      ],
+      "docs": "Load /shikaui/ticker.js as a classic script. Insert <shika-ticker></shika-ticker> and listen for change. Read event.detail.value. Emits { playing, speed } where speed is 1 or 2."
+    },
+    {
+      "name": "mood",
+      "type": "registry:file",
+      "title": "Saiyan Mood",
+      "description": "Rate the site across four escalating Dragon Ball moods. Warriors escalate through Hit, Glasses Gohan, Super Vegito and purple Ultra Ego Vegeta.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "mood",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/mood/mood.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/mood.js"
+        }
+      ],
+      "docs": "Load /shikaui/mood.js as a classic script. Insert <shika-mood></shika-mood> and listen for change. Read event.detail.value. Emits bad, okay, great or legend for CSAT and user sentiment widgets."
+    },
+    {
+      "name": "table",
+      "type": "registry:file",
+      "title": "Power Rank",
+      "description": "Sort tournament columns or pick rows on the ledger table. Active #1 seed transforms the right portrait medallion across Full Power Jiren, Ultra Instinct Goku, Gohan Beast and Ultra Ego Vegeta.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "table",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/table/table.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/table.js"
+        }
+      ],
+      "docs": "Load /shikaui/table.js as a classic script. Insert <shika-table></shika-table> and listen for change. Read event.detail.value. Emits { sort, dir, row }. Built with semantic roles and sortable state."
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:file",
+      "title": "Senzu Sync",
+      "description": "Toggle animated skeleton wireframe to hydrated SSB Kaio-Ken card. Dimmed Base Goku charges through wireframe sync until SSB Kaio-Ken x20 Goku bursts into full color with paper fold ribbons.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "skeleton",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/skeleton/skeleton.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/skeleton.js"
+        }
+      ],
+      "docs": "Load /shikaui/skeleton.js as a classic script. Insert <shika-skeleton></shika-skeleton> and listen for change. Read event.detail.value. Emits boolean hydrated state. Ideal for async profile and feed loading states."
+    },
+    {
+      "name": "hotkey",
+      "type": "registry:file",
+      "title": "Z-Combo Keys",
+      "description": "Tap mechanical keycaps or press keyboard shortcuts to run combos. Mechanical switches depress and launch SSJ2 Kefla, Full Power Jiren, LSSJ Broly or Kid Goku.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "hotkey",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/hotkey/hotkey.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/hotkey.js"
+        }
+      ],
+      "docs": "Load /shikaui/hotkey.js as a classic script. Insert <shika-hotkey></shika-hotkey> and listen for change. Read event.detail.value. Emits combo string slug. Captures keyboard shortcuts while focused cleanly."
+    },
+    {
+      "name": "transfer",
+      "type": "registry:file",
+      "title": "Squad Draft",
+      "description": "Shuttle fighters between Bench Pool and Active Squad lists. Active Squad synergy levels up from Glasses Gohan to Android 17 Barrier, Orange Piccolo and full-team Gohan Beast.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "transfer",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/transfer/transfer.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/transfer.js"
+        }
+      ],
+      "docs": "Load /shikaui/transfer.js as a classic script. Insert <shika-transfer></shika-transfer> and listen for change. Read event.detail.value. Emits array of active squad fighter IDs. Supports single-click item move and bulk draft."
+    },
+    {
+      "name": "context",
+      "type": "registry:file",
+      "title": "Scouter Menu",
+      "description": "Right-click the arena card or tap Menu to open cursor actions. Calm Base Broly transforms into raging Legendary Super Saiyan Broly or beams SSB Kaio-Ken on clipboard copy.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "context",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/context/context.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/context.js"
+        }
+      ],
+      "docs": "Load /shikaui/context.js as a classic script. Insert <shika-context></shika-context> and listen for change. Read event.detail.value. Emits last executed action slug (scan, copy or berserk). Anchors popup cleanly at pointer."
+    },
+    {
+      "name": "splitpane",
+      "type": "registry:file",
+      "title": "Chamber Split",
+      "description": "Drag the brass center divider to resize responsive panes. Left blueprint grid dynamically reflows between 1-column and 2-column layout while Trunks shifts into Super Saiyan Trunks or SSB Kaio-Ken Goku.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "splitpane",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/splitpane/splitpane.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/splitpane.js"
+        }
+      ],
+      "docs": "Load /shikaui/splitpane.js as a classic script. Insert <shika-splitpane></shika-splitpane> and listen for change. Read event.detail.value. Emits integer percentage 20 to 80. Preserves responsive layout breakpoints."
+    },
+    {
+      "name": "tree",
+      "type": "registry:file",
+      "title": "Capsule Tree",
+      "description": "Expand folders and explore files inside Bulma’s schematic tree. Bulma updates the inspector bay beside the matching Capsule #09, Jet, Jiren dossier or Championship Belt artifact.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "tree",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/tree/tree.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/tree.js"
+        }
+      ],
+      "docs": "Load /shikaui/tree.js as a classic script. Insert <shika-tree></shika-tree> and listen for change. Read event.detail.value. Emits selected file node slug. Accessible WAI-ARIA treeitem hierarchy."
+    },
+    {
+      "name": "tour",
+      "type": "registry:file",
+      "title": "Kai Walkthru",
+      "description": "Step through an interactive dark spotlight onboarding walkthrough. Goku powers up step-by-step from Kid Goku on Nimbus to Base, Super Saiyan and Mastered Ultra Instinct on completion.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "tour",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/tour/tour.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/tour.js"
+        }
+      ],
+      "docs": "Load /shikaui/tour.js as a classic script. Insert <shika-tour></shika-tour> and listen for change. Read event.detail.value. Emits zero-based spotlight step index (0 to 3)."
+    },
+    {
+      "name": "poll",
+      "type": "registry:file",
+      "title": "Tenkaichi Poll",
+      "description": "Cast an MVP vote to animate live poll bars and crown a leader. Leading contender bursts onto the Tenkaichi champion podium across UI Goku, Gohan Beast, Ultra Ego Vegeta and Full Power Jiren.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "poll",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/poll/poll.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/poll.js"
+        }
+      ],
+      "docs": "Load /shikaui/poll.js as a classic script. Insert <shika-poll></shika-poll> and listen for change. Read event.detail.value. Emits winning/voted contender slug. Animates proportional bar widths smoothly."
+    },
+    {
+      "name": "mention",
+      "type": "registry:file",
+      "title": "Scouter Ping",
+      "description": "Insert and remove inline @fighter autocomplete mention pills. Every ping locks the scouter onto that fighter’s peak form across SSB Kaio-Ken, Jiren, SSJ2 Kefla, Gogeta Blue and LSSJ Broly.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "mention",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/mention/mention.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/mention.js"
+        }
+      ],
+      "docs": "Load /shikaui/mention.js as a classic script. Insert <shika-mention></shika-mention> and listen for change. Read event.detail.value. Emits array of active mentioned fighter slugs. Includes filtered suggestion popup."
+    },
+    {
+      "name": "prompt",
+      "type": "registry:file",
+      "title": "Oracle Prompt",
+      "description": "Compose an AI prompt, pick reasoning speed, and generate an Oracle response. Base Goku ascends through SSB Kaio-Ken x20 into autonomous Mastered Ultra Instinct inside a spinning angel halo.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "prompt",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/prompt/prompt.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/prompt.js"
+        }
+      ],
+      "docs": "Load /shikaui/prompt.js as a classic script. Insert <shika-prompt></shika-prompt> and listen for change. Read event.detail.value. Emits { mode, text, runs } on tier switch or prompt execution."
+    },
+    {
+      "name": "timeline",
+      "type": "registry:file",
+      "title": "Beam Scrubber",
+      "description": "Scrub the collision timeline or play chapters across the beam clash. The Ki collision orb expands across the clash track as defenders transform through SSB Goku, SSJ2 Kefla and Full Power Jiren.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "timeline",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/timeline/timeline.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/timeline.js"
+        }
+      ],
+      "docs": "Load /shikaui/timeline.js as a classic script. Insert <shika-timeline></shika-timeline> and listen for change. Read event.detail.value. Emits { pct, playing }. Great for video scrubbers and keyframes."
+    },
+    {
+      "name": "checkout",
+      "type": "registry:file",
+      "title": "Capsule Pay",
+      "description": "Apply promo code DBZ50, pick a wallet, and dispatch your express order. Bulma’s Capsule #09 shifts into an armed Capsule Pod on discount before bursting into Gogeta Blue when paid.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "checkout",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/checkout/checkout.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/checkout.js"
+        }
+      ],
+      "docs": "Load /shikaui/checkout.js as a classic script. Insert <shika-checkout></shika-checkout> and listen for change. Read event.detail.value. Emits { promo, method, paid }. Supply your own checkout backend listener."
+    },
+    {
+      "name": "inbox",
+      "type": "registry:file",
+      "title": "Scouter Alerts",
+      "description": "Read incoming combat notifications or clear all unread alerts to zero. Golden Frieza’s red alert warning cools past Whis into peaceful Kid Goku on Flying Nimbus at Inbox Zero.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "inbox",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/inbox/inbox.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/inbox.js"
+        }
+      ],
+      "docs": "Load /shikaui/inbox.js as a classic script. Insert <shika-inbox></shika-inbox> and listen for change. Read event.detail.value. Emits array of remaining unread alert IDs. Emits empty array on Inbox Zero."
+    },
+    {
+      "name": "crumb",
+      "type": "registry:file",
+      "title": "Warp Path",
+      "description": "Navigate ancestors and bloodlines across hierarchical Saiyan breadcrumbs. Walks canonically across Kid, Base, Super Saiyan, Blue, Ultra Instinct and Ultra Ego forms.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "crumb",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/crumb/crumb.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/crumb.js"
+        }
+      ],
+      "docs": "Load /shikaui/crumb.js as a classic script. Insert <shika-crumb></shika-crumb> and listen for change. Read event.detail.value. Emits { line, step }. Fits nested docs, categories and multi-variant explorers."
+    },
+    {
+      "name": "diff",
+      "type": "registry:file",
+      "title": "Power Diff",
+      "description": "Inspect code diff lines in Unified or Split view and apply the Golden patch. Final Form Frieza shifts into radiant Golden Frieza as red diff deletions commit into clean emerald status lines.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "diff",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/diff/diff.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/diff.js"
+        }
+      ],
+      "docs": "Load /shikaui/diff.js as a classic script. Insert <shika-diff></shika-diff> and listen for change. Read event.detail.value. Emits { split, applied } on layout toggle or commit action."
+    },
+    {
+      "name": "checklist",
+      "type": "registry:file",
+      "title": "Dragon Quest",
+      "description": "Check off Saiyan training trials or toggle the tri-state master checkbox. Goku evolves step-by-step from Kid Goku through Kaio-Ken, Super Saiyan, SSJ3 and Mastered Ultra Instinct at 4/4.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "checklist",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/checklist/checklist.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/checklist.js"
+        }
+      ],
+      "docs": "Load /shikaui/checklist.js as a classic script. Insert <shika-checklist></shika-checklist> and listen for change. Read event.detail.value. Emits array of completed trial IDs. Accessible tri-state indeterminate support."
+    },
+    {
+      "name": "pattern",
+      "type": "registry:file",
+      "title": "Ki Lock",
+      "description": "Connect nodes across the 3x3 Majin seal matrix or press Z-Sigil unlock. Majin Buu evolves from Innocent Fat Buu (0-2 nodes) through Evil Super Buu into Unchained Kid Buu at 5+ nodes.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "pattern",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/pattern/pattern.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/pattern.js"
+        }
+      ],
+      "docs": "Load /shikaui/pattern.js as a classic script. Insert <shika-pattern></shika-pattern> and listen for change. Read event.detail.value. Emits array of active connected matrix node indices."
+    },
+    {
+      "name": "mixer",
+      "type": "registry:file",
+      "title": "Ki Equalizer",
+      "description": "Adjust Bass, Mids and Treble sliders or load EQ presets on Kame House deck. Live 12-band analyzer spikes transform chill Master Roshi into Max Power Roshi and Full Power Jiren above 230 dB.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "mixer",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/mixer/mixer.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/mixer.js"
+        }
+      ],
+      "docs": "Load /shikaui/mixer.js as a classic script. Insert <shika-mixer></shika-mixer> and listen for change. Read event.detail.value. Emits { bass, mid, treble } across 0 to 100 per band."
+    },
+    {
+      "name": "unbox",
+      "type": "registry:file",
+      "title": "Capsule Pop",
+      "description": "Tap three times to crack open the mystery Hoi-Poi capsule crate. Hoi-Poi Capsule #09 develops jagged red cracks before exploding into a rotating SSR Gogeta Blue, Beast, Piccolo, Ego or Jiren pull.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "unbox",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/unbox/unbox.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/unbox.js"
+        }
+      ],
+      "docs": "Load /shikaui/unbox.js as a classic script. Insert <shika-unbox></shika-unbox> and listen for change. Read event.detail.value. Emits { taps, rarity } cycling across five SSR champions."
+    },
+    {
+      "name": "filecreate",
+      "type": "registry:file",
+      "title": "Capsule Forge",
+      "description": "Pick an extension and mint new files while Kid Goku ascends to Ultra Instinct. Kid Goku powers up to Super Saiyan and Ultra Instinct as files accumulate beside Trazo vector stickers.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "filecreate",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/filecreate/filecreate.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/filecreate.js"
+        }
+      ],
+      "docs": "Load /shikaui/filecreate.js as a classic script. Insert <shika-filecreate></shika-filecreate> and listen for change. Read event.detail.value. Emits { ext, files } matching active typed filenames."
+    },
+    {
+      "name": "filedelete",
+      "type": "registry:file",
+      "title": "Hakai Trash",
+      "description": "Delete files into Beerus’s Hakai bin or restore them back to the workspace. Lord Beerus snaps awake with Hakai destruction energy whenever files sit inside the trash bin.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "filedelete",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/filedelete/filedelete.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/filedelete.js"
+        }
+      ],
+      "docs": "Load /shikaui/filedelete.js as a classic script. Insert <shika-filedelete></shika-filedelete> and listen for change. Read event.detail.value. Emits { view, files, trash } tracking live workspace and bin arrays."
+    },
+    {
+      "name": "filerename",
+      "type": "registry:file",
+      "title": "Identity Shift",
+      "description": "Edit file slugs inline or tap presets to unlock Gohan Beast Mode. Base Gohan bursts directly into Beast Gohan whenever the document slug shifts from its initial draft name.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "filerename",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/filerename/filerename.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/filerename.js"
+        }
+      ],
+      "docs": "Load /shikaui/filerename.js as a classic script. Insert <shika-filerename></shika-filerename> and listen for change. Read event.detail.value. Emits { editing, name } holding the current committed filename."
+    },
+    {
+      "name": "fileclone",
+      "type": "registry:file",
+      "title": "Multi-Form Copy",
+      "description": "Duplicate stacked file cards as Piccolo evolves to Orange Piccolo. Piccolo evolves across Base, Turban Namekian, and Orange Piccolo with each cloned file card.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "fileclone",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/fileclone/fileclone.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/fileclone.js"
+        }
+      ],
+      "docs": "Load /shikaui/fileclone.js as a classic script. Insert <shika-fileclone></shika-fileclone> and listen for change. Read event.detail.value. Emits { copies } counting active duplicated variants from 0 to 3."
+    },
+    {
+      "name": "fileperm",
+      "type": "registry:file",
+      "title": "Vault Lock",
+      "description": "Toggle Public/Private access and chmod R/W/X bits for Future Trunks. Octal permissions recompute immediately while Future Trunks unlocks into Super Saiyan when access opens.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "fileperm",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/fileperm/fileperm.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/fileperm.js"
+        }
+      ],
+      "docs": "Load /shikaui/fileperm.js as a classic script. Insert <shika-fileperm></shika-fileperm> and listen for change. Read event.detail.value. Emits { vis, r, w, x } permission flags."
+    },
+    {
+      "name": "navbar",
+      "type": "registry:file",
+      "title": "Capsule Header",
+      "description": "Switch desktop/mobile widths, dark mode, and routes across a live site header. Bulma yields to Ultra Instinct Goku when Dark mode engages on the responsive site navigation header.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "navbar",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/navbar/navbar.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/navbar.js"
+        }
+      ],
+      "docs": "Load /shikaui/navbar.js as a classic script. Insert <shika-navbar></shika-navbar> and listen for change. Read event.detail.value. Emits { route, mobile, dark, menuOpen } for responsive navbar state."
+    },
+    {
+      "name": "footer",
+      "type": "registry:file",
+      "title": "Shikake Footer",
+      "description": "Navigate footer sitemap links and subscribe via newsletter to awaken Porunga. Shenron transforms into Namekian Porunga with paper-plane confetti when newsletter subscription succeeds.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "footer",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/footer/footer.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/footer.js"
+        }
+      ],
+      "docs": "Load /shikaui/footer.js as a classic script. Insert <shika-footer></shika-footer> and listen for change. Read event.detail.value. Emits { link, subscribed } reflecting selected footer route and opt-in status."
+    },
+    {
+      "name": "herocta",
+      "type": "registry:file",
+      "title": "Saiyan Hero",
+      "description": "Switch split, centered, or minimal website hero layouts and launch the CTA. Vegito and Gogeta Blue reposition with layout geometry before igniting launched confetti folds.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "herocta",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/herocta/herocta.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/herocta.js"
+        }
+      ],
+      "docs": "Load /shikaui/herocta.js as a classic script. Insert <shika-herocta></shika-herocta> and listen for change. Read event.detail.value. Emits { layout, launched } for active hero variant and deployment state."
+    },
+    {
+      "name": "megamenu",
+      "type": "registry:file",
+      "title": "Capsule Mega",
+      "description": "Open multi-column dropdown menus featuring SSJ3 Goku, Whis and Bulma. Each dropdown column reveals dedicated Dragon Ball showcase art inside the comic surface card.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "megamenu",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/megamenu/megamenu.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/megamenu.js"
+        }
+      ],
+      "docs": "Load /shikaui/megamenu.js as a classic script. Insert <shika-megamenu></shika-megamenu> and listen for change. Read event.detail.value. Emits currently expanded menu category key or null when collapsed."
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:file",
+      "title": "Command Rail",
+      "description": "Collapse the dashboard navigation rail and switch telemetry views. Main workspace content reflows cleanly beside Base Goku, Scouter Vegeta, Android 17 and UI Goku.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "sidebar",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/sidebar/sidebar.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/sidebar.js"
+        }
+      ],
+      "docs": "Load /shikaui/sidebar.js as a classic script. Insert <shika-sidebar></shika-sidebar> and listen for change. Read event.detail.value. Emits { collapsed, tab } for responsive admin shell state."
+    },
+    {
+      "name": "uploadmulti",
+      "type": "registry:file",
+      "title": "Capsule Batch",
+      "description": "Queue multiple assets and batch-upload them to unlock SSJ2 Kefla. Capsule Pod opens into SSJ2 Kefla triumph aura when all queued asset bars finish reaching 100%.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "uploadmulti",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/uploadmulti/uploadmulti.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/uploadmulti.js"
+        }
+      ],
+      "docs": "Load /shikaui/uploadmulti.js as a classic script. Insert <shika-uploadmulti></shika-uploadmulti> and listen for change. Read event.detail.value. Emits { done, items } tracking queued filenames and upload percentages."
+    },
+    {
+      "name": "diffeditor",
+      "type": "registry:file",
+      "title": "Zen Edit",
+      "description": "Edit live JSON config with instant syntax check between Ultra Ego and Frieza alert. Invalid syntax flips Ultra Ego Vegeta into a red Frieza scouter warning until valid JSON is restored.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "diffeditor",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/diffeditor/diffeditor.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/diffeditor.js"
+        }
+      ],
+      "docs": "Load /shikaui/diffeditor.js as a classic script. Insert <shika-diffeditor></shika-diffeditor> and listen for change. Read event.detail.value. Emits { valid, saved, text } validating JSON syntax live on keystrokes."
+    },
+    {
+      "name": "toaststack",
+      "type": "registry:file",
+      "title": "Alert Stack",
+      "description": "Stack and dismiss live notification cards as Broly powers up to Overload. Alerts escalate from Krillin to Android 18 and Legendary Super Saiyan Broly at three simultaneous toasts.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "toaststack",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/toaststack/toaststack.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/toaststack.js"
+        }
+      ],
+      "docs": "Load /shikaui/toaststack.js as a classic script. Insert <shika-toaststack></shika-toaststack> and listen for change. Read event.detail.value. Emits array of currently queued notification severity keys."
+    },
+    {
+      "name": "statusbar",
+      "type": "registry:file",
+      "title": "Scouter Footer",
+      "description": "Toggle git branch, sync pulse, and IDE output logs on the live status bar. Switching to dev transforms SSJ Goku to Goku Black Rose beside an expandable telemetry strip.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "statusbar",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/statusbar/statusbar.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/statusbar.js"
+        }
+      ],
+      "docs": "Load /shikaui/statusbar.js as a classic script. Insert <shika-statusbar></shika-statusbar> and listen for change. Read event.detail.value. Emits { branch, synced, drawer } mirroring live IDE status telemetry."
+    },
+    {
+      "name": "notfound",
+      "type": "registry:file",
+      "title": "404 Portal",
+      "description": "Recover a 404 timeline error back to 200 OK as SSB Goku emerges from Space Pod. Lost Space Pod transforms into SSB Goku and switches 404 status into 200 OK on arrival.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "notfound",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/notfound/notfound.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/notfound.js"
+        }
+      ],
+      "docs": "Load /shikaui/notfound.js as a classic script. Insert <shika-notfound></shika-notfound> and listen for change. Read event.detail.value. Emits { route, warped } representing chosen destination and recovery status."
+    },
+    {
+      "name": "kanban",
+      "type": "registry:file",
+      "title": "Kanban Sprint",
+      "description": "Move task cards across TODO, DOING and DONE columns while Vegito Blue awakens. Daima Mini Goku powers into Super Saiyan and Vegito Blue as sprint velocity reaches 100%.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "kanban",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/kanban/kanban.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/kanban.js"
+        }
+      ],
+      "docs": "Load /shikaui/kanban.js as a classic script. Insert <shika-kanban></shika-kanban> and listen for change. Read event.detail.value. Emits { tasks, pct } holding current sprint columns and completion percentage."
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:file",
+      "title": "Telemetry Pulse",
+      "description": "Inspect live SVG sparkline data nodes across RPS, Latency and Revenue metrics. Scouter Vegeta evolves into SSJ4 Vegeta and Ultra Ego Vegeta at peak telemetry locks.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "sparkline",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/sparkline/sparkline.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/sparkline.js"
+        }
+      ],
+      "docs": "Load /shikaui/sparkline.js as a classic script. Insert <shika-sparkline></shika-sparkline> and listen for change. Read event.detail.value. Emits { metric, range, pt, val } on metric switches or node inspection."
+    },
+    {
+      "name": "qrcode",
+      "type": "registry:file",
+      "title": "Scouter QR",
+      "description": "Generate live vector QR Capsule passes with custom payload and foil styles. Bulma yields to Future Trunks and SSJ4 Gogeta across Cyber, Gold and Crimson foils.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "qrcode",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/qrcode/qrcode.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/qrcode.js"
+        }
+      ],
+      "docs": "Load /shikaui/qrcode.js as a classic script. Insert <shika-qrcode></shika-qrcode> and listen for change. Read event.detail.value. Emits { text, style, copied } for live ticket encoding."
+    },
+    {
+      "name": "facet",
+      "type": "registry:file",
+      "title": "Filter Facets",
+      "description": "Filter store items by category chips, shipping flags, and price slider. Krillin sharpens past Android 18 into SSJ4 Goku when results narrow to a precision lock.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "facet",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/facet/facet.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/facet.js"
+        }
+      ],
+      "docs": "Load /shikaui/facet.js as a classic script. Insert <shika-facet></shika-facet> and listen for change. Read event.detail.value. Emits { cat, ship, max, count } matching active storefront filters."
+    },
+    {
+      "name": "cardvault",
+      "type": "registry:file",
+      "title": "Capsule Card",
+      "description": "Customize cardholder details, switch VIP tiers, and flip the 3D billing card. Gohan ascends from Glasses Gohan to Gohan Beast and Vegito Blue as card tiers escalate.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "cardvault",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/cardvault/cardvault.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/cardvault.js"
+        }
+      ],
+      "docs": "Load /shikaui/cardvault.js as a classic script. Insert <shika-cardvault></shika-cardvault> and listen for change. Read event.detail.value. Emits { tier, flipped, holder } for 3D card checkout previews."
+    },
+    {
+      "name": "apitester",
+      "type": "registry:file",
+      "title": "API Runner",
+      "description": "Fire live REST requests across endpoints and inspect 200 OK JSON payloads. Whis channels requests into Ultra Instinct Sign and Mastered UI Goku with animated packets.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "apitester",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/apitester/apitester.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/apitester.js"
+        }
+      ],
+      "docs": "Load /shikaui/apitester.js as a classic script. Insert <shika-apitester></shika-apitester> and listen for change. Read event.detail.value. Emits { method, ep, status, runs } after method selection or endpoint requests."
+    },
+    {
+      "name": "layoutgrid",
+      "type": "registry:file",
+      "title": "Bento Toggle",
+      "description": "Switch Grid, Bento and List dashboard layouts plus Compact/Cozy card density. Dende morphs into Orange Piccolo and SSJ4 Gogeta as tile layouts reflow dynamically.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "layoutgrid",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/layoutgrid/layoutgrid.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/layoutgrid.js"
+        }
+      ],
+      "docs": "Load /shikaui/layoutgrid.js as a classic script. Insert <shika-layoutgrid></shika-layoutgrid> and listen for change. Read event.detail.value. Emits { view, compact } for responsive container layout switches."
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:file",
+      "title": "Zen Calendar",
+      "description": "Tap 7x4 training heatmap tiles or log sessions to escalate Saiyan streaks. Kid Goku on Nimbus ascends through SSJ3 and SSJ4 Goku as cumulative points cross milestones.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "heatmap",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/heatmap/heatmap.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/heatmap.js"
+        }
+      ],
+      "docs": "Load /shikaui/heatmap.js as a classic script. Insert <shika-heatmap></shika-heatmap> and listen for change. Read event.detail.value. Emits { total, sel, lvl } tracking streak score and selected day tile."
+    },
+    {
+      "name": "stopwatch",
+      "type": "registry:file",
+      "title": "Stopwatch Lap",
+      "description": "Time millisecond splits on an analog bezel chronometer and record split laps. Hit Time-Skip shatters into SSB Kaio-Ken x20 Goku as split laps lock onto the ledger.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "stopwatch",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/stopwatch/stopwatch.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/stopwatch.js"
+        }
+      ],
+      "docs": "Load /shikaui/stopwatch.js as a classic script. Insert <shika-stopwatch></shika-stopwatch> and listen for change. Read event.detail.value. Emits { running, elapsed, laps } with millisecond precision splits."
+    },
+    {
+      "name": "i18n",
+      "type": "registry:file",
+      "title": "Locale Matrix",
+      "description": "Switch website copy, typography and currency pricing live across US, JP, ES and IN. North Kai hands control to Whis and Zeno Omni-King across localized universes.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "i18n",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/i18n/i18n.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/i18n.js"
+        }
+      ],
+      "docs": "Load /shikaui/i18n.js as a classic script. Insert <shika-i18n></shika-i18n> and listen for change. Read event.detail.value. Emits { code, price } representing selected storefront locale."
+    },
+    {
+      "name": "terminal",
+      "type": "registry:file",
+      "title": "Command Shell",
+      "description": "Execute interactive Capsule CLI commands inside the CRT terminal. Daima Goku hands off to SSJ4 Vegeta and Black Frieza on edge production deploy.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "terminal",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/terminal/terminal.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/terminal.js"
+        }
+      ],
+      "docs": "Load /shikaui/terminal.js as a classic script. Insert <shika-terminal></shika-terminal> and listen for change. Read event.detail.value. Emits { cmd, tier, lines } logging executed shell commands."
+    },
+    {
+      "name": "voicewave",
+      "type": "registry:file",
+      "title": "Audio Waveform",
+      "description": "Scrub 22 interactive soundwave bars, toggle playback and cycle 1x-2x speeds. Max Power Roshi accelerates to SSJ3 Goku and SSJ4 Gogeta as deck speed climbs to 2x.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "voicewave",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/voicewave/voicewave.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/voicewave.js"
+        }
+      ],
+      "docs": "Load /shikaui/voicewave.js as a classic script. Insert <shika-voicewave></shika-voicewave> and listen for change. Read event.detail.value. Emits { playing, pct, spd } for audio/podcast scrubbing widgets."
+    },
+    {
+      "name": "presence",
+      "type": "registry:file",
+      "title": "Avatar Stack",
+      "description": "Toggle online status for stacked fighter collaborators and invite Vegito Blue. Stacked overlapping Daima Goku, Orange Piccolo, SSJ4 Vegeta and Vegito Blue badges light live.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "presence",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/presence/presence.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/presence.js"
+        }
+      ],
+      "docs": "Load /shikaui/presence.js as a classic script. Insert <shika-presence></shika-presence> and listen for change. Read event.detail.value. Emits { online, invited, count } tracking multiplayer presence state."
+    },
+    {
+      "name": "markdown",
+      "type": "registry:file",
+      "title": "Markdown Split",
+      "description": "Write Markdown syntax in the live editor pane and view formatted output side-by-side. Scholar Gohan shifts into Gohan Beast and Ultra Instinct Sign when switching preview views.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "markdown",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/markdown/markdown.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/markdown.js"
+        }
+      ],
+      "docs": "Load /shikaui/markdown.js as a classic script. Insert <shika-markdown></shika-markdown> and listen for change. Read event.detail.value. Emits { raw, mode } with live XSS-escaped Markdown previewing."
+    },
+    {
+      "name": "privacy",
+      "type": "registry:file",
+      "title": "Cookie Vault",
+      "description": "Manage GDPR consent toggles, inspect live shield score and lock 100% strict privacy. Android 17 summons his rotating emerald barrier before yielding to Zeno on strict save.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "privacy",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/privacy/privacy.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/privacy.js"
+        }
+      ],
+      "docs": "Load /shikaui/privacy.js as a classic script. Insert <shika-privacy></shika-privacy> and listen for change. Read event.detail.value. Emits { analytics, personal, ads, saved, score } GDPR preference state."
+    },
+    {
+      "name": "usagebar",
+      "type": "registry:file",
+      "title": "Tier Slider",
+      "description": "Calculate SaaS seat pricing and NVMe storage quota up to Black Frieza enterprise tier. Frieza escalates cleanly from Final Form through Golden Frieza to Black Frieza above 78% quota.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "usagebar",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/usagebar/usagebar.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/usagebar.js"
+        }
+      ],
+      "docs": "Load /shikaui/usagebar.js as a classic script. Insert <shika-usagebar></shika-usagebar> and listen for change. Read event.detail.value. Emits { seats, gb, monthly } pricing and quota metrics."
+    },
+    {
+      "name": "changelog",
+      "type": "registry:file",
+      "title": "Changelog Feed",
+      "description": "Filter release notes by category, expand patch diffs and star milestones. UI Sign Goku ascends to Mastered UI and Gogeta Blue while browsing release timelines.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "changelog",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/changelog/changelog.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/changelog.js"
+        }
+      ],
+      "docs": "Load /shikaui/changelog.js as a classic script. Insert <shika-changelog></shika-changelog> and listen for change. Read event.detail.value. Emits { filter, exp, stars } for product release widgets."
+    },
+    {
+      "name": "themestudio",
+      "type": "registry:file",
+      "title": "Zen Palette",
+      "description": "Switch live design tokens, border thickness and corner radii on an embedded preview card. Daima Goku alternates with Goku Black Rosé and SSJ4 Gogeta matching live palette tokens.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "themestudio",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/themestudio/themestudio.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/themestudio.js"
+        }
+      ],
+      "docs": "Load /shikaui/themestudio.js as a classic script. Insert <shika-themestudio></shika-themestudio> and listen for change. Read event.detail.value. Emits { preset, rad, bw } representing live CSS token configuration."
+    },
+    {
+      "name": "drumpad",
+      "type": "registry:file",
+      "title": "Synth Pad",
+      "description": "Play 8 velocity-lit Web Audio synth & percussion pads on the MPC beat deck. Gotenks, LSSJ Broly, SSJ2 Kefla and Full Power Jiren pop across active pad banks.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "drumpad",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/drumpad/drumpad.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/drumpad.js"
+        }
+      ],
+      "docs": "Load /shikaui/drumpad.js as a classic script. Insert <shika-drumpad></shika-drumpad> and listen for change. Read event.detail.value. Emits { last, hits, kit } firing isolated Web Audio synthesis SFX."
+    },
+    {
+      "name": "zenkai",
+      "type": "registry:file",
+      "title": "ZenKai Pass",
+      "description": "Inspect 5-axis SVG fighter radar stats and crown the #100 Legendary Champion pass. Five-axis SVG stat polygon morphs live beside a rotating collector crest and confetti ribbons.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "categories": [
+        "zenkai",
+        "z-capsule",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "packages/z-capsule/zenkai/zenkai.js",
+          "type": "registry:file",
+          "target": "~/public/shikaui/zenkai.js"
+        }
+      ],
+      "docs": "Load /shikaui/zenkai.js as a classic script. Insert <shika-zenkai></shika-zenkai> and listen for change. Read event.detail.value. Emits { fighter, lvl, crowned } for ShikaUI’s 100th showcase widget."
+    }
+  ]
+}
