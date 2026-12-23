@@ -112,7 +112,7 @@ function renderPolicyShell({ slug, title, desc, eyebrow, h1Html, lead, tldr, bod
    </nav>
   </footer>
  </main>
- <script defer src="${depth}gallery/sponsor.js?v=7"></script>
+ <script defer src="${depth}gallery/sponsor.js?v=8"></script>
 </body>
 </html>
 `

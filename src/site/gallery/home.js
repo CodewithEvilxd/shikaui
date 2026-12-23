@@ -898,6 +898,31 @@
     const shelf = document.querySelector(".shelf");
     const orbitTip = document.getElementById("orbit-tip");
     if (shelf && orbitTip) {
+      // Live 30-day expiry sync so static HTML re-opens expired slots & updates day countdown without waiting for a rebuild.
+      const nowMs = Date.now();
+      shelf.querySelectorAll(".orbit-tile.is-occupied[data-expires-at]").forEach((el) => {
+        const expMs = Date.parse(el.dataset.expiresAt || "");
+        if (!Number.isFinite(expMs)) return;
+        const idx = el.dataset.seatIdx ?? "0";
+        const num = String(Number(idx) + 1).padStart(2, "0");
+        const price = el.dataset.orbitPrice || "5";
+        if (expMs <= nowMs) {
+          const openEl = document.createElement("a");
+          openEl.className = "stk orbit-tile is-open";
+          openEl.href = `sponsor/?seat=${idx}#take-seat`;
+          openEl.dataset.orbitId = `open-${idx}`;
+          openEl.dataset.orbitLabel = `Book Orbit Seat #${num}`;
+          openEl.dataset.orbitNote = `$${price} / month · 30 days`;
+          openEl.setAttribute("style", el.getAttribute("style") || "");
+          openEl.setAttribute("aria-label", `Book Orbit Seat #${num} for $${price} (30 days)`);
+          openEl.innerHTML = `<span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#${num}</span></span>`;
+          el.replaceWith(openEl);
+        } else {
+          const dLeft = Math.max(0, Math.ceil((expMs - nowMs) / 86400000));
+          el.dataset.orbitNote = `Orbit Seat #${num} · ${dLeft}d left`;
+        }
+      });
+
       const tipLbl = orbitTip.querySelector(".orbit-tip-lbl");
       const tipNote = orbitTip.querySelector(".orbit-tip-note");
       const tipArr = orbitTip.querySelector(".orbit-tip-arr");

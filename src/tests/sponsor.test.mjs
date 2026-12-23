@@ -625,4 +625,94 @@ describe('api endpoints end-to-end', () => {
     const added = list.find((s) => s.id === 'pay_NewSeat0')
     assert.equal(added.seat, 0)
   })
+
+  it('supports manual Month 2 renewal by the same customer email after Month 1 expires', async () => {
+    const whsec = 'whsec_' + Buffer.from('renewal-webhook-secret-32bytes!!').toString('base64')
+    process.env.DODO_WEBHOOK_KEY = whsec
+    process.env.DODO_PAYMENTS_API_KEY = 'dodo_test_key'
+    process.env.DODO_ORBIT_SEAT_PRODUCT_ID = 'pdt_0NuEnZyzEps207RpaGutd'
+    process.env.SPONSOR_GITHUB_TOKEN = 'ghp_test'
+
+    const expiredMonth1 = {
+      id: 'pay_Month1Ren',
+      paymentId: 'pay_Month1Ren',
+      name: 'OldBrand',
+      seat: 2,
+      order: 1,
+      enabled: true,
+      claimed: true,
+      claimedAt: '2026-11-20T00:00:00.000Z',
+      expiresAt: '2026-12-20T00:00:00.000Z',
+    }
+    const repoFiles = new Map([
+      ['src/config/sponsors.generated.json', { content: JSON.stringify([expiredMonth1], null, 2) + '\n', sha: 'sha-m1' }],
+    ])
+    globalThis.fetch = async (url, init) => {
+      const u = String(url)
+      const m = init?.method ?? 'GET'
+      if (u.includes('sponsors.generated.json') && m === 'GET') {
+        const f = repoFiles.get('src/config/sponsors.generated.json')
+        return Response.json({ sha: f.sha, content: Buffer.from(f.content, 'utf8').toString('base64') })
+      }
+      if (u.includes('sponsors.generated.json') && m === 'PUT') {
+        const body = JSON.parse(init.body)
+        repoFiles.set('src/config/sponsors.generated.json', {
+          content: Buffer.from(body.content, 'base64').toString('utf8'),
+          sha: 'sha-m2',
+        })
+        return Response.json({ content: { sha: 'sha-m2' } })
+      }
+      if (u.includes('/customers?')) {
+        return Response.json({ items: [{ customer_id: 'cus_ren', email: 'renew@example.com' }] })
+      }
+      if (u.includes('/payments?')) {
+        return Response.json({
+          items: [
+            { payment_id: 'pay_Month2Ren', status: 'succeeded', created_at: '2026-12-24T00:00:00Z' },
+            { payment_id: 'pay_Month1Ren', status: 'succeeded', created_at: '2026-11-20T00:00:00Z' },
+          ],
+        })
+      }
+      if (u.includes('/payments/pay_Month2Ren') || u.includes('/payments/pay_Month1Ren')) {
+        const pid = u.split('/payments/')[1]
+        return Response.json({ payment_id: pid, status: 'succeeded', product_cart: [{ product_id: 'pdt_0NuEnZyzEps207RpaGutd' }] })
+      }
+      return new Response(null, { status: 404 })
+    }
+
+    const evBody = JSON.stringify({
+      type: 'payment.succeeded',
+      data: {
+        payment_id: 'pay_Month2Ren',
+        status: 'succeeded',
+        created_at: '2026-12-24T00:00:00Z',
+        customer: { name: 'RenewedBrand' },
+        metadata: { preferred_seat: '2' },
+        product_cart: [{ product_id: 'pdt_0NuEnZyzEps207RpaGutd' }],
+      },
+    })
+    const ts = String(Math.floor(Date.now() / 1000))
+    const sig = signWebhook('msg_m2', ts, evBody, whsec)
+    const hookRes = await webhookPost(new Request('https://shikaui.vercel.app/api/dodo-webhook', {
+      method: 'POST',
+      headers: { 'webhook-id': 'msg_m2', 'webhook-timestamp': ts, 'webhook-signature': sig },
+      body: evBody,
+    }))
+    assert.equal(hookRes.status, 200)
+
+    const fd = new FormData()
+    fd.set('email', 'renew@example.com')
+    fd.set('name', 'RenewedBrand Live')
+    fd.set('url', 'https://renewed.dev')
+    const claimRes = await claimPost(new Request('https://shikaui.vercel.app/api/sponsor-claim', { method: 'POST', body: fd }))
+    assert.equal(claimRes.status, 200)
+    const claimBody = await claimRes.json()
+    assert.ok(claimBody.expiresAt)
+
+    const list = JSON.parse(repoFiles.get('src/config/sponsors.generated.json').content)
+    const activeSlots = getHeroOrbitSlots(list)
+    assert.equal(activeSlots[2].occupied, true)
+    assert.equal(activeSlots[2].sponsor.paymentId, 'pay_Month2Ren')
+    assert.equal(activeSlots[2].sponsor.name, 'RenewedBrand Live')
+  })
 })

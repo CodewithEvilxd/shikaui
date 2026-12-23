@@ -260,10 +260,12 @@ const renderOrbitTile=(slot,rootPrefix='')=>{
   const note=html(dLeft!==null?`Orbit Seat #${num} · ${dLeft}d left`:`Orbit Seat #${num}`)
   const href=sp.url?withSponsorReferral(sp.url):''
   const face=`<span class="stk-face is-sp">${renderOrbitVisual(sp,rootPrefix)}</span>`
+  const expAttr=sp.expiresAt?` data-expires-at="${html(sp.expiresAt)}"`:''
+  const seatMeta=` data-seat-idx="${slot.slotIndex}" data-orbit-price="${orbitSeatPrice}"${expAttr}`
   if(href){
-   return `<a class="stk orbit-tile is-occupied" href="${html(href)}" target="_blank" rel="noopener noreferrer" data-orbit-id="${html(sp.id)}" data-orbit-label="${label}" data-orbit-note="${note}" style="${st}" aria-label="${label}">${face}</a>`
+   return `<a class="stk orbit-tile is-occupied" href="${html(href)}" target="_blank" rel="noopener noreferrer" data-orbit-id="${html(sp.id)}" data-orbit-label="${label}" data-orbit-note="${note}"${seatMeta} style="${st}" aria-label="${label}">${face}</a>`
   }
-  return `<span class="stk orbit-tile is-occupied" role="img" tabindex="0" data-orbit-id="${html(sp.id)}" data-orbit-label="${label}" data-orbit-note="${note}" style="${st}" aria-label="${label}">${face}</span>`
+  return `<span class="stk orbit-tile is-occupied" role="img" tabindex="0" data-orbit-id="${html(sp.id)}" data-orbit-label="${label}" data-orbit-note="${note}"${seatMeta} style="${st}" aria-label="${label}">${face}</span>`
  }
  return `<a class="stk orbit-tile is-open" href="${rootPrefix}sponsor/?seat=${slot.slotIndex}#take-seat" data-orbit-id="open-${slot.slotIndex}" data-orbit-label="Book Orbit Seat #${num}" data-orbit-note="$${orbitSeatPrice} / month · 30 days" style="${st}" aria-label="Book Orbit Seat #${num} for $${orbitSeatPrice} (30 days)"><span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#${num}</span></span></a>`
 }
@@ -879,7 +881,7 @@ board.addEventListener(<span class="tk-st">"change"</span>, (event) =&gt; {
  <div class="shika-toast-wrap" aria-live="polite" aria-atomic="true">
   <div class="shika-toast" id="shika-toast"><span class="para-in"><i class="toast-dot" aria-hidden="true"></i><span id="shika-toast-msg">Copied</span></span></div>
  </div>
- <script defer src="gallery/home.js?v=zc1"></script>
+ <script defer src="gallery/home.js?v=zc2"></script>
  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>${tzSymbols.join('')}</defs></svg>
 </body>
 </html>
@@ -918,7 +920,8 @@ const renderOrbitStageSats=()=>orbitSlots.map(slot=>{
   const sp=slot.sponsor
   const href=sp.url?withSponsorReferral(sp.url):`#orbit-card-${slot.slotIndex}`
   const ext=sp.url?' target="_blank" rel="noopener noreferrer"':''
-  return `<a class="orbit-sat is-filled" href="${html(href)}"${ext} style="${style}" title="${html(sp.name)} · Orbit #${num}" aria-label="${html(sp.name)}">${renderOrbitVisual(sp,'../')}</a>`
+  const expAttr=sp.expiresAt?` data-expires-at="${html(sp.expiresAt)}"`:''
+  return `<a class="orbit-sat is-filled" href="${html(href)}"${ext} data-sat-idx="${slot.slotIndex}" data-slot-bg="${ORBIT_SLOT_COLORS[slot.slotIndex]}" data-orbit-price="${orbitSeatPrice}"${expAttr} style="${style}" title="${html(sp.name)} · Orbit #${num}" aria-label="${html(sp.name)}">${renderOrbitVisual(sp,'../')}</a>`
  }
  const isFirst=slot.slotIndex===firstOpenIdx
  return `<a class="orbit-sat" href="#orbit-seats" data-sat-idx="${slot.slotIndex}"${isFirst?' data-open-preview="true"':''} style="${style};background:${ORBIT_SLOT_COLORS[slot.slotIndex]}" title="Orbit Seat #${num} · $${orbitSeatPrice}" aria-label="Open Orbit Seat #${num}">+</a>`
@@ -933,7 +936,8 @@ const renderSponsorCardsHtml=()=>{
    const href=sp.url?withSponsorReferral(sp.url):''
    const tag=href?'a':'div'
    const attrs=href?` href="${html(href)}" target="_blank" rel="noopener noreferrer"`:''
-   return `<${tag} class="orbit-seat-card" id="orbit-card-${slot.slotIndex}" data-orbit-card="${slot.slotIndex}"${attrs}><span class="orbit-seat-ico">${renderOrbitVisual(sp,'../')}</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #${num}${dLeft!==null?` · ${dLeft}d left`:''}</span><strong class="orbit-seat-title">${html(sp.name)}</strong><span class="orbit-seat-sub">${sp.url?'Visit supporter ↗':(dLeft!==null?`${dLeft} days left`:'30-day pass')}</span></span></${tag}>`
+   const expAttr=sp.expiresAt?` data-expires-at="${html(sp.expiresAt)}"`:''
+   return `<${tag} class="orbit-seat-card" id="orbit-card-${slot.slotIndex}" data-orbit-card="${slot.slotIndex}" data-slot-bg="${bg}" data-orbit-price="${orbitSeatPrice}" data-has-url="${href?'1':'0'}"${expAttr}${attrs}><span class="orbit-seat-ico">${renderOrbitVisual(sp,'../')}</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #${num}${dLeft!==null?` · ${dLeft}d left`:''}</span><strong class="orbit-seat-title">${html(sp.name)}</strong><span class="orbit-seat-sub">${sp.url?'Visit supporter ↗':(dLeft!==null?`${dLeft} days left`:'30-day pass')}</span></span></${tag}>`
   }
   return `<a class="orbit-seat-card is-open" id="orbit-card-${slot.slotIndex}" data-orbit-card="${slot.slotIndex}" href="/api/sponsor-checkout?seat=${slot.slotIndex}" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:${bg}">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #${num} · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$${orbitSeatPrice} / 30 days · Book</span></span></a>`
  }).join('\n      ')
@@ -943,7 +947,8 @@ const renderSponsorCardsHtml=()=>{
   const href=sp.url?withSponsorReferral(sp.url):''
   const tag=href?'a':'div'
   const attrs=href?` href="${html(href)}" target="_blank" rel="noopener noreferrer"`:''
-  return `<${tag} class="orbit-seat-card"${attrs}><span class="orbit-seat-ico">${renderOrbitVisual(sp,'../')}</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">SUPPORTER #${num}${dLeft!==null?` · ${dLeft}d left`:''}</span><strong class="orbit-seat-title">${html(sp.name)}</strong><span class="orbit-seat-sub">${sp.url?'Visit supporter ↗':(dLeft!==null?`${dLeft} days left`:'30-day pass')}</span></span></${tag}>`
+   const expAttr=sp.expiresAt?` data-expires-at="${html(sp.expiresAt)}"`:''
+   return `<${tag} class="orbit-seat-card" data-overflow-card="1" data-has-url="${href?'1':'0'}"${expAttr}${attrs}><span class="orbit-seat-ico">${renderOrbitVisual(sp,'../')}</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">SUPPORTER #${num}${dLeft!==null?` · ${dLeft}d left`:''}</span><strong class="orbit-seat-title">${html(sp.name)}</strong><span class="orbit-seat-sub">${sp.url?'Visit supporter ↗':(dLeft!==null?`${dLeft} days left`:'30-day pass')}</span></span></${tag}>`
  }).join('\n      ')
  return seatCards+(overflowCards?'\n      '+overflowCards:'')
 }
@@ -1171,7 +1176,7 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
    </nav>
   </footer>
  </main>
- <script defer src="../gallery/sponsor.js?v=7"></script>
+ <script defer src="../gallery/sponsor.js?v=8"></script>
 </body>
 </html>
 `)
@@ -1316,7 +1321,7 @@ put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI',
    </nav>
   </footer>
  </main>
- <script defer src="../../gallery/sponsor.js?v=7"></script>
+ <script defer src="../../gallery/sponsor.js?v=8"></script>
 </body>
 </html>
 `)

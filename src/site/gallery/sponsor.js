@@ -48,6 +48,78 @@
     return `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><linearGradient id="pv_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#pv_g)"/><circle cx="32" cy="32" r="22" fill="none" stroke="${fg}" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="6 4"/><text x="32" y="41" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="27" font-weight="800" fill="${fg}">${ch}</text></svg>`;
   }
 
+  // Live 30-day expiry sync so static HTML automatically re-opens expired seats & ticks countdowns even without a rebuild.
+  const nowMs = Date.now();
+  let expiredAny = false;
+  document.querySelectorAll('.orbit-sat.is-filled[data-expires-at]').forEach((sat) => {
+    const expMs = Date.parse(sat.dataset.expiresAt || '');
+    if (!Number.isFinite(expMs) || expMs > nowMs) return;
+    expiredAny = true;
+    const idx = sat.dataset.satIdx ?? '0';
+    const num = String(Number(idx) + 1).padStart(2, '0');
+    const bg = sat.dataset.slotBg || '#FFF1BD';
+    const price = sat.dataset.orbitPrice || '5';
+    const openSat = document.createElement('a');
+    openSat.className = 'orbit-sat';
+    openSat.href = '#orbit-seats';
+    openSat.dataset.satIdx = idx;
+    openSat.setAttribute('style', `${sat.getAttribute('style') || ''};background:${bg}`);
+    openSat.title = `Orbit Seat #${num} · $${price}`;
+    openSat.setAttribute('aria-label', `Open Orbit Seat #${num}`);
+    openSat.textContent = '+';
+    sat.replaceWith(openSat);
+  });
+  document.querySelectorAll('.orbit-seat-card[data-expires-at]').forEach((card) => {
+    const expMs = Date.parse(card.dataset.expiresAt || '');
+    if (!Number.isFinite(expMs)) return;
+    const isOverflow = card.dataset.overflowCard === '1';
+    if (expMs <= nowMs) {
+      expiredAny = true;
+      if (isOverflow) { card.remove(); return; }
+      const idx = card.dataset.orbitCard ?? '0';
+      const num = String(Number(idx) + 1).padStart(2, '0');
+      const bg = card.dataset.slotBg || '#FFF1BD';
+      const price = card.dataset.orbitPrice || '5';
+      const openCard = document.createElement('a');
+      openCard.className = 'orbit-seat-card is-open';
+      openCard.id = `orbit-card-${idx}`;
+      openCard.dataset.orbitCard = idx;
+      openCard.href = `/api/sponsor-checkout?seat=${idx}`;
+      openCard.setAttribute('data-checkout-link', '');
+      openCard.innerHTML = `<span class="orbit-seat-ico is-plus" style="--slot-bg:${bg}">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #${num} · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$${price} / 30 days · Book</span></span>`;
+      card.replaceWith(openCard);
+    } else {
+      const dLeft = Math.max(0, Math.ceil((expMs - nowMs) / 86400000));
+      const idxEl = card.querySelector('.orbit-seat-idx');
+      if (idxEl) {
+        const base = idxEl.textContent.replace(/\s*·\s*\d+d left$/, '');
+        idxEl.textContent = `${base} · ${dLeft}d left`;
+      }
+      if (card.dataset.hasUrl !== '1') {
+        const subEl = card.querySelector('.orbit-seat-sub');
+        if (subEl) subEl.textContent = `${dLeft} days left`;
+      }
+    }
+  });
+  if (expiredAny) {
+    if (!document.querySelector('.orbit-sat[data-open-preview="true"]')) {
+      const firstSat = document.querySelector('.orbit-sat[data-sat-idx]:not(.is-filled)');
+      if (firstSat) firstSat.setAttribute('data-open-preview', 'true');
+    }
+    const coreCards = document.querySelectorAll('.orbit-seat-card[data-orbit-card]');
+    const totalSeats = coreCards.length || 6;
+    const openCount = document.querySelectorAll('.orbit-seat-card.is-open[data-orbit-card]').length;
+    const claimedCount = Math.max(0, totalSeats - openCount);
+    const statusIn = document.querySelector('.sp-status .para-in');
+    if (statusIn) statusIn.innerHTML = `<i aria-hidden="true"></i>${openCount} of ${totalSeats} open`;
+    const countIn = document.querySelector('.sp-count .para-in');
+    if (countIn) countIn.textContent = `${claimedCount} claimed · ${openCount} open`;
+    const stubIn = document.querySelector('.sp-stub-cap .para-in');
+    if (stubIn) stubIn.textContent = `${totalSeats} seats max · ${openCount} left`;
+    const closerH2 = document.querySelector('.sp-closer-mid h2');
+    if (closerH2) closerH2.textContent = `Book one of ${openCount} open 30-day seats.`;
+  }
+
   // Sponsor landing: highlight ?seat=N & interactive "Preview your brand in Orbit" tester
   const params = new URLSearchParams(location.search);
   const seatParam = params.get('seat');
