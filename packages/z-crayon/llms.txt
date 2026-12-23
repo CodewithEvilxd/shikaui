@@ -1,8 +1,8 @@
 # Z-Crayon · Vol. 03 · ShikaUI
 
-> 100 zero-dependency hand-drawn wax-crayon Web Components on cream sketchbook paper with 9 live theme crayons, 48 inline vector icons, 16 doodle stickers & Web Audio SFX.
+> 100 original zero-dependency hand-drawn wax-crayon Web Components on cream sketchbook paper with 5 illustrated mascots, 9 live theme crayons, 48 inline vector icons, 16 doodle stickers & Web Audio SFX.
 
-Vault: https://shikaui.vercel.app/z-crayon/
+Studio: https://shikaui.vercel.app/z-crayon/
 Install: npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-<slug>.json
 
 ## Components (100)

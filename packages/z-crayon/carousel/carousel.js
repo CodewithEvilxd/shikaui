@@ -1,25 +1,25 @@
 // Z-Crayon #94 · Postcard Carousel (<crayon-carousel>) — ShikaUI Vol. 03 (MIT, by codewithevilxd).
-// Zero dependencies. Load <script src="carousel.js"></script> and insert <crayon-carousel></crayon-carousel>.
-// ShikaUI Z-Crayon Core v1: Zero-dependency Shadow DOM Web Component engine (MIT).
+// Zero dependencies. Load <script src="carousel.js"></script>.
+// ShikaUI Z-Crayon Core v2: Zero-dependency Shadow DOM Web Component engine (MIT).
 // 100% original craft by codewithevilxd · Global 9-crayon live theme (`window.CrayonFX`).
 (() => {
 'use strict';
-if (window.CrayonFX && window.CrayonFX.version >= 1) return;
+if (window.CrayonFX && window.CrayonFX.version >= 2) return;
 
 const CRAYONS = ['yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal', 'green', 'graphite'];
 const PALETTE = {
-  yellow:   { fill: '#ffda2b', paint: '#ffcb12', accent: '#765400', onPaint: '#171d2b' },
-  orange:   { fill: '#ff9945', paint: '#ff7214', accent: '#993a00', onPaint: '#171d2b' },
-  red:      { fill: '#ff686a', paint: '#ec273b', accent: '#aa1930', onPaint: '#fffef5' },
-  pink:     { fill: '#ff87bb', paint: '#ff4095', accent: '#a31559', onPaint: '#171d2b' },
-  purple:   { fill: '#be9bff', paint: '#7838cd', accent: '#6723a9', onPaint: '#fffef5' },
-  blue:     { fill: '#72b3ff', paint: '#105edc', accent: '#174eae', onPaint: '#fffef5' },
-  teal:     { fill: '#43daca', paint: '#00b7a3', accent: '#00665c', onPaint: '#171d2b' },
-  green:    { fill: '#68db8b', paint: '#15bc65', accent: '#006833', onPaint: '#171d2b' },
-  graphite: { fill: '#a8b2c6', paint: '#273048', accent: '#273048', onPaint: '#fffef5' },
+  yellow:   { fill: '#ffda2b', paint: '#ffcb12', accent: '#765400', onPaint: '#171d2b', label: 'Sunburst' },
+  orange:   { fill: '#ff9945', paint: '#ff7214', accent: '#993a00', onPaint: '#171d2b', label: 'Tangerine' },
+  red:      { fill: '#ff686a', paint: '#ec273b', accent: '#aa1930', onPaint: '#fffef5', label: 'Berry' },
+  pink:     { fill: '#ff87bb', paint: '#ff4095', accent: '#a31559', onPaint: '#171d2b', label: 'Bubblegum' },
+  purple:   { fill: '#be9bff', paint: '#7838cd', accent: '#6723a9', onPaint: '#fffef5', label: 'Grape' },
+  blue:     { fill: '#72b3ff', paint: '#105edc', accent: '#174eae', onPaint: '#fffef5', label: 'Cobalt' },
+  teal:     { fill: '#43daca', paint: '#00b7a3', accent: '#00665c', onPaint: '#171d2b', label: 'Lagoon' },
+  green:    { fill: '#68db8b', paint: '#15bc65', accent: '#006833', onPaint: '#171d2b', label: 'Meadow' },
+  graphite: { fill: '#a8b2c6', paint: '#273048', accent: '#273048', onPaint: '#fffef5', label: 'Graphite' },
 };
 
-// 48 original crisp hand-inked vector icons (24x24 viewBox, rounded marker strokes)
+// 48 original crisp hand-inked vector icons (24x24 viewBox)
 const ICONS = {
   play: '<path d="M7 5l12 7-12 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   pause: '<rect x="6" y="5" width="4.5" height="14" rx="1.6" fill="currentColor"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.6" fill="currentColor"/>',
@@ -141,6 +141,63 @@ const copyText = async (text) => {
   }
 };
 
+// Dismiss helper that works cleanly across Shadow DOM boundaries + Escape key
+const bindDismiss = (host, onClose) => {
+  const onDocClick = (e) => {
+    const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+    if (!path.includes(host)) onClose();
+  };
+  const onKey = (e) => {
+    if (e.key === 'Escape') onClose();
+  };
+  document.addEventListener('pointerdown', onDocClick);
+  document.addEventListener('keydown', onKey);
+  return () => {
+    document.removeEventListener('pointerdown', onDocClick);
+    document.removeEventListener('keydown', onKey);
+  };
+};
+
+// Body-level Shadow DOM portal for modals, drawers, command palettes & toasts
+// (avoids CSS transform/overflow trapping inside any parent card or grid)
+const openPortal = (owner, extraCss, html, bindFn) => {
+  const wrap = document.createElement('div');
+  const col = (owner && owner.getAttribute && owner.getAttribute('data-crayon')) || globalColor;
+  wrap.setAttribute('data-crayon', col);
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:auto';
+  const sr = wrap.attachShadow({ mode: 'open' });
+  sr.innerHTML = `<style>${BASE_CSS}\n:host{display:block;position:fixed;inset:0}\n${extraCss || ''}</style>${html}`;
+  document.body.appendChild(wrap);
+  const close = () => {
+    document.removeEventListener('keydown', onKey);
+    if (wrap.parentNode) wrap.remove();
+  };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  if (typeof bindFn === 'function') bindFn({ root: sr, close, $: (s) => sr.querySelector(s), $$: (s) => [...sr.querySelectorAll(s)] });
+  return close;
+};
+
+let toastPortal = null;
+const showToast = (title, body = '', color = globalColor, duration = 2600) => {
+  if (!toastPortal || !toastPortal.isConnected) {
+    toastPortal = document.createElement('div');
+    toastPortal.id = 'crayon-fx-toast-stack';
+    toastPortal.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2147483500;display:flex;flex-direction:column;gap:10px;pointer-events:none;max-width:min(320px,calc(100vw - 32px))';
+    document.body.appendChild(toastPortal);
+  }
+  const item = document.createElement('div');
+  item.setAttribute('data-crayon', PALETTE[color] ? color : globalColor);
+  item.style.cssText = 'pointer-events:auto';
+  const sr = item.attachShadow({ mode: 'open' });
+  sr.innerHTML = `<style>${BASE_CSS}\n.t{display:flex;align-items:center;gap:.6rem;padding:.65rem .8rem;min-width:220px;animation:tin .2s cubic-bezier(.3,1.4,.4,1)}@keyframes tin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}</style>
+  <div class="cr-popup t" role="status">${iconHtml('check')}<div style="flex:1;min-width:0"><strong style="display:block;font-family:var(--cr-marker);line-height:1.15">${esc(title)}</strong>${body ? `<span class="cr-muted" style="font-size:.88rem">${esc(body)}</span>` : ''}</div><button class="cr-ibtn is-sm" id="x" type="button" aria-label="Close">${iconHtml('close')}</button></div>`;
+  const kill = () => item.remove();
+  sr.querySelector('#x').addEventListener('click', kill);
+  toastPortal.appendChild(item);
+  setTimeout(kill, duration);
+};
+
 let audioCtx = null;
 let muted = false;
 const ensureAC = () => {
@@ -233,7 +290,7 @@ const avatarSvg = (opts = {}) => {
   </svg>`;
 };
 
-// Shared base CSS using 100% original procedural SVG textures
+// Shared base CSS inside Shadow DOM
 const BASE_CSS = `
 :host{
   --cr-ink:#171d2b; --cr-muted:#48506a; --cr-paper:#fffaf0; --cr-sheet:#fffef8;
@@ -270,6 +327,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .cr-sticker{font-size:3rem}
 .cr-spin{animation:cr-spin 1s linear infinite}
 @keyframes cr-spin{to{transform:rotate(360deg)}}
+@keyframes cr-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cr-shake{animation:cr-shake .28s ease-in-out}
 .cr-btn{
   appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.35em;
   min-height:2.45rem;min-width:2.45rem;padding:.34em 1.05em .22em;border:0;border-radius:999px;
@@ -338,7 +397,7 @@ button,input,textarea,select{font:inherit;color:inherit}
   box-shadow:3px 4px 0 var(--cr-ink);color:var(--cr-ink);
 }
 .cr-paper{
-  position:relative;padding:1rem 1.15rem;border-radius:.75rem;
+  position:relative;padding:.95rem 1.1rem;border-radius:.75rem;
   background:var(--cr-paper) var(--cr-grain) center/240px;color:var(--cr-ink);
   border:2px solid color-mix(in srgb,var(--cr-ink) 22%,transparent);
 }
@@ -370,22 +429,24 @@ button,input,textarea,select{font:inherit;color:inherit}
   mask:var(--cr-mark) center/100% 100% no-repeat;transform:rotate(-1.3deg);
 }
 .cr-input{
-  display:block;width:100%;min-height:2.65rem;padding:.32rem .65rem .42rem;
+  display:block;width:100%;min-height:2.55rem;padding:.3rem .65rem .38rem;
   border:.24rem solid transparent;border-image:url("${ASSETS}frame.svg") 26 / .8rem stretch;
   border-radius:.7rem .6rem .68rem .58rem;background-color:var(--cr-sheet);
-  color:var(--cr-ink);font:400 1.05rem/1.28 var(--cr-hand);
+  color:var(--cr-ink);font:400 1.02rem/1.28 var(--cr-hand);
 }
 .cr-input:focus{outline:2.5px dashed var(--cr-focus);outline-offset:2px}
 .cr-input.is-bad{border-color:var(--cr-danger);outline-color:var(--cr-danger)}
 .cr-rail{display:block;height:.68rem;width:100%;background:var(--cr-ink);-webkit-mask:var(--cr-rail) center/100% 100% no-repeat;mask:var(--cr-rail) center/100% 100% no-repeat}
 .cr-rail.is-paint{background:var(--cr-paint)}
+.cr-vrail{display:block;width:.68rem;height:3.2rem;background:var(--cr-ink);-webkit-mask:var(--cr-vrail) center/100% 100% no-repeat;mask:var(--cr-vrail) center/100% 100% no-repeat}
+.cr-vrail.is-paint{background:var(--cr-paint)}
 .cr-popup{
   position:relative;background:var(--cr-paper) var(--cr-grain) center/240px;
   border:.28rem solid transparent;border-image:url("${ASSETS}frame.svg") 26 / .9rem stretch;
   border-radius:.78rem .72rem .92rem .8rem;box-shadow:3px 4px 0 var(--cr-ink);padding:.75rem .9rem;
 }
 .cr-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
-.cr-stack{display:grid;gap:.55rem;min-width:0}
+.cr-stack{display:grid;gap:.5rem;min-width:0}
 .cr-check-box{
   position:relative;isolation:isolate;display:inline-grid;place-items:center;flex:none;
   width:1.42rem;height:1.42rem;background:var(--cr-sheet);border-radius:4px;cursor:pointer;
@@ -489,6 +550,7 @@ class CrayonBase extends HTMLElement {
     super();
     this.root = this.attachShadow({ mode: 'open' });
     this._mounted = false;
+    this._cleanups = [];
   }
   connectedCallback() {
     instances.add(this);
@@ -501,6 +563,8 @@ class CrayonBase extends HTMLElement {
   }
   disconnectedCallback() {
     instances.delete(this);
+    this._cleanups.forEach((fn) => { try { fn(); } catch {} });
+    this._cleanups = [];
     if (this.teardown) this.teardown();
   }
   attributeChangedCallback(name, oldV, newV) {
@@ -510,7 +574,12 @@ class CrayonBase extends HTMLElement {
     }
     if (this._mounted && oldV !== newV && this.onAttr) this.onAttr(name, newV);
   }
+  onCleanup(fn) {
+    if (typeof fn === 'function') this._cleanups.push(fn);
+  }
   paint() {
+    this._cleanups.forEach((fn) => { try { fn(); } catch {} });
+    this._cleanups = [];
     const extra = this.constructor.css || '';
     this.root.innerHTML = `<style>${BASE_CSS}\n${extra}</style>${this.render()}`;
     if (this.setup) this.setup();
@@ -519,6 +588,7 @@ class CrayonBase extends HTMLElement {
   $$(sel) { return [...this.root.querySelectorAll(sel)]; }
   emit(name, detail = {}) {
     this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
+    window.dispatchEvent(new CustomEvent('crayon-event', { detail: { tag: this.tagName.toLowerCase(), event: name, data: detail, target: this } }));
   }
 }
 
@@ -527,7 +597,7 @@ const define = (tag, Cls) => {
 };
 
 window.CrayonFX = {
-  version: 1,
+  version: 2,
   assets: ASSETS,
   fonts: FONTS,
   crayons: CRAYONS,
@@ -535,7 +605,7 @@ window.CrayonFX = {
   icons: Object.keys(ICONS),
   stickers: Object.keys(STICKERS),
   Base: CrayonBase,
-  define, esc, clamp, iconHtml, stickerHtml, copyText, sfx, avatarSvg,
+  define, esc, clamp, iconHtml, stickerHtml, copyText, sfx, avatarSvg, bindDismiss, openPortal, showToast,
   getColor: () => globalColor,
   setColor,
   setMuted: (v) => { muted = Boolean(v); },

@@ -89,24 +89,26 @@ export const collections = [
   count: 100,
   badge: '100 SKETCH CONTROLS · NEW',
   accent: '#105EDC',
-  tabIcon: 'nb-sp-craft-kit.webp',
-  titleIcon: 'nb-sp-orbit-globe.webp',
+  tabImg: 'z-crayon/assets/mascots/fox-yellow.webp',
+  titleImg: 'z-crayon/assets/mascots/owl-blue.webp',
+  headImgs: ['z-crayon/assets/mascots/bunny-pink.webp', 'z-crayon/assets/mascots/frog-teal.webp'],
+  lipImg: 'z-crayon/assets/mascots/cat-purple.webp',
   pocketTag: 'WAX & PAPER · #01–#100',
-  pocketHand: '9 live wax crayons inside →',
+  pocketHand: '5 crayon mascots · 9 live themes →',
   vaultTitle: 'Z-Crayon Studio',
   vaultSub: '100 wax-crayon controls + 9 live themes',
   miniFeatures: [
-   { icon: 'nb-sp-craft-kit.webp', label: '9 Wax Crayon Themes' },
-   { icon: 'nb-studio-mic.webp', label: 'Audio & Avatar Studio' },
-   { icon: 'nb-radar.webp', label: '48 Inline SVG Icons' },
-   { icon: 'nb-sp-heart-gem.webp', label: '16 Doodle Stickers' }
+   { img: 'z-crayon/assets/mascots/fox-yellow.webp', label: '9 Wax Themes' },
+   { img: 'z-crayon/assets/mascots/cat-purple.webp', label: 'Avatar & Audio' },
+   { img: 'z-crayon/assets/mascots/owl-blue.webp', label: '48 SVG Icons' },
+   { img: 'z-crayon/assets/mascots/bunny-pink.webp', label: '16 Stickers' }
   ],
   foilCards: [
-   { sheet: 'assets/daima-gt.webp', idx: 0, tag: 'YELLOW', r: -12, ty: 12, hx: -14, acc: '#FFCB12', bg: 'radial-gradient(circle at 50% 34%,rgba(255,203,18,.5),transparent 68%),linear-gradient(155deg,#3A2F08 0%,#161203 100%)' },
-   { sheet: 'assets/fusion.webp', idx: 0, tag: 'PINK', r: -6, ty: 4, hx: -7, acc: '#FF4095', bg: 'radial-gradient(circle at 50% 34%,rgba(255,64,149,.5),transparent 68%),linear-gradient(155deg,#381026 0%,#16060F 100%)' },
-   { sheet: 'assets/super-gods.webp', idx: 0, tag: 'BLUE', r: 0, ty: -4, hx: 0, acc: '#105EDC', bg: 'radial-gradient(circle at 50% 34%,rgba(16,94,220,.5),transparent 68%),linear-gradient(155deg,#0C2340 0%,#050E1B 100%)', center: true },
-   { sheet: 'assets/legends-z2.webp', idx: 2, tag: 'PURPLE', r: 6, ty: 4, hx: 7, acc: '#7838CD', bg: 'radial-gradient(circle at 50% 34%,rgba(120,56,205,.5),transparent 68%),linear-gradient(155deg,#24123E 0%,#0F071A 100%)' },
-   { sheet: 'assets/heroes-z2.webp', idx: 0, tag: 'TEAL', r: 12, ty: 12, hx: 14, acc: '#00B7A3', bg: 'radial-gradient(circle at 50% 34%,rgba(0,183,163,.5),transparent 68%),linear-gradient(155deg,#08302B 0%,#031412 100%)' }
+   { img: 'z-crayon/assets/mascots/fox-yellow.webp', tag: 'MILO', r: -12, ty: 12, hx: -14, acc: '#FFCB12', bg: 'linear-gradient(155deg,#FFF4B8 0%,#FDE68A 100%)' },
+   { img: 'z-crayon/assets/mascots/bunny-pink.webp', tag: 'PIP', r: -6, ty: 4, hx: -7, acc: '#FF4095', bg: 'linear-gradient(155deg,#FFE4EF 0%,#FBCFE8 100%)' },
+   { img: 'z-crayon/assets/mascots/owl-blue.webp', tag: 'BARN', r: 0, ty: -4, hx: 0, acc: '#105EDC', bg: 'linear-gradient(155deg,#E3F1FF 0%,#BFDBFE 100%)', center: true },
+   { img: 'z-crayon/assets/mascots/cat-purple.webp', tag: 'NORA', r: 6, ty: 4, hx: 7, acc: '#7838CD', bg: 'linear-gradient(155deg,#EFE6FF 0%,#DDD6FE 100%)' },
+   { img: 'z-crayon/assets/mascots/frog-teal.webp', tag: 'KIP', r: 12, ty: 12, hx: 14, acc: '#00B7A3', bg: 'linear-gradient(155deg,#E0F7F3 0%,#99F6E4 100%)' }
   ],
   preview: 'gallery/title.jpg',
   sprites: [
@@ -114,7 +116,7 @@ export const collections = [
    { sheet: 'assets/super-gods.webp', bg: '#e3f2ff', label: '9 Crayon Themes' }
   ],
   summary:
-   'One hundred original hand-drawn wax-crayon Web Components on cream sketchbook paper: nine live theme crayons, 48 inline vector icons, 16 doodle stickers, masking tape, audio player, avatar sketch studio, airmail postcard, date picker, kanban, chat, timer, diff viewer & voice memo — zero dependencies.',
+   'One hundred original hand-drawn wax-crayon Web Components on cream sketchbook paper: nine live theme crayons, 5 illustrated mascots, 48 inline vector icons, 16 doodle stickers, audio player, avatar studio, kanban, chat, timer, diff viewer & voice memo — zero dependencies.',
   highlights: ['Core Craft (25)', 'Forms & Inputs (25)', 'Overlays (20)', 'Widgets (30)', '9 Wax Crayons']
  }
 ]

@@ -11,7 +11,10 @@ export const SPECS_B = [
 class CrayonBadge extends fx.Base {
   render() {
     const ico = this.getAttribute('icon');
-    return \`<span class="cr-badge">\${ico ? fx.iconHtml(ico) : ''}<span><slot>New</slot></span></span>\`;
+    return \`<button type="button" class="cr-badge" id="bg" style="cursor:pointer">\${ico ? fx.iconHtml(ico) : ''}<span><slot>New</slot></span></button>\`;
+  }
+  setup() {
+    this.$('#bg').addEventListener('click', () => { fx.sfx('tick'); this.emit('press', { label: this.textContent.trim() }); });
   }
 }
 fx.define('crayon-badge', CrayonBadge);`
@@ -54,15 +57,17 @@ fx.define('crayon-alert', CrayonAlert);`
     demoHtml: `<crayon-toast></crayon-toast>`,
     code: `
 class CrayonToast extends fx.Base {
-  static css = \`.t{position:fixed;right:1.2rem;bottom:1.2rem;z-index:9998;display:flex;align-items:center;gap:.6rem;max-width:19rem;padding:.65rem .8rem}.t[hidden]{display:none}\`;
   render() {
-    return \`<button class="cr-btn is-outline" id="go" type="button">Show toast</button><div class="cr-popup t" id="t" hidden role="status">\${fx.iconHtml('check')}<span style="flex:1"><strong>Saved!</strong> Wax notes synced.</span><button class="cr-ibtn is-sm" id="x" type="button" aria-label="Close">\${fx.iconHtml('close')}</button></div>\`;
+    return \`<button class="cr-btn is-outline" id="go" type="button">\${fx.iconHtml('sparkle')} Show toast</button>\`;
   }
   setup() {
-    let tm = null;
-    const t = this.$('#t');
-    this.$('#go').addEventListener('click', () => { t.hidden = false; fx.sfx('chime'); clearTimeout(tm); tm = setTimeout(() => { t.hidden = true; }, 2600); });
-    this.$('#x').addEventListener('click', () => { t.hidden = true; clearTimeout(tm); });
+    let n = 0;
+    this.$('#go').addEventListener('click', () => {
+      n++;
+      fx.sfx('chime');
+      fx.showToast('Saved! #' + n, 'Wax notes synced cleanly.', this.getAttribute('data-crayon'));
+      this.emit('toast', { count: n });
+    });
   }
 }
 fx.define('crayon-toast', CrayonToast);`
@@ -97,9 +102,14 @@ fx.define('crayon-notify-stack', CrayonNotifyStack);`
     demoHtml: `<crayon-tooltip tip="Drawn with real CSS masks!">Hover here</crayon-tooltip>`,
     code: `
 class CrayonTooltip extends fx.Base {
-  static css = \`.w{position:relative;display:inline-flex;align-items:center;gap:.3rem;font:700 1.05rem/1.2 var(--cr-marker);cursor:help}.tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:.24rem .6rem;border:1.8px solid var(--cr-ink);border-radius:.55rem;background:var(--cr-fill) var(--cr-wax) center/140px;box-shadow:2px 2px 0 var(--cr-ink);font:400 .9rem/1.2 var(--cr-hand);opacity:0;pointer-events:none;transition:opacity .14s}.w:hover .tip,.w:focus-within .tip{opacity:1}\`;
+  static css = \`.w{position:relative;display:inline-flex;align-items:center;gap:.3rem;font:700 1.05rem/1.2 var(--cr-marker);cursor:help;user-select:none}.tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:.24rem .6rem;border:1.8px solid var(--cr-ink);border-radius:.55rem;background:var(--cr-fill) var(--cr-wax) center/140px;box-shadow:2px 2px 0 var(--cr-ink);font:400 .9rem/1.2 var(--cr-hand);opacity:0;pointer-events:none;transition:opacity .14s;z-index:30}.w:hover .tip,.w:focus-within .tip,.w.open .tip{opacity:1}\`;
   render() {
-    return \`<span class="w" tabindex="0"><span class="cr-hl"><slot>Hover here</slot></span>\${fx.iconHtml('help')}<span class="tip" role="tooltip">\${fx.esc(this.getAttribute('tip') || 'Helpful crayon note!')}</span></span>\`;
+    return \`<button type="button" class="w" style="border:0;background:transparent;padding:0"><span class="cr-hl"><slot>Hover here</slot></span>\${fx.iconHtml('help')}<span class="tip" role="tooltip">\${fx.esc(this.getAttribute('tip') || 'Helpful crayon note!')}</span></button>\`;
+  }
+  setup() {
+    const w = this.$('.w');
+    w.addEventListener('click', () => { w.classList.toggle('open'); fx.sfx('tap'); });
+    this.onCleanup(fx.bindDismiss(this, () => w.classList.remove('open')));
   }
 }
 fx.define('crayon-tooltip', CrayonTooltip);`
@@ -116,8 +126,9 @@ class CrayonPopover extends fx.Base {
   }
   setup() {
     const p = this.$('#p');
-    this.$('#tg').addEventListener('click', () => { p.hidden = !p.hidden; fx.sfx('tap'); });
+    this.$('#tg').addEventListener('click', () => { p.hidden = !p.hidden; fx.sfx('tap'); this.emit('toggle', { open: !p.hidden }); });
     this.$('#x').addEventListener('click', () => { p.hidden = true; });
+    this.onCleanup(fx.bindDismiss(this, () => { p.hidden = true; }));
   }
 }
 fx.define('crayon-popover', CrayonPopover);`
@@ -128,17 +139,25 @@ fx.define('crayon-popover', CrayonPopover);`
     demoHtml: `<crayon-dialog></crayon-dialog>`,
     code: `
 class CrayonDialog extends fx.Base {
-  static css = \`.ov{position:fixed;inset:0;z-index:9999;background:rgba(23,29,43,.42);display:grid;place-items:center;padding:1rem}.ov[hidden]{display:none}.box{width:min(24rem,100%);display:grid;gap:.75rem}.hd{display:flex;align-items:center;justify-content:space-between;font:700 1.3rem/1.2 var(--cr-marker)}\`;
   render() {
-    return \`<button class="cr-btn is-solid" id="op" type="button">Open Dialog</button><div class="ov" id="ov" hidden role="dialog" aria-modal="true"><div class="cr-popup box"><div class="hd"><span>Sketchbook Dialog</span><button class="cr-ibtn is-sm" id="x" type="button">\${fx.iconHtml('close')}</button></div><p style="margin:0">Everything renders cleanly inside Shadow DOM with zero page CSS leaks.</p><div class="cr-row" style="justify-content:flex-end"><button class="cr-btn is-outline is-sm" id="c" type="button">Cancel</button><button class="cr-btn is-solid is-sm" id="ok" type="button">Looks good!</button></div></div></div>\`;
+    return \`<div class="cr-row"><button class="cr-btn is-solid" id="op" type="button">Open Dialog</button><span class="cr-muted" id="st">Ready</span></div>\`;
   }
   setup() {
-    const ov = this.$('#ov');
-    const close = () => { ov.hidden = true; fx.sfx('tap'); };
-    this.$('#op').addEventListener('click', () => { ov.hidden = false; fx.sfx('pop'); });
-    ['#x','#c'].forEach((s) => this.$(s).addEventListener('click', close));
-    this.$('#ok').addEventListener('click', () => { fx.sfx('chime'); close(); this.emit('confirm'); });
-    ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+    const st = this.$('#st');
+    this.$('#op').addEventListener('click', () => {
+      fx.sfx('pop');
+      this.emit('open', { portal: true });
+      fx.openPortal(this,
+        \`.ov{position:fixed;inset:0;background:rgba(23,29,43,.45);display:grid;place-items:center;padding:1rem}.box{width:min(24rem,100%);display:grid;gap:.75rem}.hd{display:flex;align-items:center;justify-content:space-between;font:700 1.3rem/1.2 var(--cr-marker)}\`,
+        \`<div class="ov" role="dialog" aria-modal="true"><div class="cr-popup box"><div class="hd"><span>Sketchbook Dialog</span><button class="cr-ibtn is-sm" id="x" type="button" aria-label="Close">\${fx.iconHtml('close')}</button></div><p style="margin:0">Mounted in a body-level Shadow DOM portal — zero clipping or CSS leaks.</p><div class="cr-row" style="justify-content:flex-end"><button class="cr-btn is-outline is-sm" id="c" type="button">Cancel</button><button class="cr-btn is-solid is-sm" id="ok" type="button">Looks good!</button></div></div></div>\`,
+        ({ close, $, root }) => {
+          $('#x').addEventListener('click', () => { fx.sfx('tap'); close(); });
+          $('#c').addEventListener('click', () => { fx.sfx('tap'); st.textContent = 'Cancelled'; close(); });
+          $('#ok').addEventListener('click', () => { fx.sfx('chime'); st.textContent = 'Confirmed!'; this.emit('confirm', { ok: true }); close(); });
+          root.querySelector('.ov').addEventListener('click', (e) => { if (e.target.classList.contains('ov')) { fx.sfx('tap'); close(); } });
+        }
+      );
+    });
   }
 }
 fx.define('crayon-dialog', CrayonDialog);`
@@ -149,15 +168,24 @@ fx.define('crayon-dialog', CrayonDialog);`
     demoHtml: `<crayon-alert-dialog></crayon-alert-dialog>`,
     code: `
 class CrayonAlertDialog extends fx.Base {
-  static css = \`.ov{position:fixed;inset:0;z-index:9999;background:rgba(23,29,43,.45);display:grid;place-items:center;padding:1rem}.ov[hidden]{display:none}.box{width:min(23rem,100%);display:grid;gap:.7rem}\`;
   render() {
-    return \`<button class="cr-btn is-outline" id="op" type="button" color="red">\${fx.iconHtml('trash')} Delete Page</button><div class="ov" id="ov" hidden role="alertdialog" aria-modal="true"><div class="cr-popup box"><strong style="font:700 1.25rem/1.2 var(--cr-marker)">Tear out this page?</strong><p class="cr-muted" style="margin:0">You cannot undo removing this sketch from the notebook.</p><div class="cr-row" style="justify-content:flex-end"><button class="cr-btn is-outline is-sm" id="no" type="button">Keep it</button><button class="cr-btn is-solid is-sm" id="yes" type="button" data-crayon="red" style="--cr-fill:#ff686a">Delete</button></div></div></div>\`;
+    return \`<div class="cr-row"><button class="cr-btn is-outline" id="op" type="button" style="--cr-fill:#ff686a">\${fx.iconHtml('trash')} Delete Page</button><span class="cr-muted" id="st">Protected</span></div>\`;
   }
   setup() {
-    const ov = this.$('#ov');
-    this.$('#op').addEventListener('click', () => { ov.hidden = false; fx.sfx('tap'); });
-    this.$('#no').addEventListener('click', () => { ov.hidden = true; });
-    this.$('#yes').addEventListener('click', () => { ov.hidden = true; fx.sfx('trash'); this.emit('delete'); });
+    const st = this.$('#st');
+    this.$('#op').addEventListener('click', () => {
+      fx.sfx('tap');
+      this.emit('open', { portal: true });
+      fx.openPortal(this,
+        \`.ov{position:fixed;inset:0;background:rgba(23,29,43,.48);display:grid;place-items:center;padding:1rem}.box{width:min(23rem,100%);display:grid;gap:.7rem}\`,
+        \`<div class="ov" role="alertdialog" aria-modal="true"><div class="cr-popup box"><strong style="font:700 1.25rem/1.2 var(--cr-marker)">Tear out this page?</strong><p class="cr-muted" style="margin:0">You cannot undo removing this sketch from the notebook.</p><div class="cr-row" style="justify-content:flex-end"><button class="cr-btn is-outline is-sm" id="no" type="button">Keep it</button><button class="cr-btn is-solid is-sm" id="yes" type="button" style="--cr-fill:#ff686a">Delete</button></div></div></div>\`,
+        ({ close, $, root }) => {
+          $('#no').addEventListener('click', () => { st.textContent = 'Kept safe!'; fx.sfx('tap'); close(); });
+          $('#yes').addEventListener('click', () => { st.textContent = 'Page deleted'; fx.sfx('trash'); fx.showToast('Deleted', 'Page removed cleanly.', 'red'); this.emit('delete', { confirmed: true }); close(); });
+          root.querySelector('.ov').addEventListener('click', (e) => { if (e.target.classList.contains('ov')) close(); });
+        }
+      );
+    });
   }
 }
 fx.define('crayon-alert-dialog', CrayonAlertDialog);`
@@ -168,15 +196,24 @@ fx.define('crayon-alert-dialog', CrayonAlertDialog);`
     demoHtml: `<crayon-drawer></crayon-drawer>`,
     code: `
 class CrayonDrawer extends fx.Base {
-  static css = \`.ov{position:fixed;inset:0;z-index:9999;background:rgba(23,29,43,.4);display:flex;justify-content:flex-end}.ov[hidden]{display:none}.pn{width:min(20rem,90vw);height:100%;background:var(--cr-paper) var(--cr-grain) center/240px;border-left:3px solid var(--cr-ink);padding:1.2rem;display:grid;align-content:start;gap:.8rem;box-shadow:-4px 0 0 var(--cr-ink)}\`;
   render() {
-    return \`<button class="cr-btn is-outline" id="op" type="button">\${fx.iconHtml('menu')} Open Drawer</button><div class="ov" id="ov" hidden><aside class="pn"><div class="cr-row" style="justify-content:space-between"><strong style="font:700 1.3rem/1.2 var(--cr-marker)">Notebook Menu</strong><button class="cr-ibtn is-sm" id="x" type="button">\${fx.iconHtml('close')}</button></div><div class="cr-rail"></div><p class="cr-muted" style="margin:0">Drop navigation links, filters, or inspector settings inside this side sheet.</p></aside></div>\`;
+    return \`<div class="cr-row"><button class="cr-btn is-outline" id="op" type="button">\${fx.iconHtml('menu')} Open Drawer</button><span class="cr-muted" id="st">Closed</span></div>\`;
   }
   setup() {
-    const ov = this.$('#ov');
-    this.$('#op').addEventListener('click', () => { ov.hidden = false; fx.sfx('pop'); });
-    this.$('#x').addEventListener('click', () => { ov.hidden = true; });
-    ov.addEventListener('click', (e) => { if (e.target === ov) ov.hidden = true; });
+    const st = this.$('#st');
+    this.$('#op').addEventListener('click', () => {
+      fx.sfx('pop');
+      this.emit('open', { portal: true });
+      fx.openPortal(this,
+        \`.ov{position:fixed;inset:0;background:rgba(23,29,43,.42);display:flex;justify-content:flex-end}.pn{width:min(21rem,90vw);height:100%;background:var(--cr-paper) var(--cr-grain) center/240px;border-left:3px solid var(--cr-ink);padding:1.25rem;display:grid;align-content:start;gap:.8rem;box-shadow:-5px 0 0 var(--cr-ink);animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(100%)}to{transform:translateX(0)}}.lk{appearance:none;border:2px solid var(--cr-ink);border-radius:10px;background:var(--cr-sheet);padding:.5rem .75rem;text-align:left;cursor:pointer;font:700 1rem/1.1 var(--cr-marker)}.lk:hover{background:var(--cr-fill)}\`,
+        \`<div class="ov"><aside class="pn" role="dialog" aria-modal="true"><div class="cr-row" style="justify-content:space-between"><strong style="font:700 1.3rem/1.2 var(--cr-marker)">Notebook Menu</strong><button class="cr-ibtn is-sm" id="x" type="button" aria-label="Close">\${fx.iconHtml('close')}</button></div><div class="cr-rail"></div><button class="lk" type="button">Overview</button><button class="lk" type="button">Color Palette</button><button class="lk" type="button">Stickers</button><p class="cr-muted" style="margin:0">Click any item or press Esc to close.</p></aside></div>\`,
+        ({ close, $, $$, root }) => {
+          $('#x').addEventListener('click', () => { fx.sfx('tap'); close(); });
+          $$('.lk').forEach((b) => b.addEventListener('click', () => { st.textContent = 'Opened ' + b.textContent; fx.sfx('pop'); this.emit('navigate', { item: b.textContent }); close(); }));
+          root.querySelector('.ov').addEventListener('click', (e) => { if (e.target.classList.contains('ov')) close(); });
+        }
+      );
+    });
   }
 }
 fx.define('crayon-drawer', CrayonDrawer);`
@@ -189,12 +226,13 @@ fx.define('crayon-drawer', CrayonDrawer);`
 class CrayonMenu extends fx.Base {
   static css = \`.w{position:relative;display:inline-block}.m{position:absolute;left:0;top:calc(100% + 5px);min-width:11.5rem;padding:.3rem;z-index:40;display:grid;gap:.1rem}.m[hidden]{display:none}.it{appearance:none;border:0;background:transparent;display:flex;align-items:center;gap:.5rem;padding:.36rem .6rem;border-radius:.45rem;cursor:pointer;text-align:left}.it:hover{background:var(--cr-fill) var(--cr-wax) center/160px;font-weight:700}\`;
   render() {
-    return \`<div class="w"><button class="cr-btn is-outline" id="tg" type="button">\${fx.iconHtml('list')} Songs \${fx.iconHtml('chevron-down')}</button><div class="cr-popup m" id="m" hidden role="menu"><button class="it" type="button">\${fx.iconHtml('play')} Play next</button><button class="it" type="button">\${fx.iconHtml('heart')} Add favorite</button><button class="it" type="button">\${fx.iconHtml('download')} Save SVG</button></div></div>\`;
+    return \`<div class="w"><div class="cr-row"><button class="cr-btn is-outline" id="tg" type="button">\${fx.iconHtml('list')} Songs \${fx.iconHtml('chevron-down')}</button><span class="cr-muted" id="st"></span></div><div class="cr-popup m" id="m" hidden role="menu"><button class="it" type="button">\${fx.iconHtml('play')} Play next</button><button class="it" type="button">\${fx.iconHtml('heart')} Add favorite</button><button class="it" type="button">\${fx.iconHtml('download')} Save SVG</button></div></div>\`;
   }
   setup() {
-    const m = this.$('#m');
+    const m = this.$('#m'), st = this.$('#st');
     this.$('#tg').addEventListener('click', () => { m.hidden = !m.hidden; fx.sfx('tap'); });
-    this.$$('.it').forEach((b) => b.addEventListener('click', () => { m.hidden = true; fx.sfx('pop'); this.emit('select', { item: b.textContent.trim() }); }));
+    this.$$('.it').forEach((b) => b.addEventListener('click', () => { m.hidden = true; st.textContent = b.textContent.trim(); fx.sfx('pop'); this.emit('select', { item: b.textContent.trim() }); }));
+    this.onCleanup(fx.bindDismiss(this, () => { m.hidden = true; }));
   }
 }
 fx.define('crayon-menu', CrayonMenu);`
@@ -214,7 +252,8 @@ class CrayonContextMenu extends fx.Base {
     const open = (x, y) => { m.style.left = Math.min(x, 120) + 'px'; m.style.top = Math.min(y, 40) + 'px'; m.hidden = false; fx.sfx('tap'); };
     pad.addEventListener('contextmenu', (e) => { e.preventDefault(); const r = pad.getBoundingClientRect(); open(e.clientX - r.left, e.clientY - r.top); });
     pad.addEventListener('click', () => open(28, 22));
-    this.$$('.it').forEach((b) => b.addEventListener('click', () => { m.hidden = true; pad.textContent = 'Picked: ' + b.textContent; fx.sfx('pop'); }));
+    this.$$('.it').forEach((b) => b.addEventListener('click', () => { m.hidden = true; pad.textContent = 'Picked: ' + b.textContent; fx.sfx('pop'); this.emit('select', { item: b.textContent }); }));
+    this.onCleanup(fx.bindDismiss(this, () => { m.hidden = true; }));
   }
 }
 fx.define('crayon-context-menu', CrayonContextMenu);`
@@ -225,21 +264,37 @@ fx.define('crayon-context-menu', CrayonContextMenu);`
     demoHtml: `<crayon-command></crayon-command>`,
     code: `
 class CrayonCommand extends fx.Base {
-  static css = \`.ov{position:fixed;inset:0;z-index:9999;background:rgba(23,29,43,.45);display:grid;place-items:start center;padding:12vh 1rem}.ov[hidden]{display:none}.bx{width:min(28rem,100%);display:grid;gap:.55rem}.it{display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;padding:.4rem .55rem;border-radius:.45rem;cursor:pointer;width:100%;text-align:left}.it:hover{background:var(--cr-fill)}\`;
   render() {
-    return \`<button class="cr-btn is-outline" id="op" type="button">\${fx.iconHtml('search')} Commands <span class="cr-kbd" style="margin-left:.25rem">K</span></button><div class="ov" id="ov" hidden><div class="cr-popup bx"><div class="cr-row" style="justify-content:space-between"><strong style="font-family:var(--cr-marker)">Jump to...</strong><button class="cr-ibtn is-sm" id="x" type="button">\${fx.iconHtml('close')}</button></div><input class="cr-input" id="q" placeholder="Type a command..."><div id="ls"></div></div></div>\`;
+    return \`<div class="cr-row"><button class="cr-btn is-outline" id="op" type="button">\${fx.iconHtml('search')} Commands <span class="cr-kbd" style="margin-left:.25rem">K</span></button><span class="cr-muted" id="st"></span></div>\`;
   }
   setup() {
-    const cmds = [['Switch to Purple', 'P'], ['New Sketch Card', 'N'], ['Copy Install Tag', 'C'], ['Toggle Sound', 'M']];
-    const ov = this.$('#ov'), q = this.$('#q'), ls = this.$('#ls');
-    const draw = () => {
-      const f = q.value.trim().toLowerCase();
-      ls.innerHTML = cmds.filter((c) => c[0].toLowerCase().includes(f)).map((c) => \`<button class="it" type="button"><span>\${c[0]}</span><span class="cr-kbd">\${c[1]}</span></button>\`).join('');
-      ls.querySelectorAll('.it').forEach((b) => b.addEventListener('click', () => { ov.hidden = true; fx.sfx('chime'); this.emit('execute', { command: b.firstChild.textContent }); }));
-    };
-    this.$('#op').addEventListener('click', () => { ov.hidden = false; q.value = ''; draw(); q.focus(); fx.sfx('pop'); });
-    this.$('#x').addEventListener('click', () => { ov.hidden = true; });
-    q.addEventListener('input', draw);
+    const st = this.$('#st');
+    const cmds = [['Switch to Grape Purple', 'P', () => fx.setColor('purple')], ['Switch to Sunburst Yellow', 'Y', () => fx.setColor('yellow')], ['Switch to Lagoon Teal', 'T', () => fx.setColor('teal')], ['Toggle SFX Sound', 'M', () => fx.setMuted(!fx.isMuted())]];
+    this.$('#op').addEventListener('click', () => {
+      fx.sfx('pop');
+      this.emit('open', { portal: true });
+      fx.openPortal(this,
+        \`.ov{position:fixed;inset:0;background:rgba(23,29,43,.45);display:grid;place-items:start center;padding:12vh 1rem}.bx{width:min(28rem,100%);display:grid;gap:.55rem}.it{display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;padding:.42rem .6rem;border-radius:.45rem;cursor:pointer;width:100%;text-align:left}.it:hover{background:var(--cr-fill)}\`,
+        \`<div class="ov"><div class="cr-popup bx" role="dialog" aria-modal="true"><div class="cr-row" style="justify-content:space-between"><strong style="font-family:var(--cr-marker)">Jump to...</strong><button class="cr-ibtn is-sm" id="x" type="button" aria-label="Close">\${fx.iconHtml('close')}</button></div><input class="cr-input" id="q" placeholder="Type a command..."><div id="ls"></div></div></div>\`,
+        ({ close, $, root }) => {
+          const q = $('#q'), ls = $('#ls');
+          const draw = () => {
+            const f = q.value.trim().toLowerCase();
+            ls.innerHTML = cmds.filter((c) => c[0].toLowerCase().includes(f)).map((c, i) => \`<button class="it" data-i="\${i}" type="button"><span>\${c[0]}</span><span class="cr-kbd">\${c[1]}</span></button>\`).join('');
+            const filtered = cmds.filter((c) => c[0].toLowerCase().includes(f));
+            ls.querySelectorAll('.it').forEach((b, idx) => b.addEventListener('click', () => {
+              filtered[idx][2]();
+              st.textContent = 'Ran: ' + filtered[idx][0];
+              fx.sfx('chime'); this.emit('execute', { command: filtered[idx][0] }); close();
+            }));
+          };
+          draw(); q.focus();
+          q.addEventListener('input', draw);
+          $('#x').addEventListener('click', close);
+          root.querySelector('.ov').addEventListener('click', (e) => { if (e.target.classList.contains('ov')) close(); });
+        }
+      );
+    });
   }
 }
 fx.define('crayon-command', CrayonCommand);`
@@ -254,7 +309,10 @@ class CrayonHelp extends fx.Base {
   render() {
     return \`<div class="w"><button class="cr-ibtn is-ghost is-sm" id="tg" type="button" aria-label="Help">\${fx.iconHtml('help')}</button><span class="cr-muted">Need a hint?</span><div class="cr-popup p" id="p" hidden><slot>Helpful tip goes right here.</slot></div></div>\`;
   }
-  setup() { this.$('#tg').addEventListener('click', () => { this.$('#p').hidden = !this.$('#p').hidden; fx.sfx('tap'); }); }
+  setup() {
+    this.$('#tg').addEventListener('click', () => { this.$('#p').hidden = !this.$('#p').hidden; fx.sfx('tap'); });
+    this.onCleanup(fx.bindDismiss(this, () => { this.$('#p').hidden = true; }));
+  }
 }
 fx.define('crayon-help', CrayonHelp);`
   },
@@ -304,8 +362,9 @@ fx.define('crayon-meter', CrayonMeter);`
     demoHtml: `<div style="display:flex;gap:14px;align-items:center"><crayon-spinner></crayon-spinner><span style="font-size:15px">Drawing page...</span></div>`,
     code: `
 class CrayonSpinner extends fx.Base {
-  static css = \`.s{font-size:1.9rem;color:var(--cr-accent);display:inline-flex}\`;
-  render() { return \`<span class="s" role="status" aria-label="Loading">\${fx.iconHtml('loading', 'cr-spin')}</span>\`; }
+  static css = \`.s{font-size:1.9rem;color:var(--cr-accent);display:inline-flex;border:0;background:transparent;cursor:pointer;padding:0}.paused .cr-spin{animation-play-state:paused}\`;
+  render() { return \`<button type="button" class="s" id="s" role="status" aria-label="Toggle spin">\${fx.iconHtml('loading', 'cr-spin')}</button>\`; }
+  setup() { this.$('#s').addEventListener('click', () => { const p = this.$('#s').classList.toggle('paused'); fx.sfx('tick'); this.emit('toggle', { spinning: !p }); }); }
 }
 fx.define('crayon-spinner', CrayonSpinner);`
   },
@@ -425,9 +484,12 @@ fx.define('crayon-collapsible', CrayonCollapsible);`
     demoHtml: `<crayon-breadcrumbs></crayon-breadcrumbs>`,
     code: `
 class CrayonBreadcrumbs extends fx.Base {
-  static css = \`ol{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;list-style:none;padding:0;margin:0}a{color:var(--cr-accent);font:700 .98rem/1 var(--cr-marker);text-decoration:underline}a:hover{text-decoration-style:wavy}.sep{color:var(--cr-muted);font-size:.9rem}\`;
+  static css = \`ol{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;list-style:none;padding:0;margin:0}button{border:0;background:transparent;padding:0;cursor:pointer;color:var(--cr-accent);font:700 .98rem/1 var(--cr-marker);text-decoration:underline}button:hover{text-decoration-style:wavy}.sep{color:var(--cr-muted);font-size:.9rem}\`;
   render() {
-    return \`<nav aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li class="sep">\${fx.iconHtml('chevron-right')}</li><li><a href="#zc">Z-Crayon</a></li><li class="sep">\${fx.iconHtml('chevron-right')}</li><li><span class="cr-hl" style="font-weight:700">Studio</span></li></ol></nav>\`;
+    return \`<nav aria-label="Breadcrumb"><ol><li><button type="button" data-p="Home">Home</button></li><li class="sep">\${fx.iconHtml('chevron-right')}</li><li><button type="button" data-p="Z-Crayon">Z-Crayon</button></li><li class="sep">\${fx.iconHtml('chevron-right')}</li><li><span class="cr-hl" id="cur" style="font-weight:700">Studio</span></li></ol></nav>\`;
+  }
+  setup() {
+    this.$$('button').forEach((b) => b.addEventListener('click', () => { this.$('#cur').textContent = b.dataset.p; fx.sfx('tap'); this.emit('navigate', { path: b.dataset.p }); }));
   }
 }
 fx.define('crayon-breadcrumbs', CrayonBreadcrumbs);`
@@ -556,7 +618,10 @@ fx.define('crayon-code-block', CrayonCodeBlock);`
 class CrayonKbd extends fx.Base {
   render() {
     const keys = (this.getAttribute('keys') || 'Ctrl,K').split(',').map((s) => s.trim());
-    return \`<span class="cr-row" style="gap:.28rem">\${keys.map((k,i) => \`\${i?'<span>+</span>':''}<kbd class="cr-kbd">\${fx.esc(k)}</kbd>\`).join('')}</span>\`;
+    return \`<span class="cr-row" style="gap:.28rem">\${keys.map((k,i) => \`\${i?'<span>+</span>':''}<button type="button" class="cr-kbd" style="cursor:pointer" data-k="\${fx.esc(k)}">\${fx.esc(k)}</button>\`).join('')}</span>\`;
+  }
+  setup() {
+    this.$$('.cr-kbd').forEach((b) => b.addEventListener('click', () => { fx.sfx('tick'); fx.copyText(b.dataset.k); this.emit('key', { key: b.dataset.k }); }));
   }
 }
 fx.define('crayon-kbd', CrayonKbd);`
@@ -669,9 +734,13 @@ fx.define('crayon-metric-ring', CrayonMetricRing);`
     demoHtml: `<crayon-stat label="Sketches" value="1,284" delta="+18%"></crayon-stat>`,
     code: `
 class CrayonStat extends fx.Base {
-  static css = \`.num{font:700 2rem/1 var(--cr-marker);margin:.25rem 0}\`;
+  static css = \`.num{font:700 2rem/1 var(--cr-marker);margin:.25rem 0}.cd{cursor:pointer}\`;
   render() {
-    return \`<div class="cr-card"><span class="cr-muted">\${fx.esc(this.getAttribute('label') || 'Total')}</span><div class="num">\${fx.esc(this.getAttribute('value') || '420')}</div><span class="cr-badge">\${fx.esc(this.getAttribute('delta') || '+12%')}</span></div>\`;
+    return \`<div class="cr-card cd" id="cd" title="Click to increment"><span class="cr-muted">\${fx.esc(this.getAttribute('label') || 'Total')}</span><div class="num" id="v">\${fx.esc(this.getAttribute('value') || '420')}</div><span class="cr-badge" id="d">\${fx.esc(this.getAttribute('delta') || '+12%')}</span></div>\`;
+  }
+  setup() {
+    let n = parseInt(String(this.getAttribute('value') || '420').replace(/[^0-9]/g, ''), 10) || 420;
+    this.$('#cd').addEventListener('click', () => { n += 12; this.$('#v').textContent = n.toLocaleString('en-US'); fx.sfx('pop'); this.emit('bump', { value: n }); });
   }
 }
 fx.define('crayon-stat', CrayonStat);`
@@ -682,8 +751,14 @@ fx.define('crayon-stat', CrayonStat);`
     demoHtml: `<crayon-timeline></crayon-timeline>`,
     code: `
 class CrayonTimeline extends fx.Base {
-  static css = \`.tl{display:grid;gap:.5rem;border-left:2.5px dashed var(--cr-ink);padding-left:.9rem;margin-left:.35rem}.it{position:relative}.it::before{content:"";position:absolute;left:-1.3rem;top:.25rem;width:.72rem;height:.72rem;border-radius:50%;border:2px solid var(--cr-ink);background:var(--cr-paint)}\`;
-  render() { return \`<div class="tl"><div class="it"><strong>Sketch</strong><div class="cr-muted">Paper wireframe</div></div><div class="it"><strong>Color</strong><div class="cr-muted">9 wax crayons</div></div><div class="it"><strong>Ship</strong><div class="cr-muted">Zero deps live</div></div></div>\`; }
+  static css = \`.tl{display:grid;gap:.5rem;border-left:2.5px dashed var(--cr-ink);padding-left:.9rem;margin-left:.35rem}.it{position:relative;cursor:pointer;border:0;background:transparent;text-align:left;padding:0}.it::before{content:"";position:absolute;left:-1.3rem;top:.25rem;width:.72rem;height:.72rem;border-radius:50%;border:2px solid var(--cr-ink);background:var(--cr-sheet)}.it.on::before{background:var(--cr-paint)}.it.on strong{color:var(--cr-accent)}\`;
+  render() { return \`<div class="tl"><button type="button" class="it on"><strong>Sketch</strong><div class="cr-muted">Paper wireframe</div></button><button type="button" class="it"><strong>Color</strong><div class="cr-muted">9 wax crayons</div></button><button type="button" class="it"><strong>Ship</strong><div class="cr-muted">Zero deps live</div></button></div>\`; }
+  setup() {
+    this.$$('.it').forEach((b, i) => b.addEventListener('click', () => {
+      this.$$('.it').forEach((x, j) => x.classList.toggle('on', j <= i));
+      fx.sfx('tick'); this.emit('step', { step: i + 1 });
+    }));
+  }
 }
 fx.define('crayon-timeline', CrayonTimeline);`
   },
@@ -711,16 +786,24 @@ fx.define('crayon-wizard', CrayonWizard);`
     demoHtml: `<crayon-kanban></crayon-kanban>`,
     code: `
 class CrayonKanban extends fx.Base {
-  static css = \`.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;width:100%}.col{padding:.35rem;border:1.6px dashed var(--cr-ink);border-radius:.55rem;background:var(--cr-paper);min-height:4.2rem}.col b{display:block;font:700 .78rem/1 var(--cr-marker);margin-bottom:.3rem}.tk{width:100%;appearance:none;text-align:left;border:1.6px solid var(--cr-ink);border-radius:6px;background:var(--cr-fill) var(--cr-wax) center/120px;padding:.24rem .36rem;font-size:.82rem;cursor:pointer;margin-bottom:.25rem}\`;
-  render() { return \`<div class="cols" id="c"></div>\`; }
+  static css = \`.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;width:100%}.col{padding:.4rem;border:1.6px dashed var(--cr-ink);border-radius:.6rem;background:var(--cr-paper);min-height:4.5rem;min-width:0}.col b{display:block;font:700 .8rem/1 var(--cr-marker);margin-bottom:.32rem}.tk{width:100%;appearance:none;text-align:left;border:1.6px solid var(--cr-ink);border-radius:6px;background:var(--cr-fill) var(--cr-wax) center/120px;padding:.24rem .4rem;font-size:.79rem;line-height:1.15;cursor:pointer;margin-bottom:.25rem;display:flex;justify-content:space-between;align-items:center;gap:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\`;
+  render() { return \`<div class="cr-stack" style="width:100%;gap:.4rem"><div class="cols" id="c"></div><div class="cr-row" style="justify-content:space-between"><button class="cr-btn is-outline is-sm" id="add" type="button">+ Task</button><span class="cr-muted" id="st">Click card to move →</span></div></div>\`; }
   setup() {
     let tasks = [{ t: 'Sketch', s: 0 }, { t: 'Color', s: 1 }, { t: 'Ship', s: 2 }];
     const names = ['To Do', 'Doing', 'Done'];
     const draw = () => {
-      this.$('#c').innerHTML = names.map((nm, ci) => \`<div class="col"><b>\${nm}</b>\${tasks.map((tk, ti) => tk.s === ci ? \`<button class="tk" data-i="\${ti}" type="button">\${tk.t} →</button>\` : '').join('')}</div>\`).join('');
-      this.$$('.tk').forEach((b) => b.addEventListener('click', () => { const t = tasks[Number(b.dataset.i)]; t.s = (t.s + 1) % 3; draw(); fx.sfx('pop'); }));
+      this.$('#c').innerHTML = names.map((nm, ci) => \`<div class="col"><b>\${nm}</b>\${tasks.map((tk, ti) => tk.s === ci ? \`<button class="tk" data-i="\${ti}" type="button"><span>\${fx.esc(tk.t)}</span><span>→</span></button>\` : '').join('')}</div>\`).join('');
+      this.$$('.tk').forEach((b) => b.addEventListener('click', () => {
+        const t = tasks[Number(b.dataset.i)]; t.s = (t.s + 1) % 3;
+        this.$('#st').textContent = t.t + ' → ' + names[t.s];
+        draw(); fx.sfx('pop'); this.emit('move', { task: t.t, col: names[t.s] });
+      }));
     };
     draw();
+    this.$('#add').addEventListener('click', () => {
+      if (tasks.length >= 6) { this.$('#st').textContent = 'Max 6 cards'; return; }
+      tasks.push({ t: 'Note ' + (tasks.length + 1), s: 0 }); draw(); fx.sfx('chime'); this.emit('add', { count: tasks.length });
+    });
   }
 }
 fx.define('crayon-kanban', CrayonKanban);`
@@ -826,9 +909,19 @@ fx.define('crayon-chat-bubble', CrayonChatBubble);`
     demoHtml: `<crayon-diff-view></crayon-diff-view>`,
     code: `
 class CrayonDiffView extends fx.Base {
-  static css = \`.ln{padding:.18rem .5rem;font:.82rem/1.4 var(--cr-mono)}.add{background:rgba(21,188,101,.2)}.del{background:rgba(236,39,59,.16);text-decoration:line-through}\`;
-  render() { return \`<div class="cr-code-box"><div class="cr-code-hd"><span>theme.css</span><button class="cr-btn is-outline is-sm" id="ap" type="button">Apply</button></div><div id="df"><div class="ln del">- background: #fff;</div><div class="ln add">+ background: #fffaf0;</div><div class="ln add">+ font-family: "CrayonHand";</div></div></div>\`; }
-  setup() { this.$('#ap').addEventListener('click', () => { this.$('#ap').textContent = 'Merged!'; fx.sfx('chime'); }); }
+  static css = \`.ln{padding:.18rem .5rem;font:.82rem/1.4 var(--cr-mono)}.add{background:rgba(21,188,101,.2)}.del{background:rgba(236,39,59,.16);text-decoration:line-through}.ok{background:rgba(21,188,101,.14);color:#0f5132}\`;
+  render() { return \`<div class="cr-code-box"><div class="cr-code-hd"><span>theme.css</span><button class="cr-btn is-outline is-sm" id="ap" type="button">Apply Patch</button></div><div id="df"></div></div>\`; }
+  setup() {
+    let merged = false;
+    const draw = () => {
+      this.$('#df').innerHTML = merged
+        ? \`<div class="ln ok">  background: #fffaf0;</div><div class="ln ok">  font-family: "CrayonHand";</div>\`
+        : \`<div class="ln del">- background: #fff;</div><div class="ln add">+ background: #fffaf0;</div><div class="ln add">+ font-family: "CrayonHand";</div>\`;
+      this.$('#ap').textContent = merged ? 'Revert' : 'Apply Patch';
+    };
+    draw();
+    this.$('#ap').addEventListener('click', () => { merged = !merged; draw(); fx.sfx(merged ? 'chime' : 'tap'); this.emit('mode', { merged }); });
+  }
 }
 fx.define('crayon-diff-view', CrayonDiffView);`
   },
@@ -854,12 +947,12 @@ fx.define('crayon-color-ramp', CrayonColorRamp);`
     code: `
 class CrayonVoiceMemo extends fx.Base {
   static css = \`.wv{display:flex;align-items:center;justify-content:center;gap:4px;height:2.2rem;margin:.35rem 0}.wv i{width:5px;border-radius:99px;background:var(--cr-paint);border:1.2px solid var(--cr-ink);height:8px;transition:height .15s}\`;
-  render() { return \`<div class="cr-paper" style="text-align:center"><div class="cr-row" style="justify-content:center">\${fx.iconHtml('microphone')}<strong id="tm" style="font:700 1.2rem/1 var(--cr-marker)">00:00</strong></div><div class="wv" id="wv">\${Array.from({length:10},()=>'<i></i>').join('')}</div><button class="cr-btn is-solid is-sm" id="rc" type="button">Record Memo</button></div>\`; }
+  render() { return \`<div class="cr-paper" style="text-align:center"><div class="cr-row" style="justify-content:center">\${fx.iconHtml('microphone')}<strong id="tm" style="font:700 1.2rem/1 var(--cr-marker)">00:00</strong></div><div class="wv" id="wv">\${Array.from({length:10},()=>'<i></i>').join('')}</div><div class="cr-row" style="justify-content:center"><button class="cr-btn is-solid is-sm" id="rc" type="button">Record</button><button class="cr-btn is-outline is-sm" id="cl" type="button">Clear</button></div></div>\`; }
   setup() {
     let on = false, s = 0, iv = null;
     const bars = this.$$('.wv i');
     this.$('#rc').addEventListener('click', () => {
-      on = !on; this.$('#rc').textContent = on ? 'Stop' : 'Record Memo'; fx.sfx(on ? 'pop' : 'tap');
+      on = !on; this.$('#rc').textContent = on ? 'Stop' : 'Record'; fx.sfx(on ? 'pop' : 'tap');
       clearInterval(iv);
       if (on) {
         iv = setInterval(() => {
@@ -867,7 +960,9 @@ class CrayonVoiceMemo extends fx.Base {
           bars.forEach((b) => { b.style.height = (6 + Math.random() * 24).toFixed(0) + 'px'; });
         }, 350);
       } else { bars.forEach((b) => { b.style.height = '8px'; }); }
+      this.emit('change', { recording: on, seconds: s });
     });
+    this.$('#cl').addEventListener('click', () => { clearInterval(iv); on = false; s = 0; this.$('#tm').textContent = '00:00'; this.$('#rc').textContent = 'Record'; bars.forEach((b) => { b.style.height = '8px'; }); fx.sfx('trash'); this.emit('clear'); });
     this.teardown = () => clearInterval(iv);
   }
 }

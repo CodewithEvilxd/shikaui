@@ -3056,6 +3056,18 @@ html[data-day="night"] .pro-weights { background: #1B1916; border-color: rgba(25
   transform: skewX(-12deg);
 }
 .folder-shell[data-vol="z-sakuga"] .pocket-head-tag { color: #FCA5A5; }
+.folder-shell[data-vol="z-crayon"] .pocket-head-tag { background: #171D2B; border-color: #171D2B; color: #FFDA2B; }
+.folder-shell[data-vol="z-crayon"] .folder-pocket { background-color: #FFFAF0; background-image: linear-gradient(to right, rgba(23, 29, 43, .05) 1px, transparent 1px), linear-gradient(to bottom, rgba(23, 29, 43, .05) 1px, transparent 1px); }
+.folder-shell[data-vol="z-crayon"] .folder-cta { background: #105EDC; color: #FFFFFF; border-color: #171D2B; box-shadow: 4px 4px 0 #FFCB12; }
+.folder-shell[data-vol="z-crayon"] .folder-tab { background: #FFF4B8; border-color: #171D2B; color: #171D2B; }
+.folder-shell[data-vol="z-crayon"] .pocket-hand { color: #105EDC; }
+.folder-shell[data-vol="z-crayon"] .cr-head-dot { width: 28px; height: 28px; border-radius: 9px; border: 2px solid #171D2B; object-fit: cover; box-shadow: 0 2px 5px rgba(23, 29, 43, .2); }
+@media (max-width: 640px) {
+  .folder-shell[data-vol="z-crayon"] .pocket-head { position: relative; z-index: 6; margin-bottom: 14px; }
+  .folder-shell[data-vol="z-crayon"] .pocket-stickers { margin-top: 12px; height: 158px; }
+  .folder-shell[data-vol="z-crayon"] .db-card { width: 82px; margin-inline: -7px; }
+  .folder-shell[data-vol="z-crayon"] .db-card .db-tag { font-size: 9px; padding: 2px 6px; letter-spacing: .04em; }
+}
 .pocket-head-stks { display: inline-flex; align-items: center; gap: 8px; }
 .pocket-head-stks svg.st, .pocket-head-stks img.nb { width: 30px; height: 30px; filter: drop-shadow(0 3px 6px rgba(23, 21, 15, .18)); }
 
@@ -3095,10 +3107,11 @@ html[data-day="night"] .pro-weights { background: #1B1916; border-color: rgba(25
   width: 112px;
   box-shadow: 0 0 0 2px rgba(255, 198, 41, .5), 0 18px 34px rgba(0, 0, 0, .6);
 }
-.db-card svg {
+.db-card svg, .db-card img.cr-mascot {
   width: 100%;
   height: 116px;
   display: block;
+  object-fit: cover;
   border-radius: 11px 11px 0 0;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35));
 }
@@ -3153,6 +3166,9 @@ html[data-day="night"] .folder-shell[data-vol="z-sakuga"] .folder-cta { backgrou
 html[data-day="night"] .folder-count-note { color: #A69E8E; }
 html[data-day="night"] .folder-pocket { background-color: #131210; background-image: linear-gradient(to right, rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, .045) 1px, transparent 1px); border-color: #2E2B24; }
 html[data-day="night"] .folder-shell[data-vol="z-sakuga"] .folder-pocket { background-color: #1B1215; }
+html[data-day="night"] .folder-shell[data-vol="z-crayon"] .folder-tab { background: #1A2336; border-color: #364564; border-bottom-color: #1A1814; color: #72B3FF; }
+html[data-day="night"] .folder-shell[data-vol="z-crayon"] .folder-pocket { background-color: #141926; }
+html[data-day="night"] .folder-shell[data-vol="z-crayon"] .pocket-hand { color: #72B3FF; }
 html[data-day="night"] .pocket-hand { color: #FDE68A; }
 html[data-day="night"] .pocket-head-tag { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .16); color: #FFC629; }
 html[data-day="night"] .folder-shell[data-vol="z-sakuga"] .pocket-head-tag { color: #FCA5A5; }

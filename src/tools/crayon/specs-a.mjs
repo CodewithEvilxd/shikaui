@@ -378,7 +378,13 @@ fx.define('crayon-icon', CrayonIcon);`
 class CrayonPaper extends fx.Base {
   render() {
     const tape = this.hasAttribute('tape') ? ' cr-taped' : '';
-    return \`<div class="cr-paper\${tape}"><strong>Sketch Note</strong><div style="margin-top:.25rem"><slot>Warm textured paper sheet.</slot></div></div>\`;
+    return \`<div class="cr-paper\${tape}" id="p" style="cursor:pointer" title="Click to toggle tape"><strong>Sketch Note</strong><div style="margin-top:.25rem"><slot>Warm textured paper sheet.</slot></div></div>\`;
+  }
+  setup() {
+    this.$('#p').addEventListener('click', () => {
+      const has = this.$('#p').classList.toggle('cr-taped');
+      fx.sfx('tap'); this.emit('toggle-tape', { tape: has });
+    });
   }
 }
 fx.define('crayon-paper', CrayonPaper);`
@@ -389,11 +395,21 @@ fx.define('crayon-paper', CrayonPaper);`
     demoHtml: `<crayon-callout kind="tip" title="Quick tip">Pick any wax crayon above to re-color the whole notebook live.</crayon-callout>`,
     code: `
 class CrayonCallout extends fx.Base {
-  static css = \`.co{display:flex;gap:.65rem;align-items:flex-start;padding:.75rem .95rem;border:2px solid transparent;border-image:url("\${fx.assets}frame.svg") 42 / .8rem stretch;border-radius:.8rem;background:color-mix(in srgb,var(--cr-fill) 32%,var(--cr-sheet)) var(--cr-wax) center/160px}.co .cr-icon{font-size:1.35rem;color:var(--cr-accent);margin-top:.1rem}\`;
+  static css = \`.co{display:flex;gap:.65rem;align-items:flex-start;padding:.75rem .95rem;border:2px solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;border-radius:.8rem;background:color-mix(in srgb,var(--cr-fill) 32%,var(--cr-sheet)) var(--cr-wax) center/160px;cursor:pointer}.co .cr-icon{font-size:1.35rem;color:var(--cr-accent);margin-top:.1rem}\`;
   render() {
     const k = this.getAttribute('kind') || 'info';
     const ico = k === 'warn' ? 'warning' : k === 'tip' ? 'sparkle' : 'info';
-    return \`<div class="co">\${fx.iconHtml(ico)}<div><strong class="cr-lbl" style="margin:0">\${fx.esc(this.getAttribute('title') || 'Note')}</strong><div><slot>Helpful sketchbook callout note.</slot></div></div></div>\`;
+    return \`<div class="co" id="co" title="Click to cycle callout tone">\${fx.iconHtml(ico)}<div><strong class="cr-lbl" id="tt" style="margin:0">\${fx.esc(this.getAttribute('title') || 'Note')}</strong><div><slot>Helpful sketchbook callout note.</slot></div></div></div>\`;
+  }
+  setup() {
+    const kinds = [['Quick tip','yellow'],['Heads up','orange'],['Watch out','red'],['All set','green']];
+    let i = 0;
+    this.$('#co').addEventListener('click', () => {
+      i = (i + 1) % kinds.length;
+      this.$('#tt').textContent = kinds[i][0];
+      this.setAttribute('data-crayon', kinds[i][1]);
+      fx.sfx('tap'); this.emit('change', { tone: kinds[i][0] });
+    });
   }
 }
 fx.define('crayon-callout', CrayonCallout);`
@@ -424,8 +440,17 @@ fx.define('crayon-highlight', CrayonHighlight);`
     demoHtml: `<crayon-heading>Notebook Heading</crayon-heading>`,
     code: `
 class CrayonHeading extends fx.Base {
-  static css = \`h2{margin:0;font:700 1.7rem/1.15 var(--cr-marker);color:var(--cr-ink)}.u{display:block;height:.48rem;margin-top:.1rem;background:var(--cr-paint);-webkit-mask:var(--cr-mark) center/100% 100% no-repeat;mask:var(--cr-mark) center/100% 100% no-repeat}\`;
-  render() { return \`<h2><slot>Notebook Heading</slot></h2><span class="u" aria-hidden="true"></span>\`; }
+  static css = \`h2{margin:0;font:700 1.65rem/1.15 var(--cr-marker);color:var(--cr-ink);cursor:pointer;display:inline-flex;align-items:center;gap:.3em}h2:hover{color:var(--cr-accent)}.u{display:block;height:.48rem;margin-top:.1rem;background:var(--cr-paint);-webkit-mask:var(--cr-mark) center/100% 100% no-repeat;mask:var(--cr-mark) center/100% 100% no-repeat}\`;
+  render() { return \`<h2 id="h" title="Click to cycle underline color"><slot>Notebook Heading</slot></h2><span class="u" aria-hidden="true"></span>\`; }
+  setup() {
+    let i = 0;
+    this.$('#h').addEventListener('click', () => {
+      i = (i + 1) % fx.crayons.length;
+      const c = fx.crayons[i];
+      this.setAttribute('data-crayon', c);
+      fx.sfx('tap'); this.emit('change', { color: c });
+    });
+  }
 }
 fx.define('crayon-heading', CrayonHeading);`
   },
@@ -449,10 +474,16 @@ fx.define('crayon-text', CrayonText);`
     demoHtml: `<crayon-link href="#components">Explore all 100 crayons</crayon-link>`,
     code: `
 class CrayonLink extends fx.Base {
-  static css = \`a{display:inline-flex;align-items:center;gap:.3em;color:var(--cr-accent);font:700 1.08rem/1.2 var(--cr-marker);text-decoration:underline .11em;text-underline-offset:.2em}a:hover{text-decoration-style:wavy}\`;
+  static css = \`a{display:inline-flex;align-items:center;gap:.3em;color:var(--cr-accent);font:700 1.08rem/1.2 var(--cr-marker);text-decoration:underline .11em;text-underline-offset:.2em;cursor:pointer}a:hover{text-decoration-style:wavy}\`;
   render() {
-    const href = this.getAttribute('href') || '#';
-    return \`<a href="\${fx.esc(href)}"><slot>Crayon link</slot>\${fx.iconHtml('external')}</a>\`;
+    const href = this.getAttribute('href') || '#vault';
+    return \`<a href="\${fx.esc(href)}" id="a"><slot>Crayon link</slot>\${fx.iconHtml('external')}</a>\`;
+  }
+  setup() {
+    this.$('#a').addEventListener('click', (e) => {
+      if (this.$('#a').getAttribute('href') === '#components') e.preventDefault();
+      fx.sfx('tap'); this.emit('navigate', { href: this.$('#a').getAttribute('href') });
+    });
   }
 }
 fx.define('crayon-link', CrayonLink);`
@@ -463,7 +494,13 @@ fx.define('crayon-link', CrayonLink);`
     demoHtml: `<div style="width:100%;display:grid;gap:10px"><crayon-separator></crayon-separator><crayon-separator paint></crayon-separator></div>`,
     code: `
 class CrayonSeparator extends fx.Base {
-  render() { return \`<div role="separator" class="cr-rail\${this.hasAttribute('paint') ? ' is-paint' : ''}"></div>\`; }
+  render() { return \`<div role="separator" id="sp" class="cr-rail\${this.hasAttribute('paint') ? ' is-paint' : ''}" style="cursor:pointer" title="Click to toggle ink/paint"></div>\`; }
+  setup() {
+    this.$('#sp').addEventListener('click', () => {
+      const p = this.$('#sp').classList.toggle('is-paint');
+      fx.sfx('tap'); this.emit('toggle', { paint: p });
+    });
+  }
 }
 fx.define('crayon-separator', CrayonSeparator);`
   },
@@ -473,10 +510,16 @@ fx.define('crayon-separator', CrayonSeparator);`
     demoHtml: `<crayon-flow></crayon-flow>`,
     code: `
 class CrayonFlow extends fx.Base {
-  static css = \`.fl{display:grid;justify-items:center;gap:.12rem;width:100%;font:700 .98rem/1.2 var(--cr-marker)}.nd{padding:.42rem .9rem;border:.22rem solid transparent;border-image:url("\${fx.assets}frame.svg") 42 / .8rem stretch;border-radius:.7rem;background:color-mix(in srgb,var(--cr-fill) 48%,var(--cr-sheet)) var(--cr-wax) center/160px}.ar{color:var(--cr-accent);font-size:1.25rem;transform:rotate(90deg)}\`;
+  static css = \`.fl{display:grid;justify-items:center;gap:.12rem;width:100%;font:700 .98rem/1.2 var(--cr-marker)}.nd{appearance:none;cursor:pointer;padding:.42rem .9rem;border:.22rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;border-radius:.7rem;background:var(--cr-sheet);color:var(--cr-ink)}.nd.on{background:color-mix(in srgb,var(--cr-fill) 65%,var(--cr-sheet)) var(--cr-wax) center/160px}.ar{color:var(--cr-accent);font-size:1.25rem;transform:rotate(90deg)}\`;
   render() {
     const steps = (this.getAttribute('steps') || 'Idea,Sketch,Ship!').split(',').map((s) => s.trim());
-    return \`<div class="fl">\${steps.map((s, i) => \`\${i ? \`<span class="ar">\${fx.iconHtml('arrow-right')}</span>\` : ''}<div class="nd">\${fx.esc(s)}</div>\`).join('')}</div>\`;
+    return \`<div class="fl">\${steps.map((s, i) => \`\${i ? \`<span class="ar">\${fx.iconHtml('arrow-right')}</span>\` : ''}<button type="button" class="nd\${i === 0 ? ' on' : ''}" data-i="\${i}">\${fx.esc(s)}</button>\`).join('')}</div>\`;
+  }
+  setup() {
+    this.$$('.nd').forEach((n) => n.addEventListener('click', () => {
+      this.$$('.nd').forEach((x) => x.classList.toggle('on', x === n));
+      fx.sfx('pop'); this.emit('select', { step: n.textContent });
+    }));
   }
 }
 fx.define('crayon-flow', CrayonFlow);`
@@ -487,9 +530,15 @@ fx.define('crayon-flow', CrayonFlow);`
     demoHtml: `<crayon-layer-card title="Field Notes">Layered card with tinted outer frame and tape.</crayon-layer-card>`,
     code: `
 class CrayonLayerCard extends fx.Base {
-  static css = \`.tray{padding:.38rem;border-radius:.85rem;background:color-mix(in srgb,var(--cr-fill) 58%,var(--cr-sheet)) var(--cr-wax) center/168px}.hd{font:700 1rem/1.2 var(--cr-marker);padding:.32rem .55rem .42rem;display:flex;justify-content:space-between}.bd{padding:.7rem .85rem;background:var(--cr-sheet);border:.2rem solid transparent;border-image:url("\${fx.assets}frame.svg") 42 / .75rem stretch;border-radius:.62rem}\`;
+  static css = \`.tray{padding:.38rem;border-radius:.85rem;background:color-mix(in srgb,var(--cr-fill) 58%,var(--cr-sheet)) var(--cr-wax) center/168px;transition:background-color .15s}.hd{font:700 1rem/1.2 var(--cr-marker);padding:.32rem .55rem .42rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}.bd{padding:.7rem .85rem;background:var(--cr-sheet);border:.2rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .75rem stretch;border-radius:.62rem}.tray.is-pin .bd{border-color:var(--cr-accent)}\`;
   render() {
-    return \`<div class="tray cr-taped"><div class="hd"><span>\${fx.esc(this.getAttribute('title') || 'Layered Card')}</span>\${fx.iconHtml('sparkle')}</div><div class="bd"><slot>Inside sheet body.</slot></div></div>\`;
+    return \`<div class="tray cr-taped" id="tr"><div class="hd" id="hd" title="Click to pin note"><span>\${fx.esc(this.getAttribute('title') || 'Layered Card')}</span>\${fx.iconHtml('sparkle')}</div><div class="bd"><slot>Inside sheet body.</slot></div></div>\`;
+  }
+  setup() {
+    this.$('#hd').addEventListener('click', () => {
+      const pinned = this.$('#tr').classList.toggle('is-pin');
+      fx.sfx('pop'); this.emit('pin', { pinned });
+    });
   }
 }
 fx.define('crayon-layer-card', CrayonLayerCard);`
@@ -500,19 +549,25 @@ fx.define('crayon-layer-card', CrayonLayerCard);`
     demoHtml: `<crayon-layer-dialog></crayon-layer-dialog>`,
     code: `
 class CrayonLayerDialog extends fx.Base {
-  static css = \`.ov{position:fixed;inset:0;z-index:9999;background:rgba(23,29,43,.45);display:grid;place-items:center;padding:1rem}.ov[hidden]{display:none}.tray{width:min(24rem,100%);padding:.45rem;border-radius:1rem;background:color-mix(in srgb,var(--cr-fill) 55%,var(--cr-sheet)) var(--cr-wax) center/168px;box-shadow:5px 6px 0 var(--cr-ink)}.hd{display:flex;align-items:center;justify-content:space-between;padding:.45rem .65rem;font:700 1.2rem/1.2 var(--cr-marker)}.bd{background:var(--cr-sheet);border-radius:.65rem;padding:.9rem 1rem;border:2px solid var(--cr-ink)}.ft{display:flex;justify-content:flex-end;gap:.5rem;padding:.6rem .45rem .25rem}\`;
   render() {
-    return \`<button class="cr-btn is-solid" id="open" type="button">\${fx.iconHtml('list')} Open Layer Modal</button>
-    <div class="ov" id="ov" hidden role="dialog" aria-modal="true"><div class="tray"><div class="hd"><span>Layered Sheet</span><button class="cr-ibtn is-sm" id="x" type="button" aria-label="Close">\${fx.iconHtml('close')}</button></div><div class="bd">Header and footer sit on the tinted wax frame around a crisp paper card.</div><div class="ft"><button class="cr-btn is-outline is-sm" id="c" type="button">Close</button><button class="cr-btn is-solid is-sm" id="ok" type="button">Got it!</button></div></div></div>\`;
+    return \`<div class="cr-row"><button class="cr-btn is-solid" id="open" type="button">\${fx.iconHtml('list')} Open Layer Modal</button><span class="cr-muted" id="st">Ready</span></div>\`;
   }
   setup() {
-    const ov = this.$('#ov');
-    const shut = () => { ov.hidden = true; fx.sfx('tap'); };
-    this.$('#open').addEventListener('click', () => { ov.hidden = false; fx.sfx('pop'); });
-    this.$('#x').addEventListener('click', shut);
-    this.$('#c').addEventListener('click', shut);
-    this.$('#ok').addEventListener('click', () => { fx.sfx('chime'); shut(); this.emit('confirm'); });
-    ov.addEventListener('click', (e) => { if (e.target === ov) shut(); });
+    const st = this.$('#st');
+    this.$('#open').addEventListener('click', () => {
+      fx.sfx('pop');
+      this.emit('open', { portal: true });
+      fx.openPortal(this,
+        \`.ov{position:fixed;inset:0;background:rgba(23,29,43,.45);display:grid;place-items:center;padding:1rem;animation:fd .15s ease-out}@keyframes fd{from{opacity:0}to{opacity:1}}.tray{width:min(24rem,100%);padding:.48rem;border-radius:1rem;background:color-mix(in srgb,var(--cr-fill) 55%,var(--cr-sheet)) var(--cr-wax) center/168px;box-shadow:5px 6px 0 var(--cr-ink);border:2.5px solid var(--cr-ink)}.hd{display:flex;align-items:center;justify-content:space-between;padding:.45rem .65rem;font:700 1.2rem/1.2 var(--cr-marker)}.bd{background:var(--cr-sheet);border-radius:.65rem;padding:.9rem 1rem;border:2px solid var(--cr-ink)}.ft{display:flex;justify-content:flex-end;gap:.5rem;padding:.6rem .45rem .25rem}\`,
+        \`<div class="ov" role="dialog" aria-modal="true"><div class="tray"><div class="hd"><span>Layered Sheet</span><button class="cr-ibtn is-sm" id="x" type="button" aria-label="Close">\${fx.iconHtml('close')}</button></div><div class="bd">Header and footer sit on the tinted wax frame around a crisp paper card. Press Esc or click outside to close.</div><div class="ft"><button class="cr-btn is-outline is-sm" id="c" type="button">Close</button><button class="cr-btn is-solid is-sm" id="ok" type="button">Got it!</button></div></div></div>\`,
+        ({ close, $, root }) => {
+          $('#x').addEventListener('click', () => { fx.sfx('tap'); this.emit('close', { reason: 'x' }); close(); });
+          $('#c').addEventListener('click', () => { fx.sfx('tap'); st.textContent = 'Closed'; this.emit('close', { reason: 'cancel' }); close(); });
+          $('#ok').addEventListener('click', () => { fx.sfx('chime'); st.textContent = 'Confirmed!'; this.emit('confirm', { ok: true }); close(); });
+          root.querySelector('.ov').addEventListener('click', (e) => { if (e.target.classList.contains('ov')) { fx.sfx('tap'); this.emit('close', { reason: 'backdrop' }); close(); } });
+        }
+      );
+    });
   }
 }
 fx.define('crayon-layer-dialog', CrayonLayerDialog);`
@@ -523,7 +578,7 @@ fx.define('crayon-layer-dialog', CrayonLayerDialog);`
     demoHtml: `<crayon-clipboard-text text="npx shadcn add https://shikaui.vercel.app/r/z-crayon-button.json"></crayon-clipboard-text>`,
     code: `
 class CrayonClipboardText extends fx.Base {
-  static css = \`.bx{display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;border:.22rem solid transparent;border-image:url("\${fx.assets}frame.svg") 42 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:.88rem/1.3 var(--cr-mono)}\`;
+  static css = \`.bx{display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;border:.22rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:.88rem/1.3 var(--cr-mono)}\`;
   render() {
     const txt = this.getAttribute('text') || 'npm i @rajdevxd/shikaui';
     return \`<div class="bx"><code id="t">\${fx.esc(txt)}</code><button class="cr-btn is-solid is-sm" id="cp" type="button">\${fx.iconHtml('copy')} Copy</button></div>\`;
@@ -546,9 +601,14 @@ fx.define('crayon-clipboard-text', CrayonClipboardText);`
     demoHtml: `<crayon-fieldset></crayon-fieldset>`,
     code: `
 class CrayonFieldset extends fx.Base {
-  static css = \`fieldset{margin:0;padding:.75rem .9rem .9rem;border:2px solid transparent;border-image:url("\${fx.assets}frame.svg") 42 / .8rem stretch;border-radius:.8rem;display:grid;gap:.5rem;background:var(--cr-sheet)}legend{font:700 1.05rem/1 var(--cr-marker);padding:0 .35rem}\`;
+  static css = \`fieldset{margin:0;padding:.75rem .9rem .9rem;border:2px solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;border-radius:.8rem;display:grid;gap:.5rem;background:var(--cr-sheet)}legend{font:700 1.05rem/1 var(--cr-marker);padding:0 .35rem}\`;
   render() {
-    return \`<fieldset><legend>Profile Card</legend><input class="cr-input" placeholder="Display name" value="Crayon Kid"><input class="cr-input" placeholder="Favorite color" value="Sunburst Yellow"></fieldset>\`;
+    return \`<fieldset><legend>Profile Card</legend><input class="cr-input" id="n" placeholder="Display name" value="Crayon Kid"><input class="cr-input" id="c" placeholder="Favorite color" value="Sunburst Yellow"><span class="cr-muted" id="st">Edit fields live</span></fieldset>\`;
+  }
+  setup() {
+    const upd = () => { this.$('#st').textContent = (this.$('#n').value || 'Anon') + ' · ' + (this.$('#c').value || 'Yellow'); this.emit('change', { name: this.$('#n').value, color: this.$('#c').value }); };
+    this.$('#n').addEventListener('input', upd);
+    this.$('#c').addEventListener('input', upd);
   }
 }
 fx.define('crayon-fieldset', CrayonFieldset);`
@@ -617,12 +677,16 @@ fx.define('crayon-input', CrayonInput);`
     demoHtml: `<crayon-input-group></crayon-input-group>`,
     code: `
 class CrayonInputGroup extends fx.Base {
-  static css = \`.ig{display:flex;align-items:center;gap:.4rem;padding:.2rem .35rem .2rem .6rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.svg") 42 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.ig input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:400 1.05rem/1.2 var(--cr-hand)}\`;
+  static css = \`.ig{display:flex;align-items:center;gap:.4rem;padding:.2rem .35rem .2rem .6rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.ig input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:400 1.05rem/1.2 var(--cr-hand)}\`;
   render() {
-    return \`<div class="ig">\${fx.iconHtml('search')}<input id="in" placeholder="Find a crayon..."><button class="cr-btn is-solid is-sm" id="go" type="button">Go</button></div>\`;
+    return \`<div class="cr-stack" style="gap:.25rem"><div class="ig">\${fx.iconHtml('search')}<input id="in" placeholder="Find a crayon..."><button class="cr-btn is-solid is-sm" id="go" type="button">Go</button></div><span class="cr-muted" id="st">Type & press Go or Enter</span></div>\`;
   }
   setup() {
-    const go = () => { fx.sfx('pop'); this.emit('submit', { value: this.$('#in').value }); };
+    const go = () => {
+      const v = this.$('#in').value.trim();
+      this.$('#st').textContent = v ? 'Searched: "' + v + '"' : 'Enter a search word';
+      fx.sfx(v ? 'pop' : 'tap'); this.emit('submit', { value: v });
+    };
     this.$('#go').addEventListener('click', go);
     this.$('#in').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   }
@@ -635,7 +699,7 @@ fx.define('crayon-input-group', CrayonInputGroup);`
     demoHtml: `<crayon-sensitive-input value="sk-crayon-9001"></crayon-sensitive-input>`,
     code: `
 class CrayonSensitiveInput extends fx.Base {
-  static css = \`.ig{display:flex;align-items:center;gap:.35rem;padding:.2rem .3rem .2rem .6rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.svg") 42 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.ig input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:.92rem/1.2 var(--cr-mono)}\`;
+  static css = \`.ig{display:flex;align-items:center;gap:.35rem;padding:.2rem .3rem .2rem .6rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.ig input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:.92rem/1.2 var(--cr-mono)}\`;
   render() {
     return \`<div class="ig">\${fx.iconHtml('lock')}<input id="in" type="password" value="\${fx.esc(this.getAttribute('value') || 'secret-123')}"><button class="cr-btn is-outline is-sm" id="tg" type="button" aria-pressed="false">Show</button></div>\`;
   }
@@ -899,13 +963,14 @@ class CrayonSelect extends fx.Base {
   }
   setup() {
     const tg = this.$('#tg'), m = this.$('#m'), val = this.$('#val');
+    const shut = () => { m.hidden = true; tg.setAttribute('aria-expanded', 'false'); };
     tg.addEventListener('click', () => { m.hidden = !m.hidden; tg.setAttribute('aria-expanded', String(!m.hidden)); fx.sfx('tap'); });
     this.$$('.opt').forEach((o) => o.addEventListener('click', () => {
       val.textContent = o.dataset.v;
       this.$$('.opt').forEach((x) => x.classList.toggle('on', x === o));
-      m.hidden = true; tg.setAttribute('aria-expanded', 'false');
-      fx.sfx('pop'); this.emit('change', { value: o.dataset.v });
+      shut(); fx.sfx('pop'); this.emit('change', { value: o.dataset.v });
     }));
+    this.onCleanup(fx.bindDismiss(this, shut));
   }
 }
 fx.define('crayon-select', CrayonSelect);`
@@ -965,7 +1030,7 @@ fx.define('crayon-autocomplete', CrayonAutocomplete);`
     demoHtml: `<crayon-tags></crayon-tags>`,
     code: `
 class CrayonTags extends fx.Base {
-  static css = \`.box{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.35rem .5rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.svg") 42 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.chip{display:inline-flex;align-items:center;gap:.25rem;padding:.1rem .45rem;border:1.6px solid var(--cr-ink);border-radius:.45rem;background:color-mix(in srgb,var(--cr-fill) 55%,var(--cr-sheet));font:700 .88rem/1.1 var(--cr-marker)}.chip button{border:0;background:transparent;padding:0;cursor:pointer;display:inline-grid;place-items:center;font-size:.9rem}input{flex:1;min-width:90px;border:0;outline:0;background:transparent;font:400 1rem/1.2 var(--cr-hand)}\`;
+  static css = \`.box{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.35rem .5rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.chip{display:inline-flex;align-items:center;gap:.25rem;padding:.1rem .45rem;border:1.6px solid var(--cr-ink);border-radius:.45rem;background:color-mix(in srgb,var(--cr-fill) 55%,var(--cr-sheet));font:700 .88rem/1.1 var(--cr-marker)}.chip button{border:0;background:transparent;padding:0;cursor:pointer;display:inline-grid;place-items:center;font-size:.9rem}input{flex:1;min-width:90px;border:0;outline:0;background:transparent;font:400 1rem/1.2 var(--cr-hand)}\`;
   render() { return \`<div class="box" id="box"><input id="in" placeholder="Add tag + Enter"></div>\`; }
   setup() {
     let tags = ['sketch', 'wax', 'zero-dep'];
@@ -1016,6 +1081,7 @@ class CrayonDatePicker extends fx.Base {
     this.$('#tg').addEventListener('click', () => { this.$('#pop').hidden = !this.$('#pop').hidden; fx.sfx('tap'); });
     this.$('#p').addEventListener('click', () => { mo--; if (mo < 0) { mo = 11; yr--; } draw(); });
     this.$('#n').addEventListener('click', () => { mo++; if (mo > 11) { mo = 0; yr++; } draw(); });
+    this.onCleanup(fx.bindDismiss(this, () => { this.$('#pop').hidden = true; }));
   }
 }
 fx.define('crayon-date-picker', CrayonDatePicker);`
@@ -1060,7 +1126,13 @@ class CrayonOtp extends fx.Base {
         el.value = el.value.replace(/[^0-9]/g, '').slice(0, 1);
         if (el.value && ins[i + 1]) ins[i + 1].focus();
         const code = ins.map((x) => x.value).join('');
-        if (code.length === 6) { st.textContent = 'Unlocked: ' + code; fx.sfx('chime'); this.emit('complete', { code }); }
+        if (code.length === 6) { st.textContent = 'Unlocked: ' + code; st.className = 'cr-accent'; fx.sfx('chime'); this.emit('complete', { code }); }
+      });
+      el.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const digits = (e.clipboardData?.getData('text') || '').replace(/[^0-9]/g, '').slice(0, 6);
+        digits.split('').forEach((d, j) => { if (ins[j]) ins[j].value = d; });
+        if (digits.length === 6) { st.textContent = 'Unlocked: ' + digits; st.className = 'cr-accent'; fx.sfx('chime'); this.emit('complete', { code: digits }); }
       });
       el.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !el.value && ins[i - 1]) ins[i - 1].focus(); });
     });

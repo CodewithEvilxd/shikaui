@@ -193,7 +193,7 @@ const nbImg=(name,alt='',cls='')=>`<img class="nb${cls?' '+cls:''}" src="gallery
 
 const collectionCardsHtml=collections.map(c=>`
   <div class="folder-shell" data-vol="${html(c.id)}">
-   <div class="folder-tab">${nbImg(c.tabIcon||'nb-capsule.webp')}<span>${html(c.vol)} · ${html(c.id.toUpperCase())} · ${c.count}</span></div>
+   <div class="folder-tab">${c.tabImg?`<img class="nb cr-head-dot" src="${html(c.tabImg)}" alt="" aria-hidden="true" decoding="async">`:nbImg(c.tabIcon||'nb-capsule.webp')}<span>${html(c.vol)} · ${html(c.id.toUpperCase())} · ${c.count}</span></div>
    <a class="folder-card" href="${c.href}">
     <div class="folder-info">
      <div class="folder-info-top">
@@ -204,11 +204,11 @@ const collectionCardsHtml=collections.map(c=>`
       </div>
       <div class="folder-title-row">
        <h3>${html(c.title)}</h3>
-       ${nbImg(c.titleIcon||'nb-ssj-crown.webp','','folder-title-ico')}
+       ${c.titleImg?`<img class="nb folder-title-ico" src="${html(c.titleImg)}" alt="" aria-hidden="true" style="border-radius:10px;border:2px solid #171D2B" decoding="async">`:nbImg(c.titleIcon||'nb-ssj-crown.webp','','folder-title-ico')}
       </div>
       <p class="folder-tagline">${html(c.summary)}</p>
       <div class="folder-grid-chips">
-       ${(c.miniFeatures||[]).map(f=>`<div class="folder-mini-cap">${nbImg(f.icon)}<span>${html(f.label)}</span></div>`).join('')}
+       ${(c.miniFeatures||[]).map(f=>`<div class="folder-mini-cap">${f.img?`<img class="nb" src="${html(f.img)}" alt="" aria-hidden="true" style="border-radius:6px;object-fit:cover" decoding="async">`:nbImg(f.icon)}<span>${html(f.label)}</span></div>`).join('')}
       </div>
      </div>
      <div class="folder-foot">
@@ -221,17 +221,16 @@ const collectionCardsHtml=collections.map(c=>`
      <div class="pocket-head">
       <span class="pocket-head-tag"><span class="para-in">${html(c.pocketTag||`FEATURED ROSTER · #01–#${c.count}`)}</span></span>
       <div class="pocket-head-stks">
-       ${nbImg('nb-dragon-ball.webp')}
-       ${nbImg('nb-shenron.webp')}
+       ${c.headImgs?c.headImgs.map(im=>`<img class="nb cr-head-dot" src="${html(im)}" alt="" aria-hidden="true" decoding="async">`).join('\n       '):`${nbImg('nb-dragon-ball.webp')}\n       ${nbImg('nb-shenron.webp')}`}
       </div>
      </div>
      <p class="pocket-hand">${html(c.pocketHand||'Hover to fan 5 holo forms →')}</p>
      <div class="pocket-stickers">
-      ${(c.foilCards||[]).map(fc=>`<div class="db-card${fc.center?' center':''}" style="--r:${fc.r}deg;--ty:${fc.ty}px;--hx:${fc.hx}px;--card-accent:${fc.acc};--card-foil:${fc.bg}">${bustThumb(fc.sheet,fc.idx,false)}<span class="db-card-tag">${html(fc.tag)}</span></div>`).join('')}
+      ${(c.foilCards||[]).map(fc=>`<div class="db-card${fc.center?' center':''}" style="--r:${fc.r}deg;--ty:${fc.ty}px;--hx:${fc.hx}px;--card-accent:${fc.acc};--card-foil:${fc.bg}">${fc.img?`<img class="cr-mascot" src="${html(fc.img)}" alt="" aria-hidden="true" decoding="async">`:bustThumb(fc.sheet,fc.idx,false)}<span class="db-card-tag">${html(fc.tag)}</span></div>`).join('')}
      </div>
      <div class="pocket-lip">
       <div class="pocket-lip-l">
-       ${nbImg('nb-potara-scroll.webp')}
+       ${c.lipImg?`<img class="nb cr-head-dot" src="${html(c.lipImg)}" alt="" aria-hidden="true" decoding="async">`:nbImg('nb-potara-scroll.webp')}
        <div><b>${html(c.vaultTitle||'Z-Capsule Vault')}</b><span>${html(c.vaultSub||`${c.count} live Web Components + 16-bit SFX`)}</span></div>
       </div>
       <span class="chip warm" style="white-space:nowrap;flex:none"><span class="para-in">Open ↗</span></span>
@@ -292,7 +291,7 @@ put('src/site/index.html',`<!doctype html>
  <meta name="description" content="${summary}">
  <meta property="og:image" content="gallery/title.jpg">
  <link rel="icon" type="image/webp" href="gallery/nano/nb-shikaui-logo.webp">
- <link rel="stylesheet" href="gallery/home.css?v=pol1">
+ <link rel="stylesheet" href="gallery/home.css?v=cr2">
 </head>
 <body>
  <div class="topbar" role="region" aria-label="Release announcement">
@@ -595,7 +594,7 @@ put('src/site/index.html',`<!doctype html>
    <div class="sec-head center">
     <div class="sec-eyebrow">Interactive Preview Bench · All ${collections.length} Folders</div>
     <h2 id="play-heading">Try 6 live controls <span class="muted">right here</span>.</h2>
-    <p class="sec-sub">Switch tabs across <b>Z-Capsule</b> &amp; <b>Z-Sakuga</b> elements to run live Shadow DOM &amp; Canvas VFX controls and watch <code>change</code> telemetry below.</p>
+    <p class="sec-sub">Switch tabs across <b>Z-Capsule</b>, <b>Z-Sakuga</b> &amp; <b>Z-Crayon</b> elements to run live Shadow DOM &amp; Canvas VFX controls and watch <code>change</code> telemetry below.</p>
    </div>
 
    <div class="dock-wrap">
