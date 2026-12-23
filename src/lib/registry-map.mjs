@@ -3099,5 +3099,1705 @@ export const REGISTRY_MAP = {
     "path": "packages/z-sakuga/voice-memo/voice-memo.js",
     "target": "~/public/shikaui/z-sakuga/voice-memo.js",
     "docs": "Load /shikaui/z-sakuga/voice-memo.js as a classic script. Standalone Shadow DOM custom element with bundled Canvas VFX and Katakana SFX (loads ShikaUI webfonts from ../fonts/ when available)."
+  },
+  "z-crayon-button": {
+    "name": "z-crayon-button",
+    "type": "registry:file",
+    "title": "Crayon Pill Button",
+    "description": "Nine-slice wax pill button (solid/outline/ghost) with playful tilt, press squish & busy spinner.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "button",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/button/button.js",
+    "target": "~/public/shikaui/z-crayon/button.js",
+    "docs": "Load /shikaui/z-crayon/button.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-icon-button": {
+    "name": "z-crayon-icon-button",
+    "type": "registry:file",
+    "title": "Disc Icon Button",
+    "description": "Hand-drawn circular wax disc icon trigger with toggleable aria-pressed state.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "icon-button",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/icon-button/icon-button.js",
+    "target": "~/public/shikaui/z-crayon/icon-button.js",
+    "docs": "Load /shikaui/z-crayon/icon-button.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-button-group": {
+    "name": "z-crayon-button-group",
+    "type": "registry:file",
+    "title": "Crayon Button Group",
+    "description": "Coordinated horizontal or vertical row of wax buttons with active selection highlight.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "button-group",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/button-group/button-group.js",
+    "target": "~/public/shikaui/z-crayon/button-group.js",
+    "docs": "Load /shikaui/z-crayon/button-group.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-play-button": {
+    "name": "z-crayon-play-button",
+    "type": "registry:file",
+    "title": "Wax Play Disc",
+    "description": "Iconic saturated wax disc with white crayon glint that morphs between play & pause.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "play-button",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/play-button/play-button.js",
+    "target": "~/public/shikaui/z-crayon/play-button.js",
+    "docs": "Load /shikaui/z-crayon/play-button.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-audio-player": {
+    "name": "z-crayon-audio-player",
+    "type": "registry:file",
+    "title": "Sketchbook Audio Player",
+    "description": "Taped sketchbook audio card with live Web Audio synth melody loop, seek rail & transport.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "audio-player",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/audio-player/audio-player.js",
+    "target": "~/public/shikaui/z-crayon/audio-player.js",
+    "docs": "Load /shikaui/z-crayon/audio-player.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-avatar-builder": {
+    "name": "z-crayon-avatar-builder",
+    "type": "registry:file",
+    "title": "Avatar Sketch Studio",
+    "description": "Interactive hand-drawn portrait studio — randomize hair, mood, shirt, glasses & download SVG.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "avatar-builder",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/avatar-builder/avatar-builder.js",
+    "target": "~/public/shikaui/z-crayon/avatar-builder.js",
+    "docs": "Load /shikaui/z-crayon/avatar-builder.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-avatar-portrait": {
+    "name": "z-crayon-avatar-portrait",
+    "type": "registry:file",
+    "title": "Sketch Avatar Portrait",
+    "description": "Deterministic hand-drawn character avatar stack with wax tint rings.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "avatar-portrait",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/avatar-portrait/avatar-portrait.js",
+    "target": "~/public/shikaui/z-crayon/avatar-portrait.js",
+    "docs": "Load /shikaui/z-crayon/avatar-portrait.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-crayon-picker": {
+    "name": "z-crayon-crayon-picker",
+    "type": "registry:file",
+    "title": "9-Crayon Color Picker",
+    "description": "The signature interactive 9-wax-crayon selector — click any crayon to re-theme globally.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "crayon-picker",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/crayon-picker/crayon-picker.js",
+    "target": "~/public/shikaui/z-crayon/crayon-picker.js",
+    "docs": "Load /shikaui/z-crayon/crayon-picker.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-sticker": {
+    "name": "z-crayon-sticker",
+    "type": "registry:file",
+    "title": "Peelable Crayon Sticker",
+    "description": "16 authentic doodle stickers (planet, cassette, rainbow, sun, burst) with tilt bounce.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "sticker",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/sticker/sticker.js",
+    "target": "~/public/shikaui/z-crayon/sticker.js",
+    "docs": "Load /shikaui/z-crayon/sticker.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-sticker-postcard": {
+    "name": "z-crayon-sticker-postcard",
+    "type": "registry:file",
+    "title": "Airmail Postcard",
+    "description": "Hand-drawn airmail postcard with striped border, masking tape & interactive sticker remix.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "sticker-postcard",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/sticker-postcard/sticker-postcard.js",
+    "target": "~/public/shikaui/z-crayon/sticker-postcard.js",
+    "docs": "Load /shikaui/z-crayon/sticker-postcard.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-icon": {
+    "name": "z-crayon-icon",
+    "type": "registry:file",
+    "title": "48-Icon Crayon Atlas",
+    "description": "Hand-drawn 48-icon sprite atlas — click any icon to copy its name.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "icon",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/icon/icon.js",
+    "target": "~/public/shikaui/z-crayon/icon.js",
+    "docs": "Load /shikaui/z-crayon/icon.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-paper": {
+    "name": "z-crayon-paper",
+    "type": "registry:file",
+    "title": "Textured Paper Sheet",
+    "description": "Warm grain sketchbook paper card with optional masking tape strip and pencil note.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "paper",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/paper/paper.js",
+    "target": "~/public/shikaui/z-crayon/paper.js",
+    "docs": "Load /shikaui/z-crayon/paper.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-callout": {
+    "name": "z-crayon-callout",
+    "type": "registry:file",
+    "title": "Wax Callout Box",
+    "description": "Framed crayon-tinted callout card with matching icon for tips, info & warnings.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "callout",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/callout/callout.js",
+    "target": "~/public/shikaui/z-crayon/callout.js",
+    "docs": "Load /shikaui/z-crayon/callout.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-highlight": {
+    "name": "z-crayon-highlight",
+    "type": "registry:file",
+    "title": "Marker Highlighter",
+    "description": "Hand-drawn wax highlighter mark behind text — click to cycle highlight styles.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "highlight",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/highlight/highlight.js",
+    "target": "~/public/shikaui/z-crayon/highlight.js",
+    "docs": "Load /shikaui/z-crayon/highlight.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-heading": {
+    "name": "z-crayon-heading",
+    "type": "registry:file",
+    "title": "Kalam Marker Heading",
+    "description": "Expressive Kalam Bold heading primitive with crayon accent and underline mark.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "heading",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/heading/heading.js",
+    "target": "~/public/shikaui/z-crayon/heading.js",
+    "docs": "Load /shikaui/z-crayon/heading.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-text": {
+    "name": "z-crayon-text",
+    "type": "registry:file",
+    "title": "Patrick Hand Copy",
+    "description": "Editorial handwriting text block with lead, muted, and crayon accent variants.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "text",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/text/text.js",
+    "target": "~/public/shikaui/z-crayon/text.js",
+    "docs": "Load /shikaui/z-crayon/text.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-link": {
+    "name": "z-crayon-link",
+    "type": "registry:file",
+    "title": "Wavy Underline Link",
+    "description": "Crayon-accent link that turns into a playful wavy underline on hover.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "link",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/link/link.js",
+    "target": "~/public/shikaui/z-crayon/link.js",
+    "docs": "Load /shikaui/z-crayon/link.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-separator": {
+    "name": "z-crayon-separator",
+    "type": "registry:file",
+    "title": "Crayon Rail Divider",
+    "description": "Hand-drawn horizontal crayon divider rule with ink or accent color toggle.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "separator",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/separator/separator.js",
+    "target": "~/public/shikaui/z-crayon/separator.js",
+    "docs": "Load /shikaui/z-crayon/separator.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-flow": {
+    "name": "z-crayon-flow",
+    "type": "registry:file",
+    "title": "Sketch Flowchart",
+    "description": "Hand-drawn vertical flow diagram with crayon arrows and parallel fork box.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "flow",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/flow/flow.js",
+    "target": "~/public/shikaui/z-crayon/flow.js",
+    "docs": "Load /shikaui/z-crayon/flow.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-layer-card": {
+    "name": "z-crayon-layer-card",
+    "type": "registry:file",
+    "title": "Layered Wax Card",
+    "description": "Colored wax outer tray cradling a crisp cream paper card with masking tape.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "layer-card",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/layer-card/layer-card.js",
+    "target": "~/public/shikaui/z-crayon/layer-card.js",
+    "docs": "Load /shikaui/z-crayon/layer-card.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-layer-dialog": {
+    "name": "z-crayon-layer-dialog",
+    "type": "registry:file",
+    "title": "Layered Sketch Modal",
+    "description": "Multi-layered wax modal sheet with header bar, body scroll & action footer.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "layer-dialog",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/layer-dialog/layer-dialog.js",
+    "target": "~/public/shikaui/z-crayon/layer-dialog.js",
+    "docs": "Load /shikaui/z-crayon/layer-dialog.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-clipboard-text": {
+    "name": "z-crayon-clipboard-text",
+    "type": "registry:file",
+    "title": "Clipboard Snippet",
+    "description": "Inline or framed scrawl-highlighted command snippet with one-click copy.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "clipboard-text",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/clipboard-text/clipboard-text.js",
+    "target": "~/public/shikaui/z-crayon/clipboard-text.js",
+    "docs": "Load /shikaui/z-crayon/clipboard-text.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-fieldset": {
+    "name": "z-crayon-fieldset",
+    "type": "registry:file",
+    "title": "Hand-Framed Fieldset",
+    "description": "Grouped form fieldset inside a rough crayon frame with marker legend.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "fieldset",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/fieldset/fieldset.js",
+    "target": "~/public/shikaui/z-crayon/fieldset.js",
+    "docs": "Load /shikaui/z-crayon/fieldset.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-toc": {
+    "name": "z-crayon-toc",
+    "type": "registry:file",
+    "title": "Table of Contents Rail",
+    "description": "Sticky-ready section outline with scrawl highlight following the active link.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "toc",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/toc/toc.js",
+    "target": "~/public/shikaui/z-crayon/toc.js",
+    "docs": "Load /shikaui/z-crayon/toc.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-grid": {
+    "name": "z-crayon-grid",
+    "type": "registry:file",
+    "title": "Sketch Auto-Grid",
+    "description": "Responsive grid container with live 2 / 3 / 4 column switch.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "grid",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/grid/grid.js",
+    "target": "~/public/shikaui/z-crayon/grid.js",
+    "docs": "Load /shikaui/z-crayon/grid.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-input": {
+    "name": "z-crayon-input",
+    "type": "registry:file",
+    "title": "Sketch Text Input",
+    "description": "Hand-framed input with crayon focus underline and invalid state feedback.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "input",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/input/input.js",
+    "target": "~/public/shikaui/z-crayon/input.js",
+    "docs": "Load /shikaui/z-crayon/input.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-input-group": {
+    "name": "z-crayon-input-group",
+    "type": "registry:file",
+    "title": "Framed Input Group",
+    "description": "Input wrapped inside one crayon frame with leading icon and action pill.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "input-group",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/input-group/input-group.js",
+    "target": "~/public/shikaui/z-crayon/input-group.js",
+    "docs": "Load /shikaui/z-crayon/input-group.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-sensitive-input": {
+    "name": "z-crayon-sensitive-input",
+    "type": "registry:file",
+    "title": "Secret Key Input",
+    "description": "Password or API token field with inline Show/Hide toggle pill.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "sensitive-input",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/sensitive-input/sensitive-input.js",
+    "target": "~/public/shikaui/z-crayon/sensitive-input.js",
+    "docs": "Load /shikaui/z-crayon/sensitive-input.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-textarea": {
+    "name": "z-crayon-textarea",
+    "type": "registry:file",
+    "title": "Sketch Note Textarea",
+    "description": "Resizable hand-framed textarea with live character count badge.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "textarea",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/textarea/textarea.js",
+    "target": "~/public/shikaui/z-crayon/textarea.js",
+    "docs": "Load /shikaui/z-crayon/textarea.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-number-field": {
+    "name": "z-crayon-number-field",
+    "type": "registry:file",
+    "title": "Crayon Number Field",
+    "description": "Round wax decrement & increment buttons flanking a centered numeric input.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "number-field",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/number-field/number-field.js",
+    "target": "~/public/shikaui/z-crayon/number-field.js",
+    "docs": "Load /shikaui/z-crayon/number-field.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-checkbox": {
+    "name": "z-crayon-checkbox",
+    "type": "registry:file",
+    "title": "Scribble Checkbox",
+    "description": "Hand-drawn square box with scrawl-square wax fill and rotated checkmark.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "checkbox",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/checkbox/checkbox.js",
+    "target": "~/public/shikaui/z-crayon/checkbox.js",
+    "docs": "Load /shikaui/z-crayon/checkbox.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-checkbox-group": {
+    "name": "z-crayon-checkbox-group",
+    "type": "registry:file",
+    "title": "Checklist Group",
+    "description": "Grouped scribble checkboxes with live selected count badge.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "checkbox-group",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/checkbox-group/checkbox-group.js",
+    "target": "~/public/shikaui/z-crayon/checkbox-group.js",
+    "docs": "Load /shikaui/z-crayon/checkbox-group.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-radio": {
+    "name": "z-crayon-radio",
+    "type": "registry:file",
+    "title": "Hand-Drawn Radio",
+    "description": "Circular crayon disc outline with wax inner dot when selected.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "radio",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/radio/radio.js",
+    "target": "~/public/shikaui/z-crayon/radio.js",
+    "docs": "Load /shikaui/z-crayon/radio.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-radio-group": {
+    "name": "z-crayon-radio-group",
+    "type": "registry:file",
+    "title": "Sketch Radio Group",
+    "description": "Accessible single-choice group using authentic disc radio dots.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "radio-group",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/radio-group/radio-group.js",
+    "target": "~/public/shikaui/z-crayon/radio-group.js",
+    "docs": "Load /shikaui/z-crayon/radio-group.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-switch": {
+    "name": "z-crayon-switch",
+    "type": "registry:file",
+    "title": "Wax Pill Switch",
+    "description": "Hand-inked toggle track with sliding wax thumb and scrawl color fill.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "switch",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/switch/switch.js",
+    "target": "~/public/shikaui/z-crayon/switch.js",
+    "docs": "Load /shikaui/z-crayon/switch.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-slider": {
+    "name": "z-crayon-slider",
+    "type": "registry:file",
+    "title": "Crayon Rail Slider",
+    "description": "Range input drawn over a textured hand-inked crayon rail with live wax fill.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "slider",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/slider/slider.js",
+    "target": "~/public/shikaui/z-crayon/slider.js",
+    "docs": "Load /shikaui/z-crayon/slider.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-range": {
+    "name": "z-crayon-range",
+    "type": "registry:file",
+    "title": "Dual-Thumb Wax Range",
+    "description": "Min/Max price or volume band drawn with two handles over one crayon rail.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "range",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/range/range.js",
+    "target": "~/public/shikaui/z-crayon/range.js",
+    "docs": "Load /shikaui/z-crayon/range.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-segmented": {
+    "name": "z-crayon-segmented",
+    "type": "registry:file",
+    "title": "Scrawl Segmented Control",
+    "description": "Framed option group with animated crayon scrawl fill moving to the chosen item.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "segmented",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/segmented/segmented.js",
+    "target": "~/public/shikaui/z-crayon/segmented.js",
+    "docs": "Load /shikaui/z-crayon/segmented.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-select": {
+    "name": "z-crayon-select",
+    "type": "registry:file",
+    "title": "Sketch Dropdown Select",
+    "description": "Custom crayon listbox select with textured paper menu & scrawl hover.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "select",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/select/select.js",
+    "target": "~/public/shikaui/z-crayon/select.js",
+    "docs": "Load /shikaui/z-crayon/select.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-combobox": {
+    "name": "z-crayon-combobox",
+    "type": "registry:file",
+    "title": "Searchable Combobox",
+    "description": "Type-to-filter paper dropdown with instant matching and clear button.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "combobox",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/combobox/combobox.js",
+    "target": "~/public/shikaui/z-crayon/combobox.js",
+    "docs": "Load /shikaui/z-crayon/combobox.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-autocomplete": {
+    "name": "z-crayon-autocomplete",
+    "type": "registry:file",
+    "title": "Typeahead Autocomplete",
+    "description": "Fast inline typeahead that completes component names on click or Enter.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "autocomplete",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/autocomplete/autocomplete.js",
+    "target": "~/public/shikaui/z-crayon/autocomplete.js",
+    "docs": "Load /shikaui/z-crayon/autocomplete.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-tags": {
+    "name": "z-crayon-tags",
+    "type": "registry:file",
+    "title": "Crayon Tag Input",
+    "description": "Add framed chip tags with Enter and remove them with × or Backspace.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "tags",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/tags/tags.js",
+    "target": "~/public/shikaui/z-crayon/tags.js",
+    "docs": "Load /shikaui/z-crayon/tags.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-date-picker": {
+    "name": "z-crayon-date-picker",
+    "type": "registry:file",
+    "title": "Sketch Date Picker",
+    "description": "Calendar trigger opening a crayon-drawn month grid with scrawl day selection.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "date-picker",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/date-picker/date-picker.js",
+    "target": "~/public/shikaui/z-crayon/date-picker.js",
+    "docs": "Load /shikaui/z-crayon/date-picker.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-color-picker": {
+    "name": "z-crayon-color-picker",
+    "type": "registry:file",
+    "title": "Swatch Color Picker",
+    "description": "9-crayon wax swatch dots with live hex readout and copy button.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "color-picker",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/color-picker/color-picker.js",
+    "target": "~/public/shikaui/z-crayon/color-picker.js",
+    "docs": "Load /shikaui/z-crayon/color-picker.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-otp": {
+    "name": "z-crayon-otp",
+    "type": "registry:file",
+    "title": "Sketch OTP Passcode",
+    "description": "Six-digit crayon vault boxes with auto-advance, paste & verify cue.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "otp",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/otp/otp.js",
+    "target": "~/public/shikaui/z-crayon/otp.js",
+    "docs": "Load /shikaui/z-crayon/otp.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-strength-meter": {
+    "name": "z-crayon-strength-meter",
+    "type": "registry:file",
+    "title": "Password Strength Meter",
+    "description": "Live password field paired with a 5-segment diagonal wax strength gauge.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "strength-meter",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/strength-meter/strength-meter.js",
+    "target": "~/public/shikaui/z-crayon/strength-meter.js",
+    "docs": "Load /shikaui/z-crayon/strength-meter.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-dropzone": {
+    "name": "z-crayon-dropzone",
+    "type": "registry:file",
+    "title": "Taped File Dropzone",
+    "description": "Dashed paper drop target that accepts drag/drop or click and shows file details.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "dropzone",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/dropzone/dropzone.js",
+    "target": "~/public/shikaui/z-crayon/dropzone.js",
+    "docs": "Load /shikaui/z-crayon/dropzone.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-file-upload": {
+    "name": "z-crayon-file-upload",
+    "type": "registry:file",
+    "title": "Sketch Cargo Queue",
+    "description": "Upload queue list with add/remove items and animated wax progress bar.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "file-upload",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/file-upload/file-upload.js",
+    "target": "~/public/shikaui/z-crayon/file-upload.js",
+    "docs": "Load /shikaui/z-crayon/file-upload.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-confirm-check": {
+    "name": "z-crayon-confirm-check",
+    "type": "registry:file",
+    "title": "Consent Guard Bar",
+    "description": "Scribble checkbox that safely unlocks the confirm pill once agreed.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "confirm-check",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/confirm-check/confirm-check.js",
+    "target": "~/public/shikaui/z-crayon/confirm-check.js",
+    "docs": "Load /shikaui/z-crayon/confirm-check.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-newsletter": {
+    "name": "z-crayon-newsletter",
+    "type": "registry:file",
+    "title": "Postcard Waitlist",
+    "description": "Email signup card with instant validation and stamped thank-you state.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "newsletter",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/newsletter/newsletter.js",
+    "target": "~/public/shikaui/z-crayon/newsletter.js",
+    "docs": "Load /shikaui/z-crayon/newsletter.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-badge": {
+    "name": "z-crayon-badge",
+    "type": "registry:file",
+    "title": "Wax Status Badge",
+    "description": "Hand-inked crayon pill badges across Ready, New, Draft & Busy hues.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "badge",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/badge/badge.js",
+    "target": "~/public/shikaui/z-crayon/badge.js",
+    "docs": "Load /shikaui/z-crayon/badge.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-banner": {
+    "name": "z-crayon-banner",
+    "type": "registry:file",
+    "title": "Scrawl Banner",
+    "description": "Full-width crayon scrawl announcement strip with action pill & dismiss button.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "banner",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/banner/banner.js",
+    "target": "~/public/shikaui/z-crayon/banner.js",
+    "docs": "Load /shikaui/z-crayon/banner.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-alert": {
+    "name": "z-crayon-alert",
+    "type": "registry:file",
+    "title": "Framed Sketch Alert",
+    "description": "Dismissible framed alert card with tone icon (info / warn / success).",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "alert",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/alert/alert.js",
+    "target": "~/public/shikaui/z-crayon/alert.js",
+    "docs": "Load /shikaui/z-crayon/alert.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-toast": {
+    "name": "z-crayon-toast",
+    "type": "registry:file",
+    "title": "Sketchbook Toast",
+    "description": "Button that fires a paper-framed toast notification with close disc.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "toast",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/toast/toast.js",
+    "target": "~/public/shikaui/z-crayon/toast.js",
+    "docs": "Load /shikaui/z-crayon/toast.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-notify-stack": {
+    "name": "z-crayon-notify-stack",
+    "type": "registry:file",
+    "title": "Notification Stack",
+    "description": "Interactive notification queue where new paper notes stack and dismiss cleanly.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "notify-stack",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/notify-stack/notify-stack.js",
+    "target": "~/public/shikaui/z-crayon/notify-stack.js",
+    "docs": "Load /shikaui/z-crayon/notify-stack.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-tooltip": {
+    "name": "z-crayon-tooltip",
+    "type": "registry:file",
+    "title": "Wax Bubble Tooltip",
+    "description": "Hover or focus trigger showing a textured crayon tooltip bubble.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "tooltip",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/tooltip/tooltip.js",
+    "target": "~/public/shikaui/z-crayon/tooltip.js",
+    "docs": "Load /shikaui/z-crayon/tooltip.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-popover": {
+    "name": "z-crayon-popover",
+    "type": "registry:file",
+    "title": "Paper Frame Popover",
+    "description": "Click trigger opening an inline paper-grain popover card with close disc.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "popover",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/popover/popover.js",
+    "target": "~/public/shikaui/z-crayon/popover.js",
+    "docs": "Load /shikaui/z-crayon/popover.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-dialog": {
+    "name": "z-crayon-dialog",
+    "type": "registry:file",
+    "title": "Sketch Modal Dialog",
+    "description": "Accessible modal dialog framed on textured cream paper with backdrop & Esc.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "dialog",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/dialog/dialog.js",
+    "target": "~/public/shikaui/z-crayon/dialog.js",
+    "docs": "Load /shikaui/z-crayon/dialog.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-alert-dialog": {
+    "name": "z-crayon-alert-dialog",
+    "type": "registry:file",
+    "title": "Confirm Alert Dialog",
+    "description": "High-contrast destructive confirmation modal using red danger crayon action.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "alert-dialog",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/alert-dialog/alert-dialog.js",
+    "target": "~/public/shikaui/z-crayon/alert-dialog.js",
+    "docs": "Load /shikaui/z-crayon/alert-dialog.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-drawer": {
+    "name": "z-crayon-drawer",
+    "type": "registry:file",
+    "title": "Paper Slide Drawer",
+    "description": "Side sheet drawer sliding out from the right edge with hand-drawn grip.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "drawer",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/drawer/drawer.js",
+    "target": "~/public/shikaui/z-crayon/drawer.js",
+    "docs": "Load /shikaui/z-crayon/drawer.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-menu": {
+    "name": "z-crayon-menu",
+    "type": "registry:file",
+    "title": "Dropdown Action Menu",
+    "description": "Textured paper action menu with crayon-filled hover items & icons.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "menu",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/menu/menu.js",
+    "target": "~/public/shikaui/z-crayon/menu.js",
+    "docs": "Load /shikaui/z-crayon/menu.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-context-menu": {
+    "name": "z-crayon-context-menu",
+    "type": "registry:file",
+    "title": "Right-Click Menu",
+    "description": "Right-click (or tap) target revealing a framed sketch context menu.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "context-menu",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/context-menu/context-menu.js",
+    "target": "~/public/shikaui/z-crayon/context-menu.js",
+    "docs": "Load /shikaui/z-crayon/context-menu.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-command": {
+    "name": "z-crayon-command",
+    "type": "registry:file",
+    "title": "Command Palette",
+    "description": "Quick searchable command launcher styled as a taped sketchbook modal.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "command",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/command/command.js",
+    "target": "~/public/shikaui/z-crayon/command.js",
+    "docs": "Load /shikaui/z-crayon/command.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-help": {
+    "name": "z-crayon-help",
+    "type": "registry:file",
+    "title": "Help Circle Popover",
+    "description": "Compact hand-drawn `?` icon disc toggling a floating tip bubble.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "help",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/help/help.js",
+    "target": "~/public/shikaui/z-crayon/help.js",
+    "docs": "Load /shikaui/z-crayon/help.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-progress": {
+    "name": "z-crayon-progress",
+    "type": "registry:file",
+    "title": "Wax Progress Bar",
+    "description": "Diagonal crosshatched crayon fill bar inside a hand-drawn pill track.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "progress",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/progress/progress.js",
+    "target": "~/public/shikaui/z-crayon/progress.js",
+    "docs": "Load /shikaui/z-crayon/progress.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-meter": {
+    "name": "z-crayon-meter",
+    "type": "registry:file",
+    "title": "Segmented Crayon Meter",
+    "description": "10-block masked crayon gauge measuring quota, battery, or ink.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "meter",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/meter/meter.js",
+    "target": "~/public/shikaui/z-crayon/meter.js",
+    "docs": "Load /shikaui/z-crayon/meter.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-spinner": {
+    "name": "z-crayon-spinner",
+    "type": "registry:file",
+    "title": "Sketch Loading Spinner",
+    "description": "Continuous spinning hand-inked arc indicator colored by the active crayon.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "spinner",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/spinner/spinner.js",
+    "target": "~/public/shikaui/z-crayon/spinner.js",
+    "docs": "Load /shikaui/z-crayon/spinner.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-skeleton": {
+    "name": "z-crayon-skeleton",
+    "type": "registry:file",
+    "title": "Scribble Skeleton",
+    "description": "Animated crayon-stroke loading placeholders breathing gently on cream paper.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "skeleton",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/skeleton/skeleton.js",
+    "target": "~/public/shikaui/z-crayon/skeleton.js",
+    "docs": "Load /shikaui/z-crayon/skeleton.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-empty-state": {
+    "name": "z-crayon-empty-state",
+    "type": "registry:file",
+    "title": "Doodled Empty State",
+    "description": "Playful sticker-topped blank canvas card with clear recovery button.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "empty-state",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/empty-state/empty-state.js",
+    "target": "~/public/shikaui/z-crayon/empty-state.js",
+    "docs": "Load /shikaui/z-crayon/empty-state.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-status-dot": {
+    "name": "z-crayon-status-dot",
+    "type": "registry:file",
+    "title": "Live Status Pill",
+    "description": "Clickable status dot badge cycling Idle, Live, Busy & Done states.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "status-dot",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/status-dot/status-dot.js",
+    "target": "~/public/shikaui/z-crayon/status-dot.js",
+    "docs": "Load /shikaui/z-crayon/status-dot.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-tabs": {
+    "name": "z-crayon-tabs",
+    "type": "registry:file",
+    "title": "Scrawl Highlighter Tabs",
+    "description": "Tabbed navigation where a textured crayon scrawl marks the active tab.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "tabs",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/tabs/tabs.js",
+    "target": "~/public/shikaui/z-crayon/tabs.js",
+    "docs": "Load /shikaui/z-crayon/tabs.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-accordion": {
+    "name": "z-crayon-accordion",
+    "type": "registry:file",
+    "title": "Hand-Ruled Accordion",
+    "description": "Expandable FAQ rows divided by sketchy horizontal crayon rails.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "accordion",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/accordion/accordion.js",
+    "target": "~/public/shikaui/z-crayon/accordion.js",
+    "docs": "Load /shikaui/z-crayon/accordion.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-collapsible": {
+    "name": "z-crayon-collapsible",
+    "type": "registry:file",
+    "title": "Foldable Note Panel",
+    "description": "Single hand-ruled disclosure trigger opening extra sketchbook context.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "collapsible",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/collapsible/collapsible.js",
+    "target": "~/public/shikaui/z-crayon/collapsible.js",
+    "docs": "Load /shikaui/z-crayon/collapsible.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-breadcrumbs": {
+    "name": "z-crayon-breadcrumbs",
+    "type": "registry:file",
+    "title": "Sketch Breadcrumbs",
+    "description": "Clickable trail with hand-drawn chevrons showing current notebook page.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "breadcrumbs",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/breadcrumbs/breadcrumbs.js",
+    "target": "~/public/shikaui/z-crayon/breadcrumbs.js",
+    "docs": "Load /shikaui/z-crayon/breadcrumbs.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-pagination": {
+    "name": "z-crayon-pagination",
+    "type": "registry:file",
+    "title": "Crayon Page Strip",
+    "description": "Compact page switcher highlighting the active page with a square scrawl.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "pagination",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/pagination/pagination.js",
+    "target": "~/public/shikaui/z-crayon/pagination.js",
+    "docs": "Load /shikaui/z-crayon/pagination.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-toolbar": {
+    "name": "z-crayon-toolbar",
+    "type": "registry:file",
+    "title": "Framed Editor Toolbar",
+    "description": "Compact sketch toolbar grouping undo, redo, pencil & save disc buttons.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "toolbar",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/toolbar/toolbar.js",
+    "target": "~/public/shikaui/z-crayon/toolbar.js",
+    "docs": "Load /shikaui/z-crayon/toolbar.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-sidebar": {
+    "name": "z-crayon-sidebar",
+    "type": "registry:file",
+    "title": "Sketchbook Sidebar",
+    "description": "Collapsible vertical nav groups with scrawl highlight on current link.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "sidebar",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/sidebar/sidebar.js",
+    "target": "~/public/shikaui/z-crayon/sidebar.js",
+    "docs": "Load /shikaui/z-crayon/sidebar.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-toggle-button": {
+    "name": "z-crayon-toggle-button",
+    "type": "registry:file",
+    "title": "Pressable Wax Toggle",
+    "description": "Standalone toggle pill stamping a scrawl wax fill when pressed.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "toggle-button",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/toggle-button/toggle-button.js",
+    "target": "~/public/shikaui/z-crayon/toggle-button.js",
+    "docs": "Load /shikaui/z-crayon/toggle-button.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-toggle-group": {
+    "name": "z-crayon-toggle-group",
+    "type": "registry:file",
+    "title": "Format Toggle Group",
+    "description": "Multi-select B / I / U / S formatting toggle bar with wax active state.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "toggle-group",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/toggle-group/toggle-group.js",
+    "target": "~/public/shikaui/z-crayon/toggle-group.js",
+    "docs": "Load /shikaui/z-crayon/toggle-group.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-copy-button": {
+    "name": "z-crayon-copy-button",
+    "type": "registry:file",
+    "title": "Copy Disc Button",
+    "description": "One-click copy pill that morphs smoothly into a check mark with chime.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "copy-button",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/copy-button/copy-button.js",
+    "target": "~/public/shikaui/z-crayon/copy-button.js",
+    "docs": "Load /shikaui/z-crayon/copy-button.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-code-block": {
+    "name": "z-crayon-code-block",
+    "type": "registry:file",
+    "title": "Framed Code Block",
+    "description": "Wax-header code snippet frame with copy button & crisp monospace body.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "code-block",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/code-block/code-block.js",
+    "target": "~/public/shikaui/z-crayon/code-block.js",
+    "docs": "Load /shikaui/z-crayon/code-block.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-kbd": {
+    "name": "z-crayon-kbd",
+    "type": "registry:file",
+    "title": "Crayon Keycap Chips",
+    "description": "Hand-drawn keyboard shortcut caps with crisp offset ink shadow.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "kbd",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/kbd/kbd.js",
+    "target": "~/public/shikaui/z-crayon/kbd.js",
+    "docs": "Load /shikaui/z-crayon/kbd.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-table": {
+    "name": "z-crayon-table",
+    "type": "registry:file",
+    "title": "Wax-Header Table",
+    "description": "Dashed-row data table with wax header fill — click headers to sort live.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "table",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/table/table.js",
+    "target": "~/public/shikaui/z-crayon/table.js",
+    "docs": "Load /shikaui/z-crayon/table.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-rating": {
+    "name": "z-crayon-rating",
+    "type": "registry:file",
+    "title": "5-Star Wax Rating",
+    "description": "Interactive hand-inked stars with hover preview and pop score chime.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "rating",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/rating/rating.js",
+    "target": "~/public/shikaui/z-crayon/rating.js",
+    "docs": "Load /shikaui/z-crayon/rating.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-vote": {
+    "name": "z-crayon-vote",
+    "type": "registry:file",
+    "title": "Sketch Upvote Counter",
+    "description": "Toggleable upvote pill with wax fill pop and live tally.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "vote",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/vote/vote.js",
+    "target": "~/public/shikaui/z-crayon/vote.js",
+    "docs": "Load /shikaui/z-crayon/vote.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-bookmark": {
+    "name": "z-crayon-bookmark",
+    "type": "registry:file",
+    "title": "Save Ribbon Button",
+    "description": "Bookmark toggle switching cleanly between Save & Saved with chime.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "bookmark",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/bookmark/bookmark.js",
+    "target": "~/public/shikaui/z-crayon/bookmark.js",
+    "docs": "Load /shikaui/z-crayon/bookmark.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-spoiler": {
+    "name": "z-crayon-spoiler",
+    "type": "registry:file",
+    "title": "Wax Scratch Spoiler",
+    "description": "Concealed note covered with thick crayon scribble — click to reveal.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "spoiler",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/spoiler/spoiler.js",
+    "target": "~/public/shikaui/z-crayon/spoiler.js",
+    "docs": "Load /shikaui/z-crayon/spoiler.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-metric-ring": {
+    "name": "z-crayon-metric-ring",
+    "type": "registry:file",
+    "title": "Hand-Drawn Donut Gauge",
+    "description": "Circular crayon-stroke progress ring updating cleanly on click.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "metric-ring",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/metric-ring/metric-ring.js",
+    "target": "~/public/shikaui/z-crayon/metric-ring.js",
+    "docs": "Load /shikaui/z-crayon/metric-ring.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-stat": {
+    "name": "z-crayon-stat",
+    "type": "registry:file",
+    "title": "Marker KPI Stat Card",
+    "description": "Bold Kalam KPI metric with wax growth badge inside a paper card.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "stat",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/stat/stat.js",
+    "target": "~/public/shikaui/z-crayon/stat.js",
+    "docs": "Load /shikaui/z-crayon/stat.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-timeline": {
+    "name": "z-crayon-timeline",
+    "type": "registry:file",
+    "title": "Sketch Saga Timeline",
+    "description": "Vertical dotted timeline marking steps with crayon dots.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "timeline",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/timeline/timeline.js",
+    "target": "~/public/shikaui/z-crayon/timeline.js",
+    "docs": "Load /shikaui/z-crayon/timeline.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-wizard": {
+    "name": "z-crayon-wizard",
+    "type": "registry:file",
+    "title": "3-Step Mini Wizard",
+    "description": "Guided Back / Next stepper with crayon dot progress indicator.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "wizard",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/wizard/wizard.js",
+    "target": "~/public/shikaui/z-crayon/wizard.js",
+    "docs": "Load /shikaui/z-crayon/wizard.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-kanban": {
+    "name": "z-crayon-kanban",
+    "type": "registry:file",
+    "title": "Mini Sketch Kanban",
+    "description": "Tactile task cards you can advance across To Do, Doing & Done columns.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "kanban",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/kanban/kanban.js",
+    "target": "~/public/shikaui/z-crayon/kanban.js",
+    "docs": "Load /shikaui/z-crayon/kanban.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-sortable": {
+    "name": "z-crayon-sortable",
+    "type": "registry:file",
+    "title": "Reorderable Checklist",
+    "description": "Move items up/down and check them off with instant crayon fills.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "sortable",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/sortable/sortable.js",
+    "target": "~/public/shikaui/z-crayon/sortable.js",
+    "docs": "Load /shikaui/z-crayon/sortable.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-carousel": {
+    "name": "z-crayon-carousel",
+    "type": "registry:file",
+    "title": "Postcard Carousel",
+    "description": "Swipeable 3-slide sticker card carousel with prev/next discs and dots.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "carousel",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/carousel/carousel.js",
+    "target": "~/public/shikaui/z-crayon/carousel.js",
+    "docs": "Load /shikaui/z-crayon/carousel.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-calendar-mini": {
+    "name": "z-crayon-calendar-mini",
+    "type": "registry:file",
+    "title": "Pocket Month Calendar",
+    "description": "Compact inline calendar sheet with clickable wax-circled day picker.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "calendar-mini",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/calendar-mini/calendar-mini.js",
+    "target": "~/public/shikaui/z-crayon/calendar-mini.js",
+    "docs": "Load /shikaui/z-crayon/calendar-mini.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-timer": {
+    "name": "z-crayon-timer",
+    "type": "registry:file",
+    "title": "Focus Kitchen Timer",
+    "description": "Live ticking countdown clock with start, pause & reset crayon buttons.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "timer",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/timer/timer.js",
+    "target": "~/public/shikaui/z-crayon/timer.js",
+    "docs": "Load /shikaui/z-crayon/timer.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-chat-bubble": {
+    "name": "z-crayon-chat-bubble",
+    "type": "registry:file",
+    "title": "Notebook Chat Stream",
+    "description": "Hand-drawn message bubbles with instant composer to append notes.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "chat-bubble",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/chat-bubble/chat-bubble.js",
+    "target": "~/public/shikaui/z-crayon/chat-bubble.js",
+    "docs": "Load /shikaui/z-crayon/chat-bubble.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-diff-view": {
+    "name": "z-crayon-diff-view",
+    "type": "registry:file",
+    "title": "Sketch Code Diff",
+    "description": "Clean green/red marker diff panel with Apply Patch toggle button.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "diff-view",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/diff-view/diff-view.js",
+    "target": "~/public/shikaui/z-crayon/diff-view.js",
+    "docs": "Load /shikaui/z-crayon/diff-view.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-color-ramp": {
+    "name": "z-crayon-color-ramp",
+    "type": "registry:file",
+    "title": "5-Step Crayon Ramp",
+    "description": "Tonal crayon swatch ramp — click any step to copy its exact hex value.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "color-ramp",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/color-ramp/color-ramp.js",
+    "target": "~/public/shikaui/z-crayon/color-ramp.js",
+    "docs": "Load /shikaui/z-crayon/color-ramp.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
+  },
+  "z-crayon-voice-memo": {
+    "name": "z-crayon-voice-memo",
+    "type": "registry:file",
+    "title": "Cassette Voice Memo",
+    "description": "Live ticking audio memo recorder with 10-bar animated wax waveform.",
+    "author": "codewithevilxd <https://github.com/codewithevilxd>",
+    "categories": [
+      "voice-memo",
+      "z-crayon",
+      "sketchbook",
+      "wax",
+      "ui"
+    ],
+    "path": "packages/z-crayon/voice-memo/voice-memo.js",
+    "target": "~/public/shikaui/z-crayon/voice-memo.js",
+    "docs": "Load /shikaui/z-crayon/voice-memo.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
   }
 }

@@ -37,7 +37,7 @@ const API_MODULES = {
 
 const BLOCKED_PREFIXES = ['/src/config/', '/src/engine/', '/src/lib/', '/src/tests/', '/src/tools/', '/.git/']
 const BLOCKED_EXACT = new Set(['/.env', '/.env.local', '/vercel.json'])
-const DIR_REDIRECTS = new Set(['/sponsor', '/sponsor/claim', '/z-capsule', '/z-sakuga', '/terms', '/privacy-policy', '/refund-policy', '/pricing-policy', '/business-policies', '/license'])
+const DIR_REDIRECTS = new Set(['/sponsor', '/sponsor/claim', '/z-capsule', '/z-sakuga', '/z-crayon', '/terms', '/privacy-policy', '/refund-policy', '/pricing-policy', '/business-policies', '/license'])
 
 function loadDotEnv() {
   let raw = ''
@@ -192,6 +192,8 @@ const server = http.createServer(async (req, res) => {
   } else if (pathname === '/z-capsule/' || pathname.startsWith('/z-capsule/')) {
     mappedPath = `/packages${pathname}`
   } else if (pathname === '/z-sakuga/' || pathname.startsWith('/z-sakuga/')) {
+    mappedPath = `/packages${pathname}`
+  } else if (pathname === '/z-crayon/' || pathname.startsWith('/z-crayon/')) {
     mappedPath = `/packages${pathname}`
   }
 

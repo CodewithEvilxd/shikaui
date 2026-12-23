@@ -1,0 +1,109 @@
+# Z-Crayon · Vol. 03 · ShikaUI
+
+> 100 zero-dependency hand-drawn wax-crayon Web Components on cream sketchbook paper with 9 live theme crayons, 48 inline vector icons, 16 doodle stickers & Web Audio SFX.
+
+Vault: https://shikaui.vercel.app/z-crayon/
+Install: npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-<slug>.json
+
+## Components (100)
+
+- [Crayon Pill Button](https://shikaui.vercel.app/z-crayon/button/) — Nine-slice wax pill button (solid/outline/ghost) with playful tilt, press squish & busy spinner.
+- [Disc Icon Button](https://shikaui.vercel.app/z-crayon/icon-button/) — Hand-drawn circular wax disc icon trigger with toggleable aria-pressed state.
+- [Crayon Button Group](https://shikaui.vercel.app/z-crayon/button-group/) — Coordinated horizontal or vertical row of wax buttons with active selection highlight.
+- [Wax Play Disc](https://shikaui.vercel.app/z-crayon/play-button/) — Iconic saturated wax disc with white crayon glint that morphs between play & pause.
+- [Sketchbook Audio Player](https://shikaui.vercel.app/z-crayon/audio-player/) — Taped sketchbook audio card with live Web Audio synth melody loop, seek rail & transport.
+- [Avatar Sketch Studio](https://shikaui.vercel.app/z-crayon/avatar-builder/) — Interactive hand-drawn portrait studio — randomize hair, mood, shirt, glasses & download SVG.
+- [Sketch Avatar Portrait](https://shikaui.vercel.app/z-crayon/avatar-portrait/) — Deterministic hand-drawn character avatar stack with wax tint rings.
+- [9-Crayon Color Picker](https://shikaui.vercel.app/z-crayon/crayon-picker/) — The signature interactive 9-wax-crayon selector — click any crayon to re-theme globally.
+- [Peelable Crayon Sticker](https://shikaui.vercel.app/z-crayon/sticker/) — 16 authentic doodle stickers (planet, cassette, rainbow, sun, burst) with tilt bounce.
+- [Airmail Postcard](https://shikaui.vercel.app/z-crayon/sticker-postcard/) — Hand-drawn airmail postcard with striped border, masking tape & interactive sticker remix.
+- [48-Icon Crayon Atlas](https://shikaui.vercel.app/z-crayon/icon/) — Hand-drawn 48-icon sprite atlas — click any icon to copy its name.
+- [Textured Paper Sheet](https://shikaui.vercel.app/z-crayon/paper/) — Warm grain sketchbook paper card with optional masking tape strip and pencil note.
+- [Wax Callout Box](https://shikaui.vercel.app/z-crayon/callout/) — Framed crayon-tinted callout card with matching icon for tips, info & warnings.
+- [Marker Highlighter](https://shikaui.vercel.app/z-crayon/highlight/) — Hand-drawn wax highlighter mark behind text — click to cycle highlight styles.
+- [Kalam Marker Heading](https://shikaui.vercel.app/z-crayon/heading/) — Expressive Kalam Bold heading primitive with crayon accent and underline mark.
+- [Patrick Hand Copy](https://shikaui.vercel.app/z-crayon/text/) — Editorial handwriting text block with lead, muted, and crayon accent variants.
+- [Wavy Underline Link](https://shikaui.vercel.app/z-crayon/link/) — Crayon-accent link that turns into a playful wavy underline on hover.
+- [Crayon Rail Divider](https://shikaui.vercel.app/z-crayon/separator/) — Hand-drawn horizontal crayon divider rule with ink or accent color toggle.
+- [Sketch Flowchart](https://shikaui.vercel.app/z-crayon/flow/) — Hand-drawn vertical flow diagram with crayon arrows and parallel fork box.
+- [Layered Wax Card](https://shikaui.vercel.app/z-crayon/layer-card/) — Colored wax outer tray cradling a crisp cream paper card with masking tape.
+- [Layered Sketch Modal](https://shikaui.vercel.app/z-crayon/layer-dialog/) — Multi-layered wax modal sheet with header bar, body scroll & action footer.
+- [Clipboard Snippet](https://shikaui.vercel.app/z-crayon/clipboard-text/) — Inline or framed scrawl-highlighted command snippet with one-click copy.
+- [Hand-Framed Fieldset](https://shikaui.vercel.app/z-crayon/fieldset/) — Grouped form fieldset inside a rough crayon frame with marker legend.
+- [Table of Contents Rail](https://shikaui.vercel.app/z-crayon/toc/) — Sticky-ready section outline with scrawl highlight following the active link.
+- [Sketch Auto-Grid](https://shikaui.vercel.app/z-crayon/grid/) — Responsive grid container with live 2 / 3 / 4 column switch.
+- [Sketch Text Input](https://shikaui.vercel.app/z-crayon/input/) — Hand-framed input with crayon focus underline and invalid state feedback.
+- [Framed Input Group](https://shikaui.vercel.app/z-crayon/input-group/) — Input wrapped inside one crayon frame with leading icon and action pill.
+- [Secret Key Input](https://shikaui.vercel.app/z-crayon/sensitive-input/) — Password or API token field with inline Show/Hide toggle pill.
+- [Sketch Note Textarea](https://shikaui.vercel.app/z-crayon/textarea/) — Resizable hand-framed textarea with live character count badge.
+- [Crayon Number Field](https://shikaui.vercel.app/z-crayon/number-field/) — Round wax decrement & increment buttons flanking a centered numeric input.
+- [Scribble Checkbox](https://shikaui.vercel.app/z-crayon/checkbox/) — Hand-drawn square box with scrawl-square wax fill and rotated checkmark.
+- [Checklist Group](https://shikaui.vercel.app/z-crayon/checkbox-group/) — Grouped scribble checkboxes with live selected count badge.
+- [Hand-Drawn Radio](https://shikaui.vercel.app/z-crayon/radio/) — Circular crayon disc outline with wax inner dot when selected.
+- [Sketch Radio Group](https://shikaui.vercel.app/z-crayon/radio-group/) — Accessible single-choice group using authentic disc radio dots.
+- [Wax Pill Switch](https://shikaui.vercel.app/z-crayon/switch/) — Hand-inked toggle track with sliding wax thumb and scrawl color fill.
+- [Crayon Rail Slider](https://shikaui.vercel.app/z-crayon/slider/) — Range input drawn over a textured hand-inked crayon rail with live wax fill.
+- [Dual-Thumb Wax Range](https://shikaui.vercel.app/z-crayon/range/) — Min/Max price or volume band drawn with two handles over one crayon rail.
+- [Scrawl Segmented Control](https://shikaui.vercel.app/z-crayon/segmented/) — Framed option group with animated crayon scrawl fill moving to the chosen item.
+- [Sketch Dropdown Select](https://shikaui.vercel.app/z-crayon/select/) — Custom crayon listbox select with textured paper menu & scrawl hover.
+- [Searchable Combobox](https://shikaui.vercel.app/z-crayon/combobox/) — Type-to-filter paper dropdown with instant matching and clear button.
+- [Typeahead Autocomplete](https://shikaui.vercel.app/z-crayon/autocomplete/) — Fast inline typeahead that completes component names on click or Enter.
+- [Crayon Tag Input](https://shikaui.vercel.app/z-crayon/tags/) — Add framed chip tags with Enter and remove them with × or Backspace.
+- [Sketch Date Picker](https://shikaui.vercel.app/z-crayon/date-picker/) — Calendar trigger opening a crayon-drawn month grid with scrawl day selection.
+- [Swatch Color Picker](https://shikaui.vercel.app/z-crayon/color-picker/) — 9-crayon wax swatch dots with live hex readout and copy button.
+- [Sketch OTP Passcode](https://shikaui.vercel.app/z-crayon/otp/) — Six-digit crayon vault boxes with auto-advance, paste & verify cue.
+- [Password Strength Meter](https://shikaui.vercel.app/z-crayon/strength-meter/) — Live password field paired with a 5-segment diagonal wax strength gauge.
+- [Taped File Dropzone](https://shikaui.vercel.app/z-crayon/dropzone/) — Dashed paper drop target that accepts drag/drop or click and shows file details.
+- [Sketch Cargo Queue](https://shikaui.vercel.app/z-crayon/file-upload/) — Upload queue list with add/remove items and animated wax progress bar.
+- [Consent Guard Bar](https://shikaui.vercel.app/z-crayon/confirm-check/) — Scribble checkbox that safely unlocks the confirm pill once agreed.
+- [Postcard Waitlist](https://shikaui.vercel.app/z-crayon/newsletter/) — Email signup card with instant validation and stamped thank-you state.
+- [Wax Status Badge](https://shikaui.vercel.app/z-crayon/badge/) — Hand-inked crayon pill badges across Ready, New, Draft & Busy hues.
+- [Scrawl Banner](https://shikaui.vercel.app/z-crayon/banner/) — Full-width crayon scrawl announcement strip with action pill & dismiss button.
+- [Framed Sketch Alert](https://shikaui.vercel.app/z-crayon/alert/) — Dismissible framed alert card with tone icon (info / warn / success).
+- [Sketchbook Toast](https://shikaui.vercel.app/z-crayon/toast/) — Button that fires a paper-framed toast notification with close disc.
+- [Notification Stack](https://shikaui.vercel.app/z-crayon/notify-stack/) — Interactive notification queue where new paper notes stack and dismiss cleanly.
+- [Wax Bubble Tooltip](https://shikaui.vercel.app/z-crayon/tooltip/) — Hover or focus trigger showing a textured crayon tooltip bubble.
+- [Paper Frame Popover](https://shikaui.vercel.app/z-crayon/popover/) — Click trigger opening an inline paper-grain popover card with close disc.
+- [Sketch Modal Dialog](https://shikaui.vercel.app/z-crayon/dialog/) — Accessible modal dialog framed on textured cream paper with backdrop & Esc.
+- [Confirm Alert Dialog](https://shikaui.vercel.app/z-crayon/alert-dialog/) — High-contrast destructive confirmation modal using red danger crayon action.
+- [Paper Slide Drawer](https://shikaui.vercel.app/z-crayon/drawer/) — Side sheet drawer sliding out from the right edge with hand-drawn grip.
+- [Dropdown Action Menu](https://shikaui.vercel.app/z-crayon/menu/) — Textured paper action menu with crayon-filled hover items & icons.
+- [Right-Click Menu](https://shikaui.vercel.app/z-crayon/context-menu/) — Right-click (or tap) target revealing a framed sketch context menu.
+- [Command Palette](https://shikaui.vercel.app/z-crayon/command/) — Quick searchable command launcher styled as a taped sketchbook modal.
+- [Help Circle Popover](https://shikaui.vercel.app/z-crayon/help/) — Compact hand-drawn `?` icon disc toggling a floating tip bubble.
+- [Wax Progress Bar](https://shikaui.vercel.app/z-crayon/progress/) — Diagonal crosshatched crayon fill bar inside a hand-drawn pill track.
+- [Segmented Crayon Meter](https://shikaui.vercel.app/z-crayon/meter/) — 10-block masked crayon gauge measuring quota, battery, or ink.
+- [Sketch Loading Spinner](https://shikaui.vercel.app/z-crayon/spinner/) — Continuous spinning hand-inked arc indicator colored by the active crayon.
+- [Scribble Skeleton](https://shikaui.vercel.app/z-crayon/skeleton/) — Animated crayon-stroke loading placeholders breathing gently on cream paper.
+- [Doodled Empty State](https://shikaui.vercel.app/z-crayon/empty-state/) — Playful sticker-topped blank canvas card with clear recovery button.
+- [Live Status Pill](https://shikaui.vercel.app/z-crayon/status-dot/) — Clickable status dot badge cycling Idle, Live, Busy & Done states.
+- [Scrawl Highlighter Tabs](https://shikaui.vercel.app/z-crayon/tabs/) — Tabbed navigation where a textured crayon scrawl marks the active tab.
+- [Hand-Ruled Accordion](https://shikaui.vercel.app/z-crayon/accordion/) — Expandable FAQ rows divided by sketchy horizontal crayon rails.
+- [Foldable Note Panel](https://shikaui.vercel.app/z-crayon/collapsible/) — Single hand-ruled disclosure trigger opening extra sketchbook context.
+- [Sketch Breadcrumbs](https://shikaui.vercel.app/z-crayon/breadcrumbs/) — Clickable trail with hand-drawn chevrons showing current notebook page.
+- [Crayon Page Strip](https://shikaui.vercel.app/z-crayon/pagination/) — Compact page switcher highlighting the active page with a square scrawl.
+- [Framed Editor Toolbar](https://shikaui.vercel.app/z-crayon/toolbar/) — Compact sketch toolbar grouping undo, redo, pencil & save disc buttons.
+- [Sketchbook Sidebar](https://shikaui.vercel.app/z-crayon/sidebar/) — Collapsible vertical nav groups with scrawl highlight on current link.
+- [Pressable Wax Toggle](https://shikaui.vercel.app/z-crayon/toggle-button/) — Standalone toggle pill stamping a scrawl wax fill when pressed.
+- [Format Toggle Group](https://shikaui.vercel.app/z-crayon/toggle-group/) — Multi-select B / I / U / S formatting toggle bar with wax active state.
+- [Copy Disc Button](https://shikaui.vercel.app/z-crayon/copy-button/) — One-click copy pill that morphs smoothly into a check mark with chime.
+- [Framed Code Block](https://shikaui.vercel.app/z-crayon/code-block/) — Wax-header code snippet frame with copy button & crisp monospace body.
+- [Crayon Keycap Chips](https://shikaui.vercel.app/z-crayon/kbd/) — Hand-drawn keyboard shortcut caps with crisp offset ink shadow.
+- [Wax-Header Table](https://shikaui.vercel.app/z-crayon/table/) — Dashed-row data table with wax header fill — click headers to sort live.
+- [5-Star Wax Rating](https://shikaui.vercel.app/z-crayon/rating/) — Interactive hand-inked stars with hover preview and pop score chime.
+- [Sketch Upvote Counter](https://shikaui.vercel.app/z-crayon/vote/) — Toggleable upvote pill with wax fill pop and live tally.
+- [Save Ribbon Button](https://shikaui.vercel.app/z-crayon/bookmark/) — Bookmark toggle switching cleanly between Save & Saved with chime.
+- [Wax Scratch Spoiler](https://shikaui.vercel.app/z-crayon/spoiler/) — Concealed note covered with thick crayon scribble — click to reveal.
+- [Hand-Drawn Donut Gauge](https://shikaui.vercel.app/z-crayon/metric-ring/) — Circular crayon-stroke progress ring updating cleanly on click.
+- [Marker KPI Stat Card](https://shikaui.vercel.app/z-crayon/stat/) — Bold Kalam KPI metric with wax growth badge inside a paper card.
+- [Sketch Saga Timeline](https://shikaui.vercel.app/z-crayon/timeline/) — Vertical dotted timeline marking steps with crayon dots.
+- [3-Step Mini Wizard](https://shikaui.vercel.app/z-crayon/wizard/) — Guided Back / Next stepper with crayon dot progress indicator.
+- [Mini Sketch Kanban](https://shikaui.vercel.app/z-crayon/kanban/) — Tactile task cards you can advance across To Do, Doing & Done columns.
+- [Reorderable Checklist](https://shikaui.vercel.app/z-crayon/sortable/) — Move items up/down and check them off with instant crayon fills.
+- [Postcard Carousel](https://shikaui.vercel.app/z-crayon/carousel/) — Swipeable 3-slide sticker card carousel with prev/next discs and dots.
+- [Pocket Month Calendar](https://shikaui.vercel.app/z-crayon/calendar-mini/) — Compact inline calendar sheet with clickable wax-circled day picker.
+- [Focus Kitchen Timer](https://shikaui.vercel.app/z-crayon/timer/) — Live ticking countdown clock with start, pause & reset crayon buttons.
+- [Notebook Chat Stream](https://shikaui.vercel.app/z-crayon/chat-bubble/) — Hand-drawn message bubbles with instant composer to append notes.
+- [Sketch Code Diff](https://shikaui.vercel.app/z-crayon/diff-view/) — Clean green/red marker diff panel with Apply Patch toggle button.
+- [5-Step Crayon Ramp](https://shikaui.vercel.app/z-crayon/color-ramp/) — Tonal crayon swatch ramp — click any step to copy its exact hex value.
+- [Cassette Voice Memo](https://shikaui.vercel.app/z-crayon/voice-memo/) — Live ticking audio memo recorder with 10-bar animated wax waveform.

@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="en" data-crayon="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Z-Crayon · Vol. 03 · 100 Sketchbook Web Components · ShikaUI</title>
+<link rel="icon" type="image/webp" href="../gallery/nano/nb-shikaui-logo.webp">
+<meta name="description" content="100 original zero-dependency hand-drawn wax-crayon Web Components on cream paper with 9 live theme crayons, 48 inline vector icons, 16 doodle stickers & Web Audio SFX.">
+<style>
+@font-face{font-family:"CrayonHand";src:url("fonts/patrick-hand.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"CrayonMarker";src:url("fonts/kalam-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"ShikaGeistMono";src:url("../fonts/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --ink:#171d2b;--muted:#48506a;--paper:#fffaf0;--sheet:#fffef8;
+  --fill:#ffda2b;--paint:#ffcb12;--accent:#765400;--danger:#a01d39;
+}
+html[data-crayon="yellow"]{--fill:#ffda2b;--paint:#ffcb12;--accent:#765400}
+html[data-crayon="orange"]{--fill:#ff9945;--paint:#ff7214;--accent:#993a00}
+html[data-crayon="red"]{--fill:#ff686a;--paint:#ec273b;--accent:#aa1930}
+html[data-crayon="pink"]{--fill:#ff87bb;--paint:#ff4095;--accent:#a31559}
+html[data-crayon="purple"]{--fill:#be9bff;--paint:#7838cd;--accent:#6723a9}
+html[data-crayon="blue"]{--fill:#72b3ff;--paint:#105edc;--accent:#174eae}
+html[data-crayon="teal"]{--fill:#43daca;--paint:#00b7a3;--accent:#00665c}
+html[data-crayon="green"]{--fill:#68db8b;--paint:#15bc65;--accent:#006833}
+html[data-crayon="graphite"]{--fill:#a8b2c6;--paint:#273048;--accent:#273048}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;background:var(--paper)}
+body{
+  margin:0;color:var(--ink);
+  background:var(--paper) url("assets/paper.svg") center/240px;
+  font:400 17.5px/1.4 "CrayonHand","Comic Sans MS",cursive;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+
+/* Topbar with logo, 9 interactive crayons & nav buttons */
+.top{
+  position:sticky;top:0;z-index:200;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid color-mix(in srgb,var(--ink) 16%,transparent);
+}
+.top-in{
+  max-width:1240px;margin:0 auto;padding:10px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.wordmark{
+  display:inline-flex;align-items:center;gap:1px;position:relative;padding-bottom:6px;
+  font:700 clamp(24px,3vw,32px)/1 "CrayonMarker",cursive;letter-spacing:.02em;
+  text-shadow:2px 2px 0 #171d2b;-webkit-text-stroke:1px #171d2b;
+}
+.wordmark::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+  background:var(--paint);-webkit-mask:url("assets/rail.svg") center/100% 100% no-repeat;mask:url("assets/rail.svg") center/100% 100% no-repeat;
+}
+.wordmark span{display:inline-block}
+.picker-wrap{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.picker-note{font:700 15px/1 "CrayonMarker",cursive;color:#105edc;transform:rotate(-3deg)}
+.top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-pill{
+  position:relative;display:inline-flex;align-items:center;gap:5px;padding:7px 14px;
+  border:0;background:var(--sheet);color:var(--ink);text-decoration:none;cursor:pointer;
+  font:700 14.5px/1 "CrayonMarker",cursive;border-radius:999px;
+  transition:transform .15s;
+}
+.nav-pill::before{content:"";position:absolute;inset:-2px;pointer-events:none;border:0 solid transparent;border-image:url("assets/pill.svg") 26 36 / .72rem 1.15rem stretch}
+.nav-pill.solid{background:var(--fill) url("assets/wax.svg") center/170px}
+.nav-pill:hover{transform:rotate(-2.4deg) scale(1.04)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:24px 18px 80px}
+
+/* Sampler Hero — vibrant 3-column sketchbook layout */
+.sampler{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 28px;
+  align-items:center;padding:20px 0 32px;
+}
+.s-block{display:grid;gap:12px;min-width:0}
+.s-h{margin:0;font:700 24px/1.1 "CrayonMarker",cursive;display:flex;align-items:center;gap:8px}
+.s-center{display:grid;justify-items:center}
+.hero-rail{height:10px;width:100%;margin:6px 0 28px;background:var(--ink);opacity:.38;-webkit-mask:url("assets/rail.svg") center/100% 100% no-repeat;mask:url("assets/rail.svg") center/100% 100% no-repeat}
+
+/* Filter toolbar */
+.tools{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:22px;padding:12px 16px;
+  border:.28rem solid transparent;border-image:url("assets/frame.svg") 26 / .95rem stretch;
+  border-radius:16px;background:var(--sheet);box-shadow:3px 4px 0 var(--ink);
+}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{
+  position:relative;isolation:isolate;appearance:none;border:0;background:transparent;
+  padding:6px 13px;border-radius:10px;cursor:pointer;font:700 15px/1.1 "CrayonMarker",cursive;color:var(--ink);
+}
+.tab.on::before{
+  content:"";position:absolute;inset:-2px -3px;z-index:-1;
+  background:var(--fill) url("assets/wax.svg") center/160px;
+  -webkit-mask:url("assets/scrawl.svg") center/100% 100% no-repeat;mask:url("assets/scrawl.svg") center/100% 100% no-repeat;
+  transform:rotate(-1.6deg);
+}
+.search{
+  min-width:220px;flex:1;max-width:300px;padding:7px 12px;
+  border:2px solid var(--ink);border-radius:10px;background:var(--paper);
+  font:400 16px/1.2 "CrayonHand",cursive;color:var(--ink);
+}
+.search:focus{outline:2.5px dashed #114bbd;outline-offset:2px}
+.count-lbl{font:700 14px/1 "CrayonMarker",cursive;color:var(--accent)}
+
+/* 100 Component Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{
+  display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;min-width:0;
+  border:.3rem solid transparent;border-image:url("assets/frame.svg") 26 / .95rem stretch;
+  border-radius:14px 11px 13px 12px;background:var(--sheet);
+  box-shadow:3px 4px 0 var(--ink);transition:transform .16s ease-out;
+}
+.card:hover{transform:translateY(-2px)}
+.card[hidden]{display:none}
+.card-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.num{font:700 13px/1 "ShikaGeistMono",monospace;color:var(--accent)}
+.card-hd h3{margin:0;font:700 20px/1.12 "CrayonMarker",cursive;flex:1;min-width:120px}
+.cat-pill{
+  padding:2px 8px;border:1.5px solid var(--ink);border-radius:999px;
+  background:color-mix(in srgb,var(--fill) 36%,var(--sheet));font:700 11px/1.1 "CrayonMarker",cursive;white-space:nowrap;
+}
+.how{margin:0;font-size:15.5px;line-height:1.35;color:var(--muted)}
+.tag-row code{
+  display:inline-block;padding:2px 7px;border-radius:6px;background:var(--paper);
+  border:1.4px dashed rgba(23,29,43,.32);font:600 12.5px/1.3 "ShikaGeistMono",monospace;
+}
+.stage{
+  flex:1;min-height:108px;padding:16px 12px;border-radius:10px;
+  background:var(--paper) url("assets/paper.svg") center/240px;
+  border:1.5px dashed rgba(23,29,43,.22);
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;overflow:visible;
+}
+.acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.pill{
+  appearance:none;border:1.8px solid var(--ink);border-radius:999px;padding:5px 11px;
+  background:var(--sheet);color:var(--ink);text-decoration:none;cursor:pointer;
+  font:700 12.5px/1 "CrayonMarker",cursive;transition:transform .14s;
+}
+.pill.pri{background:var(--fill) url("assets/wax.svg") center/150px}
+.pill:hover{transform:rotate(-2deg) scale(1.03)}
+
+.foot{
+  margin-top:42px;padding-top:18px;border-top:2px dashed rgba(23,29,43,.24);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:15px;color:var(--muted);
+}
+.foot a{color:var(--accent);text-decoration:underline}
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(calc(100% + 48px));opacity:0;
+  padding:9px 18px;border:2px solid var(--ink);border-radius:999px;
+  background:var(--fill) url("assets/wax.svg") center/160px;box-shadow:3px 3px 0 var(--ink);
+  font:700 15px/1 "CrayonMarker",cursive;transition:transform .2s,opacity .2s;z-index:999;pointer-events:none;
+}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+
+@media(max-width:960px){.sampler{grid-template-columns:1fr 1fr}.s-center{grid-column:1 / -1;order:-1}}
+@media(max-width:640px){.sampler{grid-template-columns:1fr}.top-in{justify-content:center}.picker-note{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../" aria-label="ShikaUI Home">
+      <span class="wordmark"><span style="color:#ec273b;transform:rotate(-4deg)">Z</span><span style="color:#105edc;transform:rotate(4deg)">-</span><span style="color:#ffcb12;transform:rotate(-4deg)">C</span><span style="color:#15bc65;transform:rotate(4deg)">R</span><span style="color:#ff7214;transform:rotate(-4deg)">A</span><span style="color:#ff4095;transform:rotate(4deg)">Y</span><span style="color:#7838cd;transform:rotate(-4deg)">O</span><span style="color:#00b7a3;transform:rotate(4deg)">N</span></span>
+    </a>
+    <div class="picker-wrap">
+      <span class="picker-note">Pick a color! &rarr;</span>
+      <crayon-picker></crayon-picker>
+    </div>
+    <div class="top-links">
+      <a class="nav-pill solid" href="#vault">100 Controls</a>
+      <a class="nav-pill" href="../">Home</a>
+      <a class="nav-pill" href="../z-capsule/">Z-Capsule</a>
+      <a class="nav-pill" href="../z-sakuga/">Z-Sakuga</a>
+      <button class="nav-pill" type="button" id="sfx-btn">SFX: On</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sampler" aria-label="Live Z-Crayon Sampler">
+    <div class="s-block">
+      <h2 class="s-h">Buttons <crayon-sticker name="star" style="transform:scale(.55);margin:-14px"></crayon-sticker></h2>
+      <crayon-button>Press me</crayon-button>
+      <crayon-button variant="outline" icon="help">How to play</crayon-button>
+      <div style="display:flex;gap:10px;align-items:center">
+        <crayon-toggle-button pressed>Favorite</crayon-toggle-button>
+        <crayon-icon-button icon="previous" label="Prev"></crayon-icon-button>
+        <crayon-icon-button icon="next" variant="solid" label="Next"></crayon-icon-button>
+      </div>
+    </div>
+    <div class="s-center">
+      <crayon-audio-player></crayon-audio-player>
+    </div>
+    <div class="s-block">
+      <h2 class="s-h">Fields <crayon-sticker name="zigzag" style="transform:scale(.55);margin:-14px"></crayon-sticker></h2>
+      <crayon-input label="Track title" value="Sketchbook Jam"></crayon-input>
+      <crayon-select label="Tune" items="Sketchbook Jam,Wax & Paper,Sunday Doodles"></crayon-select>
+    </div>
+    <div class="s-block">
+      <h2 class="s-h">Controls <crayon-sticker name="bolt" style="transform:scale(.55);margin:-14px"></crayon-sticker></h2>
+      <crayon-slider label="Ink level" value="72"></crayon-slider>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <crayon-checkbox checked>Doodles</crayon-checkbox>
+        <crayon-switch checked>Tape</crayon-switch>
+      </div>
+      <crayon-segmented items="Small,Medium,Large" value="Medium"></crayon-segmented>
+    </div>
+    <div class="s-block">
+      <h2 class="s-h">Menus &amp; Overlays <crayon-sticker name="heart" style="transform:scale(.55);margin:-14px"></crayon-sticker></h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <crayon-menu></crayon-menu>
+        <crayon-toast></crayon-toast>
+      </div>
+      <crayon-tooltip tip="100% pure ShikaUI Shadow DOM!">Hover here</crayon-tooltip>
+    </div>
+    <div class="s-block">
+      <h2 class="s-h">Feedback <crayon-sticker name="sparkle" style="transform:scale(.55);margin:-14px"></crayon-sticker></h2>
+      <crayon-progress label="Ink remaining" value="72"></crayon-progress>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <crayon-badge color="green" icon="check">Ready</crayon-badge>
+        <crayon-badge color="pink">New</crayon-badge>
+        <crayon-badge color="blue">Draft</crayon-badge>
+        <crayon-badge color="orange">Busy</crayon-badge>
+      </div>
+    </div>
+  </section>
+
+  <div class="hero-rail" aria-hidden="true"></div>
+
+  <section id="vault">
+    <div class="tools">
+      <div class="tabs" role="tablist" aria-label="Filter Z-Crayon components">
+        <button class="tab on" type="button" data-cat="All">All</button>
+        <button class="tab" type="button" data-cat="Core Craft">Core Craft</button>
+        <button class="tab" type="button" data-cat="Forms &amp; Inputs">Forms &amp; Inputs</button>
+        <button class="tab" type="button" data-cat="Feedback &amp; Overlays">Feedback &amp; Overlays</button>
+        <button class="tab" type="button" data-cat="Nav, Data &amp; Widgets">Nav, Data &amp; Widgets</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Search 100 crayon controls...">
+      <span class="count-lbl" id="cnt">100 / 100</span>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card" data-cat="Core Craft" data-search="crayon pill button button core craft nine-slice wax pill button (solid/outline/ghost) with playful tilt, press squish &amp; busy spinner.">
+  <div class="card-hd"><span class="num">#01</span><h3>Crayon Pill Button</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Nine-slice wax pill button (solid/outline/ghost) with playful tilt, press squish &amp; busy spinner.</p>
+  <div class="tag-row"><code>&lt;crayon-button&gt;</code></div>
+  <div class="stage"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><crayon-button>Press me</crayon-button><crayon-button variant="outline" icon="help">How to play</crayon-button><crayon-button variant="ghost" icon="sparkle">Ghost</crayon-button></div></div>
+  <div class="acts">
+    <a class="pill pri" href="button/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-button.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Crayon Pill Button&quot; (&lt;crayon-button&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/button/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-button.json or load button.js as a classic script. Nine-slice wax pill button (solid/outline/ghost) with playful tilt, press squish &amp; busy spinner.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="disc icon button icon-button core craft hand-drawn circular wax disc icon trigger with toggleable aria-pressed state.">
+  <div class="card-hd"><span class="num">#02</span><h3>Disc Icon Button</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Hand-drawn circular wax disc icon trigger with toggleable aria-pressed state.</p>
+  <div class="tag-row"><code>&lt;crayon-icon-button&gt;</code></div>
+  <div class="stage"><div style="display:flex;gap:12px;align-items:center"><crayon-icon-button icon="heart" toggle label="Favorite"></crayon-icon-button><crayon-icon-button icon="previous" variant="outline" label="Prev"></crayon-icon-button><crayon-icon-button icon="next" variant="solid" label="Next"></crayon-icon-button><crayon-icon-button icon="help" variant="ghost" label="Help"></crayon-icon-button></div></div>
+  <div class="acts">
+    <a class="pill pri" href="icon-button/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-icon-button.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Disc Icon Button&quot; (&lt;crayon-icon-button&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/icon-button/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-icon-button.json or load icon-button.js as a classic script. Hand-drawn circular wax disc icon trigger with toggleable aria-pressed state.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="crayon button group button-group core craft coordinated horizontal or vertical row of wax buttons with active selection highlight.">
+  <div class="card-hd"><span class="num">#03</span><h3>Crayon Button Group</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Coordinated horizontal or vertical row of wax buttons with active selection highlight.</p>
+  <div class="tag-row"><code>&lt;crayon-button-group&gt;</code></div>
+  <div class="stage"><crayon-button-group></crayon-button-group></div>
+  <div class="acts">
+    <a class="pill pri" href="button-group/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-button-group.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Crayon Button Group&quot; (&lt;crayon-button-group&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/button-group/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-button-group.json or load button-group.js as a classic script. Coordinated horizontal or vertical row of wax buttons with active selection highlight.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="wax play disc play-button core craft iconic saturated wax disc with white crayon glint that morphs between play &amp; pause.">
+  <div class="card-hd"><span class="num">#04</span><h3>Wax Play Disc</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Iconic saturated wax disc with white crayon glint that morphs between play &amp; pause.</p>
+  <div class="tag-row"><code>&lt;crayon-play-button&gt;</code></div>
+  <div class="stage"><div style="display:flex;gap:16px;align-items:center"><crayon-play-button size="sm"></crayon-play-button><crayon-play-button></crayon-play-button></div></div>
+  <div class="acts">
+    <a class="pill pri" href="play-button/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-play-button.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Wax Play Disc&quot; (&lt;crayon-play-button&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/play-button/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-play-button.json or load play-button.js as a classic script. Iconic saturated wax disc with white crayon glint that morphs between play &amp; pause.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="sketchbook audio player audio-player core craft taped sketchbook audio card with live web audio synth melody loop, seek rail &amp; transport.">
+  <div class="card-hd"><span class="num">#05</span><h3>Sketchbook Audio Player</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Taped sketchbook audio card with live Web Audio synth melody loop, seek rail &amp; transport.</p>
+  <div class="tag-row"><code>&lt;crayon-audio-player&gt;</code></div>
+  <div class="stage"><crayon-audio-player></crayon-audio-player></div>
+  <div class="acts">
+    <a class="pill pri" href="audio-player/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-audio-player.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketchbook Audio Player&quot; (&lt;crayon-audio-player&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/audio-player/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-audio-player.json or load audio-player.js as a classic script. Taped sketchbook audio card with live Web Audio synth melody loop, seek rail &amp; transport.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="avatar sketch studio avatar-builder core craft interactive hand-drawn portrait studio — randomize hair, mood, shirt, glasses &amp; download svg.">
+  <div class="card-hd"><span class="num">#06</span><h3>Avatar Sketch Studio</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Interactive hand-drawn portrait studio — randomize hair, mood, shirt, glasses &amp; download SVG.</p>
+  <div class="tag-row"><code>&lt;crayon-avatar-builder&gt;</code></div>
+  <div class="stage"><crayon-avatar-builder></crayon-avatar-builder></div>
+  <div class="acts">
+    <a class="pill pri" href="avatar-builder/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-avatar-builder.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Avatar Sketch Studio&quot; (&lt;crayon-avatar-builder&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/avatar-builder/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-avatar-builder.json or load avatar-builder.js as a classic script. Interactive hand-drawn portrait studio — randomize hair, mood, shirt, glasses &amp; download SVG.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="sketch avatar portrait avatar-portrait core craft deterministic hand-drawn character avatar stack with wax tint rings.">
+  <div class="card-hd"><span class="num">#07</span><h3>Sketch Avatar Portrait</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Deterministic hand-drawn character avatar stack with wax tint rings.</p>
+  <div class="tag-row"><code>&lt;crayon-avatar-portrait&gt;</code></div>
+  <div class="stage"><div style="display:flex;gap:10px;align-items:center"><crayon-avatar-portrait seed="maya"></crayon-avatar-portrait><crayon-avatar-portrait seed="arjun"></crayon-avatar-portrait><crayon-avatar-portrait seed="sana"></crayon-avatar-portrait></div></div>
+  <div class="acts">
+    <a class="pill pri" href="avatar-portrait/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-avatar-portrait.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Avatar Portrait&quot; (&lt;crayon-avatar-portrait&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/avatar-portrait/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-avatar-portrait.json or load avatar-portrait.js as a classic script. Deterministic hand-drawn character avatar stack with wax tint rings.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="9-crayon color picker crayon-picker core craft the signature interactive 9-wax-crayon selector — click any crayon to re-theme globally.">
+  <div class="card-hd"><span class="num">#08</span><h3>9-Crayon Color Picker</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">The signature interactive 9-wax-crayon selector — click any crayon to re-theme globally.</p>
+  <div class="tag-row"><code>&lt;crayon-picker&gt;</code></div>
+  <div class="stage"><crayon-picker></crayon-picker></div>
+  <div class="acts">
+    <a class="pill pri" href="crayon-picker/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-crayon-picker.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;9-Crayon Color Picker&quot; (&lt;crayon-picker&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/crayon-picker/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-crayon-picker.json or load crayon-picker.js as a classic script. The signature interactive 9-wax-crayon selector — click any crayon to re-theme globally.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="peelable crayon sticker sticker core craft 16 authentic doodle stickers (planet, cassette, rainbow, sun, burst) with tilt bounce.">
+  <div class="card-hd"><span class="num">#09</span><h3>Peelable Crayon Sticker</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">16 authentic doodle stickers (planet, cassette, rainbow, sun, burst) with tilt bounce.</p>
+  <div class="tag-row"><code>&lt;crayon-sticker&gt;</code></div>
+  <div class="stage"><div style="display:flex;gap:12px;align-items:center"><crayon-sticker name="planet"></crayon-sticker><crayon-sticker name="cassette"></crayon-sticker><crayon-sticker name="rainbow"></crayon-sticker><crayon-sticker name="burst"></crayon-sticker></div></div>
+  <div class="acts">
+    <a class="pill pri" href="sticker/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sticker.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Peelable Crayon Sticker&quot; (&lt;crayon-sticker&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/sticker/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sticker.json or load sticker.js as a classic script. 16 authentic doodle stickers (planet, cassette, rainbow, sun, burst) with tilt bounce.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="airmail postcard sticker-postcard core craft hand-drawn airmail postcard with striped border, masking tape &amp; interactive sticker remix.">
+  <div class="card-hd"><span class="num">#10</span><h3>Airmail Postcard</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Hand-drawn airmail postcard with striped border, masking tape &amp; interactive sticker remix.</p>
+  <div class="tag-row"><code>&lt;crayon-sticker-postcard&gt;</code></div>
+  <div class="stage"><crayon-sticker-postcard></crayon-sticker-postcard></div>
+  <div class="acts">
+    <a class="pill pri" href="sticker-postcard/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sticker-postcard.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Airmail Postcard&quot; (&lt;crayon-sticker-postcard&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/sticker-postcard/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sticker-postcard.json or load sticker-postcard.js as a classic script. Hand-drawn airmail postcard with striped border, masking tape &amp; interactive sticker remix.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="48-icon crayon atlas icon core craft hand-drawn 48-icon sprite atlas — click any icon to copy its name.">
+  <div class="card-hd"><span class="num">#11</span><h3>48-Icon Crayon Atlas</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Hand-drawn 48-icon sprite atlas — click any icon to copy its name.</p>
+  <div class="tag-row"><code>&lt;crayon-icon&gt;</code></div>
+  <div class="stage"><crayon-icon></crayon-icon></div>
+  <div class="acts">
+    <a class="pill pri" href="icon/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-icon.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;48-Icon Crayon Atlas&quot; (&lt;crayon-icon&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/icon/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-icon.json or load icon.js as a classic script. Hand-drawn 48-icon sprite atlas — click any icon to copy its name.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="textured paper sheet paper core craft warm grain sketchbook paper card with optional masking tape strip and pencil note.">
+  <div class="card-hd"><span class="num">#12</span><h3>Textured Paper Sheet</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Warm grain sketchbook paper card with optional masking tape strip and pencil note.</p>
+  <div class="tag-row"><code>&lt;crayon-paper&gt;</code></div>
+  <div class="stage"><crayon-paper tape>Sketched ideas stay warmer on cream paper.</crayon-paper></div>
+  <div class="acts">
+    <a class="pill pri" href="paper/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-paper.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Textured Paper Sheet&quot; (&lt;crayon-paper&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/paper/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-paper.json or load paper.js as a classic script. Warm grain sketchbook paper card with optional masking tape strip and pencil note.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="wax callout box callout core craft framed crayon-tinted callout card with matching icon for tips, info &amp; warnings.">
+  <div class="card-hd"><span class="num">#13</span><h3>Wax Callout Box</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Framed crayon-tinted callout card with matching icon for tips, info &amp; warnings.</p>
+  <div class="tag-row"><code>&lt;crayon-callout&gt;</code></div>
+  <div class="stage"><crayon-callout kind="tip" title="Quick tip">Pick any wax crayon above to re-color the whole notebook live.</crayon-callout></div>
+  <div class="acts">
+    <a class="pill pri" href="callout/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-callout.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Wax Callout Box&quot; (&lt;crayon-callout&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/callout/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-callout.json or load callout.js as a classic script. Framed crayon-tinted callout card with matching icon for tips, info &amp; warnings.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="marker highlighter highlight core craft hand-drawn wax highlighter mark behind text — click to cycle highlight styles.">
+  <div class="card-hd"><span class="num">#14</span><h3>Marker Highlighter</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Hand-drawn wax highlighter mark behind text — click to cycle highlight styles.</p>
+  <div class="tag-row"><code>&lt;crayon-highlight&gt;</code></div>
+  <div class="stage"><crayon-highlight>Highlighted with real wax!</crayon-highlight></div>
+  <div class="acts">
+    <a class="pill pri" href="highlight/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-highlight.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Marker Highlighter&quot; (&lt;crayon-highlight&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/highlight/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-highlight.json or load highlight.js as a classic script. Hand-drawn wax highlighter mark behind text — click to cycle highlight styles.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="kalam marker heading heading core craft expressive kalam bold heading primitive with crayon accent and underline mark.">
+  <div class="card-hd"><span class="num">#15</span><h3>Kalam Marker Heading</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Expressive Kalam Bold heading primitive with crayon accent and underline mark.</p>
+  <div class="tag-row"><code>&lt;crayon-heading&gt;</code></div>
+  <div class="stage"><crayon-heading>Notebook Heading</crayon-heading></div>
+  <div class="acts">
+    <a class="pill pri" href="heading/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-heading.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Kalam Marker Heading&quot; (&lt;crayon-heading&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/heading/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-heading.json or load heading.js as a classic script. Expressive Kalam Bold heading primitive with crayon accent and underline mark.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="patrick hand copy text core craft editorial handwriting text block with lead, muted, and crayon accent variants.">
+  <div class="card-hd"><span class="num">#16</span><h3>Patrick Hand Copy</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Editorial handwriting text block with lead, muted, and crayon accent variants.</p>
+  <div class="tag-row"><code>&lt;crayon-text&gt;</code></div>
+  <div class="stage"><crayon-text>Patrick Hand makes interfaces feel genuinely human and friendly.</crayon-text></div>
+  <div class="acts">
+    <a class="pill pri" href="text/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-text.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Patrick Hand Copy&quot; (&lt;crayon-text&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/text/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-text.json or load text.js as a classic script. Editorial handwriting text block with lead, muted, and crayon accent variants.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="wavy underline link link core craft crayon-accent link that turns into a playful wavy underline on hover.">
+  <div class="card-hd"><span class="num">#17</span><h3>Wavy Underline Link</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Crayon-accent link that turns into a playful wavy underline on hover.</p>
+  <div class="tag-row"><code>&lt;crayon-link&gt;</code></div>
+  <div class="stage"><crayon-link href="#components">Explore all 100 crayons</crayon-link></div>
+  <div class="acts">
+    <a class="pill pri" href="link/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-link.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Wavy Underline Link&quot; (&lt;crayon-link&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/link/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-link.json or load link.js as a classic script. Crayon-accent link that turns into a playful wavy underline on hover.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="crayon rail divider separator core craft hand-drawn horizontal crayon divider rule with ink or accent color toggle.">
+  <div class="card-hd"><span class="num">#18</span><h3>Crayon Rail Divider</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Hand-drawn horizontal crayon divider rule with ink or accent color toggle.</p>
+  <div class="tag-row"><code>&lt;crayon-separator&gt;</code></div>
+  <div class="stage"><div style="width:100%;display:grid;gap:10px"><crayon-separator></crayon-separator><crayon-separator paint></crayon-separator></div></div>
+  <div class="acts">
+    <a class="pill pri" href="separator/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-separator.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Crayon Rail Divider&quot; (&lt;crayon-separator&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/separator/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-separator.json or load separator.js as a classic script. Hand-drawn horizontal crayon divider rule with ink or accent color toggle.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="sketch flowchart flow core craft hand-drawn vertical flow diagram with crayon arrows and parallel fork box.">
+  <div class="card-hd"><span class="num">#19</span><h3>Sketch Flowchart</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Hand-drawn vertical flow diagram with crayon arrows and parallel fork box.</p>
+  <div class="tag-row"><code>&lt;crayon-flow&gt;</code></div>
+  <div class="stage"><crayon-flow></crayon-flow></div>
+  <div class="acts">
+    <a class="pill pri" href="flow/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-flow.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Flowchart&quot; (&lt;crayon-flow&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/flow/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-flow.json or load flow.js as a classic script. Hand-drawn vertical flow diagram with crayon arrows and parallel fork box.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="layered wax card layer-card core craft colored wax outer tray cradling a crisp cream paper card with masking tape.">
+  <div class="card-hd"><span class="num">#20</span><h3>Layered Wax Card</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Colored wax outer tray cradling a crisp cream paper card with masking tape.</p>
+  <div class="tag-row"><code>&lt;crayon-layer-card&gt;</code></div>
+  <div class="stage"><crayon-layer-card title="Field Notes">Layered card with tinted outer frame and tape.</crayon-layer-card></div>
+  <div class="acts">
+    <a class="pill pri" href="layer-card/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-layer-card.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Layered Wax Card&quot; (&lt;crayon-layer-card&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/layer-card/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-layer-card.json or load layer-card.js as a classic script. Colored wax outer tray cradling a crisp cream paper card with masking tape.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="layered sketch modal layer-dialog core craft multi-layered wax modal sheet with header bar, body scroll &amp; action footer.">
+  <div class="card-hd"><span class="num">#21</span><h3>Layered Sketch Modal</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Multi-layered wax modal sheet with header bar, body scroll &amp; action footer.</p>
+  <div class="tag-row"><code>&lt;crayon-layer-dialog&gt;</code></div>
+  <div class="stage"><crayon-layer-dialog></crayon-layer-dialog></div>
+  <div class="acts">
+    <a class="pill pri" href="layer-dialog/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-layer-dialog.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Layered Sketch Modal&quot; (&lt;crayon-layer-dialog&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/layer-dialog/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-layer-dialog.json or load layer-dialog.js as a classic script. Multi-layered wax modal sheet with header bar, body scroll &amp; action footer.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="clipboard snippet clipboard-text core craft inline or framed scrawl-highlighted command snippet with one-click copy.">
+  <div class="card-hd"><span class="num">#22</span><h3>Clipboard Snippet</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Inline or framed scrawl-highlighted command snippet with one-click copy.</p>
+  <div class="tag-row"><code>&lt;crayon-clipboard-text&gt;</code></div>
+  <div class="stage"><crayon-clipboard-text text="npx shadcn add https://shikaui.vercel.app/r/z-crayon-button.json"></crayon-clipboard-text></div>
+  <div class="acts">
+    <a class="pill pri" href="clipboard-text/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-clipboard-text.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Clipboard Snippet&quot; (&lt;crayon-clipboard-text&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/clipboard-text/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-clipboard-text.json or load clipboard-text.js as a classic script. Inline or framed scrawl-highlighted command snippet with one-click copy.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="hand-framed fieldset fieldset core craft grouped form fieldset inside a rough crayon frame with marker legend.">
+  <div class="card-hd"><span class="num">#23</span><h3>Hand-Framed Fieldset</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Grouped form fieldset inside a rough crayon frame with marker legend.</p>
+  <div class="tag-row"><code>&lt;crayon-fieldset&gt;</code></div>
+  <div class="stage"><crayon-fieldset></crayon-fieldset></div>
+  <div class="acts">
+    <a class="pill pri" href="fieldset/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-fieldset.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Hand-Framed Fieldset&quot; (&lt;crayon-fieldset&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/fieldset/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-fieldset.json or load fieldset.js as a classic script. Grouped form fieldset inside a rough crayon frame with marker legend.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="table of contents rail toc core craft sticky-ready section outline with scrawl highlight following the active link.">
+  <div class="card-hd"><span class="num">#24</span><h3>Table of Contents Rail</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Sticky-ready section outline with scrawl highlight following the active link.</p>
+  <div class="tag-row"><code>&lt;crayon-toc&gt;</code></div>
+  <div class="stage"><crayon-toc></crayon-toc></div>
+  <div class="acts">
+    <a class="pill pri" href="toc/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toc.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Table of Contents Rail&quot; (&lt;crayon-toc&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/toc/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toc.json or load toc.js as a classic script. Sticky-ready section outline with scrawl highlight following the active link.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Core Craft" data-search="sketch auto-grid grid core craft responsive grid container with live 2 / 3 / 4 column switch.">
+  <div class="card-hd"><span class="num">#25</span><h3>Sketch Auto-Grid</h3><span class="cat-pill">Core Craft</span></div>
+  <p class="how">Responsive grid container with live 2 / 3 / 4 column switch.</p>
+  <div class="tag-row"><code>&lt;crayon-grid&gt;</code></div>
+  <div class="stage"><crayon-grid></crayon-grid></div>
+  <div class="acts">
+    <a class="pill pri" href="grid/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-grid.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Auto-Grid&quot; (&lt;crayon-grid&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/grid/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-grid.json or load grid.js as a classic script. Responsive grid container with live 2 / 3 / 4 column switch.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="sketch text input input forms &amp; inputs hand-framed input with crayon focus underline and invalid state feedback.">
+  <div class="card-hd"><span class="num">#26</span><h3>Sketch Text Input</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Hand-framed input with crayon focus underline and invalid state feedback.</p>
+  <div class="tag-row"><code>&lt;crayon-input&gt;</code></div>
+  <div class="stage"><crayon-input label="Track title" value="Sketchbook Jam"></crayon-input></div>
+  <div class="acts">
+    <a class="pill pri" href="input/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-input.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Text Input&quot; (&lt;crayon-input&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/input/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-input.json or load input.js as a classic script. Hand-framed input with crayon focus underline and invalid state feedback.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="framed input group input-group forms &amp; inputs input wrapped inside one crayon frame with leading icon and action pill.">
+  <div class="card-hd"><span class="num">#27</span><h3>Framed Input Group</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Input wrapped inside one crayon frame with leading icon and action pill.</p>
+  <div class="tag-row"><code>&lt;crayon-input-group&gt;</code></div>
+  <div class="stage"><crayon-input-group></crayon-input-group></div>
+  <div class="acts">
+    <a class="pill pri" href="input-group/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-input-group.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Framed Input Group&quot; (&lt;crayon-input-group&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/input-group/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-input-group.json or load input-group.js as a classic script. Input wrapped inside one crayon frame with leading icon and action pill.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="secret key input sensitive-input forms &amp; inputs password or api token field with inline show/hide toggle pill.">
+  <div class="card-hd"><span class="num">#28</span><h3>Secret Key Input</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Password or API token field with inline Show/Hide toggle pill.</p>
+  <div class="tag-row"><code>&lt;crayon-sensitive-input&gt;</code></div>
+  <div class="stage"><crayon-sensitive-input value="sk-crayon-9001"></crayon-sensitive-input></div>
+  <div class="acts">
+    <a class="pill pri" href="sensitive-input/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sensitive-input.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Secret Key Input&quot; (&lt;crayon-sensitive-input&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/sensitive-input/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sensitive-input.json or load sensitive-input.js as a classic script. Password or API token field with inline Show/Hide toggle pill.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="sketch note textarea textarea forms &amp; inputs resizable hand-framed textarea with live character count badge.">
+  <div class="card-hd"><span class="num">#29</span><h3>Sketch Note Textarea</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Resizable hand-framed textarea with live character count badge.</p>
+  <div class="tag-row"><code>&lt;crayon-textarea&gt;</code></div>
+  <div class="stage"><crayon-textarea></crayon-textarea></div>
+  <div class="acts">
+    <a class="pill pri" href="textarea/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-textarea.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Note Textarea&quot; (&lt;crayon-textarea&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/textarea/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-textarea.json or load textarea.js as a classic script. Resizable hand-framed textarea with live character count badge.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="crayon number field number-field forms &amp; inputs round wax decrement &amp; increment buttons flanking a centered numeric input.">
+  <div class="card-hd"><span class="num">#30</span><h3>Crayon Number Field</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Round wax decrement &amp; increment buttons flanking a centered numeric input.</p>
+  <div class="tag-row"><code>&lt;crayon-number-field&gt;</code></div>
+  <div class="stage"><crayon-number-field value="4" min="0" max="12"></crayon-number-field></div>
+  <div class="acts">
+    <a class="pill pri" href="number-field/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-number-field.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Crayon Number Field&quot; (&lt;crayon-number-field&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/number-field/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-number-field.json or load number-field.js as a classic script. Round wax decrement &amp; increment buttons flanking a centered numeric input.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="scribble checkbox checkbox forms &amp; inputs hand-drawn square box with scrawl-square wax fill and rotated checkmark.">
+  <div class="card-hd"><span class="num">#31</span><h3>Scribble Checkbox</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Hand-drawn square box with scrawl-square wax fill and rotated checkmark.</p>
+  <div class="tag-row"><code>&lt;crayon-checkbox&gt;</code></div>
+  <div class="stage"><div style="display:flex;gap:14px"><crayon-checkbox checked>Doodles</crayon-checkbox><crayon-checkbox>Paper grain</crayon-checkbox></div></div>
+  <div class="acts">
+    <a class="pill pri" href="checkbox/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-checkbox.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Scribble Checkbox&quot; (&lt;crayon-checkbox&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/checkbox/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-checkbox.json or load checkbox.js as a classic script. Hand-drawn square box with scrawl-square wax fill and rotated checkmark.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="checklist group checkbox-group forms &amp; inputs grouped scribble checkboxes with live selected count badge.">
+  <div class="card-hd"><span class="num">#32</span><h3>Checklist Group</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Grouped scribble checkboxes with live selected count badge.</p>
+  <div class="tag-row"><code>&lt;crayon-checkbox-group&gt;</code></div>
+  <div class="stage"><crayon-checkbox-group></crayon-checkbox-group></div>
+  <div class="acts">
+    <a class="pill pri" href="checkbox-group/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-checkbox-group.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Checklist Group&quot; (&lt;crayon-checkbox-group&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/checkbox-group/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-checkbox-group.json or load checkbox-group.js as a classic script. Grouped scribble checkboxes with live selected count badge.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="hand-drawn radio radio forms &amp; inputs circular crayon disc outline with wax inner dot when selected.">
+  <div class="card-hd"><span class="num">#33</span><h3>Hand-Drawn Radio</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Circular crayon disc outline with wax inner dot when selected.</p>
+  <div class="tag-row"><code>&lt;crayon-radio&gt;</code></div>
+  <div class="stage"><crayon-radio checked>Notebook Paper</crayon-radio></div>
+  <div class="acts">
+    <a class="pill pri" href="radio/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-radio.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Hand-Drawn Radio&quot; (&lt;crayon-radio&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/radio/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-radio.json or load radio.js as a classic script. Circular crayon disc outline with wax inner dot when selected.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="sketch radio group radio-group forms &amp; inputs accessible single-choice group using authentic disc radio dots.">
+  <div class="card-hd"><span class="num">#34</span><h3>Sketch Radio Group</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Accessible single-choice group using authentic disc radio dots.</p>
+  <div class="tag-row"><code>&lt;crayon-radio-group&gt;</code></div>
+  <div class="stage"><crayon-radio-group></crayon-radio-group></div>
+  <div class="acts">
+    <a class="pill pri" href="radio-group/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-radio-group.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Radio Group&quot; (&lt;crayon-radio-group&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/radio-group/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-radio-group.json or load radio-group.js as a classic script. Accessible single-choice group using authentic disc radio dots.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="wax pill switch switch forms &amp; inputs hand-inked toggle track with sliding wax thumb and scrawl color fill.">
+  <div class="card-hd"><span class="num">#35</span><h3>Wax Pill Switch</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Hand-inked toggle track with sliding wax thumb and scrawl color fill.</p>
+  <div class="tag-row"><code>&lt;crayon-switch&gt;</code></div>
+  <div class="stage"><div style="display:flex;gap:14px;align-items:center"><crayon-switch checked>Tape</crayon-switch><crayon-switch>Sound</crayon-switch></div></div>
+  <div class="acts">
+    <a class="pill pri" href="switch/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-switch.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Wax Pill Switch&quot; (&lt;crayon-switch&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/switch/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-switch.json or load switch.js as a classic script. Hand-inked toggle track with sliding wax thumb and scrawl color fill.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="crayon rail slider slider forms &amp; inputs range input drawn over a textured hand-inked crayon rail with live wax fill.">
+  <div class="card-hd"><span class="num">#36</span><h3>Crayon Rail Slider</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Range input drawn over a textured hand-inked crayon rail with live wax fill.</p>
+  <div class="tag-row"><code>&lt;crayon-slider&gt;</code></div>
+  <div class="stage"><crayon-slider label="Ink level" value="72"></crayon-slider></div>
+  <div class="acts">
+    <a class="pill pri" href="slider/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-slider.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Crayon Rail Slider&quot; (&lt;crayon-slider&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/slider/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-slider.json or load slider.js as a classic script. Range input drawn over a textured hand-inked crayon rail with live wax fill.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="dual-thumb wax range range forms &amp; inputs min/max price or volume band drawn with two handles over one crayon rail.">
+  <div class="card-hd"><span class="num">#37</span><h3>Dual-Thumb Wax Range</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Min/Max price or volume band drawn with two handles over one crayon rail.</p>
+  <div class="tag-row"><code>&lt;crayon-range&gt;</code></div>
+  <div class="stage"><crayon-range></crayon-range></div>
+  <div class="acts">
+    <a class="pill pri" href="range/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-range.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Dual-Thumb Wax Range&quot; (&lt;crayon-range&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/range/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-range.json or load range.js as a classic script. Min/Max price or volume band drawn with two handles over one crayon rail.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="scrawl segmented control segmented forms &amp; inputs framed option group with animated crayon scrawl fill moving to the chosen item.">
+  <div class="card-hd"><span class="num">#38</span><h3>Scrawl Segmented Control</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Framed option group with animated crayon scrawl fill moving to the chosen item.</p>
+  <div class="tag-row"><code>&lt;crayon-segmented&gt;</code></div>
+  <div class="stage"><crayon-segmented items="Small,Medium,Large" value="Medium"></crayon-segmented></div>
+  <div class="acts">
+    <a class="pill pri" href="segmented/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-segmented.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Scrawl Segmented Control&quot; (&lt;crayon-segmented&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/segmented/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-segmented.json or load segmented.js as a classic script. Framed option group with animated crayon scrawl fill moving to the chosen item.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="sketch dropdown select select forms &amp; inputs custom crayon listbox select with textured paper menu &amp; scrawl hover.">
+  <div class="card-hd"><span class="num">#39</span><h3>Sketch Dropdown Select</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Custom crayon listbox select with textured paper menu &amp; scrawl hover.</p>
+  <div class="tag-row"><code>&lt;crayon-select&gt;</code></div>
+  <div class="stage"><crayon-select label="Tune" items="Sketchbook Jam,Wax & Paper,Sunday Doodles"></crayon-select></div>
+  <div class="acts">
+    <a class="pill pri" href="select/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-select.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Dropdown Select&quot; (&lt;crayon-select&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/select/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-select.json or load select.js as a classic script. Custom crayon listbox select with textured paper menu &amp; scrawl hover.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="searchable combobox combobox forms &amp; inputs type-to-filter paper dropdown with instant matching and clear button.">
+  <div class="card-hd"><span class="num">#40</span><h3>Searchable Combobox</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Type-to-filter paper dropdown with instant matching and clear button.</p>
+  <div class="tag-row"><code>&lt;crayon-combobox&gt;</code></div>
+  <div class="stage"><crayon-combobox></crayon-combobox></div>
+  <div class="acts">
+    <a class="pill pri" href="combobox/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-combobox.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Searchable Combobox&quot; (&lt;crayon-combobox&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/combobox/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-combobox.json or load combobox.js as a classic script. Type-to-filter paper dropdown with instant matching and clear button.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="typeahead autocomplete autocomplete forms &amp; inputs fast inline typeahead that completes component names on click or enter.">
+  <div class="card-hd"><span class="num">#41</span><h3>Typeahead Autocomplete</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Fast inline typeahead that completes component names on click or Enter.</p>
+  <div class="tag-row"><code>&lt;crayon-autocomplete&gt;</code></div>
+  <div class="stage"><crayon-autocomplete></crayon-autocomplete></div>
+  <div class="acts">
+    <a class="pill pri" href="autocomplete/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-autocomplete.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Typeahead Autocomplete&quot; (&lt;crayon-autocomplete&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/autocomplete/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-autocomplete.json or load autocomplete.js as a classic script. Fast inline typeahead that completes component names on click or Enter.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="crayon tag input tags forms &amp; inputs add framed chip tags with enter and remove them with × or backspace.">
+  <div class="card-hd"><span class="num">#42</span><h3>Crayon Tag Input</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Add framed chip tags with Enter and remove them with × or Backspace.</p>
+  <div class="tag-row"><code>&lt;crayon-tags&gt;</code></div>
+  <div class="stage"><crayon-tags></crayon-tags></div>
+  <div class="acts">
+    <a class="pill pri" href="tags/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-tags.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Crayon Tag Input&quot; (&lt;crayon-tags&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/tags/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-tags.json or load tags.js as a classic script. Add framed chip tags with Enter and remove them with × or Backspace.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="sketch date picker date-picker forms &amp; inputs calendar trigger opening a crayon-drawn month grid with scrawl day selection.">
+  <div class="card-hd"><span class="num">#43</span><h3>Sketch Date Picker</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Calendar trigger opening a crayon-drawn month grid with scrawl day selection.</p>
+  <div class="tag-row"><code>&lt;crayon-date-picker&gt;</code></div>
+  <div class="stage"><crayon-date-picker></crayon-date-picker></div>
+  <div class="acts">
+    <a class="pill pri" href="date-picker/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-date-picker.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Date Picker&quot; (&lt;crayon-date-picker&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/date-picker/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-date-picker.json or load date-picker.js as a classic script. Calendar trigger opening a crayon-drawn month grid with scrawl day selection.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="swatch color picker color-picker forms &amp; inputs 9-crayon wax swatch dots with live hex readout and copy button.">
+  <div class="card-hd"><span class="num">#44</span><h3>Swatch Color Picker</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">9-crayon wax swatch dots with live hex readout and copy button.</p>
+  <div class="tag-row"><code>&lt;crayon-color-picker&gt;</code></div>
+  <div class="stage"><crayon-color-picker></crayon-color-picker></div>
+  <div class="acts">
+    <a class="pill pri" href="color-picker/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-color-picker.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Swatch Color Picker&quot; (&lt;crayon-color-picker&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/color-picker/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-color-picker.json or load color-picker.js as a classic script. 9-crayon wax swatch dots with live hex readout and copy button.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="sketch otp passcode otp forms &amp; inputs six-digit crayon vault boxes with auto-advance, paste &amp; verify cue.">
+  <div class="card-hd"><span class="num">#45</span><h3>Sketch OTP Passcode</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Six-digit crayon vault boxes with auto-advance, paste &amp; verify cue.</p>
+  <div class="tag-row"><code>&lt;crayon-otp&gt;</code></div>
+  <div class="stage"><crayon-otp></crayon-otp></div>
+  <div class="acts">
+    <a class="pill pri" href="otp/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-otp.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch OTP Passcode&quot; (&lt;crayon-otp&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/otp/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-otp.json or load otp.js as a classic script. Six-digit crayon vault boxes with auto-advance, paste &amp; verify cue.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="password strength meter strength-meter forms &amp; inputs live password field paired with a 5-segment diagonal wax strength gauge.">
+  <div class="card-hd"><span class="num">#46</span><h3>Password Strength Meter</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Live password field paired with a 5-segment diagonal wax strength gauge.</p>
+  <div class="tag-row"><code>&lt;crayon-strength-meter&gt;</code></div>
+  <div class="stage"><crayon-strength-meter></crayon-strength-meter></div>
+  <div class="acts">
+    <a class="pill pri" href="strength-meter/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-strength-meter.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Password Strength Meter&quot; (&lt;crayon-strength-meter&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/strength-meter/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-strength-meter.json or load strength-meter.js as a classic script. Live password field paired with a 5-segment diagonal wax strength gauge.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="taped file dropzone dropzone forms &amp; inputs dashed paper drop target that accepts drag/drop or click and shows file details.">
+  <div class="card-hd"><span class="num">#47</span><h3>Taped File Dropzone</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Dashed paper drop target that accepts drag/drop or click and shows file details.</p>
+  <div class="tag-row"><code>&lt;crayon-dropzone&gt;</code></div>
+  <div class="stage"><crayon-dropzone></crayon-dropzone></div>
+  <div class="acts">
+    <a class="pill pri" href="dropzone/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-dropzone.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Taped File Dropzone&quot; (&lt;crayon-dropzone&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/dropzone/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-dropzone.json or load dropzone.js as a classic script. Dashed paper drop target that accepts drag/drop or click and shows file details.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="sketch cargo queue file-upload forms &amp; inputs upload queue list with add/remove items and animated wax progress bar.">
+  <div class="card-hd"><span class="num">#48</span><h3>Sketch Cargo Queue</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Upload queue list with add/remove items and animated wax progress bar.</p>
+  <div class="tag-row"><code>&lt;crayon-file-upload&gt;</code></div>
+  <div class="stage"><crayon-file-upload></crayon-file-upload></div>
+  <div class="acts">
+    <a class="pill pri" href="file-upload/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-file-upload.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Cargo Queue&quot; (&lt;crayon-file-upload&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/file-upload/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-file-upload.json or load file-upload.js as a classic script. Upload queue list with add/remove items and animated wax progress bar.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="consent guard bar confirm-check forms &amp; inputs scribble checkbox that safely unlocks the confirm pill once agreed.">
+  <div class="card-hd"><span class="num">#49</span><h3>Consent Guard Bar</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Scribble checkbox that safely unlocks the confirm pill once agreed.</p>
+  <div class="tag-row"><code>&lt;crayon-confirm-check&gt;</code></div>
+  <div class="stage"><crayon-confirm-check></crayon-confirm-check></div>
+  <div class="acts">
+    <a class="pill pri" href="confirm-check/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-confirm-check.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Consent Guard Bar&quot; (&lt;crayon-confirm-check&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/confirm-check/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-confirm-check.json or load confirm-check.js as a classic script. Scribble checkbox that safely unlocks the confirm pill once agreed.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Forms &amp; Inputs" data-search="postcard waitlist newsletter forms &amp; inputs email signup card with instant validation and stamped thank-you state.">
+  <div class="card-hd"><span class="num">#50</span><h3>Postcard Waitlist</h3><span class="cat-pill">Forms &amp; Inputs</span></div>
+  <p class="how">Email signup card with instant validation and stamped thank-you state.</p>
+  <div class="tag-row"><code>&lt;crayon-newsletter&gt;</code></div>
+  <div class="stage"><crayon-newsletter></crayon-newsletter></div>
+  <div class="acts">
+    <a class="pill pri" href="newsletter/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-newsletter.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Postcard Waitlist&quot; (&lt;crayon-newsletter&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/newsletter/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-newsletter.json or load newsletter.js as a classic script. Email signup card with instant validation and stamped thank-you state.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="wax status badge badge feedback &amp; overlays hand-inked crayon pill badges across ready, new, draft &amp; busy hues.">
+  <div class="card-hd"><span class="num">#51</span><h3>Wax Status Badge</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Hand-inked crayon pill badges across Ready, New, Draft &amp; Busy hues.</p>
+  <div class="tag-row"><code>&lt;crayon-badge&gt;</code></div>
+  <div class="stage"><div style="display:flex;gap:8px;flex-wrap:wrap"><crayon-badge color="green" icon="check">Ready</crayon-badge><crayon-badge color="pink">New</crayon-badge><crayon-badge color="blue">Draft</crayon-badge><crayon-badge color="orange">Busy</crayon-badge></div></div>
+  <div class="acts">
+    <a class="pill pri" href="badge/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-badge.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Wax Status Badge&quot; (&lt;crayon-badge&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/badge/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-badge.json or load badge.js as a classic script. Hand-inked crayon pill badges across Ready, New, Draft &amp; Busy hues.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="scrawl banner banner feedback &amp; overlays full-width crayon scrawl announcement strip with action pill &amp; dismiss button.">
+  <div class="card-hd"><span class="num">#52</span><h3>Scrawl Banner</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Full-width crayon scrawl announcement strip with action pill &amp; dismiss button.</p>
+  <div class="tag-row"><code>&lt;crayon-banner&gt;</code></div>
+  <div class="stage"><crayon-banner></crayon-banner></div>
+  <div class="acts">
+    <a class="pill pri" href="banner/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-banner.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Scrawl Banner&quot; (&lt;crayon-banner&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/banner/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-banner.json or load banner.js as a classic script. Full-width crayon scrawl announcement strip with action pill &amp; dismiss button.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="framed sketch alert alert feedback &amp; overlays dismissible framed alert card with tone icon (info / warn / success).">
+  <div class="card-hd"><span class="num">#53</span><h3>Framed Sketch Alert</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Dismissible framed alert card with tone icon (info / warn / success).</p>
+  <div class="tag-row"><code>&lt;crayon-alert&gt;</code></div>
+  <div class="stage"><crayon-alert>Draft saved safely in your sketchbook.</crayon-alert></div>
+  <div class="acts">
+    <a class="pill pri" href="alert/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-alert.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Framed Sketch Alert&quot; (&lt;crayon-alert&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/alert/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-alert.json or load alert.js as a classic script. Dismissible framed alert card with tone icon (info / warn / success).">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="sketchbook toast toast feedback &amp; overlays button that fires a paper-framed toast notification with close disc.">
+  <div class="card-hd"><span class="num">#54</span><h3>Sketchbook Toast</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Button that fires a paper-framed toast notification with close disc.</p>
+  <div class="tag-row"><code>&lt;crayon-toast&gt;</code></div>
+  <div class="stage"><crayon-toast></crayon-toast></div>
+  <div class="acts">
+    <a class="pill pri" href="toast/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toast.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketchbook Toast&quot; (&lt;crayon-toast&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/toast/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toast.json or load toast.js as a classic script. Button that fires a paper-framed toast notification with close disc.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="notification stack notify-stack feedback &amp; overlays interactive notification queue where new paper notes stack and dismiss cleanly.">
+  <div class="card-hd"><span class="num">#55</span><h3>Notification Stack</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Interactive notification queue where new paper notes stack and dismiss cleanly.</p>
+  <div class="tag-row"><code>&lt;crayon-notify-stack&gt;</code></div>
+  <div class="stage"><crayon-notify-stack></crayon-notify-stack></div>
+  <div class="acts">
+    <a class="pill pri" href="notify-stack/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-notify-stack.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Notification Stack&quot; (&lt;crayon-notify-stack&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/notify-stack/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-notify-stack.json or load notify-stack.js as a classic script. Interactive notification queue where new paper notes stack and dismiss cleanly.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="wax bubble tooltip tooltip feedback &amp; overlays hover or focus trigger showing a textured crayon tooltip bubble.">
+  <div class="card-hd"><span class="num">#56</span><h3>Wax Bubble Tooltip</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Hover or focus trigger showing a textured crayon tooltip bubble.</p>
+  <div class="tag-row"><code>&lt;crayon-tooltip&gt;</code></div>
+  <div class="stage"><crayon-tooltip tip="Drawn with real CSS masks!">Hover here</crayon-tooltip></div>
+  <div class="acts">
+    <a class="pill pri" href="tooltip/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-tooltip.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Wax Bubble Tooltip&quot; (&lt;crayon-tooltip&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/tooltip/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-tooltip.json or load tooltip.js as a classic script. Hover or focus trigger showing a textured crayon tooltip bubble.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="paper frame popover popover feedback &amp; overlays click trigger opening an inline paper-grain popover card with close disc.">
+  <div class="card-hd"><span class="num">#57</span><h3>Paper Frame Popover</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Click trigger opening an inline paper-grain popover card with close disc.</p>
+  <div class="tag-row"><code>&lt;crayon-popover&gt;</code></div>
+  <div class="stage"><crayon-popover></crayon-popover></div>
+  <div class="acts">
+    <a class="pill pri" href="popover/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-popover.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Paper Frame Popover&quot; (&lt;crayon-popover&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/popover/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-popover.json or load popover.js as a classic script. Click trigger opening an inline paper-grain popover card with close disc.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="sketch modal dialog dialog feedback &amp; overlays accessible modal dialog framed on textured cream paper with backdrop &amp; esc.">
+  <div class="card-hd"><span class="num">#58</span><h3>Sketch Modal Dialog</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Accessible modal dialog framed on textured cream paper with backdrop &amp; Esc.</p>
+  <div class="tag-row"><code>&lt;crayon-dialog&gt;</code></div>
+  <div class="stage"><crayon-dialog></crayon-dialog></div>
+  <div class="acts">
+    <a class="pill pri" href="dialog/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-dialog.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Modal Dialog&quot; (&lt;crayon-dialog&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/dialog/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-dialog.json or load dialog.js as a classic script. Accessible modal dialog framed on textured cream paper with backdrop &amp; Esc.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="confirm alert dialog alert-dialog feedback &amp; overlays high-contrast destructive confirmation modal using red danger crayon action.">
+  <div class="card-hd"><span class="num">#59</span><h3>Confirm Alert Dialog</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">High-contrast destructive confirmation modal using red danger crayon action.</p>
+  <div class="tag-row"><code>&lt;crayon-alert-dialog&gt;</code></div>
+  <div class="stage"><crayon-alert-dialog></crayon-alert-dialog></div>
+  <div class="acts">
+    <a class="pill pri" href="alert-dialog/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-alert-dialog.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Confirm Alert Dialog&quot; (&lt;crayon-alert-dialog&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/alert-dialog/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-alert-dialog.json or load alert-dialog.js as a classic script. High-contrast destructive confirmation modal using red danger crayon action.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="paper slide drawer drawer feedback &amp; overlays side sheet drawer sliding out from the right edge with hand-drawn grip.">
+  <div class="card-hd"><span class="num">#60</span><h3>Paper Slide Drawer</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Side sheet drawer sliding out from the right edge with hand-drawn grip.</p>
+  <div class="tag-row"><code>&lt;crayon-drawer&gt;</code></div>
+  <div class="stage"><crayon-drawer></crayon-drawer></div>
+  <div class="acts">
+    <a class="pill pri" href="drawer/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-drawer.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Paper Slide Drawer&quot; (&lt;crayon-drawer&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/drawer/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-drawer.json or load drawer.js as a classic script. Side sheet drawer sliding out from the right edge with hand-drawn grip.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="dropdown action menu menu feedback &amp; overlays textured paper action menu with crayon-filled hover items &amp; icons.">
+  <div class="card-hd"><span class="num">#61</span><h3>Dropdown Action Menu</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Textured paper action menu with crayon-filled hover items &amp; icons.</p>
+  <div class="tag-row"><code>&lt;crayon-menu&gt;</code></div>
+  <div class="stage"><crayon-menu></crayon-menu></div>
+  <div class="acts">
+    <a class="pill pri" href="menu/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-menu.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Dropdown Action Menu&quot; (&lt;crayon-menu&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/menu/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-menu.json or load menu.js as a classic script. Textured paper action menu with crayon-filled hover items &amp; icons.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="right-click menu context-menu feedback &amp; overlays right-click (or tap) target revealing a framed sketch context menu.">
+  <div class="card-hd"><span class="num">#62</span><h3>Right-Click Menu</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Right-click (or tap) target revealing a framed sketch context menu.</p>
+  <div class="tag-row"><code>&lt;crayon-context-menu&gt;</code></div>
+  <div class="stage"><crayon-context-menu></crayon-context-menu></div>
+  <div class="acts">
+    <a class="pill pri" href="context-menu/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-context-menu.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Right-Click Menu&quot; (&lt;crayon-context-menu&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/context-menu/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-context-menu.json or load context-menu.js as a classic script. Right-click (or tap) target revealing a framed sketch context menu.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="command palette command feedback &amp; overlays quick searchable command launcher styled as a taped sketchbook modal.">
+  <div class="card-hd"><span class="num">#63</span><h3>Command Palette</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Quick searchable command launcher styled as a taped sketchbook modal.</p>
+  <div class="tag-row"><code>&lt;crayon-command&gt;</code></div>
+  <div class="stage"><crayon-command></crayon-command></div>
+  <div class="acts">
+    <a class="pill pri" href="command/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-command.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Command Palette&quot; (&lt;crayon-command&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/command/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-command.json or load command.js as a classic script. Quick searchable command launcher styled as a taped sketchbook modal.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="help circle popover help feedback &amp; overlays compact hand-drawn `?` icon disc toggling a floating tip bubble.">
+  <div class="card-hd"><span class="num">#64</span><h3>Help Circle Popover</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Compact hand-drawn `?` icon disc toggling a floating tip bubble.</p>
+  <div class="tag-row"><code>&lt;crayon-help&gt;</code></div>
+  <div class="stage"><crayon-help>Click the question disc anytime for inline hints.</crayon-help></div>
+  <div class="acts">
+    <a class="pill pri" href="help/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-help.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Help Circle Popover&quot; (&lt;crayon-help&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/help/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-help.json or load help.js as a classic script. Compact hand-drawn `?` icon disc toggling a floating tip bubble.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="wax progress bar progress feedback &amp; overlays diagonal crosshatched crayon fill bar inside a hand-drawn pill track.">
+  <div class="card-hd"><span class="num">#65</span><h3>Wax Progress Bar</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Diagonal crosshatched crayon fill bar inside a hand-drawn pill track.</p>
+  <div class="tag-row"><code>&lt;crayon-progress&gt;</code></div>
+  <div class="stage"><crayon-progress label="Ink remaining" value="72"></crayon-progress></div>
+  <div class="acts">
+    <a class="pill pri" href="progress/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-progress.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Wax Progress Bar&quot; (&lt;crayon-progress&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/progress/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-progress.json or load progress.js as a classic script. Diagonal crosshatched crayon fill bar inside a hand-drawn pill track.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="segmented crayon meter meter feedback &amp; overlays 10-block masked crayon gauge measuring quota, battery, or ink.">
+  <div class="card-hd"><span class="num">#66</span><h3>Segmented Crayon Meter</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">10-block masked crayon gauge measuring quota, battery, or ink.</p>
+  <div class="tag-row"><code>&lt;crayon-meter&gt;</code></div>
+  <div class="stage"><crayon-meter label="Energy" value="7"></crayon-meter></div>
+  <div class="acts">
+    <a class="pill pri" href="meter/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-meter.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Segmented Crayon Meter&quot; (&lt;crayon-meter&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/meter/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-meter.json or load meter.js as a classic script. 10-block masked crayon gauge measuring quota, battery, or ink.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="sketch loading spinner spinner feedback &amp; overlays continuous spinning hand-inked arc indicator colored by the active crayon.">
+  <div class="card-hd"><span class="num">#67</span><h3>Sketch Loading Spinner</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Continuous spinning hand-inked arc indicator colored by the active crayon.</p>
+  <div class="tag-row"><code>&lt;crayon-spinner&gt;</code></div>
+  <div class="stage"><div style="display:flex;gap:14px;align-items:center"><crayon-spinner></crayon-spinner><span style="font-size:15px">Drawing page...</span></div></div>
+  <div class="acts">
+    <a class="pill pri" href="spinner/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-spinner.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Loading Spinner&quot; (&lt;crayon-spinner&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/spinner/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-spinner.json or load spinner.js as a classic script. Continuous spinning hand-inked arc indicator colored by the active crayon.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="scribble skeleton skeleton feedback &amp; overlays animated crayon-stroke loading placeholders breathing gently on cream paper.">
+  <div class="card-hd"><span class="num">#68</span><h3>Scribble Skeleton</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Animated crayon-stroke loading placeholders breathing gently on cream paper.</p>
+  <div class="tag-row"><code>&lt;crayon-skeleton&gt;</code></div>
+  <div class="stage"><crayon-skeleton style="display:block;width:100%"></crayon-skeleton></div>
+  <div class="acts">
+    <a class="pill pri" href="skeleton/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-skeleton.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Scribble Skeleton&quot; (&lt;crayon-skeleton&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/skeleton/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-skeleton.json or load skeleton.js as a classic script. Animated crayon-stroke loading placeholders breathing gently on cream paper.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="doodled empty state empty-state feedback &amp; overlays playful sticker-topped blank canvas card with clear recovery button.">
+  <div class="card-hd"><span class="num">#69</span><h3>Doodled Empty State</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Playful sticker-topped blank canvas card with clear recovery button.</p>
+  <div class="tag-row"><code>&lt;crayon-empty-state&gt;</code></div>
+  <div class="stage"><crayon-empty-state></crayon-empty-state></div>
+  <div class="acts">
+    <a class="pill pri" href="empty-state/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-empty-state.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Doodled Empty State&quot; (&lt;crayon-empty-state&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/empty-state/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-empty-state.json or load empty-state.js as a classic script. Playful sticker-topped blank canvas card with clear recovery button.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Feedback &amp; Overlays" data-search="live status pill status-dot feedback &amp; overlays clickable status dot badge cycling idle, live, busy &amp; done states.">
+  <div class="card-hd"><span class="num">#70</span><h3>Live Status Pill</h3><span class="cat-pill">Feedback &amp; Overlays</span></div>
+  <p class="how">Clickable status dot badge cycling Idle, Live, Busy &amp; Done states.</p>
+  <div class="tag-row"><code>&lt;crayon-status-dot&gt;</code></div>
+  <div class="stage"><crayon-status-dot></crayon-status-dot></div>
+  <div class="acts">
+    <a class="pill pri" href="status-dot/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-status-dot.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Live Status Pill&quot; (&lt;crayon-status-dot&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/status-dot/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-status-dot.json or load status-dot.js as a classic script. Clickable status dot badge cycling Idle, Live, Busy &amp; Done states.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="scrawl highlighter tabs tabs nav, data &amp; widgets tabbed navigation where a textured crayon scrawl marks the active tab.">
+  <div class="card-hd"><span class="num">#71</span><h3>Scrawl Highlighter Tabs</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Tabbed navigation where a textured crayon scrawl marks the active tab.</p>
+  <div class="tag-row"><code>&lt;crayon-tabs&gt;</code></div>
+  <div class="stage"><crayon-tabs></crayon-tabs></div>
+  <div class="acts">
+    <a class="pill pri" href="tabs/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-tabs.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Scrawl Highlighter Tabs&quot; (&lt;crayon-tabs&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/tabs/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-tabs.json or load tabs.js as a classic script. Tabbed navigation where a textured crayon scrawl marks the active tab.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="hand-ruled accordion accordion nav, data &amp; widgets expandable faq rows divided by sketchy horizontal crayon rails.">
+  <div class="card-hd"><span class="num">#72</span><h3>Hand-Ruled Accordion</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Expandable FAQ rows divided by sketchy horizontal crayon rails.</p>
+  <div class="tag-row"><code>&lt;crayon-accordion&gt;</code></div>
+  <div class="stage"><crayon-accordion></crayon-accordion></div>
+  <div class="acts">
+    <a class="pill pri" href="accordion/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-accordion.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Hand-Ruled Accordion&quot; (&lt;crayon-accordion&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/accordion/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-accordion.json or load accordion.js as a classic script. Expandable FAQ rows divided by sketchy horizontal crayon rails.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="foldable note panel collapsible nav, data &amp; widgets single hand-ruled disclosure trigger opening extra sketchbook context.">
+  <div class="card-hd"><span class="num">#73</span><h3>Foldable Note Panel</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Single hand-ruled disclosure trigger opening extra sketchbook context.</p>
+  <div class="tag-row"><code>&lt;crayon-collapsible&gt;</code></div>
+  <div class="stage"><crayon-collapsible></crayon-collapsible></div>
+  <div class="acts">
+    <a class="pill pri" href="collapsible/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-collapsible.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Foldable Note Panel&quot; (&lt;crayon-collapsible&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/collapsible/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-collapsible.json or load collapsible.js as a classic script. Single hand-ruled disclosure trigger opening extra sketchbook context.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="sketch breadcrumbs breadcrumbs nav, data &amp; widgets clickable trail with hand-drawn chevrons showing current notebook page.">
+  <div class="card-hd"><span class="num">#74</span><h3>Sketch Breadcrumbs</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Clickable trail with hand-drawn chevrons showing current notebook page.</p>
+  <div class="tag-row"><code>&lt;crayon-breadcrumbs&gt;</code></div>
+  <div class="stage"><crayon-breadcrumbs></crayon-breadcrumbs></div>
+  <div class="acts">
+    <a class="pill pri" href="breadcrumbs/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-breadcrumbs.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Breadcrumbs&quot; (&lt;crayon-breadcrumbs&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/breadcrumbs/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-breadcrumbs.json or load breadcrumbs.js as a classic script. Clickable trail with hand-drawn chevrons showing current notebook page.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="crayon page strip pagination nav, data &amp; widgets compact page switcher highlighting the active page with a square scrawl.">
+  <div class="card-hd"><span class="num">#75</span><h3>Crayon Page Strip</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Compact page switcher highlighting the active page with a square scrawl.</p>
+  <div class="tag-row"><code>&lt;crayon-pagination&gt;</code></div>
+  <div class="stage"><crayon-pagination></crayon-pagination></div>
+  <div class="acts">
+    <a class="pill pri" href="pagination/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-pagination.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Crayon Page Strip&quot; (&lt;crayon-pagination&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/pagination/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-pagination.json or load pagination.js as a classic script. Compact page switcher highlighting the active page with a square scrawl.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="framed editor toolbar toolbar nav, data &amp; widgets compact sketch toolbar grouping undo, redo, pencil &amp; save disc buttons.">
+  <div class="card-hd"><span class="num">#76</span><h3>Framed Editor Toolbar</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Compact sketch toolbar grouping undo, redo, pencil &amp; save disc buttons.</p>
+  <div class="tag-row"><code>&lt;crayon-toolbar&gt;</code></div>
+  <div class="stage"><crayon-toolbar></crayon-toolbar></div>
+  <div class="acts">
+    <a class="pill pri" href="toolbar/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toolbar.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Framed Editor Toolbar&quot; (&lt;crayon-toolbar&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/toolbar/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toolbar.json or load toolbar.js as a classic script. Compact sketch toolbar grouping undo, redo, pencil &amp; save disc buttons.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="sketchbook sidebar sidebar nav, data &amp; widgets collapsible vertical nav groups with scrawl highlight on current link.">
+  <div class="card-hd"><span class="num">#77</span><h3>Sketchbook Sidebar</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Collapsible vertical nav groups with scrawl highlight on current link.</p>
+  <div class="tag-row"><code>&lt;crayon-sidebar&gt;</code></div>
+  <div class="stage"><crayon-sidebar></crayon-sidebar></div>
+  <div class="acts">
+    <a class="pill pri" href="sidebar/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sidebar.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketchbook Sidebar&quot; (&lt;crayon-sidebar&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/sidebar/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sidebar.json or load sidebar.js as a classic script. Collapsible vertical nav groups with scrawl highlight on current link.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="pressable wax toggle toggle-button nav, data &amp; widgets standalone toggle pill stamping a scrawl wax fill when pressed.">
+  <div class="card-hd"><span class="num">#78</span><h3>Pressable Wax Toggle</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Standalone toggle pill stamping a scrawl wax fill when pressed.</p>
+  <div class="tag-row"><code>&lt;crayon-toggle-button&gt;</code></div>
+  <div class="stage"><crayon-toggle-button pressed>Favorite</crayon-toggle-button></div>
+  <div class="acts">
+    <a class="pill pri" href="toggle-button/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toggle-button.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Pressable Wax Toggle&quot; (&lt;crayon-toggle-button&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/toggle-button/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toggle-button.json or load toggle-button.js as a classic script. Standalone toggle pill stamping a scrawl wax fill when pressed.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="format toggle group toggle-group nav, data &amp; widgets multi-select b / i / u / s formatting toggle bar with wax active state.">
+  <div class="card-hd"><span class="num">#79</span><h3>Format Toggle Group</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Multi-select B / I / U / S formatting toggle bar with wax active state.</p>
+  <div class="tag-row"><code>&lt;crayon-toggle-group&gt;</code></div>
+  <div class="stage"><crayon-toggle-group></crayon-toggle-group></div>
+  <div class="acts">
+    <a class="pill pri" href="toggle-group/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toggle-group.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Format Toggle Group&quot; (&lt;crayon-toggle-group&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/toggle-group/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-toggle-group.json or load toggle-group.js as a classic script. Multi-select B / I / U / S formatting toggle bar with wax active state.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="copy disc button copy-button nav, data &amp; widgets one-click copy pill that morphs smoothly into a check mark with chime.">
+  <div class="card-hd"><span class="num">#80</span><h3>Copy Disc Button</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">One-click copy pill that morphs smoothly into a check mark with chime.</p>
+  <div class="tag-row"><code>&lt;crayon-copy-button&gt;</code></div>
+  <div class="stage"><crayon-copy-button text="hello-crayon"></crayon-copy-button></div>
+  <div class="acts">
+    <a class="pill pri" href="copy-button/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-copy-button.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Copy Disc Button&quot; (&lt;crayon-copy-button&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/copy-button/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-copy-button.json or load copy-button.js as a classic script. One-click copy pill that morphs smoothly into a check mark with chime.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="framed code block code-block nav, data &amp; widgets wax-header code snippet frame with copy button &amp; crisp monospace body.">
+  <div class="card-hd"><span class="num">#81</span><h3>Framed Code Block</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Wax-header code snippet frame with copy button &amp; crisp monospace body.</p>
+  <div class="tag-row"><code>&lt;crayon-code-block&gt;</code></div>
+  <div class="stage"><crayon-code-block></crayon-code-block></div>
+  <div class="acts">
+    <a class="pill pri" href="code-block/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-code-block.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Framed Code Block&quot; (&lt;crayon-code-block&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/code-block/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-code-block.json or load code-block.js as a classic script. Wax-header code snippet frame with copy button &amp; crisp monospace body.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="crayon keycap chips kbd nav, data &amp; widgets hand-drawn keyboard shortcut caps with crisp offset ink shadow.">
+  <div class="card-hd"><span class="num">#82</span><h3>Crayon Keycap Chips</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Hand-drawn keyboard shortcut caps with crisp offset ink shadow.</p>
+  <div class="tag-row"><code>&lt;crayon-kbd&gt;</code></div>
+  <div class="stage"><crayon-kbd keys="Ctrl,Shift,K"></crayon-kbd></div>
+  <div class="acts">
+    <a class="pill pri" href="kbd/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-kbd.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Crayon Keycap Chips&quot; (&lt;crayon-kbd&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/kbd/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-kbd.json or load kbd.js as a classic script. Hand-drawn keyboard shortcut caps with crisp offset ink shadow.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="wax-header table table nav, data &amp; widgets dashed-row data table with wax header fill — click headers to sort live.">
+  <div class="card-hd"><span class="num">#83</span><h3>Wax-Header Table</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Dashed-row data table with wax header fill — click headers to sort live.</p>
+  <div class="tag-row"><code>&lt;crayon-table&gt;</code></div>
+  <div class="stage"><crayon-table></crayon-table></div>
+  <div class="acts">
+    <a class="pill pri" href="table/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-table.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Wax-Header Table&quot; (&lt;crayon-table&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/table/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-table.json or load table.js as a classic script. Dashed-row data table with wax header fill — click headers to sort live.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="5-star wax rating rating nav, data &amp; widgets interactive hand-inked stars with hover preview and pop score chime.">
+  <div class="card-hd"><span class="num">#84</span><h3>5-Star Wax Rating</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Interactive hand-inked stars with hover preview and pop score chime.</p>
+  <div class="tag-row"><code>&lt;crayon-rating&gt;</code></div>
+  <div class="stage"><crayon-rating value="4"></crayon-rating></div>
+  <div class="acts">
+    <a class="pill pri" href="rating/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-rating.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;5-Star Wax Rating&quot; (&lt;crayon-rating&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/rating/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-rating.json or load rating.js as a classic script. Interactive hand-inked stars with hover preview and pop score chime.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="sketch upvote counter vote nav, data &amp; widgets toggleable upvote pill with wax fill pop and live tally.">
+  <div class="card-hd"><span class="num">#85</span><h3>Sketch Upvote Counter</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Toggleable upvote pill with wax fill pop and live tally.</p>
+  <div class="tag-row"><code>&lt;crayon-vote&gt;</code></div>
+  <div class="stage"><crayon-vote count="42"></crayon-vote></div>
+  <div class="acts">
+    <a class="pill pri" href="vote/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-vote.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Upvote Counter&quot; (&lt;crayon-vote&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/vote/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-vote.json or load vote.js as a classic script. Toggleable upvote pill with wax fill pop and live tally.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="save ribbon button bookmark nav, data &amp; widgets bookmark toggle switching cleanly between save &amp; saved with chime.">
+  <div class="card-hd"><span class="num">#86</span><h3>Save Ribbon Button</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Bookmark toggle switching cleanly between Save &amp; Saved with chime.</p>
+  <div class="tag-row"><code>&lt;crayon-bookmark&gt;</code></div>
+  <div class="stage"><crayon-bookmark></crayon-bookmark></div>
+  <div class="acts">
+    <a class="pill pri" href="bookmark/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-bookmark.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Save Ribbon Button&quot; (&lt;crayon-bookmark&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/bookmark/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-bookmark.json or load bookmark.js as a classic script. Bookmark toggle switching cleanly between Save &amp; Saved with chime.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="wax scratch spoiler spoiler nav, data &amp; widgets concealed note covered with thick crayon scribble — click to reveal.">
+  <div class="card-hd"><span class="num">#87</span><h3>Wax Scratch Spoiler</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Concealed note covered with thick crayon scribble — click to reveal.</p>
+  <div class="tag-row"><code>&lt;crayon-spoiler&gt;</code></div>
+  <div class="stage"><crayon-spoiler>Hidden doodle secret: #ffda2b</crayon-spoiler></div>
+  <div class="acts">
+    <a class="pill pri" href="spoiler/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-spoiler.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Wax Scratch Spoiler&quot; (&lt;crayon-spoiler&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/spoiler/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-spoiler.json or load spoiler.js as a classic script. Concealed note covered with thick crayon scribble — click to reveal.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="hand-drawn donut gauge metric-ring nav, data &amp; widgets circular crayon-stroke progress ring updating cleanly on click.">
+  <div class="card-hd"><span class="num">#88</span><h3>Hand-Drawn Donut Gauge</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Circular crayon-stroke progress ring updating cleanly on click.</p>
+  <div class="tag-row"><code>&lt;crayon-metric-ring&gt;</code></div>
+  <div class="stage"><crayon-metric-ring value="78"></crayon-metric-ring></div>
+  <div class="acts">
+    <a class="pill pri" href="metric-ring/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-metric-ring.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Hand-Drawn Donut Gauge&quot; (&lt;crayon-metric-ring&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/metric-ring/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-metric-ring.json or load metric-ring.js as a classic script. Circular crayon-stroke progress ring updating cleanly on click.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="marker kpi stat card stat nav, data &amp; widgets bold kalam kpi metric with wax growth badge inside a paper card.">
+  <div class="card-hd"><span class="num">#89</span><h3>Marker KPI Stat Card</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Bold Kalam KPI metric with wax growth badge inside a paper card.</p>
+  <div class="tag-row"><code>&lt;crayon-stat&gt;</code></div>
+  <div class="stage"><crayon-stat label="Sketches" value="1,284" delta="+18%"></crayon-stat></div>
+  <div class="acts">
+    <a class="pill pri" href="stat/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-stat.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Marker KPI Stat Card&quot; (&lt;crayon-stat&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/stat/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-stat.json or load stat.js as a classic script. Bold Kalam KPI metric with wax growth badge inside a paper card.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="sketch saga timeline timeline nav, data &amp; widgets vertical dotted timeline marking steps with crayon dots.">
+  <div class="card-hd"><span class="num">#90</span><h3>Sketch Saga Timeline</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Vertical dotted timeline marking steps with crayon dots.</p>
+  <div class="tag-row"><code>&lt;crayon-timeline&gt;</code></div>
+  <div class="stage"><crayon-timeline></crayon-timeline></div>
+  <div class="acts">
+    <a class="pill pri" href="timeline/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-timeline.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Saga Timeline&quot; (&lt;crayon-timeline&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/timeline/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-timeline.json or load timeline.js as a classic script. Vertical dotted timeline marking steps with crayon dots.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="3-step mini wizard wizard nav, data &amp; widgets guided back / next stepper with crayon dot progress indicator.">
+  <div class="card-hd"><span class="num">#91</span><h3>3-Step Mini Wizard</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Guided Back / Next stepper with crayon dot progress indicator.</p>
+  <div class="tag-row"><code>&lt;crayon-wizard&gt;</code></div>
+  <div class="stage"><crayon-wizard></crayon-wizard></div>
+  <div class="acts">
+    <a class="pill pri" href="wizard/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-wizard.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;3-Step Mini Wizard&quot; (&lt;crayon-wizard&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/wizard/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-wizard.json or load wizard.js as a classic script. Guided Back / Next stepper with crayon dot progress indicator.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="mini sketch kanban kanban nav, data &amp; widgets tactile task cards you can advance across to do, doing &amp; done columns.">
+  <div class="card-hd"><span class="num">#92</span><h3>Mini Sketch Kanban</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Tactile task cards you can advance across To Do, Doing &amp; Done columns.</p>
+  <div class="tag-row"><code>&lt;crayon-kanban&gt;</code></div>
+  <div class="stage"><crayon-kanban></crayon-kanban></div>
+  <div class="acts">
+    <a class="pill pri" href="kanban/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-kanban.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Mini Sketch Kanban&quot; (&lt;crayon-kanban&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/kanban/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-kanban.json or load kanban.js as a classic script. Tactile task cards you can advance across To Do, Doing &amp; Done columns.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="reorderable checklist sortable nav, data &amp; widgets move items up/down and check them off with instant crayon fills.">
+  <div class="card-hd"><span class="num">#93</span><h3>Reorderable Checklist</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Move items up/down and check them off with instant crayon fills.</p>
+  <div class="tag-row"><code>&lt;crayon-sortable&gt;</code></div>
+  <div class="stage"><crayon-sortable></crayon-sortable></div>
+  <div class="acts">
+    <a class="pill pri" href="sortable/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sortable.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Reorderable Checklist&quot; (&lt;crayon-sortable&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/sortable/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-sortable.json or load sortable.js as a classic script. Move items up/down and check them off with instant crayon fills.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="postcard carousel carousel nav, data &amp; widgets swipeable 3-slide sticker card carousel with prev/next discs and dots.">
+  <div class="card-hd"><span class="num">#94</span><h3>Postcard Carousel</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Swipeable 3-slide sticker card carousel with prev/next discs and dots.</p>
+  <div class="tag-row"><code>&lt;crayon-carousel&gt;</code></div>
+  <div class="stage"><crayon-carousel></crayon-carousel></div>
+  <div class="acts">
+    <a class="pill pri" href="carousel/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-carousel.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Postcard Carousel&quot; (&lt;crayon-carousel&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/carousel/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-carousel.json or load carousel.js as a classic script. Swipeable 3-slide sticker card carousel with prev/next discs and dots.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="pocket month calendar calendar-mini nav, data &amp; widgets compact inline calendar sheet with clickable wax-circled day picker.">
+  <div class="card-hd"><span class="num">#95</span><h3>Pocket Month Calendar</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Compact inline calendar sheet with clickable wax-circled day picker.</p>
+  <div class="tag-row"><code>&lt;crayon-calendar-mini&gt;</code></div>
+  <div class="stage"><crayon-calendar-mini></crayon-calendar-mini></div>
+  <div class="acts">
+    <a class="pill pri" href="calendar-mini/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-calendar-mini.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Pocket Month Calendar&quot; (&lt;crayon-calendar-mini&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/calendar-mini/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-calendar-mini.json or load calendar-mini.js as a classic script. Compact inline calendar sheet with clickable wax-circled day picker.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="focus kitchen timer timer nav, data &amp; widgets live ticking countdown clock with start, pause &amp; reset crayon buttons.">
+  <div class="card-hd"><span class="num">#96</span><h3>Focus Kitchen Timer</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Live ticking countdown clock with start, pause &amp; reset crayon buttons.</p>
+  <div class="tag-row"><code>&lt;crayon-timer&gt;</code></div>
+  <div class="stage"><crayon-timer></crayon-timer></div>
+  <div class="acts">
+    <a class="pill pri" href="timer/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-timer.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Focus Kitchen Timer&quot; (&lt;crayon-timer&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/timer/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-timer.json or load timer.js as a classic script. Live ticking countdown clock with start, pause &amp; reset crayon buttons.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="notebook chat stream chat-bubble nav, data &amp; widgets hand-drawn message bubbles with instant composer to append notes.">
+  <div class="card-hd"><span class="num">#97</span><h3>Notebook Chat Stream</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Hand-drawn message bubbles with instant composer to append notes.</p>
+  <div class="tag-row"><code>&lt;crayon-chat-bubble&gt;</code></div>
+  <div class="stage"><crayon-chat-bubble></crayon-chat-bubble></div>
+  <div class="acts">
+    <a class="pill pri" href="chat-bubble/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-chat-bubble.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Notebook Chat Stream&quot; (&lt;crayon-chat-bubble&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/chat-bubble/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-chat-bubble.json or load chat-bubble.js as a classic script. Hand-drawn message bubbles with instant composer to append notes.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="sketch code diff diff-view nav, data &amp; widgets clean green/red marker diff panel with apply patch toggle button.">
+  <div class="card-hd"><span class="num">#98</span><h3>Sketch Code Diff</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Clean green/red marker diff panel with Apply Patch toggle button.</p>
+  <div class="tag-row"><code>&lt;crayon-diff-view&gt;</code></div>
+  <div class="stage"><crayon-diff-view></crayon-diff-view></div>
+  <div class="acts">
+    <a class="pill pri" href="diff-view/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-diff-view.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Sketch Code Diff&quot; (&lt;crayon-diff-view&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/diff-view/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-diff-view.json or load diff-view.js as a classic script. Clean green/red marker diff panel with Apply Patch toggle button.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="5-step crayon ramp color-ramp nav, data &amp; widgets tonal crayon swatch ramp — click any step to copy its exact hex value.">
+  <div class="card-hd"><span class="num">#99</span><h3>5-Step Crayon Ramp</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Tonal crayon swatch ramp — click any step to copy its exact hex value.</p>
+  <div class="tag-row"><code>&lt;crayon-color-ramp&gt;</code></div>
+  <div class="stage"><crayon-color-ramp></crayon-color-ramp></div>
+  <div class="acts">
+    <a class="pill pri" href="color-ramp/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-color-ramp.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;5-Step Crayon Ramp&quot; (&lt;crayon-color-ramp&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/color-ramp/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-color-ramp.json or load color-ramp.js as a classic script. Tonal crayon swatch ramp — click any step to copy its exact hex value.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" data-cat="Nav, Data &amp; Widgets" data-search="cassette voice memo voice-memo nav, data &amp; widgets live ticking audio memo recorder with 10-bar animated wax waveform.">
+  <div class="card-hd"><span class="num">#100</span><h3>Cassette Voice Memo</h3><span class="cat-pill">Nav, Data &amp; Widgets</span></div>
+  <p class="how">Live ticking audio memo recorder with 10-bar animated wax waveform.</p>
+  <div class="tag-row"><code>&lt;crayon-voice-memo&gt;</code></div>
+  <div class="stage"><crayon-voice-memo></crayon-voice-memo></div>
+  <div class="acts">
+    <a class="pill pri" href="voice-memo/">Docs &amp; Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-voice-memo.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Crayon &quot;Cassette Voice Memo&quot; (&lt;crayon-voice-memo&gt;) from ShikaUI (https://shikaui.vercel.app/z-crayon/voice-memo/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-voice-memo.json or load voice-memo.js as a classic script. Live ticking audio memo recorder with 10-bar animated wax waveform.">Copy Prompt</button>
+  </div>
+</article>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>&copy; 2026 ShikaUI &middot; Z-Crayon Vol. 03 (100 Web Components) &middot; Built by codewithevilxd &middot; MIT</span>
+    <span style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="../">Home</a>
+      <a href="../z-capsule/">Z-Capsule</a>
+      <a href="../z-sakuga/">Z-Sakuga</a>
+      <a href="../terms/">Terms</a>
+      <a href="../privacy-policy/">Privacy</a>
+      <a href="../license/">License</a>
+    </span>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+<script defer src="button/button.js"></script>
+<script defer src="icon-button/icon-button.js"></script>
+<script defer src="button-group/button-group.js"></script>
+<script defer src="play-button/play-button.js"></script>
+<script defer src="audio-player/audio-player.js"></script>
+<script defer src="avatar-builder/avatar-builder.js"></script>
+<script defer src="avatar-portrait/avatar-portrait.js"></script>
+<script defer src="crayon-picker/crayon-picker.js"></script>
+<script defer src="sticker/sticker.js"></script>
+<script defer src="sticker-postcard/sticker-postcard.js"></script>
+<script defer src="icon/icon.js"></script>
+<script defer src="paper/paper.js"></script>
+<script defer src="callout/callout.js"></script>
+<script defer src="highlight/highlight.js"></script>
+<script defer src="heading/heading.js"></script>
+<script defer src="text/text.js"></script>
+<script defer src="link/link.js"></script>
+<script defer src="separator/separator.js"></script>
+<script defer src="flow/flow.js"></script>
+<script defer src="layer-card/layer-card.js"></script>
+<script defer src="layer-dialog/layer-dialog.js"></script>
+<script defer src="clipboard-text/clipboard-text.js"></script>
+<script defer src="fieldset/fieldset.js"></script>
+<script defer src="toc/toc.js"></script>
+<script defer src="grid/grid.js"></script>
+<script defer src="input/input.js"></script>
+<script defer src="input-group/input-group.js"></script>
+<script defer src="sensitive-input/sensitive-input.js"></script>
+<script defer src="textarea/textarea.js"></script>
+<script defer src="number-field/number-field.js"></script>
+<script defer src="checkbox/checkbox.js"></script>
+<script defer src="checkbox-group/checkbox-group.js"></script>
+<script defer src="radio/radio.js"></script>
+<script defer src="radio-group/radio-group.js"></script>
+<script defer src="switch/switch.js"></script>
+<script defer src="slider/slider.js"></script>
+<script defer src="range/range.js"></script>
+<script defer src="segmented/segmented.js"></script>
+<script defer src="select/select.js"></script>
+<script defer src="combobox/combobox.js"></script>
+<script defer src="autocomplete/autocomplete.js"></script>
+<script defer src="tags/tags.js"></script>
+<script defer src="date-picker/date-picker.js"></script>
+<script defer src="color-picker/color-picker.js"></script>
+<script defer src="otp/otp.js"></script>
+<script defer src="strength-meter/strength-meter.js"></script>
+<script defer src="dropzone/dropzone.js"></script>
+<script defer src="file-upload/file-upload.js"></script>
+<script defer src="confirm-check/confirm-check.js"></script>
+<script defer src="newsletter/newsletter.js"></script>
+<script defer src="badge/badge.js"></script>
+<script defer src="banner/banner.js"></script>
+<script defer src="alert/alert.js"></script>
+<script defer src="toast/toast.js"></script>
+<script defer src="notify-stack/notify-stack.js"></script>
+<script defer src="tooltip/tooltip.js"></script>
+<script defer src="popover/popover.js"></script>
+<script defer src="dialog/dialog.js"></script>
+<script defer src="alert-dialog/alert-dialog.js"></script>
+<script defer src="drawer/drawer.js"></script>
+<script defer src="menu/menu.js"></script>
+<script defer src="context-menu/context-menu.js"></script>
+<script defer src="command/command.js"></script>
+<script defer src="help/help.js"></script>
+<script defer src="progress/progress.js"></script>
+<script defer src="meter/meter.js"></script>
+<script defer src="spinner/spinner.js"></script>
+<script defer src="skeleton/skeleton.js"></script>
+<script defer src="empty-state/empty-state.js"></script>
+<script defer src="status-dot/status-dot.js"></script>
+<script defer src="tabs/tabs.js"></script>
+<script defer src="accordion/accordion.js"></script>
+<script defer src="collapsible/collapsible.js"></script>
+<script defer src="breadcrumbs/breadcrumbs.js"></script>
+<script defer src="pagination/pagination.js"></script>
+<script defer src="toolbar/toolbar.js"></script>
+<script defer src="sidebar/sidebar.js"></script>
+<script defer src="toggle-button/toggle-button.js"></script>
+<script defer src="toggle-group/toggle-group.js"></script>
+<script defer src="copy-button/copy-button.js"></script>
+<script defer src="code-block/code-block.js"></script>
+<script defer src="kbd/kbd.js"></script>
+<script defer src="table/table.js"></script>
+<script defer src="rating/rating.js"></script>
+<script defer src="vote/vote.js"></script>
+<script defer src="bookmark/bookmark.js"></script>
+<script defer src="spoiler/spoiler.js"></script>
+<script defer src="metric-ring/metric-ring.js"></script>
+<script defer src="stat/stat.js"></script>
+<script defer src="timeline/timeline.js"></script>
+<script defer src="wizard/wizard.js"></script>
+<script defer src="kanban/kanban.js"></script>
+<script defer src="sortable/sortable.js"></script>
+<script defer src="carousel/carousel.js"></script>
+<script defer src="calendar-mini/calendar-mini.js"></script>
+<script defer src="timer/timer.js"></script>
+<script defer src="chat-bubble/chat-bubble.js"></script>
+<script defer src="diff-view/diff-view.js"></script>
+<script defer src="color-ramp/color-ramp.js"></script>
+<script defer src="voice-memo/voice-memo.js"></script>
+<script>
+(() => {
+  const toast = document.getElementById('toast');
+  let tm = null;
+  const flash = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(tm);
+    tm = setTimeout(() => toast.classList.remove('on'), 1600);
+  };
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const ok = await window.CrayonFX?.copyText(btn.dataset.copy);
+      flash(ok ? 'Copied to clipboard!' : 'Copy unavailable');
+      window.CrayonFX?.sfx('chime');
+    });
+  });
+  const sfxBtn = document.getElementById('sfx-btn');
+  sfxBtn.addEventListener('click', () => {
+    const next = !window.CrayonFX?.isMuted();
+    window.CrayonFX?.setMuted(next);
+    sfxBtn.textContent = next ? 'SFX: Off' : 'SFX: On';
+  });
+  const cards = [...document.querySelectorAll('.card')];
+  const tabs = [...document.querySelectorAll('.tab')];
+  const q = document.getElementById('q');
+  const cnt = document.getElementById('cnt');
+  let cat = 'All';
+  const apply = () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (cat === 'All' || c.dataset.cat === cat) && (!term || c.dataset.search.includes(term));
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    cnt.textContent = shown + ' / ' + cards.length;
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    cat = t.dataset.cat;
+    tabs.forEach((x) => x.classList.toggle('on', x === t));
+    apply();
+    window.CrayonFX?.sfx('tap');
+  }));
+  q.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>

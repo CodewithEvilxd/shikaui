@@ -78,5 +78,43 @@ export const collections = [
   summary:
    'One hundred Dragon Ball Z Sakuga VFX controls with 60fps spring overshoot, Yutapon 3D craters, Itano corkscrew Ki missiles, 43-frame Super Saiyan Gold spritesheets, 5 live DBZ Aura themes, and 38 brushed Katakana sound-effect vector words — spanning Classic Z primitives through Chat, Card Flip, API Runner, Cropper, Diff Viewer, Calendar, Cargo Queue & Voice Memo.',
   highlights: ['Sakuga v2 (57)', 'Classic Z (44)', '38 Katakana SFX', '5 Aura Themes', 'Zero Deps']
+ },
+ {
+  id: 'z-crayon',
+  vol: 'VOL. 03',
+  status: 'new',
+  title: 'Z-CRAYON',
+  subtitle: 'Hand-Drawn Wax & Paper Web Component Suite',
+  href: 'z-crayon/',
+  count: 100,
+  badge: '100 SKETCH CONTROLS · NEW',
+  accent: '#105EDC',
+  tabIcon: 'nb-sp-craft-kit.webp',
+  titleIcon: 'nb-sp-orbit-globe.webp',
+  pocketTag: 'WAX & PAPER · #01–#100',
+  pocketHand: '9 live wax crayons inside →',
+  vaultTitle: 'Z-Crayon Studio',
+  vaultSub: '100 wax-crayon controls + 9 live themes',
+  miniFeatures: [
+   { icon: 'nb-sp-craft-kit.webp', label: '9 Wax Crayon Themes' },
+   { icon: 'nb-studio-mic.webp', label: 'Audio & Avatar Studio' },
+   { icon: 'nb-radar.webp', label: '48 Inline SVG Icons' },
+   { icon: 'nb-sp-heart-gem.webp', label: '16 Doodle Stickers' }
+  ],
+  foilCards: [
+   { sheet: 'assets/daima-gt.webp', idx: 0, tag: 'YELLOW', r: -12, ty: 12, hx: -14, acc: '#FFCB12', bg: 'radial-gradient(circle at 50% 34%,rgba(255,203,18,.5),transparent 68%),linear-gradient(155deg,#3A2F08 0%,#161203 100%)' },
+   { sheet: 'assets/fusion.webp', idx: 0, tag: 'PINK', r: -6, ty: 4, hx: -7, acc: '#FF4095', bg: 'radial-gradient(circle at 50% 34%,rgba(255,64,149,.5),transparent 68%),linear-gradient(155deg,#381026 0%,#16060F 100%)' },
+   { sheet: 'assets/super-gods.webp', idx: 0, tag: 'BLUE', r: 0, ty: -4, hx: 0, acc: '#105EDC', bg: 'radial-gradient(circle at 50% 34%,rgba(16,94,220,.5),transparent 68%),linear-gradient(155deg,#0C2340 0%,#050E1B 100%)', center: true },
+   { sheet: 'assets/legends-z2.webp', idx: 2, tag: 'PURPLE', r: 6, ty: 4, hx: 7, acc: '#7838CD', bg: 'radial-gradient(circle at 50% 34%,rgba(120,56,205,.5),transparent 68%),linear-gradient(155deg,#24123E 0%,#0F071A 100%)' },
+   { sheet: 'assets/heroes-z2.webp', idx: 0, tag: 'TEAL', r: 12, ty: 12, hx: 14, acc: '#00B7A3', bg: 'radial-gradient(circle at 50% 34%,rgba(0,183,163,.5),transparent 68%),linear-gradient(155deg,#08302B 0%,#031412 100%)' }
+  ],
+  preview: 'gallery/title.jpg',
+  sprites: [
+   { sheet: 'assets/daima-gt.webp', bg: '#fff5cc', label: 'Wax & Cream Paper' },
+   { sheet: 'assets/super-gods.webp', bg: '#e3f2ff', label: '9 Crayon Themes' }
+  ],
+  summary:
+   'One hundred original hand-drawn wax-crayon Web Components on cream sketchbook paper: nine live theme crayons, 48 inline vector icons, 16 doodle stickers, masking tape, audio player, avatar sketch studio, airmail postcard, date picker, kanban, chat, timer, diff viewer & voice memo — zero dependencies.',
+  highlights: ['Core Craft (25)', 'Forms & Inputs (25)', 'Overlays (20)', 'Widgets (30)', '9 Wax Crayons']
  }
 ]

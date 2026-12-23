@@ -1,0 +1,1308 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "z-crayon",
+  "homepage": "https://shikaui.vercel.app/z-crayon/",
+  "author": "codewithevilxd",
+  "items": [
+    {
+      "name": "z-crayon-button",
+      "type": "registry:component",
+      "title": "Crayon Pill Button",
+      "description": "Nine-slice wax pill button (solid/outline/ghost) with playful tilt, press squish & busy spinner.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/button/button.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-icon-button",
+      "type": "registry:component",
+      "title": "Disc Icon Button",
+      "description": "Hand-drawn circular wax disc icon trigger with toggleable aria-pressed state.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/icon-button/icon-button.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-button-group",
+      "type": "registry:component",
+      "title": "Crayon Button Group",
+      "description": "Coordinated horizontal or vertical row of wax buttons with active selection highlight.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/button-group/button-group.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-play-button",
+      "type": "registry:component",
+      "title": "Wax Play Disc",
+      "description": "Iconic saturated wax disc with white crayon glint that morphs between play & pause.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/play-button/play-button.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-audio-player",
+      "type": "registry:component",
+      "title": "Sketchbook Audio Player",
+      "description": "Taped sketchbook audio card with live Web Audio synth melody loop, seek rail & transport.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/audio-player/audio-player.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-avatar-builder",
+      "type": "registry:component",
+      "title": "Avatar Sketch Studio",
+      "description": "Interactive hand-drawn portrait studio — randomize hair, mood, shirt, glasses & download SVG.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/avatar-builder/avatar-builder.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-avatar-portrait",
+      "type": "registry:component",
+      "title": "Sketch Avatar Portrait",
+      "description": "Deterministic hand-drawn character avatar stack with wax tint rings.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/avatar-portrait/avatar-portrait.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-crayon-picker",
+      "type": "registry:component",
+      "title": "9-Crayon Color Picker",
+      "description": "The signature interactive 9-wax-crayon selector — click any crayon to re-theme globally.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/crayon-picker/crayon-picker.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-sticker",
+      "type": "registry:component",
+      "title": "Peelable Crayon Sticker",
+      "description": "16 authentic doodle stickers (planet, cassette, rainbow, sun, burst) with tilt bounce.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/sticker/sticker.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-sticker-postcard",
+      "type": "registry:component",
+      "title": "Airmail Postcard",
+      "description": "Hand-drawn airmail postcard with striped border, masking tape & interactive sticker remix.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/sticker-postcard/sticker-postcard.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-icon",
+      "type": "registry:component",
+      "title": "48-Icon Crayon Atlas",
+      "description": "Hand-drawn 48-icon sprite atlas — click any icon to copy its name.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/icon/icon.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-paper",
+      "type": "registry:component",
+      "title": "Textured Paper Sheet",
+      "description": "Warm grain sketchbook paper card with optional masking tape strip and pencil note.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/paper/paper.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-callout",
+      "type": "registry:component",
+      "title": "Wax Callout Box",
+      "description": "Framed crayon-tinted callout card with matching icon for tips, info & warnings.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/callout/callout.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-highlight",
+      "type": "registry:component",
+      "title": "Marker Highlighter",
+      "description": "Hand-drawn wax highlighter mark behind text — click to cycle highlight styles.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/highlight/highlight.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-heading",
+      "type": "registry:component",
+      "title": "Kalam Marker Heading",
+      "description": "Expressive Kalam Bold heading primitive with crayon accent and underline mark.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/heading/heading.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-text",
+      "type": "registry:component",
+      "title": "Patrick Hand Copy",
+      "description": "Editorial handwriting text block with lead, muted, and crayon accent variants.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/text/text.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-link",
+      "type": "registry:component",
+      "title": "Wavy Underline Link",
+      "description": "Crayon-accent link that turns into a playful wavy underline on hover.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/link/link.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-separator",
+      "type": "registry:component",
+      "title": "Crayon Rail Divider",
+      "description": "Hand-drawn horizontal crayon divider rule with ink or accent color toggle.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/separator/separator.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-flow",
+      "type": "registry:component",
+      "title": "Sketch Flowchart",
+      "description": "Hand-drawn vertical flow diagram with crayon arrows and parallel fork box.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/flow/flow.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-layer-card",
+      "type": "registry:component",
+      "title": "Layered Wax Card",
+      "description": "Colored wax outer tray cradling a crisp cream paper card with masking tape.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/layer-card/layer-card.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-layer-dialog",
+      "type": "registry:component",
+      "title": "Layered Sketch Modal",
+      "description": "Multi-layered wax modal sheet with header bar, body scroll & action footer.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/layer-dialog/layer-dialog.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-clipboard-text",
+      "type": "registry:component",
+      "title": "Clipboard Snippet",
+      "description": "Inline or framed scrawl-highlighted command snippet with one-click copy.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/clipboard-text/clipboard-text.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-fieldset",
+      "type": "registry:component",
+      "title": "Hand-Framed Fieldset",
+      "description": "Grouped form fieldset inside a rough crayon frame with marker legend.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/fieldset/fieldset.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-toc",
+      "type": "registry:component",
+      "title": "Table of Contents Rail",
+      "description": "Sticky-ready section outline with scrawl highlight following the active link.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/toc/toc.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-grid",
+      "type": "registry:component",
+      "title": "Sketch Auto-Grid",
+      "description": "Responsive grid container with live 2 / 3 / 4 column switch.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/grid/grid.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-input",
+      "type": "registry:component",
+      "title": "Sketch Text Input",
+      "description": "Hand-framed input with crayon focus underline and invalid state feedback.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/input/input.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-input-group",
+      "type": "registry:component",
+      "title": "Framed Input Group",
+      "description": "Input wrapped inside one crayon frame with leading icon and action pill.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/input-group/input-group.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-sensitive-input",
+      "type": "registry:component",
+      "title": "Secret Key Input",
+      "description": "Password or API token field with inline Show/Hide toggle pill.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/sensitive-input/sensitive-input.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-textarea",
+      "type": "registry:component",
+      "title": "Sketch Note Textarea",
+      "description": "Resizable hand-framed textarea with live character count badge.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/textarea/textarea.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-number-field",
+      "type": "registry:component",
+      "title": "Crayon Number Field",
+      "description": "Round wax decrement & increment buttons flanking a centered numeric input.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/number-field/number-field.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-checkbox",
+      "type": "registry:component",
+      "title": "Scribble Checkbox",
+      "description": "Hand-drawn square box with scrawl-square wax fill and rotated checkmark.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/checkbox/checkbox.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-checkbox-group",
+      "type": "registry:component",
+      "title": "Checklist Group",
+      "description": "Grouped scribble checkboxes with live selected count badge.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/checkbox-group/checkbox-group.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-radio",
+      "type": "registry:component",
+      "title": "Hand-Drawn Radio",
+      "description": "Circular crayon disc outline with wax inner dot when selected.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/radio/radio.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-radio-group",
+      "type": "registry:component",
+      "title": "Sketch Radio Group",
+      "description": "Accessible single-choice group using authentic disc radio dots.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/radio-group/radio-group.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-switch",
+      "type": "registry:component",
+      "title": "Wax Pill Switch",
+      "description": "Hand-inked toggle track with sliding wax thumb and scrawl color fill.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/switch/switch.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-slider",
+      "type": "registry:component",
+      "title": "Crayon Rail Slider",
+      "description": "Range input drawn over a textured hand-inked crayon rail with live wax fill.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/slider/slider.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-range",
+      "type": "registry:component",
+      "title": "Dual-Thumb Wax Range",
+      "description": "Min/Max price or volume band drawn with two handles over one crayon rail.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/range/range.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-segmented",
+      "type": "registry:component",
+      "title": "Scrawl Segmented Control",
+      "description": "Framed option group with animated crayon scrawl fill moving to the chosen item.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/segmented/segmented.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-select",
+      "type": "registry:component",
+      "title": "Sketch Dropdown Select",
+      "description": "Custom crayon listbox select with textured paper menu & scrawl hover.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/select/select.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-combobox",
+      "type": "registry:component",
+      "title": "Searchable Combobox",
+      "description": "Type-to-filter paper dropdown with instant matching and clear button.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/combobox/combobox.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-autocomplete",
+      "type": "registry:component",
+      "title": "Typeahead Autocomplete",
+      "description": "Fast inline typeahead that completes component names on click or Enter.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/autocomplete/autocomplete.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-tags",
+      "type": "registry:component",
+      "title": "Crayon Tag Input",
+      "description": "Add framed chip tags with Enter and remove them with × or Backspace.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/tags/tags.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-date-picker",
+      "type": "registry:component",
+      "title": "Sketch Date Picker",
+      "description": "Calendar trigger opening a crayon-drawn month grid with scrawl day selection.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/date-picker/date-picker.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-color-picker",
+      "type": "registry:component",
+      "title": "Swatch Color Picker",
+      "description": "9-crayon wax swatch dots with live hex readout and copy button.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/color-picker/color-picker.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-otp",
+      "type": "registry:component",
+      "title": "Sketch OTP Passcode",
+      "description": "Six-digit crayon vault boxes with auto-advance, paste & verify cue.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/otp/otp.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-strength-meter",
+      "type": "registry:component",
+      "title": "Password Strength Meter",
+      "description": "Live password field paired with a 5-segment diagonal wax strength gauge.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/strength-meter/strength-meter.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-dropzone",
+      "type": "registry:component",
+      "title": "Taped File Dropzone",
+      "description": "Dashed paper drop target that accepts drag/drop or click and shows file details.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/dropzone/dropzone.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-file-upload",
+      "type": "registry:component",
+      "title": "Sketch Cargo Queue",
+      "description": "Upload queue list with add/remove items and animated wax progress bar.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/file-upload/file-upload.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-confirm-check",
+      "type": "registry:component",
+      "title": "Consent Guard Bar",
+      "description": "Scribble checkbox that safely unlocks the confirm pill once agreed.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/confirm-check/confirm-check.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-newsletter",
+      "type": "registry:component",
+      "title": "Postcard Waitlist",
+      "description": "Email signup card with instant validation and stamped thank-you state.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/newsletter/newsletter.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-badge",
+      "type": "registry:component",
+      "title": "Wax Status Badge",
+      "description": "Hand-inked crayon pill badges across Ready, New, Draft & Busy hues.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/badge/badge.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-banner",
+      "type": "registry:component",
+      "title": "Scrawl Banner",
+      "description": "Full-width crayon scrawl announcement strip with action pill & dismiss button.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/banner/banner.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-alert",
+      "type": "registry:component",
+      "title": "Framed Sketch Alert",
+      "description": "Dismissible framed alert card with tone icon (info / warn / success).",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/alert/alert.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-toast",
+      "type": "registry:component",
+      "title": "Sketchbook Toast",
+      "description": "Button that fires a paper-framed toast notification with close disc.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/toast/toast.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-notify-stack",
+      "type": "registry:component",
+      "title": "Notification Stack",
+      "description": "Interactive notification queue where new paper notes stack and dismiss cleanly.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/notify-stack/notify-stack.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-tooltip",
+      "type": "registry:component",
+      "title": "Wax Bubble Tooltip",
+      "description": "Hover or focus trigger showing a textured crayon tooltip bubble.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/tooltip/tooltip.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-popover",
+      "type": "registry:component",
+      "title": "Paper Frame Popover",
+      "description": "Click trigger opening an inline paper-grain popover card with close disc.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/popover/popover.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-dialog",
+      "type": "registry:component",
+      "title": "Sketch Modal Dialog",
+      "description": "Accessible modal dialog framed on textured cream paper with backdrop & Esc.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/dialog/dialog.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-alert-dialog",
+      "type": "registry:component",
+      "title": "Confirm Alert Dialog",
+      "description": "High-contrast destructive confirmation modal using red danger crayon action.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/alert-dialog/alert-dialog.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-drawer",
+      "type": "registry:component",
+      "title": "Paper Slide Drawer",
+      "description": "Side sheet drawer sliding out from the right edge with hand-drawn grip.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/drawer/drawer.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-menu",
+      "type": "registry:component",
+      "title": "Dropdown Action Menu",
+      "description": "Textured paper action menu with crayon-filled hover items & icons.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/menu/menu.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-context-menu",
+      "type": "registry:component",
+      "title": "Right-Click Menu",
+      "description": "Right-click (or tap) target revealing a framed sketch context menu.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/context-menu/context-menu.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-command",
+      "type": "registry:component",
+      "title": "Command Palette",
+      "description": "Quick searchable command launcher styled as a taped sketchbook modal.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/command/command.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-help",
+      "type": "registry:component",
+      "title": "Help Circle Popover",
+      "description": "Compact hand-drawn `?` icon disc toggling a floating tip bubble.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/help/help.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-progress",
+      "type": "registry:component",
+      "title": "Wax Progress Bar",
+      "description": "Diagonal crosshatched crayon fill bar inside a hand-drawn pill track.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/progress/progress.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-meter",
+      "type": "registry:component",
+      "title": "Segmented Crayon Meter",
+      "description": "10-block masked crayon gauge measuring quota, battery, or ink.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/meter/meter.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-spinner",
+      "type": "registry:component",
+      "title": "Sketch Loading Spinner",
+      "description": "Continuous spinning hand-inked arc indicator colored by the active crayon.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/spinner/spinner.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-skeleton",
+      "type": "registry:component",
+      "title": "Scribble Skeleton",
+      "description": "Animated crayon-stroke loading placeholders breathing gently on cream paper.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/skeleton/skeleton.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-empty-state",
+      "type": "registry:component",
+      "title": "Doodled Empty State",
+      "description": "Playful sticker-topped blank canvas card with clear recovery button.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/empty-state/empty-state.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-status-dot",
+      "type": "registry:component",
+      "title": "Live Status Pill",
+      "description": "Clickable status dot badge cycling Idle, Live, Busy & Done states.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/status-dot/status-dot.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-tabs",
+      "type": "registry:component",
+      "title": "Scrawl Highlighter Tabs",
+      "description": "Tabbed navigation where a textured crayon scrawl marks the active tab.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/tabs/tabs.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-accordion",
+      "type": "registry:component",
+      "title": "Hand-Ruled Accordion",
+      "description": "Expandable FAQ rows divided by sketchy horizontal crayon rails.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/accordion/accordion.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-collapsible",
+      "type": "registry:component",
+      "title": "Foldable Note Panel",
+      "description": "Single hand-ruled disclosure trigger opening extra sketchbook context.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/collapsible/collapsible.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-breadcrumbs",
+      "type": "registry:component",
+      "title": "Sketch Breadcrumbs",
+      "description": "Clickable trail with hand-drawn chevrons showing current notebook page.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/breadcrumbs/breadcrumbs.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-pagination",
+      "type": "registry:component",
+      "title": "Crayon Page Strip",
+      "description": "Compact page switcher highlighting the active page with a square scrawl.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/pagination/pagination.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-toolbar",
+      "type": "registry:component",
+      "title": "Framed Editor Toolbar",
+      "description": "Compact sketch toolbar grouping undo, redo, pencil & save disc buttons.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/toolbar/toolbar.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-sidebar",
+      "type": "registry:component",
+      "title": "Sketchbook Sidebar",
+      "description": "Collapsible vertical nav groups with scrawl highlight on current link.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/sidebar/sidebar.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-toggle-button",
+      "type": "registry:component",
+      "title": "Pressable Wax Toggle",
+      "description": "Standalone toggle pill stamping a scrawl wax fill when pressed.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/toggle-button/toggle-button.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-toggle-group",
+      "type": "registry:component",
+      "title": "Format Toggle Group",
+      "description": "Multi-select B / I / U / S formatting toggle bar with wax active state.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/toggle-group/toggle-group.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-copy-button",
+      "type": "registry:component",
+      "title": "Copy Disc Button",
+      "description": "One-click copy pill that morphs smoothly into a check mark with chime.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/copy-button/copy-button.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-code-block",
+      "type": "registry:component",
+      "title": "Framed Code Block",
+      "description": "Wax-header code snippet frame with copy button & crisp monospace body.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/code-block/code-block.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-kbd",
+      "type": "registry:component",
+      "title": "Crayon Keycap Chips",
+      "description": "Hand-drawn keyboard shortcut caps with crisp offset ink shadow.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/kbd/kbd.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-table",
+      "type": "registry:component",
+      "title": "Wax-Header Table",
+      "description": "Dashed-row data table with wax header fill — click headers to sort live.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/table/table.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-rating",
+      "type": "registry:component",
+      "title": "5-Star Wax Rating",
+      "description": "Interactive hand-inked stars with hover preview and pop score chime.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/rating/rating.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-vote",
+      "type": "registry:component",
+      "title": "Sketch Upvote Counter",
+      "description": "Toggleable upvote pill with wax fill pop and live tally.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/vote/vote.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-bookmark",
+      "type": "registry:component",
+      "title": "Save Ribbon Button",
+      "description": "Bookmark toggle switching cleanly between Save & Saved with chime.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/bookmark/bookmark.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-spoiler",
+      "type": "registry:component",
+      "title": "Wax Scratch Spoiler",
+      "description": "Concealed note covered with thick crayon scribble — click to reveal.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/spoiler/spoiler.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-metric-ring",
+      "type": "registry:component",
+      "title": "Hand-Drawn Donut Gauge",
+      "description": "Circular crayon-stroke progress ring updating cleanly on click.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/metric-ring/metric-ring.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-stat",
+      "type": "registry:component",
+      "title": "Marker KPI Stat Card",
+      "description": "Bold Kalam KPI metric with wax growth badge inside a paper card.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/stat/stat.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-timeline",
+      "type": "registry:component",
+      "title": "Sketch Saga Timeline",
+      "description": "Vertical dotted timeline marking steps with crayon dots.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/timeline/timeline.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-wizard",
+      "type": "registry:component",
+      "title": "3-Step Mini Wizard",
+      "description": "Guided Back / Next stepper with crayon dot progress indicator.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/wizard/wizard.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-kanban",
+      "type": "registry:component",
+      "title": "Mini Sketch Kanban",
+      "description": "Tactile task cards you can advance across To Do, Doing & Done columns.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/kanban/kanban.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-sortable",
+      "type": "registry:component",
+      "title": "Reorderable Checklist",
+      "description": "Move items up/down and check them off with instant crayon fills.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/sortable/sortable.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-carousel",
+      "type": "registry:component",
+      "title": "Postcard Carousel",
+      "description": "Swipeable 3-slide sticker card carousel with prev/next discs and dots.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/carousel/carousel.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-calendar-mini",
+      "type": "registry:component",
+      "title": "Pocket Month Calendar",
+      "description": "Compact inline calendar sheet with clickable wax-circled day picker.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/calendar-mini/calendar-mini.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-timer",
+      "type": "registry:component",
+      "title": "Focus Kitchen Timer",
+      "description": "Live ticking countdown clock with start, pause & reset crayon buttons.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/timer/timer.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-chat-bubble",
+      "type": "registry:component",
+      "title": "Notebook Chat Stream",
+      "description": "Hand-drawn message bubbles with instant composer to append notes.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/chat-bubble/chat-bubble.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-diff-view",
+      "type": "registry:component",
+      "title": "Sketch Code Diff",
+      "description": "Clean green/red marker diff panel with Apply Patch toggle button.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/diff-view/diff-view.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-color-ramp",
+      "type": "registry:component",
+      "title": "5-Step Crayon Ramp",
+      "description": "Tonal crayon swatch ramp — click any step to copy its exact hex value.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/color-ramp/color-ramp.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-crayon-voice-memo",
+      "type": "registry:component",
+      "title": "Cassette Voice Memo",
+      "description": "Live ticking audio memo recorder with 10-bar animated wax waveform.",
+      "author": "codewithevilxd",
+      "files": [
+        {
+          "path": "z-crayon/voice-memo/voice-memo.js",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

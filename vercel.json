@@ -29,7 +29,15 @@
       "status": 404
     },
     {
-      "src": "^/(sponsor|sponsor/claim|z-capsule|z-sakuga|terms|privacy-policy|refund-policy|pricing-policy|business-policies|license)$",
+      "src": "/z-crayon/(assets|fonts)/(.*)",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=2592000"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(sponsor|sponsor/claim|z-capsule|z-sakuga|z-crayon|terms|privacy-policy|refund-policy|pricing-policy|business-policies|license)$",
       "status": 308,
       "headers": {
         "Location": "/$1/"
@@ -94,6 +102,18 @@
     {
       "src": "^/z-sakuga/(.*)$",
       "dest": "/packages/z-sakuga/$1"
+    },
+    {
+      "src": "^/z-crayon/$",
+      "dest": "/packages/z-crayon/index.html"
+    },
+    {
+      "src": "^/z-crayon/([^/]+)/$",
+      "dest": "/packages/z-crayon/$1/index.html"
+    },
+    {
+      "src": "^/z-crayon/(.*)$",
+      "dest": "/packages/z-crayon/$1"
     },
     {
       "handle": "filesystem"
