@@ -29,7 +29,7 @@
       "status": 404
     },
     {
-      "src": "^/(sponsor|sponsor/claim|z-capsule|z-sakuga)$",
+      "src": "^/(sponsor|sponsor/claim|z-capsule|z-sakuga|terms|privacy-policy|refund-policy|pricing-policy|business-policies|license)$",
       "status": 308,
       "headers": {
         "Location": "/$1/"
@@ -62,6 +62,14 @@
     {
       "src": "^/sponsor/(.*)$",
       "dest": "/src/site/sponsor/$1"
+    },
+    {
+      "src": "^/(terms|privacy-policy|refund-policy|pricing-policy|business-policies|license)/$",
+      "dest": "/src/site/$1/index.html"
+    },
+    {
+      "src": "^/(terms|privacy-policy|refund-policy|pricing-policy|business-policies|license)/(.*)$",
+      "dest": "/src/site/$1/$2"
     },
     {
       "src": "^/z-capsule/$",

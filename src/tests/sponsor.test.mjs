@@ -4,7 +4,10 @@ import { afterEach, describe, it } from 'node:test'
 
 import {
   HERO_ORBIT_SLOTS,
+  SPONSOR_DURATION_DAYS,
+  getDaysRemaining,
   getHeroOrbitSlots,
+  isSponsorActive,
   renderGeometricAvatarSvg,
   withSponsorReferral,
 } from '../config/sponsors.mjs'
@@ -127,6 +130,26 @@ describe('config/sponsors', () => {
     assert.equal(placed[0].occupied, true)
     assert.equal(placed[0].sponsor.name, 'Beta')
     assert.equal(placed[1].occupied, false)
+  })
+
+  it('filters expired 30-day sponsors out of active Orbit slots and reports remaining days', () => {
+    const now = Date.parse('2026-12-23T00:00:00Z')
+    const expired = { id: 'old', name: 'ExpiredCo', seat: 0, enabled: true, expiresAt: '2026-12-22T23:59:59Z' }
+    const active = { id: 'cur', name: 'ActiveCo', seat: 1, enabled: true, expiresAt: '2027-01-02T00:00:00Z' }
+    const legacy = { id: 'leg', name: 'LegacyCo', seat: 2, enabled: true }
+
+    assert.equal(isSponsorActive(expired, now), false)
+    assert.equal(isSponsorActive(active, now), true)
+    assert.equal(isSponsorActive(legacy, now), true)
+    assert.equal(getDaysRemaining(expired, now), 0)
+    assert.equal(getDaysRemaining(active, now), 10)
+    assert.equal(getDaysRemaining(legacy, now), null)
+
+    const slots = getHeroOrbitSlots([expired, active, legacy], now)
+    assert.equal(slots[0].occupied, false)
+    assert.equal(slots[1].occupied, true)
+    assert.equal(slots[1].sponsor.name, 'ActiveCo')
+    assert.equal(slots[2].occupied, true)
   })
 
   it('appends referral params safely and generates deterministic geometric SVG avatars', () => {
@@ -417,7 +440,8 @@ describe('api endpoints end-to-end', () => {
     const badClaim = await claimPost(new Request('https://shikaui.vercel.app/api/sponsor-claim', { method: 'POST', body: badFd }))
     assert.equal(badClaim.status, 415)
 
-    // 5. Valid claim uploads PNG + patches claimed:true
+    // 5. Valid claim uploads PNG + patches claimed:true + sets 30-day expiresAt
+    const beforeClaimMs = Date.now()
     const okFd = new FormData()
     okFd.set('paymentId', 'pay_LiveOrbit01')
     okFd.set('name', 'Kame Studio Pro')
@@ -425,12 +449,19 @@ describe('api endpoints end-to-end', () => {
     okFd.set('logo', new File([buildMinimalPng()], 'logo.png', { type: 'image/png' }))
     const okClaim = await claimPost(new Request('https://shikaui.vercel.app/api/sponsor-claim', { method: 'POST', body: okFd }))
     assert.equal(okClaim.status, 200)
+    const okPayload = await okClaim.json()
+    assert.equal(okPayload.ok, true)
+    assert.ok(okPayload.claimedAt)
+    assert.ok(okPayload.expiresAt)
 
     const saved = JSON.parse(repoFiles.get('src/config/sponsors.generated.json').content)
     assert.equal(saved.length, 1)
     assert.equal(saved[0].name, 'Kame Studio Pro')
     assert.equal(saved[0].url, 'https://kamestudio.dev/')
     assert.equal(saved[0].claimed, true)
+    assert.equal(saved[0].expiresAt, okPayload.expiresAt)
+    const deltaDays = (Date.parse(saved[0].expiresAt) - beforeClaimMs) / (24 * 60 * 60 * 1000)
+    assert.ok(deltaDays >= SPONSOR_DURATION_DAYS - 0.1 && deltaDays <= SPONSOR_DURATION_DAYS + 0.1)
     assert.match(saved[0].logo, /^\/sponsors\/logos\/pay_LiveOrbit01-[a-f0-9]{12}\.png$/)
     assert.ok(repoFiles.has(saved[0].logo.slice(1)))
 
@@ -555,5 +586,43 @@ describe('api endpoints end-to-end', () => {
     assert.equal(savedAfterClaim[0].claimed, true)
     assert.equal(savedAfterClaim[0].name, 'Capsule Labs')
     assert.equal(savedAfterClaim[0].seat, 3)
+    assert.ok(savedAfterClaim[0].expiresAt)
+  })
+
+  it('re-opens expired seats during commitSponsor so new bookings can take the slot', async () => {
+    process.env.SPONSOR_GITHUB_TOKEN = 'ghp_test'
+    const expiredEntry = {
+      id: 'pay_OldExpired',
+      name: 'OldBrand',
+      seat: 0,
+      order: 0,
+      enabled: true,
+      expiresAt: '2025-01-01T00:00:00.000Z',
+    }
+    const repoFiles = new Map([
+      ['src/config/sponsors.generated.json', { content: JSON.stringify([expiredEntry], null, 2) + '\n', sha: 'sha-old' }],
+    ])
+    globalThis.fetch = async (url, init) => {
+      const u = String(url)
+      const m = init?.method ?? 'GET'
+      if (u.includes('sponsors.generated.json') && m === 'GET') {
+        const f = repoFiles.get('src/config/sponsors.generated.json')
+        return Response.json({ sha: f.sha, content: Buffer.from(f.content, 'utf8').toString('base64') })
+      }
+      if (u.includes('sponsors.generated.json') && m === 'PUT') {
+        const body = JSON.parse(init.body)
+        repoFiles.set('src/config/sponsors.generated.json', {
+          content: Buffer.from(body.content, 'base64').toString('utf8'),
+          sha: 'sha-new',
+        })
+        return Response.json({ content: { sha: 'sha-new' } })
+      }
+      return new Response(null, { status: 404 })
+    }
+    const res = await commitSponsor({ paymentId: 'pay_NewSeat0', name: 'NewBrand', preferredSeat: 0 })
+    assert.equal(res, 'committed')
+    const list = JSON.parse(repoFiles.get('src/config/sponsors.generated.json').content)
+    const added = list.find((s) => s.id === 'pay_NewSeat0')
+    assert.equal(added.seat, 0)
   })
 })

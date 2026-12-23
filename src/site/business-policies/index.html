@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Business &amp; Delivery Policies · ShikaUI</title>
+ <meta name="description" content="Digital delivery &amp; fulfillment timeline, acceptable use rules, source distribution notice, and contact details for ShikaUI.">
+ <link rel="icon" type="image/webp" href="../gallery/nano/nb-shikaui-logo.webp">
+ <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
+ <link rel="stylesheet" href="../gallery/sponsor.css?v=15">
+</head>
+<body>
+ <nav class="sp-nav" aria-label="Policy navigation">
+  <div class="sp-nav-in">
+   <a class="sp-brand" href="../" aria-label="ShikaUI Home"><img src="../gallery/nano/nb-shikaui-lockup.webp" alt="ShikaUI" width="600" height="354"></a>
+   <div class="sp-nav-r">
+    <a class="sp-nav-link" href="../"><span class="para-in">Home</span></a>
+    <a class="sp-nav-link sp-nav-opt" href="../sponsor/"><span class="para-in">Sponsor</span></a>
+    <a class="sp-nav-link sp-nav-opt" href="../z-capsule/"><span class="para-in">Z-Capsule</span></a>
+    <a class="sp-nav-link sp-nav-opt" href="../z-sakuga/"><span class="para-in">Z-Sakuga</span></a>
+    <button class="sp-theme-btn" type="button" data-sp-theme aria-pressed="false"><span class="para-in">Night Ink</span></button>
+   </div>
+  </div>
+ </nav>
+ <main class="pol-page">
+  <div class="pol-tabs" role="navigation" aria-label="Legal and policy pages">
+   <a class="pol-tab" href="../terms/"><span class="para-in">Terms</span></a>
+    <a class="pol-tab" href="../privacy-policy/"><span class="para-in">Privacy</span></a>
+    <a class="pol-tab" href="../refund-policy/"><span class="para-in">Refunds</span></a>
+    <a class="pol-tab" href="../pricing-policy/"><span class="para-in">Pricing</span></a>
+    <a class="pol-tab" href="../business-policies/" aria-current="page"><span class="para-in">Policies</span></a>
+    <a class="pol-tab" href="../license/"><span class="para-in">License</span></a>
+  </div>
+  <header class="pol-head">
+   <div class="pol-meta-row">
+    <span class="sp-tag-dark"><span class="para-in">COMPLIANCE · BUSINESS POLICIES</span></span>
+    <span class="pol-updated">Last updated: December 23, 2026</span>
+   </div>
+   <h1 class="pol-h1">Business <span class="sp-hl">Policies</span></h1>
+   <p class="pol-lead">All additional operational policies for ShikaUI: digital fulfillment, sponsor link moderation, open-source package distribution, and customer support.</p>
+  </header>
+  <div class="pol-tldr" role="note" aria-label="Summary">
+    <span class="pol-tldr-k">At a glance</span>
+    <ul>
+     <li><strong>100% Digital Product:</strong> No physical shipping — Orbit Seat claiming is available immediately after payment.</li>
+     <li><strong>Deployment SLA:</strong> Verified sponsor badges typically go live automatically within <strong>1&ndash;2 minutes</strong> (max 48 hours if manual review is needed).</li>
+     <li><strong>Private Repo Notice:</strong> All 200 MIT components are publicly downloadable via npm and <code>/r/*.json</code>; the site backend repo stays private for security.</li>
+     <li><strong>Direct Support:</strong> Reach <a href="mailto:btwitznishantgaurav@gmail.com">btwitznishantgaurav@gmail.com</a> for billing, badge updates, or abuse reports.</li>
+    </ul>
+   </div>
+  <article class="pol-card">
+   
+   <section class="pol-sec">
+    <h2><span class="pol-num">01</span> Digital Delivery &amp; Fulfillment Policy</h2>
+    <p>ShikaUI sells strictly <strong>digital sponsorship placement</strong> — no physical goods are shipped.</p>
+    <ul>
+     <li>Immediately after completing your $5 checkout on Dodo Payments, you are redirected to <a href="../sponsor/claim/">/sponsor/claim/</a> (you can also revisit it anytime using your checkout email or <code>pay_</code> Payment ID).</li>
+     <li>Once you submit your display name, link, and optional square logo, our server verifies payment directly with Dodo Payments, validates your URL and image headers, and activates a <strong>30-day placement window</strong>.</li>
+     <li>Your badge deploys automatically and typically appears live on ShikaUI within <strong>1&ndash;2 minutes</strong>, remaining visible for 30 calendar days. After expiry, the seat opens back up unless you manually renew.</li>
+    </ul>
+   </section>
+   <section class="pol-sec">
+    <h2><span class="pol-num">02</span> Acceptable Use &amp; Link Moderation Policy</h2>
+    <p>We welcome personal portfolios, open-source repositories, SaaS products, indie apps, developer tools, agencies, and public social profiles. We <strong>do not</strong> accept:</p>
+    <ul>
+     <li>Malware, spyware, browser-hijacking scripts, phishing sites, or credential-harvesting forms.</li>
+     <li>Illegal goods or services, adult/explicit material, hate speech, harassment, or violent extremism.</li>
+     <li>Fraudulent financial schemes, counterfeit products, or deceptive impersonation of third parties.</li>
+     <li>Private/local network URLs, non-HTTPS schemes, or obfuscated redirect chains (blocked automatically by server validation).</li>
+    </ul>
+    <p>To report a violating sponsor link, email <a href="mailto:btwitznishantgaurav@gmail.com">btwitznishantgaurav@gmail.com</a> with the subject <code>ShikaUI Abuse Report</code>.</p>
+   </section>
+   <section class="pol-sec">
+    <h2><span class="pol-num">03</span> Public Distribution &amp; Private Repository Policy</h2>
+    <p>All <strong>200 standalone ShikaUI Web Components</strong> (100 Z-Capsule + 100 Z-Sakuga) are publicly accessible under the <a href="../license/">MIT License</a> through:</p>
+    <ul>
+     <li>Live interactive showcase &amp; docs: <a href="https://shikaui.vercel.app">https://shikaui.vercel.app</a></li>
+     <li>Public shadcn-compatible registry API: <a href="../r/registry.json">/r/registry.json</a> (and <code>/r/&lt;slug&gt;.json</code>)</li>
+     <li>Public npm package: <a href="https://www.npmjs.com/package/@rajdevxd/shikaui" target="_blank" rel="noopener noreferrer">@rajdevxd/shikaui</a></li>
+    </ul>
+    <p>The internal Git repository hosting website backend routes (<code>/api/*</code>), deployment config, and sponsor ledger is kept <strong>private</strong> for operational and security hygiene. Public developer profile: <a href="https://github.com/CodewithEvilxd" target="_blank" rel="noopener noreferrer">github.com/CodewithEvilxd</a>.</p>
+   </section>
+   <section class="pol-sec">
+    <h2><span class="pol-num">04</span> Customer Support &amp; Grievance Contact</h2>
+    <p>If you need help installing a component, updating an existing sponsor logo/link, resolving a payment issue, or filing a grievance:</p>
+    <ul>
+     <li><strong>Operator:</strong> Nishant Gaurav (codewithevilxd) (Individual Indie Creator, India)</li>
+     <li><strong>Support Email:</strong> <a href="mailto:btwitznishantgaurav@gmail.com">btwitznishantgaurav@gmail.com</a></li>
+     <li><strong>Response Time:</strong> Within 1&ndash;2 business days (typically 24&ndash;48 hours)</li>
+     <li><strong>Merchant of Record (Billing &amp; Receipts):</strong> Dodo Payments</li>
+    </ul>
+   </section>
+  </article>
+  <aside class="pol-contact-box" aria-label="Contact support">
+   <div>
+    <strong>Questions about this policy or an Orbit Seat?</strong>
+    <p>Operated by Nishant Gaurav (codewithevilxd) &middot; Typical reply within 24&ndash;48 hours.</p>
+   </div>
+   <a class="pol-mail" href="mailto:btwitznishantgaurav@gmail.com">btwitznishantgaurav@gmail.com</a>
+  </aside>
+  <footer class="sp-foot">
+   <span>&copy; 2026 ShikaUI &middot; Nishant Gaurav (codewithevilxd) &middot; MIT Open Source</span>
+   <nav class="sp-foot-links" aria-label="Policy links">
+    <a href="../terms/">Terms</a>
+    <a href="../privacy-policy/">Privacy</a>
+    <a href="../refund-policy/">Refunds</a>
+    <a href="../pricing-policy/">Pricing</a>
+    <a href="../business-policies/">Policies</a>
+    <a href="../license/">License</a>
+    <a href="mailto:btwitznishantgaurav@gmail.com">Contact</a>
+   </nav>
+  </footer>
+ </main>
+ <script defer src="../gallery/sponsor.js?v=7"></script>
+</body>
+</html>

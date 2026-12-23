@@ -243,8 +243,12 @@ export async function POST(request) {
   }
 
   const result = await commitSponsorClaim(paymentId, patch)
-  if (result === 'committed') {
-    return Response.json({ ok: true }, { status: 200 })
+  if (result === 'committed' || result?.status === 'committed') {
+    const payload =
+      result && typeof result === 'object'
+        ? { ok: true, claimedAt: result.claimedAt, expiresAt: result.expiresAt }
+        : { ok: true }
+    return Response.json(payload, { status: 200 })
   }
 
   if (committedLogo) {

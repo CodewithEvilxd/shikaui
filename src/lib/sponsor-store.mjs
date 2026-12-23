@@ -4,6 +4,7 @@
    Zero external npm dependencies — pure Node builtins + Web Fetch. */
 
 import crypto from 'node:crypto'
+import { SPONSOR_DURATION_DAYS, isSponsorActive } from '../config/sponsors.mjs'
 
 const BRANCH = 'main'
 const SPONSORS_JSON_PATH = 'src/config/sponsors.generated.json'
@@ -405,7 +406,8 @@ export async function commitSponsor(input) {
     if (sponsors.some((s) => s.paymentId === input.paymentId)) {
       return { action: 'abort', result: 'duplicate' }
     }
-    const takenSeats = new Set(sponsors.map((s) => s.seat))
+    const activeSponsors = sponsors.filter((s) => isSponsorActive(s))
+    const takenSeats = new Set(activeSponsors.map((s) => s.seat))
     const rawPreferred = input.preferredSeat
     const preferred =
       rawPreferred !== undefined && rawPreferred !== null && rawPreferred !== ''
@@ -461,7 +463,8 @@ export async function resolveClaimablePayment(candidates) {
   return anyKnown ? 'already-claimed' : 'not-found'
 }
 
-export async function commitSponsorClaim(paymentId, patch) {
+export async function commitSponsorClaim(paymentId, patch, nowMs = Date.now()) {
+  let meta = null
   const outcome = await putFileWithRetry(SPONSORS_JSON_PATH, ({ contentBase64 }) => {
     const sponsors = parseSponsorsContent(contentBase64)
     if (!sponsors) return { action: 'abort', result: null }
@@ -469,17 +472,23 @@ export async function commitSponsorClaim(paymentId, patch) {
     if (!entry) return { action: 'abort', result: 'not-found' }
     if (entry.claimed) return { action: 'abort', result: 'already-claimed' }
 
+    const claimedAt = new Date(nowMs).toISOString()
+    const expiresAt = new Date(nowMs + SPONSOR_DURATION_DAYS * 24 * 60 * 60 * 1000).toISOString()
+    meta = { claimedAt, expiresAt }
+
     const next = sponsors.map((s) =>
-      s.paymentId === paymentId ? { ...s, ...patch, claimed: true } : s,
+      s.paymentId === paymentId
+        ? { ...s, ...patch, claimed: true, claimedAt, expiresAt }
+        : s,
     )
     return {
       action: 'write',
       contentBase64: Buffer.from(JSON.stringify(next, null, 2) + '\n').toString('base64'),
-      message: `Claim Orbit sponsor seat for ${patch.name ?? entry.name}`,
+      message: `Claim 30-day Orbit sponsor seat for ${patch.name ?? entry.name}`,
     }
   })
 
-  if (outcome.status === 'committed') return 'committed'
+  if (outcome.status === 'committed') return { status: 'committed', ...meta }
   if (outcome.status === 'aborted') return outcome.result
   return null
 }

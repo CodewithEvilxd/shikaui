@@ -72,7 +72,7 @@
     if (code === 'rate_limited') {
       return '<b>Too many checkout attempts.</b> Please wait a minute and try again.';
     }
-    return `<b>Dodo checkout is not enabled in this preview.</b> Live $5 Orbit seats require deployed payment and webhook configuration. Meanwhile direct support works via${bmcLink}.`;
+    return `<b>Dodo checkout is not enabled in this preview.</b> Live $5/mo Orbit seats require deployed payment and webhook configuration. Meanwhile direct support works via${bmcLink}.`;
   };
   const showCheckoutNotice = (code) => {
     const htmlMsg = getNoticeCopy(code);
@@ -197,7 +197,7 @@
     const host = (urlIn?.value || '').trim().replace(/^\/+/, '');
     const visual = previewUrl ? `<img src="${previewUrl}" alt="">` : previewAvatarSvg(nm);
     if (pvTipName) pvTipName.textContent = nm;
-    if (pvTipUrl) pvTipUrl.textContent = host ? host : 'Orbit Seat · Permanent';
+    if (pvTipUrl) pvTipUrl.textContent = host ? host : 'Orbit Seat · 30 Days';
     if (pvTile) pvTile.innerHTML = visual;
     if (pvWallName) pvWallName.textContent = nm;
     if (pvWallUrl) pvWallUrl.textContent = host ? `${host} ↗` : 'Visit supporter ↗';
@@ -329,11 +329,23 @@
         if (body?.code === 'not-registered' && notRegBox) notRegBox.hidden = false;
         return;
       }
+      const payload = await res.json().catch(() => null);
       hasLogoFile = false;
       try { localStorage.removeItem(DRAFT_KEY); } catch {}
       document.getElementById('rc-name').textContent = (nameIn?.value || '').trim() || 'Default from checkout';
       document.getElementById('rc-url').textContent = host ? `https://${host}` : 'None added';
       document.getElementById('rc-logo').textContent = logoIn?.files?.[0]?.name || 'Generated Orbit avatar';
+      const expEl = document.getElementById('rc-expiry');
+      if (expEl) {
+        if (payload?.expiresAt) {
+          const d = new Date(payload.expiresAt);
+          expEl.textContent = Number.isNaN(d.getTime())
+            ? '30 days (manual renewal)'
+            : `Until ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} (30 days)`;
+        } else {
+          expEl.textContent = '30 days (manual renewal)';
+        }
+      }
       if (formWrap) formWrap.hidden = true;
       if (successSec) successSec.hidden = false;
     } catch {

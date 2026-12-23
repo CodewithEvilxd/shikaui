@@ -4150,8 +4150,8 @@ html[data-day="night"] .foot-btn-main {
 
 .foot-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(22px, 3vw, 40px);
+  grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 34px);
   padding-block: clamp(26px, 3.4vw, 34px);
 }
 .foot-brand-row {
@@ -4505,10 +4505,12 @@ html.js-ready .sec {
   .notch-mob-btn { display: grid; }
   .notch-center { width: min(760px, calc(100vw - 120px)); }
 }
-@media (max-width: 860px) {
-  .foot-hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (max-width: 1020px) {
   .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot-brand-col { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .foot-hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .foot-base { flex-direction: column; align-items: flex-start; }
   .foot-roster-pills { justify-content: flex-start; }
 }

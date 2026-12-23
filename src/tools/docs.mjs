@@ -2,9 +2,11 @@ import {specs} from './spec.mjs'
 import {collections} from './collections.mjs'
 import {read,put} from './files.mjs'
 import {Script} from 'node:vm'
-import {getHeroOrbitSlots,getEnabledSponsors,getEnabledSupportLinks,sponsorTiers,sponsorPageConfig,sponsorsSectionConfig,renderGeometricAvatarSvg,withSponsorReferral} from '../config/sponsors.mjs'
+import {getHeroOrbitSlots,getEnabledSponsors,getEnabledSupportLinks,getDaysRemaining,sponsorTiers,sponsorPageConfig,sponsorsSectionConfig,renderGeometricAvatarSvg,withSponsorReferral,PUBLIC_PROFILE_URL,NPM_PACKAGE_URL,SUPPORT_EMAIL} from '../config/sponsors.mjs'
+import {generatePolicyPages,renderPolicyFooterLinks} from './policies.mjs'
 
-const repo='https://github.com/codewithevilxd/shikaui'
+const repo=PUBLIC_PROFILE_URL
+const npmUrl=NPM_PACKAGE_URL
 const site='https://shikaui.vercel.app/'
 const summary='One hundred web controls from Shikake FM, organized into modular collections with bundled art, fonts and sound.'
 
@@ -67,7 +69,7 @@ for(const s of specs){
 </article>`
  cards.push(card)
  put('packages/z-capsule/'+id+'/index.html',head(name+' · Z-Capsule · ShikaUI','../../')+`
-<body class="solo"><header><div class="h-links"><a class="h-pill" href="../">${ico('arrowL',14)} Z-Capsule (${specs.length})</a><a href="../../">Home</a></div><a href="${repo}/tree/main/packages/z-capsule/${id}">Source</a></header>
+<body class="solo"><header><div class="h-links"><a class="h-pill" href="../">${ico('arrowL',14)} Z-Capsule (${specs.length})</a><a href="../../">Home</a></div><a href="${npmUrl}" target="_blank" rel="noopener noreferrer">npm Package</a></header>
 <main>${soloCard}</main><footer>${credit}</footer>
 <script defer src="${id}.js"></script>\n${foot('../../')}`)
  put('packages/z-capsule/'+id+'/README.md',md('# '+name,'',hint+' '+use,'','## Run it','',
@@ -254,7 +256,8 @@ const renderOrbitTile=(slot,rootPrefix='')=>{
  if(slot.occupied&&slot.sponsor){
   const sp=slot.sponsor
   const label=html(sp.name)
-  const note=html(`Orbit Seat #${num}`)
+  const dLeft=getDaysRemaining(sp)
+  const note=html(dLeft!==null?`Orbit Seat #${num} · ${dLeft}d left`:`Orbit Seat #${num}`)
   const href=sp.url?withSponsorReferral(sp.url):''
   const face=`<span class="stk-face is-sp">${renderOrbitVisual(sp,rootPrefix)}</span>`
   if(href){
@@ -262,7 +265,7 @@ const renderOrbitTile=(slot,rootPrefix='')=>{
   }
   return `<span class="stk orbit-tile is-occupied" role="img" tabindex="0" data-orbit-id="${html(sp.id)}" data-orbit-label="${label}" data-orbit-note="${note}" style="${st}" aria-label="${label}">${face}</span>`
  }
- return `<a class="stk orbit-tile is-open" href="${rootPrefix}sponsor/?seat=${slot.slotIndex}#take-seat" data-orbit-id="open-${slot.slotIndex}" data-orbit-label="Claim Orbit Seat #${num}" data-orbit-note="$${orbitSeatPrice} one-time · Permanent" style="${st}" aria-label="Claim Orbit Seat #${num} for $${orbitSeatPrice}"><span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#${num}</span></span></a>`
+ return `<a class="stk orbit-tile is-open" href="${rootPrefix}sponsor/?seat=${slot.slotIndex}#take-seat" data-orbit-id="open-${slot.slotIndex}" data-orbit-label="Book Orbit Seat #${num}" data-orbit-note="$${orbitSeatPrice} / month · 30 days" style="${st}" aria-label="Book Orbit Seat #${num} for $${orbitSeatPrice} (30 days)"><span class="stk-face"><svg class="orbit-plus" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="3.5 3.5"/><path d="M18 11.5v13M11.5 18h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="orbit-slot-num">#${num}</span></span></a>`
 }
 const orbitLeftHtml=orbitSlots.slice(0,3).map(s=>renderOrbitTile(s,'')).join('\n     ')
 const orbitRightHtml=orbitSlots.slice(3,6).map(s=>renderOrbitTile(s,'')).join('\n     ')
@@ -279,7 +282,7 @@ put('src/site/index.html',`<!doctype html>
  <meta name="description" content="${summary}">
  <meta property="og:image" content="gallery/title.jpg">
  <link rel="icon" type="image/webp" href="gallery/nano/nb-shikaui-logo.webp">
- <link rel="stylesheet" href="gallery/home.css?v=why2">
+ <link rel="stylesheet" href="gallery/home.css?v=pol1">
 </head>
 <body>
  <div class="topbar" role="region" aria-label="Release announcement">
@@ -395,7 +398,7 @@ put('src/site/index.html',`<!doctype html>
     <a href="#collections" data-nav-sec="collections" data-drawer-close>${drawerStk('nb-nav-folders.webp','#FFEDD5',4)}<span class="drawer-lbl">Folders</span><span class="nav-new"><span class="para-in">${String(collections.length).padStart(2,'0')}</span></span>${navIco('arrow')}</a>
     <a href="#playground" data-nav-sec="playground" data-drawer-close>${drawerStk('nb-nav-playground.webp','#DBEAFE',-4)}<span class="drawer-lbl">Playground</span>${navIco('arrow')}</a>
     <a href="#craft" data-nav-sec="craft" data-drawer-close>${drawerStk('nb-nav-audiocode.webp','#FEE2E2',5)}<span class="drawer-lbl">Audio &amp; Code</span>${navIco('arrow')}</a>
-    <a href="${repo}" data-drawer-close>${drawerStk('nb-nav-github.webp','#EDE9FE',-3)}<span class="drawer-lbl">GitHub Repository</span>${navIco('arrow')}</a>
+    <a href="${repo}" data-drawer-close>${drawerStk('nb-nav-github.webp','#EDE9FE',-3)}<span class="drawer-lbl">GitHub Profile</span>${navIco('arrow')}</a>
    </nav>
    <div class="notch-drawer-foot">
     <a class="nav-in notch-drawer-cta" href="#collections" data-drawer-close><span class="para-in">${navStk('nb-nav-rocket.webp','nav-cta-stk')}<span>Open Folders · ${totalControls} Controls</span> ${ico('arrowUR',13)}</span></a>
@@ -836,11 +839,23 @@ board.addEventListener(<span class="tk-st">"change"</span>, (event) =&gt; {
      <h3>Project</h3>
      <ul>
       <li><a href="sponsor/">Orbit Sponsors <span class="foot-tag"><span class="para-in">$${orbitSeatPrice}</span></span></a></li>
-      <li><a href="dist/">Shikake FM Player</a></li>
-      <li><a href="${repo}">GitHub Repository</a></li>
+      <li><a href="${npmUrl}" target="_blank" rel="noopener noreferrer">npm Package</a></li>
+      <li><a href="${repo}" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
       <li><a href="registry.json">Registry JSON</a></li>
       <li><a href="llms.txt">LLMs Index</a></li>
-      <li><a href="${repo}/blob/main/LICENSE">MIT License</a></li>
+      <li><a href="license/">MIT License</a></li>
+     </ul>
+    </div>
+
+    <div class="foot-col">
+     <h3>Policies</h3>
+     <ul>
+      <li><a href="terms/">Terms &amp; Conditions</a></li>
+      <li><a href="privacy-policy/">Privacy Policy</a></li>
+      <li><a href="refund-policy/">Refund &amp; Cancellation</a></li>
+      <li><a href="pricing-policy/">Pricing Details</a></li>
+      <li><a href="business-policies/">Business Policies</a></li>
+      <li><a href="mailto:${SUPPORT_EMAIL}">Contact Support</a></li>
      </ul>
     </div>
    </div>
@@ -872,7 +887,7 @@ board.addEventListener(<span class="tk-st">"change"</span>, (event) =&gt; {
 
 // 2. Z-Capsule Collection Page (/z-capsule/ -> all 100 controls inside collection #1)
 put('packages/z-capsule/index.html',head('Z-Capsule · Vol. 01 · ShikaUI')+`
-<body><header><div class="h-links"><a class="h-pill" href="../">${ico('arrowL',14)} All Collections</a><strong>SHIKAKE FM</strong></div><div class="h-links"><a href="../dist/">FM Player</a><a href="${repo}">GitHub</a></div></header>
+<body><header><div class="h-links"><a class="h-pill" href="../">${ico('arrowL',14)} All Collections</a><strong>SHIKAKE FM</strong></div><div class="h-links"><a href="${npmUrl}" target="_blank" rel="noopener noreferrer">npm</a><a href="${repo}" target="_blank" rel="noopener noreferrer">GitHub</a></div></header>
 <div class="mast"><h1 aria-label="Z-Capsule">${[...'Z-CAPSULE'].map(c=>'<span aria-hidden="true">'+c+'</span>').join('')}</h1>
 <p>VOL. 01 · ${specs.length} WEB CONTROLS</p></div>
 <div class="col-banner">
@@ -880,7 +895,7 @@ put('packages/z-capsule/index.html',head('Z-Capsule · Vol. 01 · ShikaUI')+`
  <a class="h-pill" href="../">${ico('grid',14)} Back to Folders</a>
 </div>
 <main>${cards.join('\n')}</main>
-<footer><a href="../">${ico('arrowL',13)} Back to Homepage</a> <a href="../sponsor/">Orbit Sponsor ($${orbitSeatPrice})</a> ${credit} <a href="${repo}/tree/main/src/docs/making-of">Making of</a></footer>
+<footer><a href="../">${ico('arrowL',13)} Back to Homepage</a> <a href="../sponsor/">Orbit Sponsor ($${orbitSeatPrice})</a> <a href="../terms/">Terms</a> <a href="../privacy-policy/">Privacy</a> <a href="../refund-policy/">Refunds</a> <a href="../pricing-policy/">Pricing</a> <a href="../business-policies/">Policies</a> ${credit}</footer>
 ${scripts.join('\n')}\n${foot()}`)
 
 // 3. Dedicated Sponsor Page (/sponsor/) & Post-Checkout Claim Page (/sponsor/claim/)
@@ -914,19 +929,21 @@ const renderSponsorCardsHtml=()=>{
   const bg=ORBIT_SLOT_COLORS[slot.slotIndex]||'#FFF1BD'
   if(slot.occupied&&slot.sponsor){
    const sp=slot.sponsor
+   const dLeft=getDaysRemaining(sp)
    const href=sp.url?withSponsorReferral(sp.url):''
    const tag=href?'a':'div'
    const attrs=href?` href="${html(href)}" target="_blank" rel="noopener noreferrer"`:''
-   return `<${tag} class="orbit-seat-card" id="orbit-card-${slot.slotIndex}" data-orbit-card="${slot.slotIndex}"${attrs}><span class="orbit-seat-ico">${renderOrbitVisual(sp,'../')}</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #${num}</span><strong class="orbit-seat-title">${html(sp.name)}</strong><span class="orbit-seat-sub">${sp.url?'Visit supporter ↗':'Permanent seat'}</span></span></${tag}>`
+   return `<${tag} class="orbit-seat-card" id="orbit-card-${slot.slotIndex}" data-orbit-card="${slot.slotIndex}"${attrs}><span class="orbit-seat-ico">${renderOrbitVisual(sp,'../')}</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #${num}${dLeft!==null?` · ${dLeft}d left`:''}</span><strong class="orbit-seat-title">${html(sp.name)}</strong><span class="orbit-seat-sub">${sp.url?'Visit supporter ↗':(dLeft!==null?`${dLeft} days left`:'30-day pass')}</span></span></${tag}>`
   }
-  return `<a class="orbit-seat-card is-open" id="orbit-card-${slot.slotIndex}" data-orbit-card="${slot.slotIndex}" href="/api/sponsor-checkout?seat=${slot.slotIndex}" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:${bg}">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #${num} · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$${orbitSeatPrice} one-time · Claim</span></span></a>`
+  return `<a class="orbit-seat-card is-open" id="orbit-card-${slot.slotIndex}" data-orbit-card="${slot.slotIndex}" href="/api/sponsor-checkout?seat=${slot.slotIndex}" data-checkout-link><span class="orbit-seat-ico is-plus" style="--slot-bg:${bg}">+</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">ORBIT #${num} · OPEN</span><strong class="orbit-seat-title">Available Spot</strong><span class="orbit-seat-sub">$${orbitSeatPrice} / 30 days · Book</span></span></a>`
  }).join('\n      ')
  const overflowCards=extraSponsors.map((sp,idx)=>{
   const num=String(orbitSlots.length+idx+1).padStart(2,'0')
+  const dLeft=getDaysRemaining(sp)
   const href=sp.url?withSponsorReferral(sp.url):''
   const tag=href?'a':'div'
   const attrs=href?` href="${html(href)}" target="_blank" rel="noopener noreferrer"`:''
-  return `<${tag} class="orbit-seat-card"${attrs}><span class="orbit-seat-ico">${renderOrbitVisual(sp,'../')}</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">SUPPORTER #${num}</span><strong class="orbit-seat-title">${html(sp.name)}</strong><span class="orbit-seat-sub">${sp.url?'Visit supporter ↗':'Permanent seat'}</span></span></${tag}>`
+  return `<${tag} class="orbit-seat-card"${attrs}><span class="orbit-seat-ico">${renderOrbitVisual(sp,'../')}</span><span class="orbit-seat-meta"><span class="orbit-seat-idx">SUPPORTER #${num}${dLeft!==null?` · ${dLeft}d left`:''}</span><strong class="orbit-seat-title">${html(sp.name)}</strong><span class="orbit-seat-sub">${sp.url?'Visit supporter ↗':(dLeft!==null?`${dLeft} days left`:'30-day pass')}</span></span></${tag}>`
  }).join('\n      ')
  return seatCards+(overflowCards?'\n      '+overflowCards:'')
 }
@@ -943,7 +960,7 @@ const spHead=(title,desc,depth='../',extraMeta='')=>`<!doctype html>
  <meta name="description" content="${html(desc)}">
  ${extraMeta}<link rel="icon" type="image/webp" href="${depth}gallery/nano/nb-shikaui-logo.webp">
  <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
- <link rel="stylesheet" href="${depth}gallery/sponsor.css?v=11">
+ <link rel="stylesheet" href="${depth}gallery/sponsor.css?v=15">
 </head>
 <body>
  <nav class="sp-nav" aria-label="Sponsor navigation">
@@ -963,22 +980,22 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
   <section class="sp-hero-split" id="take-seat">
    <div class="sp-hero-copy">
     <div class="sp-status-row">
-     <span class="sp-tag-dark"><span class="para-in">ORBIT SUPPORTERS &middot; $${orbitSeatPrice} ONCE</span></span>
+     <span class="sp-tag-dark"><span class="para-in">ORBIT SUPPORTERS &middot; $${orbitSeatPrice} / MONTH</span></span>
      <span class="sp-status"><span class="para-in"><i aria-hidden="true"></i>${openSeatCount} of ${orbitSlots.length} open</span></span>
     </div>
-    <h1 class="sp-h1">Back <span class="sp-hl">indie craft.</span><br><span>Orbit ShikaUI forever.</span></h1>
-    <p class="sp-lead">All 200 Z-Capsule and Z-Sakuga Web Components ship free under MIT. One $${orbitSeatPrice} payment pins your brand permanently around the hero 200 core &mdash; zero subscriptions.</p>
+    <h1 class="sp-h1">Back <span class="sp-hl">indie craft.</span><br><span>Orbit for 30 days.</span></h1>
+    <p class="sp-lead">All 200 Z-Capsule and Z-Sakuga Web Components ship free under MIT. $${orbitSeatPrice} books your brand around the hero 200 core for 1 full month (30 days) &mdash; zero auto-renewal, renew manually anytime.</p>
     <div class="sp-cta-row sp-cta-left">
-     <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link><span class="para-in">Take an Orbit Seat &middot; $${orbitSeatPrice} &#8599;</span></a>
+     <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link><span class="para-in">Book 30-Day Seat &middot; $${orbitSeatPrice} &#8599;</span></a>
      <a class="sp-btn-sec" href="claim/"><span class="para-in">Already paid? Claim seat &rarr;</span></a>
     </div>
     <div class="sp-trust-row">
      <span><i aria-hidden="true"></i>Dodo Checkout</span>
      <span><i aria-hidden="true"></i>Card &amp; UPI</span>
-     <span><i aria-hidden="true"></i>Permanent &middot; MIT</span>
+     <span><i aria-hidden="true"></i>30 Days &middot; No Auto-Renew</span>
     </div>
     <div class="sp-notice" id="sp-setup-notice" hidden>
-     <b>Dodo checkout is not enabled in this preview.</b> Live $${orbitSeatPrice} Orbit seats require deployed payment and webhook configuration. Meanwhile, direct support links below work immediately.
+     <b>Dodo checkout is not enabled in this preview.</b> Live $${orbitSeatPrice}/mo Orbit seats require deployed payment and webhook configuration. Meanwhile, direct support links below work immediately.
     </div>
    </div>
 
@@ -1003,10 +1020,10 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
   <section class="sp-band" aria-labelledby="sp-places-h">
    <div class="sp-band-head">
     <div>
-     <span class="sp-kicker">VISIBILITY &middot; PERMANENT</span>
+     <span class="sp-kicker">VISIBILITY &middot; 30-DAY FEATURED PASS</span>
      <h2 class="sp-h2" id="sp-places-h">Where your badge lives</h2>
     </div>
-    <span class="sp-hand">Zero rotation!</span>
+    <span class="sp-hand">Renew anytime!</span>
    </div>
    <div class="sp-places-grid">
     <article class="sp-place-card">
@@ -1024,7 +1041,7 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
       <span class="mu-tile"><span></span></span><span class="mu-tile"><span></span></span><span class="mu-tile"><span></span></span>
      </div>
      <strong>02 &middot; /sponsor/ Wall</strong>
-     <p>Permanent collector tile inside the 6-seat showcase grid with referral attribution.</p>
+     <p>Featured collector tile inside the 6-seat showcase grid for 30 days with referral attribution.</p>
     </article>
     <article class="sp-place-card">
      <div class="sp-mini-ui is-docs" aria-hidden="true">
@@ -1042,7 +1059,7 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
    <div class="sp-band-head">
     <div>
      <span class="sp-kicker">ORBIT RING</span>
-     <h2 class="sp-h2">${orbitSlots.length} permanent seats</h2>
+     <h2 class="sp-h2">${orbitSlots.length} monthly seats</h2>
     </div>
     <span class="sp-count"><span class="para-in">${claimedSeatCount} claimed &middot; ${openSeatCount} open</span></span>
    </div>
@@ -1050,7 +1067,7 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
      ${renderSponsorCardsHtml()}
    </div>
    <div class="sp-support-row">
-    ${getEnabledSupportLinks().map(l=>`<a class="sp-sup-link" href="${html(l.href)}" target="_blank" rel="noopener noreferrer"><span class="para-in"><img src="../gallery/nano/${l.id==='buy-me-a-coffee'?'nb-sp-coffee.webp':'nb-nav-github.webp'}" alt="" width="24" height="24"><span>${html(l.label)}</span><span aria-hidden="true">&#8599;</span></span></a>`).join('\n    ')}
+    ${getEnabledSupportLinks().map(l=>`<a class="sp-sup-link" href="${html(l.href)}" target="_blank" rel="noopener noreferrer"><span class="para-in"><img src="../gallery/nano/${l.id==='buy-me-a-coffee'?'nb-sp-coffee.webp':l.id==='npm-package'?'nb-sp-craft-kit.webp':'nb-nav-github.webp'}" alt="" width="24" height="24"><span>${html(l.label)}</span><span aria-hidden="true">&#8599;</span></span></a>`).join('\n    ')}
    </div>
   </section>
 
@@ -1060,26 +1077,26 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
     <div class="sp-ticket-main">
      <div class="sp-ticket-top">
       <div>
-       <span class="sp-serial">SHIKA-ORBIT-FOUNDER &middot; MIT</span>
+       <span class="sp-serial">SHIKA-ORBIT-30D &middot; MIT</span>
        <h2 class="sp-ticket-title">${html(activeTier.name)}</h2>
       </div>
       <img class="sp-ticket-seal" src="../gallery/nano/nb-sp-stamp-seal.webp" alt="Official Orbit Supporter Seal" width="62" height="62">
      </div>
-     <p class="sp-ticket-desc">One payment pins your logo (or geometric monogram) permanently beside the 200 core, plus <code>/sponsor</code>, <code>/z-capsule</code>, and <code style="white-space:nowrap">/z-sakuga</code>.</p>
+     <p class="sp-ticket-desc">$${activeTier.price} pins your logo (or geometric monogram) beside the 200 core for 30 days, plus <code>/sponsor</code>, <code>/z-capsule</code>, and <code style="white-space:nowrap">/z-sakuga</code>.</p>
      <ul class="sp-perks">
       ${activeTier.perks.map(p=>`<li>${html(p)}</li>`).join('\n      ')}
      </ul>
      <div class="sp-ticket-bar" aria-hidden="true">
       <span class="sp-barcode">${[2,1,3,1,2,2,1,3,1,2,2,1,3,1,2].map(w=>`<i style="--bw:${w}px"></i>`).join('')}</span>
-      <span>PERMANENT &middot; CARD &amp; UPI &middot; DODO CHECKOUT</span>
+      <span>30 DAYS &middot; MANUAL RENEWAL &middot; DODO CHECKOUT</span>
      </div>
     </div>
     <div class="sp-ticket-perf" aria-hidden="true"></div>
     <div class="sp-ticket-stub">
-     <span class="sp-stub-k">FOUNDING PASS</span>
-     <div class="sp-tier-price">$${activeTier.price}</div>
-     <span class="sp-tier-dur">One-time &middot; Forever</span>
-     <a class="sp-btn-pri sp-btn-sm" href="/api/sponsor-checkout" data-checkout-link><span class="para-in">Take Seat &#8599;</span></a>
+     <span class="sp-stub-k">1-MONTH PASS</span>
+     <div class="sp-tier-price">$${activeTier.price}<small>/mo</small></div>
+     <span class="sp-tier-dur">30 Days &middot; Manual Renewal</span>
+     <a class="sp-btn-pri sp-btn-sm" href="/api/sponsor-checkout" data-checkout-link><span class="para-in">Book Seat &#8599;</span></a>
      <span class="sp-stub-cap"><span class="para-in">${orbitSlots.length} seats max &middot; ${openSeatCount} left</span></span>
     </div>
    </div>
@@ -1107,12 +1124,16 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
     </div>
     <div class="sp-faq-list">
      <details class="sp-faq" open>
-      <summary>Is it really a one-time $5 payment?</summary>
-      <p>Yes &mdash; $5 once via Dodo hosted checkout (Card or UPI). No renewals, no subscriptions, and your tile stays permanently in the Orbit Ring.</p>
+      <summary>Does it auto-renew after 30 days?</summary>
+      <p>No &mdash; $${orbitSeatPrice} covers exactly 30 days (1 month) via Dodo hosted checkout (Card or UPI). Zero auto-charge or subscription. When your month ends, the slot re-opens automatically until you manually renew.</p>
      </details>
      <details class="sp-faq">
-      <summary>How fast does my logo go live?</summary>
-      <p>Add your name, link, and square logo on <code>/sponsor/claim/</code> right after payment. Your tile deploys automatically within 1&ndash;2 minutes.</p>
+      <summary>When do my 30 days start?</summary>
+      <p>Your 30-day window starts the moment you submit <code>/sponsor/claim/</code> (not before). Your tile deploys automatically within 1&ndash;2 minutes.</p>
+     </details>
+     <details class="sp-faq">
+      <summary>How do I renew after my month ends?</summary>
+      <p>Return to <code>/sponsor/</code>, pick any open Orbit slot, and book another $${orbitSeatPrice} 30-day pass &mdash; then submit your fresh receipt on <code>/sponsor/claim/</code>.</p>
      </details>
      <details class="sp-faq">
       <summary>What if I don&rsquo;t have a logo ready?</summary>
@@ -1131,10 +1152,10 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
     <img class="sp-closer-stk is-l" src="../gallery/nano/nb-sp-trophy.webp" alt="" width="74" height="74" aria-hidden="true">
     <div class="sp-closer-mid">
      <span class="sp-hand">Ready to orbit?</span>
-     <h2>Claim one of ${openSeatCount} open permanent seats.</h2>
-     <p>Back indie web components once and stay visible across all 200 ShikaUI controls.</p>
+     <h2>Book one of ${openSeatCount} open 30-day seats.</h2>
+     <p>Back indie web components and feature your brand across all 200 ShikaUI controls for 1 full month &mdash; zero auto-renewal.</p>
      <div class="sp-cta-row">
-      <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link><span class="para-in">Take an Orbit Seat &middot; $${orbitSeatPrice} &#8599;</span></a>
+      <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link><span class="para-in">Book 30-Day Seat &middot; $${orbitSeatPrice} &#8599;</span></a>
       <a class="sp-btn-sec" href="../"><span class="para-in">&larr; Back to ShikaUI</span></a>
      </div>
     </div>
@@ -1143,16 +1164,19 @@ put('src/site/sponsor/index.html',`${spHead('Sponsor · ShikaUI Orbit Seats',spo
   </section>
 
   <footer class="sp-foot">
-   <span>ShikaUI &middot; Built by codewithevilxd &middot; MIT Open Source</span>
-   <a class="sp-btn-quiet" href="claim/">Claim a seat &rarr;</a>
+   <span>&copy; 2026 ShikaUI &middot; Built by codewithevilxd &middot; MIT Open Source</span>
+   <nav class="sp-foot-links" aria-label="Policy links">
+    ${renderPolicyFooterLinks('../')}
+    <a href="claim/">Claim Seat &rarr;</a>
+   </nav>
   </footer>
  </main>
- <script defer src="../gallery/sponsor.js?v=6"></script>
+ <script defer src="../gallery/sponsor.js?v=7"></script>
 </body>
 </html>
 `)
 
-put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI','Personalize your permanent ShikaUI Orbit Sponsor seat with display name, link, and logo.','../../','<meta name="robots" content="noindex">\n ')}
+put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI','Personalize your 30-day ShikaUI Orbit Sponsor pass with display name, link, and logo.','../../','<meta name="robots" content="noindex">\n ')}
  <main class="sp-wrap">
   <div class="sp-card">
    <section class="sp-sec">
@@ -1160,7 +1184,7 @@ put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI',
     <div class="claim-layout">
      <div id="claim-form-wrap">
       <h1 class="sp-h1" style="font-size:clamp(28px,3.8vw,38px)">Claim your <span class="sp-hl">Orbit seat</span></h1>
-      <p class="sp-desc" style="margin-bottom:22px">Add your display name, website link, and optional square logo so your badge goes live on the homepage Orbit Ring.</p>
+      <p class="sp-desc" style="margin-bottom:22px">Add your display name, website link, and optional square logo so your badge goes live on the homepage Orbit Ring for 30 days.</p>
 
       <form id="sp-claim-form" novalidate>
        <div class="claim-field">
@@ -1215,11 +1239,11 @@ put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI',
        <div id="claim-not-reg" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:14px;background:var(--sunken);border:1.5px solid var(--line)">
         <strong style="display:block;font:700 14px/1.3 var(--display)">Already paid, or still need a seat?</strong>
         <p class="claim-help" style="margin-top:4px">If you just paid, wait a minute for the webhook deploy and try again. Otherwise grab a $${orbitSeatPrice} seat below.</p>
-        <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link style="margin-top:10px;height:38px"><span class="para-in">Take a $${orbitSeatPrice} seat ↗</span></a>
+        <a class="sp-btn-pri" href="/api/sponsor-checkout" data-checkout-link style="margin-top:10px;height:38px"><span class="para-in">Book a $${orbitSeatPrice} 30-day seat ↗</span></a>
        </div>
 
        <button class="sp-btn-pri" id="claim-submit" type="submit" style="width:calc(100% - 10px);margin-inline:5px"><span class="para-in">Claim My Orbit Seat →</span></button>
-       <p class="claim-help" style="margin-top:10px">Verify details carefully — each paid Orbit seat can only be claimed once.</p>
+       <p class="claim-help" style="margin-top:10px">Verify details carefully — each paid 30-day pass can only be claimed once.</p>
       </form>
      </div>
 
@@ -1240,7 +1264,7 @@ put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI',
         <div class="claim-pv-you-wrap">
          <div class="claim-preview-tip">
           <strong id="pv-tip-name">Your Brand</strong>
-          <span id="pv-tip-url">Orbit Seat &middot; Permanent</span>
+          <span id="pv-tip-url">Orbit Seat &middot; 30 Days</span>
          </div>
          <div class="claim-preview-tile" id="pv-tile"></div>
         </div>
@@ -1252,7 +1276,7 @@ put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI',
        <div class="claim-pv-wallcard">
         <span class="claim-pv-wallico" id="pv-wall-ico"></span>
         <span class="claim-pv-wallmeta">
-         <span class="claim-pv-wallidx">ORBIT SEAT &middot; PERMANENT</span>
+         <span class="claim-pv-wallidx">ORBIT SEAT &middot; 30 DAYS</span>
          <strong id="pv-wall-name">Your Brand</strong>
          <span id="pv-wall-url">Visit supporter &#8599;</span>
         </span>
@@ -1271,11 +1295,12 @@ put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI',
       <div class="claim-row"><dt>Display name</dt><dd id="rc-name">—</dd></div>
       <div class="claim-row"><dt>Link</dt><dd id="rc-url">—</dd></div>
       <div class="claim-row"><dt>Logo</dt><dd id="rc-logo">—</dd></div>
+      <div class="claim-row"><dt>Listing window</dt><dd id="rc-expiry">30 days (manual renewal)</dd></div>
      </dl>
      <ol class="claim-timeline">
       <li><span class="claim-dot is-done">✓</span><div><strong>Seat details committed</strong><p class="claim-help" style="margin:2px 0 0">Saved cleanly to <code>src/config/sponsors.generated.json</code>.</p></div></li>
       <li><span class="claim-dot is-active">•</span><div><strong>Deploy running</strong><p class="claim-help" style="margin:2px 0 0">Vercel is building the updated static bundle.</p></div></li>
-      <li><span class="claim-dot">3</span><div><strong>Live in Orbit Ring</strong><p class="claim-help" style="margin:2px 0 0">Visible on the homepage hero around 200 within a minute or two.</p></div></li>
+      <li><span class="claim-dot">3</span><div><strong>Live in Orbit Ring</strong><p class="claim-help" style="margin:2px 0 0">Visible on the homepage hero around 200 within a minute or two, for 30 full days.</p></div></li>
      </ol>
      <div class="sp-cta-row">
       <a class="sp-btn-pri" href="../../"><span class="para-in">See the Orbit Ring →</span></a>
@@ -1284,8 +1309,14 @@ put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI',
     </section>
    </section>
   </div>
+  <footer class="sp-foot">
+   <span>&copy; 2026 ShikaUI &middot; Built by codewithevilxd &middot; MIT Open Source</span>
+   <nav class="sp-foot-links" aria-label="Policy links">
+    ${renderPolicyFooterLinks('../../')}
+   </nav>
+  </footer>
  </main>
- <script defer src="../../gallery/sponsor.js?v=6"></script>
+ <script defer src="../../gallery/sponsor.js?v=7"></script>
 </body>
 </html>
 `)
@@ -1293,5 +1324,6 @@ put('src/site/sponsor/claim/index.html',`${spHead('Claim Orbit Seat · ShikaUI',
 // 4. Keep /gallery/ forwarding seamlessly into /z-capsule/
 put('src/site/gallery/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>Z-Capsule · ShikaUI</title><meta http-equiv="refresh" content="0;url=../z-capsule/"><a href="../z-capsule/">Open Z-Capsule Collection (100 Controls)</a></html>\n')
 
+generatePolicyPages(totalControls,specs.length,sakugaCount,orbitSlots.length)
 put('src/docs/skills/shikaui/core.js',read('src/engine/core.js'))
-console.log(specs.length+' demos, guides, Weekend-Project homepage, and z-capsule collection verified')
+console.log(specs.length+' demos, guides, policy pages, Weekend-Project homepage, and z-capsule collection verified')

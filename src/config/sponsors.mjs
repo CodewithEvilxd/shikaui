@@ -2,8 +2,30 @@ import { readFileSync } from 'node:fs'
 
 export const SITE_URL = 'https://shikaui.vercel.app'
 export const REPO_URL = 'https://github.com/codewithevilxd/shikaui'
+export const PUBLIC_PROFILE_URL = 'https://github.com/CodewithEvilxd'
+export const NPM_PACKAGE_URL = 'https://www.npmjs.com/package/@rajdevxd/shikaui'
+export const SUPPORT_EMAIL = 'btwitznishantgaurav@gmail.com'
+export const OPERATOR_NAME = 'Nishant Gaurav (codewithevilxd)'
 export const OWNER_HANDLE = 'codewithevilxd'
 export const HERO_ORBIT_SLOTS = 6
+export const SPONSOR_DURATION_DAYS = 30
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export function isSponsorActive(sponsor, nowMs = Date.now()) {
+  if (!sponsor || sponsor.enabled === false) return false
+  if (sponsor.expiresAt) {
+    const exp = Date.parse(sponsor.expiresAt)
+    if (Number.isFinite(exp) && exp <= nowMs) return false
+  }
+  return true
+}
+
+export function getDaysRemaining(sponsor, nowMs = Date.now()) {
+  if (!sponsor?.expiresAt) return null
+  const exp = Date.parse(sponsor.expiresAt)
+  if (!Number.isFinite(exp)) return null
+  return Math.max(0, Math.ceil((exp - nowMs) / DAY_MS))
+}
 
 function loadGeneratedSponsors() {
   try {
@@ -18,15 +40,15 @@ function loadGeneratedSponsors() {
 export const sponsorTiers = [
   {
     id: 'orbit-seat',
-    name: 'Orbit Supporter Spot',
+    name: 'Orbit Supporter Pass (1 Month)',
     price: 5,
-    duration: 'One-time, permanent',
+    duration: '30 days · Manual renewal',
     description:
-      'Five dollars, once. Your logo (or geometric emblem) sits permanently in the hero Orbit Ring around the ShikaUI 200 core, plus /sponsor, /z-capsule, and /z-sakuga.',
+      'Five dollars for 30 days. Your logo (or geometric emblem) orbits the ShikaUI 200 core, plus /sponsor, /z-capsule, and /z-sakuga. No auto-renewal — renew anytime after expiry to keep your slot.',
     perks: [
-      'Featured in one of 6 Orbit slots flanking the hero 200 core (and permanently listed on /sponsor)',
+      'Featured in 1 of 6 Orbit slots flanking the hero 200 core for 30 full days',
       'Direct clickable link to your site, repo, or profile with referral attribution',
-      'One-time payment — zero subscriptions, never rotated out',
+      'Zero auto-charge or subscription — manually renew for another 30 days anytime',
     ],
     order: 1,
     enabled: true,
@@ -37,18 +59,18 @@ export const sponsorsSectionConfig = {
   label: 'Orbit Supporters',
   heading: 'Sponsors',
   description:
-    'ShikaUI ships zero-dependency web components free forever. Orbit supporters keep builds, sprites, and hosting running:',
+    'ShikaUI ships zero-dependency web components free forever. Monthly Orbit supporters keep builds, sprites, and hosting running:',
   thanks: 'Thank you for backing indie tooling.',
-  supportLabel: 'Claim Orbit Seat',
-  supportNote: 'One-time · Permanent',
+  supportLabel: 'Book Orbit Seat',
+  supportNote: '$5 / 30 days · Renew anytime',
   tiers: sponsorTiers,
 }
 
 export const sponsorPageConfig = {
   title: 'Sponsor the work.',
-  tagline: 'Take an Orbit Seat around ShikaUI.',
+  tagline: 'Take an Orbit Seat for 30 days.',
   description:
-    'All 200 Z-Capsule and Z-Sakuga components are hand-crafted with bundled WOFF2 fonts, Trazo vector SVGs, Canvas Sakuga physics, and procedural Web Audio — free and open under MIT. Five dollars once puts your brand or profile permanently in the Orbit Ring.',
+    'All 200 Z-Capsule and Z-Sakuga components are hand-crafted with bundled WOFF2 fonts, Trazo vector SVGs, Canvas Sakuga physics, and procedural Web Audio — free and open under MIT. Five dollars books an Orbit seat for 30 days with manual renewal.',
   whyHeading: 'What a seat does',
   why: [
     {
@@ -67,12 +89,12 @@ export const sponsorPageConfig = {
         'Direct indie backing keeps new visual packs and experimental interactive components shipping.',
     },
   ],
-  tierHeading: 'One tier, one price',
+  tierHeading: 'One pass, 30 days',
   stepsHeading: 'How it works',
   steps: [
     {
-      label: 'Take an Orbit seat',
-      description: 'Dodo hosted checkout takes about a minute. $5 once, nothing recurring.',
+      label: 'Book a 30-day Orbit seat',
+      description: 'Dodo hosted checkout takes about a minute. $5 for 30 days, zero auto-charge.',
     },
     {
       label: 'Customize your badge',
@@ -80,14 +102,14 @@ export const sponsorPageConfig = {
         'Right after checkout, add your display name, site link, and square logo on /sponsor/claim/.',
     },
     {
-      label: 'Go live across ShikaUI',
+      label: 'Live for 30 days · Renew anytime',
       description:
-        'A GitHub commit triggers a deploy and your tile lands permanently beside the 200 core.',
+        'Your tile goes live in 1–2 minutes for 30 full days. After expiry, the slot opens unless you renew.',
     },
   ],
   ctaHeading: 'Ready when you are.',
   ctaDescription:
-    'One payment, zero subscription. Your Orbit seat stays up as long as ShikaUI does.',
+    'One $5 payment gives you 30 days with zero auto-charge. Renew manually anytime to keep your spot in Orbit.',
 }
 
 export const sponsorSupportLinks = [
@@ -100,11 +122,19 @@ export const sponsorSupportLinks = [
     enabled: true,
   },
   {
-    id: 'github-repo',
-    label: 'Star on GitHub',
-    href: REPO_URL,
-    icon: 'github',
+    id: 'npm-package',
+    label: 'View on npm',
+    href: NPM_PACKAGE_URL,
+    icon: 'npm',
     order: 2,
+    enabled: true,
+  },
+  {
+    id: 'github-profile',
+    label: 'GitHub Profile',
+    href: PUBLIC_PROFILE_URL,
+    icon: 'github',
+    order: 3,
     enabled: true,
   },
 ]
@@ -122,8 +152,8 @@ export function getAllSponsors(generatedOverride) {
   return [...sponsorsConfig, ...generated].sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
 }
 
-export function getEnabledSponsors(generatedOverride) {
-  return getAllSponsors(generatedOverride).filter((sponsor) => sponsor.enabled !== false)
+export function getEnabledSponsors(generatedOverride, nowMs = Date.now()) {
+  return getAllSponsors(generatedOverride).filter((sponsor) => isSponsorActive(sponsor, nowMs))
 }
 
 export function getEnabledSupportLinks() {
@@ -149,8 +179,8 @@ export function withSponsorReferral(url) {
  * Occupied seats fill sequentially (respecting explicit `seat` 0..5 when unoccupied); empty spots become
  * claimable `+` Orbit tiles so the symmetric 3 + [200] + 3 wing layout always stays balanced.
  */
-export function getHeroOrbitSlots(generatedOverride) {
-  const sponsors = getEnabledSponsors(generatedOverride)
+export function getHeroOrbitSlots(generatedOverride, nowMs = Date.now()) {
+  const sponsors = getEnabledSponsors(generatedOverride, nowMs)
   const slots = new Array(HERO_ORBIT_SLOTS).fill(null)
 
   const unplaced = []
