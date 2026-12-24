@@ -1,10 +1,10 @@
 // Z-Crayon #32 · Checklist Group (<crayon-checkbox-group>) — ShikaUI Vol. 03 (MIT, by codewithevilxd).
 // Zero dependencies. Load <script src="checkbox-group.js"></script>.
-// ShikaUI Z-Crayon Core v2: Zero-dependency Shadow DOM Web Component engine (MIT).
+// ShikaUI Z-Crayon Core v3: Real-media procedural wax crayon & cold-press paper Web Component engine (MIT).
 // 100% original craft by codewithevilxd · Global 9-crayon live theme (`window.CrayonFX`).
 (() => {
 'use strict';
-if (window.CrayonFX && window.CrayonFX.version >= 2) return;
+if (window.CrayonFX && window.CrayonFX.version >= 3) return;
 
 const CRAYONS = ['yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal', 'green', 'graphite'];
 const PALETTE = {
@@ -36,7 +36,7 @@ const ICONS = {
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2-2.5 3.6"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/>',
   warning: '<path d="M12 3.5l9 16H3z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r="1" fill="currentColor" stroke="none"/>',
-  check: '<path d="M4.5 12.5l5 5 10-11" stroke-width="2.9"/>',
+  check: '<path d="M4.5 12.5l5 5 10-11" stroke-width="3.2"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   minus: '<path d="M5 12h14"/>',
@@ -57,10 +57,10 @@ const ICONS = {
   redo: '<path d="M15 14l5-5-5-5M20 9H10a5 5 0 1 0 0 10h2"/>',
   pencil: '<path d="M4 20l4.5-1 10.5-10.5-3.5-3.5L5 15.5zM13.5 6.5l3.5 3.5"/>',
   trash: '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
-  heart: '<path d="M12 20s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 6.8a4.3 4.3 0 0 1 7.5 3C19.5 15.3 12 20 12 20z" fill="currentColor" fill-opacity=".18"/>',
-  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor" fill-opacity=".18"/>',
-  bolt: '<path d="M13 2.5L4.5 13h6.5l-1 8.5L19.5 11H13z" fill="currentColor" fill-opacity=".2"/>',
-  sparkle: '<path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9z" fill="currentColor" fill-opacity=".2"/>',
+  heart: '<path d="M12 20s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 6.8a4.3 4.3 0 0 1 7.5 3C19.5 15.3 12 20 12 20z" fill="currentColor" fill-opacity=".22"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor" fill-opacity=".22"/>',
+  bolt: '<path d="M13 2.5L4.5 13h6.5l-1 8.5L19.5 11H13z" fill="currentColor" fill-opacity=".22"/>',
+  sparkle: '<path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9z" fill="currentColor" fill-opacity=".22"/>',
   loading: '<path d="M12 3.5a8.5 8.5 0 1 1-7.8 5.2"/>',
   calendar: '<rect x="3.5" y="5.5" width="17" height="15" rx="2.4"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/>',
   home: '<path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/>',
@@ -71,7 +71,7 @@ const ICONS = {
   settings: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',
 };
 
-// 16 original cute hand-inked crayon vector stickers (48x48 viewBox)
+// 16 original cute hand-inked crayon vector stickers (48x48 viewBox) with subtle rough edge filter
 const STICKERS = {
   note: '<path d="M18 35V12l19-4v22" fill="none" stroke="#171d2b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="13" cy="36" rx="6" ry="4.5" fill="#72b3ff" stroke="#171d2b" stroke-width="3"/><ellipse cx="32" cy="31" rx="6" ry="4.5" fill="#ff87bb" stroke="#171d2b" stroke-width="3"/>',
   bolt: '<path d="M27 5L9 26h13l-2 17 19-21H26z" fill="#ffda2b" stroke="#171d2b" stroke-width="3" stroke-linejoin="round"/>',
@@ -91,76 +91,64 @@ const STICKERS = {
   cassette: '<rect x="5" y="11" width="38" height="26" rx="4" fill="#ff9945" stroke="#171d2b" stroke-width="3"/><rect x="10" y="16" width="28" height="11" rx="2" fill="#fffef8" stroke="#171d2b" stroke-width="2.2"/><circle cx="17.5" cy="21.5" r="3.4" fill="#171d2b"/><circle cx="30.5" cy="21.5" r="3.4" fill="#171d2b"/><path d="M14 37l2-5h16l2 5" fill="#171d2b"/>',
 };
 
-const detectBase = (sub) => {
-  const key = sub === 'fonts' ? 'CRAYON_FONTS_BASE' : 'CRAYON_ASSETS_BASE';
-  if (typeof window[key] === 'string' && window[key]) {
-    return window[key].replace(/\/?$/, '/');
-  }
-  const src = document.currentScript?.src || '';
-  const m = src.match(/^(.*\/z-crayon)\//);
-  if (m) return `${m[1]}/${sub}/`;
-  if (location.pathname.includes('/z-crayon/')) {
-    const idx = location.pathname.indexOf('/z-crayon/');
-    return `${location.origin}${location.pathname.slice(0, idx)}/z-crayon/${sub}/`;
-  }
-  return `https://shikaui.vercel.app/z-crayon/${sub}/`;
-};
-
-const ASSETS = detectBase('assets');
-const FONTS = detectBase('fonts');
+const scriptEl = document.currentScript;
+const scriptSrc = scriptEl ? scriptEl.src : '';
+const ROOT = scriptSrc
+  ? scriptSrc.replace(/\/(?:[^/]+\/)?[^/]+\.js(?:[?#].*)?$/, '/')
+  : '/z-crayon/';
+const ASSETS = window.CRAYON_ASSETS || (ROOT + 'assets/');
+const FONTS = window.CRAYON_FONTS || (ROOT + 'fonts/');
 
 if (!document.getElementById('crayon-fx-fonts')) {
   const st = document.createElement('style');
   st.id = 'crayon-fx-fonts';
-  st.textContent = `
-@font-face{font-family:"CrayonHand";src:url("${FONTS}patrick-hand.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"CrayonMarker";src:url("${FONTS}kalam-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
-  `.trim();
-  (document.head || document.documentElement).appendChild(st);
+  st.textContent = `@font-face{font-family:"CrayonHand";src:url("${FONTS}patrick-hand.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"CrayonMarker";src:url("${FONTS}kalam-bold.woff2") format("woff2");font-weight:700;font-display:swap}`;
+  document.head.appendChild(st);
 }
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-const iconHtml = (name, extraClass = '') => {
-  const body = ICONS[name] || ICONS.sparkle;
-  return `<span class="cr-icon${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</svg></span>`;
+const iconHtml = (name, cls = '') => {
+  const p = ICONS[name] || ICONS.sparkle;
+  return `<span class="cr-icon ${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
 };
-const stickerHtml = (name, extraClass = '') => {
-  const body = STICKERS[name] || STICKERS.star;
-  return `<span class="cr-sticker${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><svg viewBox="0 0 48 48">${body}</svg></span>`;
+const stickerHtml = (name, size = '') => {
+  const p = STICKERS[name] || STICKERS.star;
+  const st = size ? ` style="font-size:${size}"` : '';
+  return `<span class="cr-sticker" aria-hidden="true"${st}><svg viewBox="0 0 48 48">${p}</svg></span>`;
 };
 
 const copyText = async (text) => {
   try { await navigator.clipboard.writeText(String(text)); return true; }
   catch {
-    try {
-      const ta = document.createElement('textarea'); ta.value = String(text); ta.style.cssText = 'position:fixed;opacity:0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); return true;
-    } catch { return false; }
+    const ta = document.createElement('textarea'); ta.value = String(text); ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch {}
+    ta.remove(); return true;
   }
 };
 
-// Dismiss helper that works cleanly across Shadow DOM boundaries + Escape key
+// Outside-click & Escape dismissal that respects Shadow DOM composedPath()
 const bindDismiss = (host, onClose) => {
-  const onDocClick = (e) => {
-    const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+  const onDoc = (e) => {
+    const path = e.composedPath ? e.composedPath() : [];
     if (!path.includes(host)) onClose();
   };
   const onKey = (e) => {
     if (e.key === 'Escape') onClose();
   };
-  document.addEventListener('pointerdown', onDocClick);
+  document.addEventListener('pointerdown', onDoc, true);
   document.addEventListener('keydown', onKey);
   return () => {
-    document.removeEventListener('pointerdown', onDocClick);
+    document.removeEventListener('pointerdown', onDoc, true);
     document.removeEventListener('keydown', onKey);
   };
 };
 
 // Body-level Shadow DOM portal for modals, drawers, command palettes & toasts
-// (avoids CSS transform/overflow trapping inside any parent card or grid)
-const openPortal = (owner, extraCss, html, bindFn) => {
+const openPortal = (owner, extraCss, html, bindFn, onDismiss) => {
   const wrap = document.createElement('div');
   const col = (owner && owner.getAttribute && owner.getAttribute('data-crayon')) || globalColor;
   wrap.setAttribute('data-crayon', col);
@@ -168,36 +156,49 @@ const openPortal = (owner, extraCss, html, bindFn) => {
   const sr = wrap.attachShadow({ mode: 'open' });
   sr.innerHTML = `<style>${BASE_CSS}\n:host{display:block;position:fixed;inset:0}\n${extraCss || ''}</style>${html}`;
   document.body.appendChild(wrap);
-  const close = () => {
-    document.removeEventListener('keydown', onKey);
+  let closed = false;
+  const close = (reason = 'api') => {
+    if (closed) return;
+    closed = true;
+    document.removeEventListener('keydown', onKey, true);
     if (wrap.parentNode) wrap.remove();
+    if (typeof onDismiss === 'function') onDismiss(reason);
   };
-  const onKey = (e) => { if (e.key === 'Escape') close(); };
-  document.addEventListener('keydown', onKey);
+  const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close('escape'); } };
+  document.addEventListener('keydown', onKey, true);
   if (typeof bindFn === 'function') bindFn({ root: sr, close, $: (s) => sr.querySelector(s), $$: (s) => [...sr.querySelectorAll(s)] });
+  // Move focus softly inside portal so keyboard Escape & Tab feel native
+  requestAnimationFrame(() => {
+    const f = sr.querySelector('input,button,[tabindex]');
+    if (f && f.focus) try { f.focus({ preventScroll: true }); } catch {}
+  });
   return close;
 };
 
 let toastPortal = null;
-const showToast = (title, body = '', color = globalColor, duration = 2600) => {
+const showToast = (title, body = '', color = globalColor, duration = 2800, actionLabel = '', onAction = null) => {
   if (!toastPortal || !toastPortal.isConnected) {
     toastPortal = document.createElement('div');
     toastPortal.id = 'crayon-fx-toast-stack';
-    toastPortal.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2147483500;display:flex;flex-direction:column;gap:10px;pointer-events:none;max-width:min(320px,calc(100vw - 32px))';
+    toastPortal.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:2147483500;display:flex;flex-direction:column;gap:10px;pointer-events:none;max-width:min(350px,calc(100vw - 32px))';
     document.body.appendChild(toastPortal);
   }
   const item = document.createElement('div');
   item.setAttribute('data-crayon', PALETTE[color] ? color : globalColor);
   item.style.cssText = 'pointer-events:auto';
   const sr = item.attachShadow({ mode: 'open' });
-  sr.innerHTML = `<style>${BASE_CSS}\n.t{display:flex;align-items:center;gap:.6rem;padding:.65rem .8rem;min-width:220px;animation:tin .2s cubic-bezier(.3,1.4,.4,1)}@keyframes tin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}</style>
-  <div class="cr-popup t" role="status">${iconHtml('check')}<div style="flex:1;min-width:0"><strong style="display:block;font-family:var(--cr-marker);line-height:1.15">${esc(title)}</strong>${body ? `<span class="cr-muted" style="font-size:.88rem">${esc(body)}</span>` : ''}</div><button class="cr-ibtn is-sm" id="x" type="button" aria-label="Close">${iconHtml('close')}</button></div>`;
+  sr.innerHTML = `<style>${BASE_CSS}\n.t{display:flex;align-items:center;gap:.65rem;padding:.72rem .9rem;min-width:240px;animation:tin .22s cubic-bezier(.3,1.35,.4,1)}@keyframes tin{from{opacity:0;transform:translateY(16px) rotate(1.5deg) scale(.95)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}</style>
+  <div class="cr-popup t" role="status"><div style="flex:1;min-width:0"><strong style="display:block;font:700 1.04rem/1.12 var(--cr-marker)">${esc(title)}</strong>${body ? `<span class="cr-muted" style="font-size:.92rem">${esc(body)}</span>` : ''}</div>${actionLabel ? `<button class="cr-btn is-solid is-sm" id="act" type="button">${esc(actionLabel)}</button>` : ''}<button class="cr-ibtn is-ghost is-sm" id="x" type="button" aria-label="Close">${iconHtml('close')}</button></div>`;
   const kill = () => item.remove();
   sr.querySelector('#x').addEventListener('click', kill);
+  if (actionLabel && sr.querySelector('#act')) {
+    sr.querySelector('#act').addEventListener('click', () => { if (onAction) onAction(); sfx('pop'); kill(); });
+  }
   toastPortal.appendChild(item);
   setTimeout(kill, duration);
 };
 
+// Web Audio SFX + gentle sketchbook melody synthesizer (zero external audio files!)
 let audioCtx = null;
 let muted = false;
 const ensureAC = () => {
@@ -216,95 +217,170 @@ const sfx = (kind = 'tap') => {
     const osc = ac.createOscillator(), g = ac.createGain();
     if (kind === 'pop') {
       osc.type = 'triangle'; osc.frequency.setValueAtTime(340, t); osc.frequency.exponentialRampToValueAtTime(680, t + 0.055);
-      g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+      g.gain.setValueAtTime(0.055, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
       osc.connect(g); g.connect(ac.destination); osc.start(t); osc.stop(t + 0.085);
     } else if (kind === 'chime') {
-      [[523.25, 0], [659.25, 0.05], [783.99, 0.1]].forEach(([f, off]) => {
+      [[523.25, 0], [659.25, 0.055], [783.99, 0.11]].forEach(([f, off]) => {
         const o = ac.createOscillator(), gn = ac.createGain();
         o.type = 'sine'; o.frequency.setValueAtTime(f, t + off);
-        gn.gain.setValueAtTime(0.045, t + off); gn.gain.exponentialRampToValueAtTime(0.001, t + off + 0.16);
+        gn.gain.setValueAtTime(0.04, t + off); gn.gain.exponentialRampToValueAtTime(0.001, t + off + 0.16);
         o.connect(gn); gn.connect(ac.destination); o.start(t + off); o.stop(t + off + 0.17);
       });
     } else if (kind === 'tick') {
       osc.type = 'sine'; osc.frequency.setValueAtTime(920, t);
-      g.gain.setValueAtTime(0.035, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
-      osc.connect(g); g.connect(ac.destination); osc.start(t); osc.stop(t + 0.032);
+      g.gain.setValueAtTime(0.03, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+      osc.connect(g); g.connect(ac.destination); osc.start(t); osc.stop(t + 0.03);
     } else if (kind === 'trash') {
       osc.type = 'sawtooth'; osc.frequency.setValueAtTime(240, t); osc.frequency.exponentialRampToValueAtTime(95, t + 0.11);
-      g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      g.gain.setValueAtTime(0.035, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
       osc.connect(g); g.connect(ac.destination); osc.start(t); osc.stop(t + 0.125);
     } else {
       osc.type = 'triangle'; osc.frequency.setValueAtTime(520, t); osc.frequency.exponentialRampToValueAtTime(300, t + 0.04);
-      g.gain.setValueAtTime(0.045, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+      g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
       osc.connect(g); g.connect(ac.destination); osc.start(t); osc.stop(t + 0.055);
     }
   } catch {}
 };
 
-// 100% original sketchbook SVG portrait generator
-const AV_SKIN = ['#f9d7c0', '#efc09f', '#d59a72', '#a86c49', '#6e4229'];
-const AV_HAIR = ['#1e2230', '#5b3a24', '#c57b2a', '#d64545', '#6b48b8', '#25807a'];
+// Gentle 100% original synth note chime for Audio Player playback
+const MELODIES = [
+  [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.5, 880.00, 783.99, 659.25, 523.25],
+  [392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 440.00, 523.25, 392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 392.00],
+  [440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88, 587.33, 440.00, 523.25, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25],
+];
+const playNote = (trackIdx = 0, stepIdx = 0, vol = 0.6) => {
+  try {
+    const ac = ensureAC();
+    if (!ac) return;
+    const seq = MELODIES[trackIdx % MELODIES.length];
+    const freq = seq[stepIdx % seq.length];
+    const t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = stepIdx % 2 === 0 ? 'triangle' : 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    const amp = 0.032 * clamp(vol, 0, 1);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(amp, t + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.45);
+  } catch {}
+};
+
+// Rich 100% original crayon-textured SVG portrait generator with SVG roughness filter
+const AV_SKIN = ['#f9e0cc', '#f2cbb0', '#e3b08a', '#c98e63', '#a0643d', '#6d4129'];
+const AV_HAIR = ['#1e2230', '#633c22', '#c87e28', '#d9444c', '#7448c8', '#158278'];
 const AV_SHIRT = ['#ffda2b', '#ff87bb', '#72b3ff', '#68db8b', '#be9bff', '#ff9945', '#43daca'];
-const AV_BG = ['#fff5cc', '#e3f2ff', '#ffe6f0', '#e5f9eb', '#f0e8ff', '#fff0df', '#e0f7f4'];
+const AV_BG = ['#fff2a8', '#cceaff', '#ffd6e8', '#c6f6d5', '#e4d4ff', '#ffe2c2', '#bbf5ee'];
 const hashStr = (s) => {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
   return h;
 };
+let avSeq = 0;
 const avatarSvg = (opts = {}) => {
+  const uid = 'crf' + (++avSeq);
   const seed = hashStr(String(opts.seed || 'shika'));
   const skin = AV_SKIN[(opts.skin ?? seed) % AV_SKIN.length];
   const hair = AV_HAIR[(opts.hairColor ?? (seed >> 3)) % AV_HAIR.length];
   const shirt = AV_SHIRT[(opts.shirt ?? (seed >> 6)) % AV_SHIRT.length];
   const bg = AV_BG[(opts.bg ?? (seed >> 9)) % AV_BG.length];
-  const hairStyle = (opts.hairStyle ?? (seed >> 12)) % 4;
+  const hairStyle = (opts.hairStyle ?? (seed >> 12)) % 5;
   const expr = (opts.expr ?? (seed >> 15)) % 4;
+  const faceShape = (opts.face ?? (seed >> 19)) % 4;
+  const cheeks = opts.cheeks ?? ((seed >> 21) % 5);
   const glasses = opts.glasses ?? ((seed >> 18) % 3 === 0);
+  const extra = opts.extra ?? ((seed >> 23) % 4);
+  const head = [
+    `<ellipse cx="50" cy="51" rx="25" ry="26" fill="${skin}" stroke="#171d2b" stroke-width="2.9"/>`,
+    `<path d="M26 48c0-17 11-26 24-26s24 9 24 26c0 16-14 27-24 29-10-2-24-13-24-29z" fill="${skin}" stroke="#171d2b" stroke-width="2.9" stroke-linejoin="round"/>`,
+    `<rect x="26" y="25" width="48" height="51" rx="20" fill="${skin}" stroke="#171d2b" stroke-width="2.9"/>`,
+    `<path d="M24 52c0-16 11-26 26-26s26 10 26 26c0 15-10 24-26 24S24 67 24 52z" fill="${skin}" stroke="#171d2b" stroke-width="2.9"/>`,
+  ][faceShape];
   const hairPath = [
-    `<path d="M23 48c0-20 12-30 27-30s27 10 27 30c-5-8-14-12-27-12s-22 4-27 12z" fill="${hair}" stroke="#171d2b" stroke-width="2.6" stroke-linejoin="round"/>`,
-    `<path d="M20 58c-2-24 10-40 30-40s32 16 30 40c-6-2-8-16-8-22-9 6-22 7-44 0 0 6-2 20-8 22z" fill="${hair}" stroke="#171d2b" stroke-width="2.6" stroke-linejoin="round"/>`,
-    `<path d="M24 44l4-18 11 8 11-12 10 12 12-8 4 18c-8-7-44-7-52 0z" fill="${hair}" stroke="#171d2b" stroke-width="2.6" stroke-linejoin="round"/>`,
-    `<circle cx="50" cy="20" r="10" fill="${hair}" stroke="#171d2b" stroke-width="2.6"/><path d="M24 49c0-19 12-28 26-28s26 9 26 28c-6-9-16-12-26-12s-20 3-26 12z" fill="${hair}" stroke="#171d2b" stroke-width="2.6"/>`,
+    `<path d="M22 49c0-22 12-32 28-32s28 10 28 32c-5-9-14-14-28-14s-23 5-28 14z" fill="${hair}" stroke="#171d2b" stroke-width="2.8" stroke-linejoin="round"/>`,
+    `<path d="M18 65c-2-27 10-46 32-46s34 19 32 46c-7-2-10-18-10-26-10 7-26 8-44 0 0 8-3 24-10 26z" fill="${hair}" stroke="#171d2b" stroke-width="2.8" stroke-linejoin="round"/>`,
+    `<path d="M23 45l4-20 12 9 11-14 11 14 12-9 4 20c-8-7-46-7-54 0z" fill="${hair}" stroke="#171d2b" stroke-width="2.8" stroke-linejoin="round"/>`,
+    `<circle cx="50" cy="18" r="10.5" fill="${hair}" stroke="#171d2b" stroke-width="2.8"/><path d="M23 49c0-20 12-29 27-29s27 9 27 29c-6-9-16-12-27-12s-21 3-27 12z" fill="${hair}" stroke="#171d2b" stroke-width="2.8"/>`,
+    `<path d="M22 54c0-24 12-35 28-35s28 11 28 35c-4-4-8-14-14-17-4 5-10 8-14 8s-10-3-14-8c-6 3-10 13-14 17z" fill="${hair}" stroke="#171d2b" stroke-width="2.8" stroke-linejoin="round"/>`,
   ][hairStyle];
   const mouthPath = [
-    `<path d="M41 62q9 8 18 0" fill="none" stroke="#171d2b" stroke-width="2.6" stroke-linecap="round"/>`,
-    `<path d="M41 63q9 11 18 0z" fill="#fffef8" stroke="#171d2b" stroke-width="2.3" stroke-linejoin="round"/>`,
-    `<path d="M42 64h16" fill="none" stroke="#171d2b" stroke-width="2.6" stroke-linecap="round"/>`,
-    `<circle cx="50" cy="64" r="4" fill="#ff686a" stroke="#171d2b" stroke-width="2.2"/>`,
+    `<path d="M40 62q10 9 20 0" fill="none" stroke="#171d2b" stroke-width="2.7" stroke-linecap="round"/>`,
+    `<path d="M40 62q10 12 20 0z" fill="#fffef8" stroke="#171d2b" stroke-width="2.4" stroke-linejoin="round"/>`,
+    `<path d="M42 64h16" fill="none" stroke="#171d2b" stroke-width="2.7" stroke-linecap="round"/>`,
+    `<circle cx="50" cy="64" r="4.2" fill="#ff686a" stroke="#171d2b" stroke-width="2.3"/>`,
   ][expr];
+  const cheekSvg = [
+    '',
+    `<ellipse cx="32" cy="59" rx="5.5" ry="3.2" fill="#ff686a" opacity=".6"/><ellipse cx="68" cy="59" rx="5.5" ry="3.2" fill="#ff686a" opacity=".6"/>`,
+    `<g fill="#8c4b2d" opacity=".75"><circle cx="31" cy="58" r="1.2"/><circle cx="35" cy="60" r="1.1"/><circle cx="33" cy="62" r="1.1"/><circle cx="65" cy="58" r="1.2"/><circle cx="69" cy="60" r="1.1"/><circle cx="67" cy="62" r="1.1"/></g>`,
+    `<ellipse cx="32" cy="59" rx="5" ry="3" fill="#ff87bb" opacity=".65"/><ellipse cx="68" cy="59" rx="5" ry="3" fill="#ff87bb" opacity=".65"/><circle cx="31" cy="59" r="1" fill="#a01d39"/><circle cx="69" cy="59" r="1" fill="#a01d39"/>`,
+    `<g stroke="#ff686a" stroke-width="1.9" stroke-linecap="round" opacity=".8"><path d="M29 61l3-5M33 61l3-5M64 61l3-5M68 61l3-5"/></g>`,
+  ][cheeks];
   const glassSvg = glasses
-    ? `<circle cx="40" cy="51" r="7.5" fill="none" stroke="#171d2b" stroke-width="2.3"/><circle cx="60" cy="51" r="7.5" fill="none" stroke="#171d2b" stroke-width="2.3"/><path d="M47.5 51h5" stroke="#171d2b" stroke-width="2.3"/>`
+    ? `<circle cx="39" cy="51" r="7.5" fill="rgba(255,254,248,.35)" stroke="#171d2b" stroke-width="2.4"/><circle cx="61" cy="51" r="7.5" fill="rgba(255,254,248,.35)" stroke="#171d2b" stroke-width="2.4"/><path d="M46.5 51h7" stroke="#171d2b" stroke-width="2.4"/>`
     : '';
+  const extraSvg = [
+    '',
+    `<path d="M84 16l2.2 5.2L92 22l-4.6 3.5L88.8 31 84 27.6 79.2 31l1.4-5.5L76 22l5.8-.8z" fill="#ffda2b" stroke="#171d2b" stroke-width="1.9" stroke-linejoin="round"/>`,
+    `<path d="M16 18l1.6 4.4L22 24l-4.4 1.6L16 30l-1.6-4.4L10 24l4.4-1.6z" fill="#fffef8" stroke="#171d2b" stroke-width="1.8" stroke-linejoin="round"/>`,
+    `<path d="M14 22c-1-3 3-5 5-2 2-3 6-1 5 2 0 4-5 7-5 7s-5-3-5-7z" fill="#ff686a" stroke="#171d2b" stroke-width="1.7"/>`,
+  ][extra];
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketchbook avatar">
-    <rect x="2" y="2" width="96" height="96" rx="20" fill="${bg}" stroke="#171d2b" stroke-width="3"/>
-    <circle cx="80" cy="20" r="3" fill="#ffcb12" opacity=".7"/>
-    <path d="M18 96c2-18 14-26 32-26s30 8 32 26z" fill="${shirt}" stroke="#171d2b" stroke-width="2.8" stroke-linejoin="round"/>
-    <path d="M43 68v8q7 5 14 0v-8" fill="${skin}" stroke="#171d2b" stroke-width="2.4"/>
-    <circle cx="24" cy="52" r="5" fill="${skin}" stroke="#171d2b" stroke-width="2.2"/>
-    <circle cx="76" cy="52" r="5" fill="${skin}" stroke="#171d2b" stroke-width="2.2"/>
-    <ellipse cx="50" cy="50" rx="25" ry="26" fill="${skin}" stroke="#171d2b" stroke-width="2.8"/>
-    <circle cx="40" cy="51" r="2.7" fill="#171d2b"/><circle cx="60" cy="51" r="2.7" fill="#171d2b"/>
-    <circle cx="33" cy="58" r="4" fill="#ff87bb" opacity=".45"/><circle cx="67" cy="58" r="4" fill="#ff87bb" opacity=".45"/>
-    <path d="M50 51l-2 6h4" fill="none" stroke="#171d2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    ${mouthPath}${glassSvg}${hairPath}
+    <defs>
+      <filter id="${uid}" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="${(seed % 97) + 1}" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <pattern id="${uid}h" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+        <line x1="0" y1="3" x2="12" y2="3" stroke="#fffef8" stroke-width="2.1" opacity=".28"/>
+        <line x1="0" y1="9" x2="12" y2="9" stroke="#171d2b" stroke-width="0.9" opacity=".06"/>
+      </pattern>
+    </defs>
+    <g filter="url(#${uid})">
+      <rect x="3" y="3" width="94" height="94" rx="18" fill="${bg}" stroke="#171d2b" stroke-width="3.2"/>
+      <rect x="3" y="3" width="94" height="94" rx="18" fill="url(#${uid}h)"/>
+      <path d="M17 97c2-18 14-27 33-27s31 9 33 27z" fill="${shirt}" stroke="#171d2b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M17 97c2-18 14-27 33-27s31 9 33 27z" fill="url(#${uid}h)"/>
+      <path d="M43 69v8q7 5 14 0v-8" fill="${skin}" stroke="#171d2b" stroke-width="2.5"/>
+      <circle cx="24" cy="52" r="5.2" fill="${skin}" stroke="#171d2b" stroke-width="2.4"/>
+      <circle cx="76" cy="52" r="5.2" fill="${skin}" stroke="#171d2b" stroke-width="2.4"/>
+      ${head}
+      <circle cx="39" cy="51" r="2.8" fill="#171d2b"/><circle cx="61" cy="51" r="2.8" fill="#171d2b"/>
+      <circle cx="38" cy="50" r="1" fill="#fffef8"/><circle cx="60" cy="50" r="1" fill="#fffef8"/>
+      <path d="M34 43q5-3 9-1M57 42q4-2 9 1" fill="none" stroke="#171d2b" stroke-width="2.1" stroke-linecap="round"/>
+      ${cheekSvg}
+      <path d="M50 51l-2.2 6h4.2" fill="none" stroke="#171d2b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      ${mouthPath}${glassSvg}${hairPath}${extraSvg}
+    </g>
   </svg>`;
 };
 
-// Shared base CSS inside Shadow DOM
+// Shared real-media wax-and-paper base CSS inside every Shadow DOM control
 const BASE_CSS = `
 :host{
-  --cr-ink:#171d2b; --cr-muted:#48506a; --cr-paper:#fffaf0; --cr-sheet:#fffef8;
+  --cr-ink:#171d2b; --cr-muted:#4a5368; --cr-paper:#fcf9f2; --cr-sheet:#fffef9;
   --cr-focus:#114bbd; --cr-danger:#a01d39;
   --cr-hand:"CrayonHand","Patrick Hand","ShikaBody","Comic Sans MS",cursive;
   --cr-marker:"CrayonMarker","Kalam","ShikaGabarito",var(--cr-hand);
   --cr-mono:"ShikaGeistMono",ui-monospace,SFMono-Regular,Consolas,monospace;
-  --cr-grain:url("${ASSETS}paper.svg"); --cr-wax:url("${ASSETS}wax.svg");
-  --cr-mark:url("${ASSETS}mark.svg"); --cr-scrawl:url("${ASSETS}scrawl.svg");
-  --cr-scrawl-sq:url("${ASSETS}scrawl-square.svg");
-  --cr-rail:url("${ASSETS}rail.svg"); --cr-vrail:url("${ASSETS}rail-vertical.svg");
+  --cr-grain:url("${ASSETS}paper.webp");
+  --cr-wax:url("${ASSETS}wax.webp");
+  --cr-mark:url("${ASSETS}mark.webp");
+  --cr-scrawl:url("${ASSETS}scrawl.webp");
+  --cr-scrawl-sq:url("${ASSETS}scrawl-sq.webp");
+  --cr-rail:url("${ASSETS}rail.webp");
+  --cr-vrail:url("${ASSETS}rail-vertical.webp");
+  --cr-tape:url("${ASSETS}tape.webp");
+  --cr-frame:url("${ASSETS}frame.webp");
+  --cr-pill:url("${ASSETS}pill.webp");
+  --cr-box:url("${ASSETS}box.webp");
+  --cr-switch:url("${ASSETS}switch.webp");
+  --cr-disc:url("${ASSETS}disc.webp");
+  --cr-disc-fill:url("${ASSETS}disc-fill.webp");
+  --cr-glint:url("${ASSETS}glint.webp");
   --cr-fill:#ffda2b; --cr-paint:#ffcb12; --cr-accent:#765400; --cr-on-paint:#171d2b;
   display:inline-block; box-sizing:border-box;
-  font:400 17px/1.32 var(--cr-hand); color:var(--cr-ink);
+  font:400 17.5px/1.34 var(--cr-hand); color:var(--cr-ink);
   max-width:100%;
 }
 :host([block]){display:block;width:100%}
@@ -320,211 +396,254 @@ const BASE_CSS = `
 :host([data-crayon="graphite"]){--cr-fill:#a8b2c6;--cr-paint:#273048;--cr-accent:#273048;--cr-on-paint:#fffef5}
 *,*::before,*::after{box-sizing:border-box}
 button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:2.5px dashed var(--cr-focus);outline-offset:3px}
+:focus-visible{outline:2.6px dashed var(--cr-focus);outline-offset:3px;border-radius:10px}
 .cr-icon,.cr-sticker{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1em;height:1em;vertical-align:-.14em;pointer-events:none;user-select:none}
 .cr-icon svg,.cr-sticker svg{width:100%;height:100%;display:block}
 .cr-icon.is-accent{color:var(--cr-paint)}
-.cr-sticker{font-size:3rem}
+.cr-sticker{font-size:3rem;filter:drop-shadow(0 2px 3px rgba(23,29,43,.10))}
 .cr-spin{animation:cr-spin 1s linear infinite}
 @keyframes cr-spin{to{transform:rotate(360deg)}}
 @keyframes cr-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .cr-shake{animation:cr-shake .28s ease-in-out}
+
+/* Buttons — thick grainy charcoal pill + real wax crayon texture */
 .cr-btn{
-  appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.35em;
-  min-height:2.45rem;min-width:2.45rem;padding:.34em 1.05em .22em;border:0;border-radius:999px;
-  background:transparent;color:var(--cr-ink);font:700 1.05rem/1.15 var(--cr-marker);
+  appearance:none;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.38em;
+  min-height:2.55rem;min-width:2.55rem;padding:.38em 1.15em .26em;border:0;border-radius:999px;
+  background:transparent;color:var(--cr-ink);font:700 1.06rem/1.12 var(--cr-marker);
   cursor:pointer;user-select:none;touch-action:manipulation;text-decoration:none;
-  transition:transform .16s ease-out,opacity .15s;
+  transition:transform .16s cubic-bezier(.3,1.35,.4,1),opacity .15s;
 }
 .cr-btn:not(.is-ghost)::before{
-  content:"";position:absolute;inset:-.2rem;pointer-events:none;
-  border:0 solid transparent;border-image:url("${ASSETS}pill.svg") 26 36 / .95rem 1.35rem stretch;
+  content:"";position:absolute;inset:-.26rem -.28rem;pointer-events:none;z-index:2;
+  border:0 solid transparent;border-image:var(--cr-pill) 40 52 / .95rem 1.3rem stretch;
 }
-.cr-btn.is-solid{background:var(--cr-fill) var(--cr-wax) center/180px}
+.cr-btn.is-solid{background:var(--cr-fill) var(--cr-wax) center/192px}
 .cr-btn.is-outline{background:var(--cr-sheet)}
 .cr-btn.is-ghost{padding-inline:.65em}
-.cr-btn.is-sm{min-height:2.05rem;font-size:.9rem;padding:.24em .82em .14em}
-.cr-btn.is-lg{min-height:3rem;font-size:1.25rem;padding:.42em 1.32em .26em}
-.cr-btn.is-pressed,.cr-btn[aria-pressed="true"]{isolation:isolate;background:transparent}
+.cr-btn.is-sm{min-height:2.1rem;font-size:.92rem;padding:.26em .9em .16em}
+.cr-btn.is-lg{min-height:3.1rem;font-size:1.28rem;padding:.46em 1.4em .3em}
+.cr-btn.is-pressed,.cr-btn[aria-pressed="true"]{background:transparent}
 .cr-btn.is-pressed::after,.cr-btn[aria-pressed="true"]::after{
-  content:"";position:absolute;inset:-5% 0;z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:-4% -3%;z-index:-1;pointer-events:none;
   background:var(--cr-fill) var(--cr-wax) center/170px;
   -webkit-mask:var(--cr-scrawl) center/100% 100% no-repeat;mask:var(--cr-scrawl) center/100% 100% no-repeat;
 }
-.cr-btn:disabled{opacity:.5;cursor:not-allowed}
+.cr-btn:disabled{opacity:.72;cursor:not-allowed;background:color-mix(in srgb,var(--cr-fill) 22%,var(--cr-sheet));color:var(--cr-muted)}
 @media(hover:hover){
-  .cr-btn:not(:disabled):hover{transform:rotate(-2.4deg) scale(1.04)}
-  .cr-btn.is-ghost:not(:disabled):hover{background:color-mix(in srgb,var(--cr-fill) 36%,transparent)}
+  .cr-btn:not(:disabled):hover{transform:rotate(-2.4deg) scale(1.045)}
+  .cr-btn.is-ghost:not(:disabled):hover{background:color-mix(in srgb,var(--cr-fill) 32%,transparent)}
 }
-.cr-btn:not(:disabled):active{transform:rotate(1.6deg) scale(.95)}
+.cr-btn:not(:disabled):active{transform:rotate(1.8deg) scale(.94)}
+
+/* Icon disc button — grainy charcoal ring + scribbled wax fill */
 .cr-ibtn{
   appearance:none;position:relative;isolation:isolate;display:inline-grid;place-items:center;
-  width:2.5rem;height:2.5rem;border:0;border-radius:50%;padding:0;background:transparent;
-  color:var(--cr-ink);cursor:pointer;font-size:1.22rem;transition:transform .16s ease-out;
+  width:2.6rem;height:2.6rem;border:0;border-radius:50%;padding:0;background:transparent;
+  color:var(--cr-ink);cursor:pointer;font-size:1.24rem;
+  transition:transform .16s cubic-bezier(.3,1.35,.4,1);
 }
-.cr-ibtn.is-sm{width:2rem;height:2rem;font-size:1rem}
-.cr-ibtn.is-lg{width:3.1rem;height:3.1rem;font-size:1.5rem}
+.cr-ibtn.is-sm{width:2.1rem;height:2.1rem;font-size:1.02rem}
+.cr-ibtn.is-lg{width:3.2rem;height:3.2rem;font-size:1.52rem}
 .cr-ibtn:not(.is-ghost)::before{
-  content:"";position:absolute;inset:-8%;z-index:-1;pointer-events:none;
-  background:url("${ASSETS}disc.svg") center/contain no-repeat;
+  content:"";position:absolute;inset:-10%;z-index:1;pointer-events:none;
+  background:var(--cr-disc) center/contain no-repeat;
 }
 .cr-ibtn.is-solid::after,.cr-ibtn[aria-pressed="true"]::after{
-  content:"";position:absolute;inset:-8%;z-index:-1;pointer-events:none;
-  background:var(--cr-fill) var(--cr-wax) center/120px;
-  -webkit-mask:url("${ASSETS}disc-fill.svg") center/contain no-repeat;mask:url("${ASSETS}disc-fill.svg") center/contain no-repeat;
+  content:"";position:absolute;inset:-10%;z-index:-1;pointer-events:none;
+  background:var(--cr-fill) var(--cr-wax) center/140px;
+  -webkit-mask:var(--cr-disc-fill) center/contain no-repeat;mask:var(--cr-disc-fill) center/contain no-repeat;
 }
-.cr-ibtn:hover:not(:disabled){transform:rotate(-5deg) scale(1.06)}
-.cr-ibtn:active:not(:disabled){transform:rotate(3deg) scale(.93)}
-.cr-ibtn:disabled{opacity:.48;cursor:not-allowed}
+.cr-ibtn:hover:not(:disabled){transform:rotate(-6deg) scale(1.07)}
+.cr-ibtn:active:not(:disabled){transform:rotate(3deg) scale(.92)}
+.cr-ibtn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Big tactile wax Play button with dry-brush specular glint */
 .cr-play{
-  appearance:none;position:relative;display:inline-grid;place-items:center;width:4.4rem;aspect-ratio:1;
-  border:0;background:url("${ASSETS}disc.svg") center/contain no-repeat;
-  color:var(--cr-on-paint);cursor:pointer;transition:transform .16s ease-out;
+  appearance:none;position:relative;isolation:isolate;display:inline-grid;place-items:center;width:4.5rem;aspect-ratio:1;
+  border:0;background:var(--cr-disc) center/contain no-repeat;
+  color:var(--cr-on-paint);cursor:pointer;transition:transform .16s cubic-bezier(.3,1.35,.4,1);
 }
-.cr-play.is-sm{width:3rem}
+.cr-play.is-sm{width:3.1rem}
 .cr-play.is-lg{width:5.6rem}
-.cr-play::before,.cr-play::after{content:"";position:absolute;inset:0;pointer-events:none}
-.cr-play::before{background:var(--cr-paint) var(--cr-wax) center/120px;-webkit-mask:url("${ASSETS}disc-fill.svg") center/contain no-repeat;mask:url("${ASSETS}disc-fill.svg") center/contain no-repeat}
-.cr-play::after{background:var(--cr-sheet);-webkit-mask:url("${ASSETS}glint.svg") center/contain no-repeat;mask:url("${ASSETS}glint.svg") center/contain no-repeat}
-.cr-play .cr-icon{position:relative;width:44%;height:44%;transform:translate(4%,-2%)}
+.cr-play::before,.cr-play::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.cr-play::before{background:var(--cr-paint) var(--cr-wax) center/140px;-webkit-mask:var(--cr-disc-fill) center/contain no-repeat;mask:var(--cr-disc-fill) center/contain no-repeat}
+.cr-play::after{z-index:1;background:var(--cr-sheet);-webkit-mask:var(--cr-glint) center/contain no-repeat;mask:var(--cr-glint) center/contain no-repeat}
+.cr-play .cr-icon{position:relative;z-index:2;width:42%;height:42%;transform:translate(5%,-2%)}
 .cr-play.is-playing .cr-icon{transform:translate(0,-2%)}
-.cr-play:hover{transform:rotate(-3deg) scale(1.05)}
-.cr-play:active{transform:rotate(2deg) scale(.94)}
+.cr-play:hover{transform:rotate(-3.5deg) scale(1.06)}
+.cr-play:active{transform:rotate(2.2deg) scale(.93)}
+
+/* Cards, papers & popups — double-sketched charcoal frame, soft storybook depth (NO harsh blocky shadows!) */
 .cr-card{
-  position:relative;padding:1rem 1.1rem;min-width:0;
-  border:.32rem solid transparent;border-image:url("${ASSETS}frame.svg") 26 / .95rem stretch;
-  border-radius:.82rem .64rem .78rem .72rem;background:var(--cr-sheet);
-  box-shadow:3px 4px 0 var(--cr-ink);color:var(--cr-ink);
+  position:relative;padding:1.05rem 1.2rem;min-width:0;
+  border:.38rem solid transparent;border-image:var(--cr-frame) 36 / 1.05rem stretch;
+  border-radius:.85rem;background:var(--cr-sheet);
+  box-shadow:0 3px 0 rgba(23,29,43,.09),0 8px 20px rgba(23,29,43,.06);color:var(--cr-ink);
 }
 .cr-paper{
-  position:relative;padding:.95rem 1.1rem;border-radius:.75rem;
-  background:var(--cr-paper) var(--cr-grain) center/240px;color:var(--cr-ink);
-  border:2px solid color-mix(in srgb,var(--cr-ink) 22%,transparent);
+  position:relative;padding:1rem 1.15rem;border-radius:.75rem;
+  background:var(--cr-paper) var(--cr-grain) center/320px;color:var(--cr-ink);
+  border:.22rem solid transparent;border-image:var(--cr-frame) 36 / .72rem stretch;
+}
+.cr-well{
+  position:relative;padding:.65rem .8rem;border-radius:.7rem;
+  background:var(--cr-paper) var(--cr-grain) center/320px;
+  border:.2rem solid transparent;border-image:var(--cr-frame) 36 / .65rem stretch;
 }
 .cr-taped::before{
-  content:"";position:absolute;top:-.78rem;left:50%;width:min(5.2rem,55%);height:1.25rem;
-  transform:translateX(-50%) rotate(-3.5deg);opacity:.82;pointer-events:none;z-index:2;
-  background:var(--cr-fill) var(--cr-wax) center/132px;
-  clip-path:polygon(0 0,100% 0,97% 15%,99% 35%,97% 50%,100% 80%,99% 100%,0 98%,3% 81%,1% 60%,3% 40%,0 24%,2% 12%);
+  content:"";position:absolute;top:-.85rem;left:50%;width:min(5.6rem,58%);height:1.45rem;
+  transform:translateX(-50%) rotate(-3deg);opacity:.78;pointer-events:none;z-index:3;
+  background:color-mix(in srgb,var(--cr-fill) 78%,#fff5d6) var(--cr-wax) center/132px;
+  -webkit-mask:var(--cr-tape) center/100% 100% no-repeat;mask:var(--cr-tape) center/100% 100% no-repeat;
+  filter:drop-shadow(0 1px 1.5px rgba(23,29,43,.14));
 }
+
+/* Badges & kbd — grainy wax chips */
 .cr-badge{
-  display:inline-flex;align-items:center;gap:.26em;min-height:1.55rem;padding:.12rem .52rem .06rem;
-  border:1.7px solid var(--cr-ink);border-radius:.52rem .68rem .55rem .49rem/.62rem .48rem .55rem .69rem;
-  background:var(--cr-fill) var(--cr-wax) center/152px;color:var(--cr-ink);
+  display:inline-flex;align-items:center;gap:.28em;min-height:1.65rem;padding:.18rem .68rem .1rem;
+  position:relative;isolation:isolate;border:0;border-radius:999px;
+  background:var(--cr-fill) var(--cr-wax) center/160px;color:var(--cr-ink);
   font:700 .88rem/1.1 var(--cr-marker);vertical-align:middle;
 }
-.cr-kbd{
-  display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;min-height:1.55rem;
-  padding:.1rem .38rem .05rem;border:1.7px solid var(--cr-ink);border-radius:.4rem .3rem .38rem .35rem;
-  background:var(--cr-sheet);box-shadow:1px 2px 0 var(--cr-ink);font:700 .85rem/1 var(--cr-marker);
+.cr-badge::before{
+  content:"";position:absolute;inset:-.16rem -.18rem;pointer-events:none;
+  border:0 solid transparent;border-image:var(--cr-pill) 40 52 / .55rem .8rem stretch;
 }
-.cr-lbl{display:block;font:700 1.02rem/1.2 var(--cr-marker);color:var(--cr-ink);margin-bottom:.25rem}
+.cr-kbd{
+  display:inline-flex;align-items:center;justify-content:center;min-width:1.75rem;min-height:1.65rem;
+  padding:.12rem .48rem .06rem;position:relative;background:var(--cr-sheet);
+  border:.22rem solid transparent;border-image:var(--cr-frame) 36 / .5rem stretch;
+  box-shadow:0 2px 0 rgba(23,29,43,.18);font:700 .86rem/1 var(--cr-marker);border-radius:.38rem;
+}
+.cr-lbl{display:block;font:700 1.04rem/1.2 var(--cr-marker);color:var(--cr-ink);margin-bottom:.25rem}
 .cr-muted{color:var(--cr-muted);font-size:.94rem}
 .cr-accent{color:var(--cr-accent)}
 .cr-danger{color:var(--cr-danger)}
+
+/* Feathery wax highlighter mark */
 .cr-hl{position:relative;display:inline-block;isolation:isolate}
 .cr-hl::before{
-  content:"";position:absolute;inset:24% -.22em 4%;z-index:-1;pointer-events:none;
-  background:var(--cr-fill);-webkit-mask:var(--cr-mark) center/100% 100% no-repeat;
-  mask:var(--cr-mark) center/100% 100% no-repeat;transform:rotate(-1.3deg);
+  content:"";position:absolute;inset:12% -.28em 0;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--cr-fill) 86%,transparent) var(--cr-wax) center/180px;
+  -webkit-mask:var(--cr-mark) center/100% 100% no-repeat;
+  mask:var(--cr-mark) center/100% 100% no-repeat;transform:rotate(-1.2deg);
 }
+
+/* Inputs & popups */
 .cr-input{
-  display:block;width:100%;min-height:2.55rem;padding:.3rem .65rem .38rem;
-  border:.24rem solid transparent;border-image:url("${ASSETS}frame.svg") 26 / .8rem stretch;
-  border-radius:.7rem .6rem .68rem .58rem;background-color:var(--cr-sheet);
-  color:var(--cr-ink);font:400 1.02rem/1.28 var(--cr-hand);
+  display:block;width:100%;min-height:2.65rem;padding:.32rem .7rem .38rem;
+  border:.3rem solid transparent;border-image:var(--cr-frame) 36 / .82rem stretch;
+  border-radius:.68rem;background-color:var(--cr-sheet);
+  color:var(--cr-ink);font:400 1.04rem/1.28 var(--cr-hand);
 }
-.cr-input:focus{outline:2.5px dashed var(--cr-focus);outline-offset:2px}
-.cr-input.is-bad{border-color:var(--cr-danger);outline-color:var(--cr-danger)}
-.cr-rail{display:block;height:.68rem;width:100%;background:var(--cr-ink);-webkit-mask:var(--cr-rail) center/100% 100% no-repeat;mask:var(--cr-rail) center/100% 100% no-repeat}
+.cr-input:focus{outline:2.6px dashed var(--cr-focus);outline-offset:2px}
+.cr-input.is-bad{outline:2.4px dashed var(--cr-danger);outline-offset:2px}
+.cr-rail{display:block;height:.78rem;width:100%;background:var(--cr-ink);-webkit-mask:var(--cr-rail) center/100% 100% no-repeat;mask:var(--cr-rail) center/100% 100% no-repeat}
 .cr-rail.is-paint{background:var(--cr-paint)}
-.cr-vrail{display:block;width:.68rem;height:3.2rem;background:var(--cr-ink);-webkit-mask:var(--cr-vrail) center/100% 100% no-repeat;mask:var(--cr-vrail) center/100% 100% no-repeat}
+.cr-vrail{display:block;width:.78rem;height:3.6rem;background:var(--cr-ink);-webkit-mask:var(--cr-vrail) center/100% 100% no-repeat;mask:var(--cr-vrail) center/100% 100% no-repeat}
 .cr-vrail.is-paint{background:var(--cr-paint)}
 .cr-popup{
-  position:relative;background:var(--cr-paper) var(--cr-grain) center/240px;
-  border:.28rem solid transparent;border-image:url("${ASSETS}frame.svg") 26 / .9rem stretch;
-  border-radius:.78rem .72rem .92rem .8rem;box-shadow:3px 4px 0 var(--cr-ink);padding:.75rem .9rem;
+  position:relative;background:var(--cr-paper) var(--cr-grain) center/320px;
+  border:.36rem solid transparent;border-image:var(--cr-frame) 36 / .98rem stretch;
+  border-radius:.85rem;box-shadow:0 4px 0 rgba(23,29,43,.11),0 14px 32px rgba(23,29,43,.15);padding:.82rem .98rem;
 }
 .cr-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
-.cr-stack{display:grid;gap:.5rem;min-width:0}
+.cr-stack{display:grid;gap:.55rem;min-width:0}
+
+/* Checkbox, Switch, Radio — real hand-drawn frames + wax scrawl fills */
 .cr-check-box{
   position:relative;isolation:isolate;display:inline-grid;place-items:center;flex:none;
-  width:1.42rem;height:1.42rem;background:var(--cr-sheet);border-radius:4px;cursor:pointer;
+  width:1.52rem;height:1.52rem;background:var(--cr-sheet);border-radius:4px;cursor:pointer;
 }
-.cr-check-box::before{content:"";position:absolute;inset:-14%;background:url("${ASSETS}box.svg") center/contain no-repeat}
+.cr-check-box::before{content:"";position:absolute;inset:-14%;z-index:2;pointer-events:none;background:var(--cr-box) center/contain no-repeat}
 .cr-check-box.on::after{
-  content:"";position:absolute;inset:-14%;z-index:-1;background:var(--cr-fill) var(--cr-wax) center/160px;
+  content:"";position:absolute;inset:-16%;z-index:-1;background:var(--cr-fill) var(--cr-wax) center/150px;
   -webkit-mask:var(--cr-scrawl-sq) center/100% 100% no-repeat;mask:var(--cr-scrawl-sq) center/100% 100% no-repeat;
-  transform:rotate(-5deg);
+  transform:rotate(-4deg);
 }
 .cr-sw-track{
   position:relative;isolation:isolate;display:inline-flex;align-items:center;flex:none;
-  width:2.85rem;height:1.58rem;padding:0 .16rem;border:0;border-radius:999px;
+  width:2.95rem;height:1.65rem;padding:0 .2rem;border:0;border-radius:999px;
   background:var(--cr-sheet);cursor:pointer;
 }
-.cr-sw-track::after{content:"";position:absolute;inset:-14% -10%;background:url("${ASSETS}switch.svg") center/100% 100% no-repeat;pointer-events:none}
+.cr-sw-track::after{content:"";position:absolute;inset:-16% -12%;background:var(--cr-switch) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .cr-sw-track.on::before{
-  content:"";position:absolute;inset:-2%;z-index:-1;background:var(--cr-fill) var(--cr-wax) center/160px;
-  -webkit-mask:var(--cr-scrawl) center/108% 112% no-repeat;mask:var(--cr-scrawl) center/108% 112% no-repeat;border-radius:999px;
+  content:"";position:absolute;inset:-8% -4%;z-index:-1;background:var(--cr-fill) var(--cr-wax) center/150px;
+  -webkit-mask:var(--cr-scrawl) center/104% 110% no-repeat;mask:var(--cr-scrawl) center/104% 110% no-repeat;border-radius:999px;
 }
 .cr-sw-thumb{
-  width:1.05rem;height:1.05rem;border-radius:49% 53% 48% 47%;
-  background:var(--cr-ink) var(--cr-wax) center/180px;border:1.5px solid var(--cr-ink);
-  transition:transform .16s cubic-bezier(.3,1.25,.4,1);
+  width:1.08rem;height:1.08rem;border-radius:50%;position:relative;z-index:1;
+  background:var(--cr-ink) var(--cr-wax) center/140px;
+  transition:transform .18s cubic-bezier(.3,1.35,.4,1);
 }
-.cr-sw-track.on .cr-sw-thumb{transform:translateX(1.26rem)}
+.cr-sw-track.on .cr-sw-thumb{transform:translateX(1.3rem)}
 .cr-rd-dot{
-  position:relative;display:inline-grid;place-items:center;flex:none;width:1.42rem;height:1.42rem;
-  border-radius:50%;background:url("${ASSETS}disc.svg") center/116% 116% no-repeat;
+  position:relative;display:inline-grid;place-items:center;flex:none;width:1.52rem;height:1.52rem;
+  border-radius:50%;background:var(--cr-disc) center/118% 118% no-repeat;
 }
 .cr-rd-dot.on::before{
-  content:"";width:84%;height:84%;background:var(--cr-fill) var(--cr-wax) center/140px;
+  content:"";width:86%;height:86%;background:var(--cr-fill) var(--cr-wax) center/140px;
   -webkit-mask:var(--cr-scrawl-sq) center/100% 100% no-repeat;mask:var(--cr-scrawl-sq) center/100% 100% no-repeat;
 }
 .cr-rd-dot.on::after{content:"";position:absolute;width:44%;height:44%;border-radius:50%;background:var(--cr-ink)}
+
+/* Progress bar — rough pill tube filled with real diagonal wax scrawl */
 .cr-bar{
-  position:relative;height:1rem;width:100%;border-radius:.55rem .68rem .52rem .46rem;
-  border:.15rem solid transparent;border-image:url("${ASSETS}pill.svg") 26 36 / .4rem .58rem stretch;
+  position:relative;height:1.15rem;width:100%;border-radius:999px;
   background:var(--cr-sheet);overflow:hidden;
+}
+.cr-bar::after{
+  content:"";position:absolute;inset:-.16rem -.18rem;pointer-events:none;z-index:2;
+  border:0 solid transparent;border-image:var(--cr-pill) 40 52 / .48rem .72rem stretch;
 }
 .cr-bar-fill{
   height:100%;border-radius:inherit;
-  background:repeating-linear-gradient(-45deg,var(--cr-paint) 0 4px,color-mix(in srgb,var(--cr-paint) 68%,var(--cr-sheet)) 4px 7px);
-  background-size:160px;transition:width .24s ease-out;
+  background:var(--cr-paint) var(--cr-wax) center/160px;
+  -webkit-mask:var(--cr-scrawl) left center/220px 115% repeat-x;
+  mask:var(--cr-scrawl) left center/220px 115% repeat-x;
+  transition:width .24s ease-out;
 }
+
+/* Segmented controls & tabs — real scrawl highlight behind active tab */
 .cr-seg{
-  display:inline-flex;flex-wrap:wrap;gap:.12rem;padding:.18rem;
-  border:2px solid transparent;border-image:url("${ASSETS}frame.svg") 26 / .8rem stretch;
-  border-radius:.78rem .88rem .64rem .74rem;background:var(--cr-sheet);
+  display:inline-flex;flex-wrap:wrap;gap:.12rem;padding:.24rem .3rem;position:relative;
+  border:.28rem solid transparent;border-image:var(--cr-frame) 36 / .78rem stretch;
+  border-radius:.72rem;background:var(--cr-sheet);
 }
 .cr-seg button,.cr-tab{
   position:relative;isolation:isolate;appearance:none;border:0;background:transparent;
-  padding:.3rem .78rem .2rem;border-radius:.45rem;cursor:pointer;
-  font:700 .98rem/1.15 var(--cr-marker);color:var(--cr-ink);
+  padding:.32rem .82rem .22rem;border-radius:.45rem;cursor:pointer;
+  font:700 1rem/1.15 var(--cr-marker);color:var(--cr-muted);transition:color .14s;
 }
+.cr-seg button.on,.cr-tab.on,.cr-seg button:hover,.cr-tab:hover{color:var(--cr-ink)}
 .cr-seg button.on::before,.cr-tab.on::before{
-  content:"";position:absolute;inset:-4% -2%;z-index:-1;pointer-events:none;
-  background:var(--cr-fill) var(--cr-wax) center/165px;
-  -webkit-mask:var(--cr-scrawl) center/100% 100% no-repeat;mask:var(--cr-scrawl) center/100% 100% no-repeat;
+  content:"";position:absolute;inset:-4% -6%;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--cr-fill) 88%,transparent) var(--cr-wax) center/160px;
+  -webkit-mask:var(--cr-mark) center/100% 100% no-repeat;mask:var(--cr-mark) center/100% 100% no-repeat;
   transform:rotate(-2deg);
 }
+
+/* Chunky real-media wax crayon stick */
 .cr-crayon-w{
-  display:block;position:relative;width:var(--cr-sz,1.7rem);aspect-ratio:64/144;
-  background:var(--cp,#ffcb12) var(--cr-wax) center/172px;
-  -webkit-mask:url("${ASSETS}crayon-fill.svg") center/contain no-repeat;mask:url("${ASSETS}crayon-fill.svg") center/contain no-repeat;
-  transition:transform .16s ease-out;pointer-events:none;
+  display:block;position:relative;width:var(--cr-sz,1.9rem);aspect-ratio:128/288;
+  background:var(--cp,#ffcb12) var(--cr-wax) center/170px;
+  -webkit-mask:url("${ASSETS}crayon-fill.webp") center/contain no-repeat;mask:url("${ASSETS}crayon-fill.webp") center/contain no-repeat;
+  transition:transform .16s cubic-bezier(.3,1.35,.4,1);pointer-events:none;
 }
-.cr-crayon-w::before{content:"";position:absolute;inset:0;background:url("${ASSETS}crayon.svg") center/contain no-repeat}
+.cr-crayon-w::before{content:"";position:absolute;inset:0;background:url("${ASSETS}crayon.webp") center/contain no-repeat}
+
+/* Code box with textured wax header */
 .cr-code-box{
-  background:var(--cr-sheet);border:.28rem solid transparent;
-  border-image:url("${ASSETS}frame.svg") 26 / .9rem stretch;border-radius:.75rem;overflow:hidden;
+  background:var(--cr-sheet);border:.32rem solid transparent;
+  border-image:var(--cr-frame) 36 / .9rem stretch;border-radius:.78rem;overflow:hidden;
 }
 .cr-code-hd{
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.45rem .8rem;
-  background:color-mix(in srgb,var(--cr-fill) 34%,var(--cr-sheet)) var(--cr-wax) center/156px;
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.46rem .85rem;
+  background:color-mix(in srgb,var(--cr-fill) 42%,var(--cr-sheet)) var(--cr-wax) center/180px;
   font:700 .98rem/1.2 var(--cr-marker);
 }
-.cr-code-box pre{margin:0;padding:.75rem .9rem;overflow:auto;font:.84rem/1.5 var(--cr-mono);color:var(--cr-ink)}
+.cr-code-box pre{margin:0;padding:.75rem .92rem;overflow:auto;font:.84rem/1.52 var(--cr-mono);color:var(--cr-ink)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 `;
 
@@ -597,7 +716,7 @@ const define = (tag, Cls) => {
 };
 
 window.CrayonFX = {
-  version: 2,
+  version: 3,
   assets: ASSETS,
   fonts: FONTS,
   crayons: CRAYONS,
@@ -605,7 +724,7 @@ window.CrayonFX = {
   icons: Object.keys(ICONS),
   stickers: Object.keys(STICKERS),
   Base: CrayonBase,
-  define, esc, clamp, iconHtml, stickerHtml, copyText, sfx, avatarSvg, bindDismiss, openPortal, showToast,
+  define, esc, clamp, iconHtml, stickerHtml, copyText, sfx, playNote, avatarSvg, bindDismiss, openPortal, showToast,
   getColor: () => globalColor,
   setColor,
   setMuted: (v) => { muted = Boolean(v); },

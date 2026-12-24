@@ -3172,7 +3172,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-audio-player",
     "type": "registry:file",
     "title": "Sketchbook Audio Player",
-    "description": "Taped sketchbook audio card with live Web Audio synth melody loop, seek rail & transport.",
+    "description": "Taped sketchbook player with 3 original synthesized Web Audio tracks, tapered crayon scrubber & transport.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "audio-player",
@@ -3189,7 +3189,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-avatar-builder",
     "type": "registry:file",
     "title": "Avatar Sketch Studio",
-    "description": "Interactive hand-drawn portrait studio — randomize hair, mood, shirt, glasses & download SVG.",
+    "description": "Full wax-textured portrait studio with Face/Hair/Mood/Extras tabs, undo/redo history, shuffle & SVG/PNG export.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "avatar-builder",
@@ -3257,7 +3257,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-sticker-postcard",
     "type": "registry:file",
     "title": "Airmail Postcard",
-    "description": "Hand-drawn airmail postcard with striped border, masking tape & interactive sticker remix.",
+    "description": "Angled airmail postcard with striped border, torn masking tape, rich wax sky, postmark stamp & remixable stickers.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "sticker-postcard",
@@ -3410,7 +3410,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-flow",
     "type": "registry:file",
     "title": "Sketch Flowchart",
-    "description": "Hand-drawn vertical flow diagram with crayon arrows and parallel fork box.",
+    "description": "Hand-drawn vertical flowchart featuring a nested parallel fork box with tinted wax nodes.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "flow",
@@ -3427,7 +3427,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-layer-card",
     "type": "registry:file",
     "title": "Layered Wax Card",
-    "description": "Colored wax outer tray cradling a crisp cream paper card with masking tape.",
+    "description": "Colored wax outer tray cradling a crisp cream paper card with masking tape & live Side A/B flip.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "layer-card",
@@ -3444,7 +3444,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-layer-dialog",
     "type": "registry:file",
     "title": "Layered Sketch Modal",
-    "description": "Multi-layered wax modal sheet with header bar, body scroll & action footer.",
+    "description": "Multi-layered wax modal sheet cradling a crisp paper card with live checklist items & Cancel/Save.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "layer-dialog",
@@ -3818,7 +3818,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-date-picker",
     "type": "registry:file",
     "title": "Sketch Date Picker",
-    "description": "Calendar trigger opening a crayon-drawn month grid with scrawl day selection.",
+    "description": "Full interactive month calendar with overflow muted days, wax scribble selected date, Clear, Today & close.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "date-picker",
@@ -3971,7 +3971,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-banner",
     "type": "registry:file",
     "title": "Scrawl Banner",
-    "description": "Full-width crayon scrawl announcement strip with action pill & dismiss button.",
+    "description": "Unboxed notice sitting straight on a feathery wax-crayon highlighter swipe with action pill & dismiss.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "banner",
@@ -4005,7 +4005,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-toast",
     "type": "registry:file",
     "title": "Sketchbook Toast",
-    "description": "Button that fires a paper-framed toast notification with close disc.",
+    "description": "Fires a double-inked cream paper toast with bold marker title, Undo wax action button & close disc.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "toast",
@@ -4209,7 +4209,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-meter",
     "type": "registry:file",
     "title": "Segmented Crayon Meter",
-    "description": "10-block masked crayon gauge measuring quota, battery, or ink.",
+    "description": "10-cell hand-drawn wax gauge measuring input level, quota, or ink — click any cell to set.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "meter",
@@ -4498,7 +4498,7 @@ export const REGISTRY_MAP = {
     "name": "z-crayon-table",
     "type": "registry:file",
     "title": "Wax-Header Table",
-    "description": "Dashed-row data table with wax header fill — click headers to sort live.",
+    "description": "Clean dashed-row ledger with full-width feathery wax highlighter header bar — click column to sort.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "table",

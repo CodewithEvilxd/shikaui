@@ -120,133 +120,187 @@ fx.define('crayon-play-button', CrayonPlayButton);`
   },
   {
     id: 'audio-player', cat: 'Core Craft', name: 'Sketchbook Audio Player',
-    how: 'Taped sketchbook audio card with live Web Audio synth melody loop, seek rail & transport.',
+    how: 'Taped sketchbook player with 3 original synthesized Web Audio tracks, tapered crayon scrubber & transport.',
     demoHtml: `<crayon-audio-player></crayon-audio-player>`,
     code: `
 class CrayonAudioPlayer extends fx.Base {
   static css = \`
-    .card{max-width:21rem;width:100%;text-align:center}
-    .stk{position:absolute;top:-.85rem;right:-.6rem;font-size:2.3rem;transform:rotate(14deg);pointer-events:none}
-    .title{font:700 1.4rem/1.15 var(--cr-marker);transform:rotate(-.6deg);margin:0 0 .15rem}
-    .sub{font-size:.95rem;color:var(--cr-muted);margin:0 0 .65rem}
-    .tl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.55rem;font-variant-numeric:tabular-nums;font-size:.92rem;margin-bottom:.65rem}
-    .rail{position:relative;height:1.5rem;display:flex;align-items:center;cursor:pointer}
-    .rail::before{content:"";position:absolute;inset:0;background:var(--cr-ink);-webkit-mask:var(--cr-rail) center/100% 72% no-repeat;mask:var(--cr-rail) center/100% 72% no-repeat}
-    .fill{position:relative;height:100%;width:var(--p,0%);background:var(--cr-paint);-webkit-mask:var(--cr-rail) left center/220px 120% no-repeat;mask:var(--cr-rail) left center/220px 120% no-repeat;pointer-events:none}
-    .knob{position:absolute;left:var(--p,0%);top:50%;width:1.1rem;height:1.1rem;margin:-.55rem 0 0 -.55rem;border-radius:50%;border:2px solid var(--cr-ink);background:var(--cr-paint) var(--cr-wax) center/120px;pointer-events:none}
+    .card{max-width:21.5rem;width:100%;text-align:center;padding:1.15rem 1.25rem}
+    .stk{position:absolute;top:-.95rem;right:-.65rem;font-size:2.4rem;transform:rotate(14deg);pointer-events:none}
+    .title{font:700 1.48rem/1.15 var(--cr-marker);transform:rotate(-.6deg);margin:0 0 .12rem;display:inline-block}
+    .sub{font-size:.94rem;color:var(--cr-muted);margin:.15rem 0 .7rem}
+    .tl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.55rem;font-variant-numeric:tabular-nums;font-size:.9rem;margin-bottom:.75rem}
+    .rail{position:relative;height:1.55rem;display:flex;align-items:center;cursor:pointer;touch-action:none}
+    .rail::before{content:"";position:absolute;inset:0;background:var(--cr-ink);-webkit-mask:var(--cr-rail) center/100% 78% no-repeat;mask:var(--cr-rail) center/100% 78% no-repeat}
+    .fill{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:var(--cr-paint);-webkit-mask:var(--cr-rail) left center/260px 80% no-repeat;mask:var(--cr-rail) left center/260px 80% no-repeat;pointer-events:none}
+    .knob{position:absolute;left:var(--p,0%);top:50%;width:1.25rem;height:1.25rem;margin:-.625rem 0 0 -.625rem;border-radius:50%;border:0;background:var(--cr-paint) var(--cr-wax) center/110px;pointer-events:none;box-shadow:0 2px 3px rgba(23,29,43,.22)}
+    .knob::after{content:"";position:absolute;inset:-14%;background:var(--cr-disc) center/contain no-repeat}
     .tr{display:flex;align-items:center;justify-content:center;gap:.5rem}
   \`;
   render() {
     return \`<div class="cr-card cr-taped card">
       \${fx.stickerHtml('note', 'stk')}
-      <h4 class="title"><span class="cr-hl" id="ttl">Sketchbook Jam</span></h4>
-      <p class="sub" id="art">ShikaFM Studio</p>
-      <div class="tl"><span id="cur">0:00</span><div class="rail" id="rail" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div><span class="knob" id="knob"></span></div><span>0:16</span></div>
+      <h4 class="title cr-hl" id="tt">Sketchbook Jam</h4>
+      <p class="sub" id="ar">ShikaFM Studio · Track 1/3</p>
+      <div class="tl"><span id="cur">0:00</span><div class="rail" id="rail" role="slider" aria-label="Seek" tabindex="0" style="--p:0%"><div class="fill" id="fl"></div><i class="knob" id="kn"></i></div><span id="dur">0:16</span></div>
       <div class="tr">
-        <button class="cr-ibtn is-ghost is-sm" id="rep" type="button" aria-label="Repeat" aria-pressed="true">\${fx.iconHtml('repeat')}</button>
-        <button class="cr-ibtn is-sm" id="prev" type="button" aria-label="Previous">\${fx.iconHtml('previous')}</button>
-        <button class="cr-play is-sm" id="pp" type="button" aria-label="Play">\${fx.iconHtml('play')}</button>
-        <button class="cr-ibtn is-sm" id="next" type="button" aria-label="Next">\${fx.iconHtml('next')}</button>
-        <button class="cr-ibtn is-ghost is-sm" id="mut" type="button" aria-label="Mute">\${fx.iconHtml('volume')}</button>
+        <button class="cr-ibtn is-ghost is-sm" id="shuf" type="button" aria-label="Shuffle" aria-pressed="false">\${fx.iconHtml('shuffle')}</button>
+        <button class="cr-ibtn is-ghost is-sm" id="prev" type="button" aria-label="Previous">\${fx.iconHtml('previous')}</button>
+        <button class="cr-play is-sm" id="play" type="button" aria-label="Play">\${fx.iconHtml('play')}</button>
+        <button class="cr-ibtn is-ghost is-sm" id="next" type="button" aria-label="Next">\${fx.iconHtml('next')}</button>
+        <button class="cr-ibtn is-ghost is-sm" id="mute" type="button" aria-label="Mute">\${fx.iconHtml('volume')}</button>
       </div>
     </div>\`;
   }
   setup() {
     const tracks = [
-      { title: 'Sketchbook Jam', artist: 'ShikaFM Studio', notes: [523,659,784,659,587,698,880,698] },
-      { title: 'Wax & Paper', artist: 'Sketchbook Beats', notes: [440,523,659,784,659,523,587,494] },
-      { title: 'Sunday Doodles', artist: 'Lo-Fi Marker', notes: [392,494,587,659,784,659,587,494] },
+      ['Sketchbook Jam', 'ShikaFM Studio · Track 1/3', 16],
+      ['Rainy Notebook', 'ShikaFM Lo-Fi · Track 2/3', 16],
+      ['Sunbeam Tape', 'ShikaFM Synth · Track 3/3', 16],
     ];
-    let idx = 0, sec = 0, playing = false, muted = false, timer = null, ac = null;
-    const ttl = this.$('#ttl'), art = this.$('#art'), cur = this.$('#cur'), rail = this.$('#rail'), pp = this.$('#pp'), mut = this.$('#mut'), rep = this.$('#rep');
-    const sync = () => {
-      const p = (sec / 16) * 100;
-      rail.style.setProperty('--p', p.toFixed(1) + '%');
-      rail.setAttribute('aria-valuenow', String(Math.round(sec)));
-      cur.textContent = '0:' + String(Math.floor(sec)).padStart(2, '0');
+    let idx = 0, playing = false, sec = 0, step = 0, shuf = false, volMuted = false, iv = null;
+    const tt = this.$('#tt'), ar = this.$('#ar'), cur = this.$('#cur'), rail = this.$('#rail'), play = this.$('#play'), mute = this.$('#mute');
+    const fmt = (s) => '0:' + String(Math.floor(s)).padStart(2, '0');
+    const draw = () => {
+      tt.textContent = tracks[idx][0]; ar.textContent = tracks[idx][1];
+      cur.textContent = fmt(sec);
+      const pct = fx.clamp((sec / tracks[idx][2]) * 100, 0, 100);
+      rail.style.setProperty('--p', pct + '%');
+      play.classList.toggle('is-playing', playing);
+      play.innerHTML = fx.iconHtml(playing ? 'pause' : 'play');
     };
-    const tone = (freq) => {
-      if (muted || fx.isMuted()) return;
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        if (!ac) ac = new AC();
-        if (ac.state === 'suspended') ac.resume().catch(() => {});
-        const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
-        o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
-        g.gain.setValueAtTime(0.035, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.38);
-      } catch {}
+    const stop = () => { playing = false; if (iv) { clearInterval(iv); iv = null; } draw(); };
+    const start = () => {
+      playing = true;
+      if (iv) clearInterval(iv);
+      iv = setInterval(() => {
+        sec += 0.5;
+        if (!volMuted) fx.playNote(idx, step++, 0.65);
+        if (sec >= tracks[idx][2]) { sec = 0; idx = shuf ? Math.floor(Math.random() * tracks.length) : (idx + 1) % tracks.length; }
+        draw();
+      }, 500);
+      if (!volMuted) fx.playNote(idx, step++, 0.65);
+      draw();
     };
-    const load = (n) => { idx = (n + tracks.length) % tracks.length; ttl.textContent = tracks[idx].title; art.textContent = tracks[idx].artist; sec = 0; sync(); };
-    const setPlay = (on) => {
-      playing = on;
-      pp.classList.toggle('is-playing', on);
-      pp.innerHTML = fx.iconHtml(on ? 'pause' : 'play');
-      clearInterval(timer);
-      if (on) {
-        let step = 0;
-        timer = setInterval(() => {
-          tone(tracks[idx].notes[step++ % 8]);
-          sec += 0.5;
-          if (sec >= 16) {
-            if (rep.getAttribute('aria-pressed') === 'true') sec = 0;
-            else { setPlay(false); sec = 0; }
-          }
-          sync();
-        }, 500);
-      }
-      this.emit('change', { playing, track: tracks[idx].title });
-    };
-    pp.addEventListener('click', () => setPlay(!playing));
-    this.$('#prev').addEventListener('click', () => { load(idx - 1); fx.sfx('tap'); });
-    this.$('#next').addEventListener('click', () => { load(idx + 1); fx.sfx('tap'); });
-    rep.addEventListener('click', () => { const on = rep.getAttribute('aria-pressed') !== 'true'; rep.setAttribute('aria-pressed', String(on)); fx.sfx('tap'); });
-    mut.addEventListener('click', () => { muted = !muted; mut.innerHTML = fx.iconHtml(muted ? 'mute' : 'volume'); fx.sfx('tap'); });
-    rail.addEventListener('click', (e) => {
+    play.addEventListener('click', () => { playing ? stop() : start(); this.emit(playing ? 'play' : 'pause', { track: tracks[idx][0] }); });
+    this.$('#prev').addEventListener('click', () => { idx = (idx - 1 + tracks.length) % tracks.length; sec = 0; step = 0; fx.sfx('tap'); draw(); this.emit('track', { track: tracks[idx][0] }); });
+    this.$('#next').addEventListener('click', () => { idx = shuf ? (idx + 1 + Math.floor(Math.random() * 2)) % tracks.length : (idx + 1) % tracks.length; sec = 0; step = 0; fx.sfx('tap'); draw(); this.emit('track', { track: tracks[idx][0] }); });
+    this.$('#shuf').addEventListener('click', (e) => { shuf = !shuf; e.currentTarget.setAttribute('aria-pressed', String(shuf)); e.currentTarget.classList.toggle('is-solid', shuf); fx.sfx('tick'); });
+    mute.addEventListener('click', () => { volMuted = !volMuted; mute.innerHTML = fx.iconHtml(volMuted ? 'mute' : 'volume'); fx.sfx('tick'); });
+    rail.addEventListener('pointerdown', (e) => {
       const r = rail.getBoundingClientRect();
-      sec = fx.clamp((e.clientX - r.left) / r.width) * 16;
-      sync(); fx.sfx('tick');
+      sec = fx.clamp((e.clientX - r.left) / r.width, 0, 1) * tracks[idx][2];
+      draw(); fx.sfx('tick');
     });
-    this.teardown = () => clearInterval(timer);
+    this.onCleanup(() => { if (iv) clearInterval(iv); });
+    draw();
   }
 }
 fx.define('crayon-audio-player', CrayonAudioPlayer);`
   },
   {
     id: 'avatar-builder', cat: 'Core Craft', name: 'Avatar Sketch Studio',
-    how: 'Interactive hand-drawn portrait studio — randomize hair, mood, shirt, glasses & download SVG.',
+    how: 'Full wax-textured portrait studio with Face/Hair/Mood/Extras tabs, undo/redo history, shuffle & SVG/PNG export.',
     demoHtml: `<crayon-avatar-builder></crayon-avatar-builder>`,
     code: `
 class CrayonAvatarBuilder extends fx.Base {
-  static css = \`.wrap{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}.pic{width:104px;height:104px;flex:none}.pic svg{width:100%;height:100%;display:block}.ctrls{display:grid;gap:.45rem;flex:1;min-width:140px}\`;
+  static css = \`
+    .wrap{display:grid;grid-template-columns:116px 1fr;gap:.85rem;align-items:center;width:100%}
+    @media(max-width:460px){.wrap{grid-template-columns:1fr;justify-items:center}}
+    .pic{width:112px;height:112px;border-radius:16px;overflow:hidden}
+    .pic svg{width:100%;height:100%;display:block}
+    .side{display:grid;gap:.42rem;min-width:0;width:100%}
+    .tbs{display:flex;gap:.2rem;flex-wrap:wrap}
+    .tb{appearance:none;border:0;background:transparent;padding:.18rem .52rem;font:700 .88rem/1 var(--cr-marker);color:var(--cr-muted);cursor:pointer;position:relative;isolation:isolate}
+    .tb.on{color:var(--cr-ink)}
+    .tb.on::before{content:"";position:absolute;inset:-4% -4%;z-index:-1;background:var(--cr-fill) var(--cr-wax) center/140px;-webkit-mask:var(--cr-mark) center/100% 100% no-repeat;mask:var(--cr-mark) center/100% 100% no-repeat}
+    .sws{display:flex;gap:.35rem;flex-wrap:wrap;min-height:1.8rem;align-items:center}
+    .dot{width:1.48rem;height:1.48rem;border-radius:50%;border:0;cursor:pointer;position:relative;background:var(--c) var(--cr-wax) center/100px}
+    .dot::after{content:"";position:absolute;inset:-10%;background:var(--cr-disc) center/contain no-repeat}
+    .dot.on{transform:scale(1.14)}
+  \`;
   render() {
     return \`<div class="cr-card wrap">
-      <div class="pic" id="pic"></div>
-      <div class="ctrls">
-        <div class="cr-row"><button class="cr-btn is-solid is-sm" id="rnd" type="button">\${fx.iconHtml('shuffle')} Shuffle</button><button class="cr-btn is-outline is-sm" id="dl" type="button">\${fx.iconHtml('download')} SVG</button></div>
-        <div class="cr-row"><button class="cr-btn is-outline is-sm" id="hair" type="button">Hair</button><button class="cr-btn is-outline is-sm" id="expr" type="button">Mood</button><button class="cr-btn is-outline is-sm" id="gl" type="button">Specs</button></div>
+      <div style="display:grid;gap:.4rem;justify-items:center">
+        <div class="pic" id="pic"></div>
+        <div class="cr-row" style="gap:.28rem;justify-content:center">
+          <button class="cr-ibtn is-ghost is-sm" id="un" type="button" aria-label="Undo">\${fx.iconHtml('undo')}</button>
+          <button class="cr-btn is-solid is-sm" id="rnd" type="button">\${fx.iconHtml('shuffle')} Shuffle</button>
+          <button class="cr-ibtn is-ghost is-sm" id="re" type="button" aria-label="Redo">\${fx.iconHtml('redo')}</button>
+        </div>
+      </div>
+      <div class="side">
+        <div class="tbs" role="tablist">
+          <button class="tb on" data-t="face" type="button">Face</button>
+          <button class="tb" data-t="hair" type="button">Hair</button>
+          <button class="tb" data-t="mood" type="button">Mood</button>
+          <button class="tb" data-t="extra" type="button">Extras</button>
+        </div>
+        <div class="sws" id="sws"></div>
+        <div class="cr-row" style="gap:.38rem">
+          <button class="cr-btn is-outline is-sm" id="dl" type="button">\${fx.iconHtml('download')} SVG</button>
+          <button class="cr-btn is-outline is-sm" id="png" type="button">\${fx.iconHtml('download')} PNG</button>
+        </div>
       </div>
     </div>\`;
   }
   setup() {
-    let st = { seed: 'studio', skin: 1, hairColor: 0, hairStyle: 0, expr: 0, shirt: 0, bg: 0, glasses: true };
-    const pic = this.$('#pic');
-    const draw = () => { pic.innerHTML = fx.avatarSvg(st); };
-    draw();
+    const skins = ['#f9e0cc','#f2cbb0','#e3b08a','#c98e63','#a0643d','#6d4129'];
+    const hairs = ['#1e2230','#633c22','#c87e28','#d9444c','#7448c8','#158278'];
+    let tab = 'face';
+    let hist = [{ seed: 'shika', skin: 1, hairColor: 0, hairStyle: 0, expr: 0, face: 0, cheeks: 1, shirt: 0, bg: 0, glasses: true, extra: 1 }];
+    let hi = 0;
+    const cur = () => hist[hi];
+    const push = (next) => { hist = hist.slice(0, hi + 1); hist.push(next); hi = hist.length - 1; draw(); };
+    const pic = this.$('#pic'), sws = this.$('#sws');
+    const draw = () => {
+      pic.innerHTML = fx.avatarSvg(cur());
+      this.$$('.tb').forEach((b) => b.classList.toggle('on', b.dataset.t === tab));
+      if (tab === 'face') {
+        sws.innerHTML = skins.map((c, i) => \`<button class="dot\${cur().skin === i ? ' on' : ''}" data-k="skin" data-v="\${i}" style="--c:\${c}" type="button" aria-label="Skin \${i+1}"></button>\`).join('') + \`<button class="cr-btn is-outline is-sm" id="sh" type="button">Shape</button>\`;
+      } else if (tab === 'hair') {
+        sws.innerHTML = hairs.map((c, i) => \`<button class="dot\${cur().hairColor === i ? ' on' : ''}" data-k="hairColor" data-v="\${i}" style="--c:\${c}" type="button" aria-label="Hair \${i+1}"></button>\`).join('') + \`<button class="cr-btn is-outline is-sm" id="hs" type="button">Style</button>\`;
+      } else if (tab === 'mood') {
+        sws.innerHTML = \`<button class="cr-btn is-outline is-sm" id="ex" type="button">Smile</button><button class="cr-btn is-outline is-sm" id="ch" type="button">Cheeks</button>\`;
+      } else {
+        sws.innerHTML = \`<button class="cr-btn is-outline is-sm" id="gl" type="button">Specs</button><button class="cr-btn is-outline is-sm" id="xr" type="button">Sticker</button><button class="cr-btn is-outline is-sm" id="bg" type="button">Paper</button>\`;
+      }
+      sws.querySelectorAll('.dot').forEach((d) => d.addEventListener('click', () => { push({ ...cur(), [d.dataset.k]: Number(d.dataset.v) }); fx.sfx('tick'); }));
+      const sh = sws.querySelector('#sh'); if (sh) sh.onclick = () => { push({ ...cur(), face: (cur().face + 1) % 4 }); fx.sfx('pop'); };
+      const hs = sws.querySelector('#hs'); if (hs) hs.onclick = () => { push({ ...cur(), hairStyle: (cur().hairStyle + 1) % 5 }); fx.sfx('pop'); };
+      const ex = sws.querySelector('#ex'); if (ex) ex.onclick = () => { push({ ...cur(), expr: (cur().expr + 1) % 4 }); fx.sfx('pop'); };
+      const ch = sws.querySelector('#ch'); if (ch) ch.onclick = () => { push({ ...cur(), cheeks: (cur().cheeks + 1) % 5 }); fx.sfx('pop'); };
+      const gl = sws.querySelector('#gl'); if (gl) gl.onclick = () => { push({ ...cur(), glasses: !cur().glasses }); fx.sfx('tick'); };
+      const xr = sws.querySelector('#xr'); if (xr) xr.onclick = () => { push({ ...cur(), extra: (cur().extra + 1) % 4 }); fx.sfx('pop'); };
+      const bg = sws.querySelector('#bg'); if (bg) bg.onclick = () => { push({ ...cur(), bg: (cur().bg + 1) % 7 }); fx.sfx('tick'); };
+    };
+    this.$$('.tb').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.t; fx.sfx('tap'); draw(); }));
     this.$('#rnd').addEventListener('click', () => {
-      st = { seed: String(Math.random()), skin: Math.floor(Math.random()*5), hairColor: Math.floor(Math.random()*6), hairStyle: Math.floor(Math.random()*4), expr: Math.floor(Math.random()*4), shirt: Math.floor(Math.random()*7), bg: Math.floor(Math.random()*7), glasses: Math.random() > 0.5 };
-      draw(); fx.sfx('pop'); this.emit('change', st);
+      push({ seed: String(Math.random()), skin: Math.floor(Math.random()*6), hairColor: Math.floor(Math.random()*6), hairStyle: Math.floor(Math.random()*5), expr: Math.floor(Math.random()*4), face: Math.floor(Math.random()*4), cheeks: Math.floor(Math.random()*5), shirt: Math.floor(Math.random()*7), bg: Math.floor(Math.random()*7), glasses: Math.random() > .45, extra: Math.floor(Math.random()*4) });
+      fx.sfx('pop'); this.emit('shuffle', cur());
     });
-    this.$('#hair').addEventListener('click', () => { st.hairStyle = (st.hairStyle + 1) % 4; st.hairColor = (st.hairColor + 1) % 6; draw(); fx.sfx('tap'); });
-    this.$('#expr').addEventListener('click', () => { st.expr = (st.expr + 1) % 4; draw(); fx.sfx('tap'); });
-    this.$('#gl').addEventListener('click', () => { st.glasses = !st.glasses; draw(); fx.sfx('tap'); });
+    this.$('#un').addEventListener('click', () => { if (hi > 0) { hi--; fx.sfx('tap'); draw(); } });
+    this.$('#re').addEventListener('click', () => { if (hi < hist.length - 1) { hi++; fx.sfx('tap'); draw(); } });
     this.$('#dl').addEventListener('click', () => {
-      const blob = new Blob([fx.avatarSvg(st)], { type: 'image/svg+xml' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'crayon-avatar.svg'; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 500);
-      fx.sfx('chime');
+      const b = new Blob([fx.avatarSvg(cur())], { type: 'image/svg+xml' });
+      const u = URL.createObjectURL(b); const el = document.createElement('a');
+      el.href = u; el.download = 'crayon-avatar.svg'; el.click(); setTimeout(() => URL.revokeObjectURL(u), 800);
+      fx.sfx('chime'); this.emit('export', { format: 'svg' });
     });
+    this.$('#png').addEventListener('click', () => {
+      const img = new Image();
+      const svgBlob = new Blob([fx.avatarSvg(cur())], { type: 'image/svg+xml;charset=utf-8' });
+      const u = URL.createObjectURL(svgBlob);
+      img.onload = () => {
+        const cv = document.createElement('canvas'); cv.width = 400; cv.height = 400;
+        cv.getContext('2d').drawImage(img, 0, 0, 400, 400);
+        URL.revokeObjectURL(u);
+        const el = document.createElement('a'); el.href = cv.toDataURL('image/png'); el.download = 'crayon-avatar.png'; el.click();
+        fx.sfx('chime'); this.emit('export', { format: 'png' });
+      };
+      img.src = u;
+    });
+    draw();
   }
 }
 fx.define('crayon-avatar-builder', CrayonAvatarBuilder);`
@@ -325,26 +379,46 @@ fx.define('crayon-sticker', CrayonSticker);`
   },
   {
     id: 'sticker-postcard', cat: 'Core Craft', name: 'Airmail Postcard',
-    how: 'Hand-drawn airmail postcard with striped border, masking tape & interactive sticker remix.',
+    how: 'Angled airmail postcard with striped border, torn masking tape, rich wax sky, postmark stamp & remixable stickers.',
     demoHtml: `<crayon-sticker-postcard></crayon-sticker-postcard>`,
     code: `
 class CrayonStickerPostcard extends fx.Base {
   static css = \`
-    .pc{position:relative;max-width:21rem;width:100%;padding:12px;background:var(--cr-sheet);box-shadow:3px 4px 0 var(--cr-ink);border-radius:6px;
-      background-image:repeating-linear-gradient(-45deg,#ec273b 0 8px,#fffef8 8px 15px,#105edc 15px 23px,#fffef8 23px 30px);background-size:100% 7px;background-repeat:repeat-x}
-    .pc-b{border-top:7px solid transparent;padding:12px 10px 6px;background:var(--cr-sheet);border-radius:4px;text-align:center}
-    .sky{display:flex;justify-content:center;align-items:center;gap:.4rem;padding:14px 8px;border:2px solid var(--cr-ink);border-radius:8px;background:color-mix(in srgb,var(--cr-fill) 32%,#e8f2ff) var(--cr-wax) center/180px;cursor:pointer}
-    .cap{margin:10px 0 2px;font:700 1.25rem/1.15 var(--cr-marker)}
+    .pc{position:relative;max-width:22rem;width:100%;padding:12px 12px 10px;background:var(--cr-sheet);border-radius:8px;transform:rotate(-1.2deg);
+      box-shadow:0 4px 0 rgba(23,29,43,.09),0 12px 26px rgba(23,29,43,.10);
+      background-image:repeating-linear-gradient(-45deg,#ec273b 0 9px,transparent 9px 16px,#105edc 16px 25px,transparent 25px 32px),repeating-linear-gradient(-45deg,#ec273b 0 9px,transparent 9px 16px,#105edc 16px 25px,transparent 25px 32px);
+      background-size:100% 7px,100% 7px;background-position:top left,bottom left;background-repeat:repeat-x}
+    .sky{position:relative;display:flex;justify-content:center;align-items:center;gap:.45rem;padding:18px 10px;border:.28rem solid transparent;border-image:var(--cr-frame) 36 / .8rem stretch;border-radius:8px;background:color-mix(in srgb,var(--cr-fill) 58%,var(--cr-sheet)) var(--cr-wax) center/190px;cursor:pointer;min-height:86px;overflow:hidden}
+    .stamp{position:absolute;right:8px;top:6px;display:flex;align-items:center;gap:2px;opacity:.75;pointer-events:none;font-size:.7rem;color:var(--cr-ink)}
+    .stamp b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.8px solid var(--cr-ink);font-size:.95rem}
+    .msg{width:100%;text-align:center;border:0;background:transparent;font:700 1.24rem/1.2 var(--cr-marker);color:var(--cr-ink);margin:9px 0 3px;outline:0;cursor:text}
+    .msg:focus{background:color-mix(in srgb,var(--cr-fill) 24%,transparent);border-radius:6px}
+    .ctr{display:flex;justify-content:center;gap:.4rem;margin-top:4px;font-size:.82rem;color:var(--cr-muted)}
   \`;
   render() {
-    return \`<div class="pc cr-taped"><div class="pc-b"><div class="sky" id="sky" title="Click to decorate">\${fx.stickerHtml('star')}\${fx.stickerHtml('planet')}\${fx.stickerHtml('heart')}</div><p class="cap">Drawn in ShikaUI!</p><span class="cr-muted">Click sky to remix stickers</span></div></div>\`;
+    return \`<div class="pc cr-taped">
+      <div class="sky" id="sky" title="Click to remix stickers">
+        <span class="stamp" id="st">~~~ <b>&#9733;</b></span>
+        <span id="sk" style="display:flex;gap:.35rem">\${fx.stickerHtml('star','2.4rem')}\${fx.stickerHtml('rainbow','3.1rem')}\${fx.stickerHtml('heart','2.2rem')}</span>
+      </div>
+      <input class="msg" id="msg" value="Drawn in ShikaUI!" aria-label="Postcard message">
+      <div class="ctr"><span>Click sky to remix · Edit message</span></div>
+    </div>\`;
   }
   setup() {
+    const sets = [
+      ['star', 'rainbow', 'heart'],
+      ['planet', 'sparkle', 'kite'],
+      ['cassette', 'note', 'sun'],
+      ['flower', 'burst', 'swirl'],
+    ];
+    let i = 0;
     this.$('#sky').addEventListener('click', () => {
-      const picks = [0,1,2].map(() => fx.stickers[Math.floor(Math.random() * fx.stickers.length)]);
-      this.$('#sky').innerHTML = picks.map((p) => fx.stickerHtml(p)).join('');
-      fx.sfx('pop'); this.emit('remix', { stickers: picks });
+      i = (i + 1) % sets.length;
+      this.$('#sk').innerHTML = sets[i].map((k, j) => fx.stickerHtml(k, j === 1 ? '3.1rem' : '2.35rem')).join('');
+      fx.sfx('pop'); this.emit('remix', { set: sets[i] });
     });
+    this.$('#msg').addEventListener('input', (e) => this.emit('message', { text: e.target.value }));
   }
 }
 fx.define('crayon-sticker-postcard', CrayonStickerPostcard);`
@@ -395,7 +469,7 @@ fx.define('crayon-paper', CrayonPaper);`
     demoHtml: `<crayon-callout kind="tip" title="Quick tip">Pick any wax crayon above to re-color the whole notebook live.</crayon-callout>`,
     code: `
 class CrayonCallout extends fx.Base {
-  static css = \`.co{display:flex;gap:.65rem;align-items:flex-start;padding:.75rem .95rem;border:2px solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;border-radius:.8rem;background:color-mix(in srgb,var(--cr-fill) 32%,var(--cr-sheet)) var(--cr-wax) center/160px;cursor:pointer}.co .cr-icon{font-size:1.35rem;color:var(--cr-accent);margin-top:.1rem}\`;
+  static css = \`.co{display:flex;gap:.65rem;align-items:flex-start;padding:.75rem .95rem;border:2px solid transparent;border-image:url("\${fx.assets}frame.webp") 36 / .8rem stretch;border-radius:.8rem;background:color-mix(in srgb,var(--cr-fill) 32%,var(--cr-sheet)) var(--cr-wax) center/160px;cursor:pointer}.co .cr-icon{font-size:1.35rem;color:var(--cr-accent);margin-top:.1rem}\`;
   render() {
     const k = this.getAttribute('kind') || 'info';
     const ico = k === 'warn' ? 'warning' : k === 'tip' ? 'sparkle' : 'info';
@@ -506,19 +580,39 @@ fx.define('crayon-separator', CrayonSeparator);`
   },
   {
     id: 'flow', cat: 'Core Craft', name: 'Sketch Flowchart',
-    how: 'Hand-drawn vertical flow diagram with crayon arrows and parallel fork box.',
+    how: 'Hand-drawn vertical flowchart featuring a nested parallel fork box with tinted wax nodes.',
     demoHtml: `<crayon-flow></crayon-flow>`,
     code: `
 class CrayonFlow extends fx.Base {
-  static css = \`.fl{display:grid;justify-items:center;gap:.12rem;width:100%;font:700 .98rem/1.2 var(--cr-marker)}.nd{appearance:none;cursor:pointer;padding:.42rem .9rem;border:.22rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;border-radius:.7rem;background:var(--cr-sheet);color:var(--cr-ink)}.nd.on{background:color-mix(in srgb,var(--cr-fill) 65%,var(--cr-sheet)) var(--cr-wax) center/160px}.ar{color:var(--cr-accent);font-size:1.25rem;transform:rotate(90deg)}\`;
+  static css = \`
+    .fl{display:grid;justify-items:center;gap:.2rem;width:100%;font:700 .9rem/1.15 var(--cr-marker)}
+    .nd{appearance:none;cursor:pointer;padding:.34rem .82rem;border:0;border-radius:.62rem;position:relative;isolation:isolate;background:var(--nb,color-mix(in srgb,var(--cr-fill) 62%,var(--cr-sheet))) var(--cr-wax) center/140px;color:var(--cr-ink);display:inline-flex;align-items:center;gap:.3rem}
+    .nd::before{content:"";position:absolute;inset:-.18rem;border:0 solid transparent;border-image:var(--cr-frame) 36 / .6rem stretch;pointer-events:none}
+    .nd.on{transform:rotate(-2deg) scale(1.04)}
+    .grp{padding:.55rem .65rem;border:.26rem solid transparent;border-image:var(--cr-frame) 36 / .72rem stretch;background:var(--cr-sheet);border-radius:.7rem;display:grid;justify-items:center;gap:.35rem}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+    .col{display:grid;justify-items:center;gap:.16rem}
+    .ar{color:var(--cr-accent);font-size:.92rem;line-height:1;font-weight:700}
+  \`;
   render() {
-    const steps = (this.getAttribute('steps') || 'Idea,Sketch,Ship!').split(',').map((s) => s.trim());
-    return \`<div class="fl">\${steps.map((s, i) => \`\${i ? \`<span class="ar">\${fx.iconHtml('arrow-right')}</span>\` : ''}<button type="button" class="nd\${i === 0 ? ' on' : ''}" data-i="\${i}">\${fx.esc(s)}</button>\`).join('')}</div>\`;
+    return \`<div class="fl">
+      <button type="button" class="nd on" data-s="Count in">\${fx.iconHtml('play')} Count in</button>
+      <span class="ar">&darr;</span>
+      <div class="grp">
+        <span class="cr-hl" style="font-size:.82rem">Sketch together</span>
+        <div class="two">
+          <div class="col"><button type="button" class="nd" style="--nb:#ffd6e8" data-s="Draw">\${fx.iconHtml('pencil')} Draw</button><span class="ar">&darr;</span><button type="button" class="nd" style="--nb:#ffd6e8" data-s="Ink">Ink</button></div>
+          <div class="col"><button type="button" class="nd" style="--nb:#cceaff" data-s="Color">\${fx.iconHtml('sparkle')} Color</button><span class="ar">&darr;</span><button type="button" class="nd" style="--nb:#cceaff" data-s="Tape">Tape</button></div>
+        </div>
+      </div>
+      <span class="ar">&darr;</span>
+      <button type="button" class="nd" data-s="Ship it!">\${fx.iconHtml('check')} Ship it!</button>
+    </div>\`;
   }
   setup() {
     this.$$('.nd').forEach((n) => n.addEventListener('click', () => {
       this.$$('.nd').forEach((x) => x.classList.toggle('on', x === n));
-      fx.sfx('pop'); this.emit('select', { step: n.textContent });
+      fx.sfx('pop'); this.emit('select', { step: n.dataset.s });
     }));
   }
 }
@@ -526,46 +620,84 @@ fx.define('crayon-flow', CrayonFlow);`
   },
   {
     id: 'layer-card', cat: 'Core Craft', name: 'Layered Wax Card',
-    how: 'Colored wax outer tray cradling a crisp cream paper card with masking tape.',
-    demoHtml: `<crayon-layer-card title="Field Notes">Layered card with tinted outer frame and tape.</crayon-layer-card>`,
+    how: 'Colored wax outer tray cradling a crisp cream paper card with masking tape & live Side A/B flip.',
+    demoHtml: `<crayon-layer-card title="Field Notes"></crayon-layer-card>`,
     code: `
 class CrayonLayerCard extends fx.Base {
-  static css = \`.tray{padding:.38rem;border-radius:.85rem;background:color-mix(in srgb,var(--cr-fill) 58%,var(--cr-sheet)) var(--cr-wax) center/168px;transition:background-color .15s}.hd{font:700 1rem/1.2 var(--cr-marker);padding:.32rem .55rem .42rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}.bd{padding:.7rem .85rem;background:var(--cr-sheet);border:.2rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .75rem stretch;border-radius:.62rem}.tray.is-pin .bd{border-color:var(--cr-accent)}\`;
+  static css = \`
+    .tray{padding:.48rem;border-radius:.92rem;background:color-mix(in srgb,var(--cr-fill) 58%,var(--cr-sheet)) var(--cr-wax) center/170px;
+      border:.3rem solid transparent;border-image:var(--cr-frame) 36 / .95rem stretch;
+      box-shadow:0 3px 0 rgba(23,29,43,.09),0 8px 18px rgba(23,29,43,.07);min-width:14.5rem}
+    .hd{font:700 1.05rem/1.2 var(--cr-marker);padding:.16rem .38rem .42rem;display:flex;justify-content:space-between;align-items:center}
+    .bd{padding:.68rem .85rem;background:var(--cr-sheet);border:.24rem solid transparent;border-image:var(--cr-frame) 36 / .72rem stretch;border-radius:.62rem;font-size:.96rem}
+    .ft{padding:.45rem .18rem .05rem;display:flex;justify-content:flex-start}
+  \`;
   render() {
-    return \`<div class="tray cr-taped" id="tr"><div class="hd" id="hd" title="Click to pin note"><span>\${fx.esc(this.getAttribute('title') || 'Layered Card')}</span>\${fx.iconHtml('sparkle')}</div><div class="bd"><slot>Inside sheet body.</slot></div></div>\`;
+    return \`<div class="tray cr-taped" id="tr">
+      <div class="hd" id="hd" style="cursor:pointer"><span>\${fx.esc(this.getAttribute('title') || 'Field Notes')}</span><span class="cr-badge" id="sd">Side A</span></div>
+      <div class="bd" id="bd">1. Felt Tips &middot; 2. Lunch Break</div>
+      <div class="ft"><button class="cr-btn is-outline is-sm" id="fl" type="button">\${fx.iconHtml('repeat')} Flip note</button></div>
+    </div>\`;
   }
   setup() {
-    this.$('#hd').addEventListener('click', () => {
-      const pinned = this.$('#tr').classList.toggle('is-pin');
-      fx.sfx('pop'); this.emit('pin', { pinned });
-    });
+    let side = 'A';
+    const flip = () => {
+      side = side === 'A' ? 'B' : 'A';
+      this.$('#sd').textContent = 'Side ' + side;
+      this.$('#bd').textContent = side === 'A' ? '1. Felt Tips · 2. Lunch Break' : '3. Paper Planes · 4. Sunbeam';
+      fx.sfx('pop'); this.emit('pin', { side, pinned: side === 'B' });
+    };
+    this.$('#fl').addEventListener('click', flip);
+    this.$('#hd').addEventListener('click', flip);
   }
 }
 fx.define('crayon-layer-card', CrayonLayerCard);`
   },
   {
     id: 'layer-dialog', cat: 'Core Craft', name: 'Layered Sketch Modal',
-    how: 'Multi-layered wax modal sheet with header bar, body scroll & action footer.',
+    how: 'Multi-layered wax modal sheet cradling a crisp paper card with live checklist items & Cancel/Save.',
     demoHtml: `<crayon-layer-dialog></crayon-layer-dialog>`,
     code: `
 class CrayonLayerDialog extends fx.Base {
   render() {
-    return \`<div class="cr-row"><button class="cr-btn is-solid" id="open" type="button">\${fx.iconHtml('list')} Open Layer Modal</button><span class="cr-muted" id="st">Ready</span></div>\`;
+    return \`<div class="cr-row"><button class="cr-btn is-solid" id="open" type="button">\${fx.iconHtml('list')} Open Layer Modal</button><span class="cr-muted" id="st">2 picked</span></div>\`;
   }
   setup() {
     const st = this.$('#st');
+    const items = ['Claps', 'Synth', 'Cowbell', 'Bass', 'Chimes', 'Shaker'];
+    let picked = new Set(['Claps', 'Bass']);
     this.$('#open').addEventListener('click', () => {
       fx.sfx('pop');
       this.emit('open', { portal: true });
+      const draft = new Set(picked);
       fx.openPortal(this,
-        \`.ov{position:fixed;inset:0;background:rgba(23,29,43,.45);display:grid;place-items:center;padding:1rem;animation:fd .15s ease-out}@keyframes fd{from{opacity:0}to{opacity:1}}.tray{width:min(24rem,100%);padding:.48rem;border-radius:1rem;background:color-mix(in srgb,var(--cr-fill) 55%,var(--cr-sheet)) var(--cr-wax) center/168px;box-shadow:5px 6px 0 var(--cr-ink);border:2.5px solid var(--cr-ink)}.hd{display:flex;align-items:center;justify-content:space-between;padding:.45rem .65rem;font:700 1.2rem/1.2 var(--cr-marker)}.bd{background:var(--cr-sheet);border-radius:.65rem;padding:.9rem 1rem;border:2px solid var(--cr-ink)}.ft{display:flex;justify-content:flex-end;gap:.5rem;padding:.6rem .45rem .25rem}\`,
-        \`<div class="ov" role="dialog" aria-modal="true"><div class="tray"><div class="hd"><span>Layered Sheet</span><button class="cr-ibtn is-sm" id="x" type="button" aria-label="Close">\${fx.iconHtml('close')}</button></div><div class="bd">Header and footer sit on the tinted wax frame around a crisp paper card. Press Esc or click outside to close.</div><div class="ft"><button class="cr-btn is-outline is-sm" id="c" type="button">Close</button><button class="cr-btn is-solid is-sm" id="ok" type="button">Got it!</button></div></div></div>\`,
-        ({ close, $, root }) => {
-          $('#x').addEventListener('click', () => { fx.sfx('tap'); this.emit('close', { reason: 'x' }); close(); });
-          $('#c').addEventListener('click', () => { fx.sfx('tap'); st.textContent = 'Closed'; this.emit('close', { reason: 'cancel' }); close(); });
-          $('#ok').addEventListener('click', () => { fx.sfx('chime'); st.textContent = 'Confirmed!'; this.emit('confirm', { ok: true }); close(); });
-          root.querySelector('.ov').addEventListener('click', (e) => { if (e.target.classList.contains('ov')) { fx.sfx('tap'); this.emit('close', { reason: 'backdrop' }); close(); } });
-        }
+        \`.ov{position:fixed;inset:0;background:rgba(23,29,43,.42);display:grid;place-items:center;padding:1rem;animation:fd .16s ease-out}@keyframes fd{from{opacity:0}to{opacity:1}}
+        .tray{width:min(24rem,100%);padding:.6rem;border-radius:1rem;background:color-mix(in srgb,var(--cr-fill) 58%,var(--cr-sheet)) var(--cr-wax) center/180px;border:.38rem solid transparent;border-image:var(--cr-frame) 36 / 1.05rem stretch;box-shadow:0 8px 34px rgba(23,29,43,.24)}
+        .hd{display:flex;align-items:center;justify-content:space-between;padding:.15rem .45rem .55rem;font:700 1.28rem/1.15 var(--cr-marker)}
+        .bd{background:var(--cr-sheet);border-radius:.7rem;padding:.75rem .9rem;border:.28rem solid transparent;border-image:var(--cr-frame) 36 / .8rem stretch;display:grid;gap:.45rem}
+        .rw{display:flex;align-items:center;gap:.65rem;cursor:pointer;padding:.15rem 0;border:0;background:transparent;text-align:left;width:100%}
+        .ft{display:flex;justify-content:flex-end;gap:.5rem;padding:.65rem .25rem .1rem}\`,
+        \`<div class="ov" role="dialog" aria-modal="true"><div class="tray">
+          <div class="hd"><div><div>Edit mix</div><div class="cr-muted" style="font:400 .92rem/1.2 var(--cr-hand)">Pick the sounds you want to hear.</div></div><button class="cr-ibtn is-ghost is-sm" id="x" type="button" aria-label="Close">\${fx.iconHtml('close')}</button></div>
+          <div class="bd">\${items.map((n) => \`<button class="rw" type="button" data-n="\${n}"><span class="cr-check-box\${draft.has(n) ? ' on' : ''}">\${draft.has(n) ? fx.iconHtml('check') : ''}</span><span>\${n}</span></button>\`).join('')}</div>
+          <div class="ft"><button class="cr-btn is-outline is-sm" id="c" type="button">Cancel</button><button class="cr-btn is-solid is-sm" id="ok" type="button">Save mix</button></div>
+        </div></div>\`,
+        ({ close, $, $$, root }) => {
+          $$('.rw').forEach((r) => r.addEventListener('click', () => {
+            const n = r.dataset.n;
+            const on = !draft.has(n);
+            on ? draft.add(n) : draft.delete(n);
+            const bx = r.querySelector('.cr-check-box');
+            bx.classList.toggle('on', on);
+            bx.innerHTML = on ? fx.iconHtml('check') : '';
+            fx.sfx('tick');
+          }));
+          $('#x').addEventListener('click', () => { fx.sfx('tap'); close('x'); });
+          $('#c').addEventListener('click', () => { fx.sfx('tap'); close('cancel'); });
+          $('#ok').addEventListener('click', () => { picked = new Set(draft); st.textContent = picked.size + ' picked'; fx.sfx('chime'); this.emit('confirm', { ok: true, count: picked.size }); close('save'); });
+          root.querySelector('.ov').addEventListener('click', (e) => { if (e.target.classList.contains('ov')) { fx.sfx('tap'); close('backdrop'); } });
+        },
+        (reason) => this.emit('close', { reason })
       );
     });
   }
@@ -578,7 +710,7 @@ fx.define('crayon-layer-dialog', CrayonLayerDialog);`
     demoHtml: `<crayon-clipboard-text text="npx shadcn add https://shikaui.vercel.app/r/z-crayon-button.json"></crayon-clipboard-text>`,
     code: `
 class CrayonClipboardText extends fx.Base {
-  static css = \`.bx{display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;border:.22rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:.88rem/1.3 var(--cr-mono)}\`;
+  static css = \`.bx{display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;border:.22rem solid transparent;border-image:url("\${fx.assets}frame.webp") 36 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:.88rem/1.3 var(--cr-mono)}\`;
   render() {
     const txt = this.getAttribute('text') || 'npm i @rajdevxd/shikaui';
     return \`<div class="bx"><code id="t">\${fx.esc(txt)}</code><button class="cr-btn is-solid is-sm" id="cp" type="button">\${fx.iconHtml('copy')} Copy</button></div>\`;
@@ -601,7 +733,7 @@ fx.define('crayon-clipboard-text', CrayonClipboardText);`
     demoHtml: `<crayon-fieldset></crayon-fieldset>`,
     code: `
 class CrayonFieldset extends fx.Base {
-  static css = \`fieldset{margin:0;padding:.75rem .9rem .9rem;border:2px solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;border-radius:.8rem;display:grid;gap:.5rem;background:var(--cr-sheet)}legend{font:700 1.05rem/1 var(--cr-marker);padding:0 .35rem}\`;
+  static css = \`fieldset{margin:0;padding:.75rem .9rem .9rem;border:2px solid transparent;border-image:url("\${fx.assets}frame.webp") 36 / .8rem stretch;border-radius:.8rem;display:grid;gap:.5rem;background:var(--cr-sheet)}legend{font:700 1.05rem/1 var(--cr-marker);padding:0 .35rem}\`;
   render() {
     return \`<fieldset><legend>Profile Card</legend><input class="cr-input" id="n" placeholder="Display name" value="Crayon Kid"><input class="cr-input" id="c" placeholder="Favorite color" value="Sunburst Yellow"><span class="cr-muted" id="st">Edit fields live</span></fieldset>\`;
   }
@@ -677,7 +809,7 @@ fx.define('crayon-input', CrayonInput);`
     demoHtml: `<crayon-input-group></crayon-input-group>`,
     code: `
 class CrayonInputGroup extends fx.Base {
-  static css = \`.ig{display:flex;align-items:center;gap:.4rem;padding:.2rem .35rem .2rem .6rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.ig input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:400 1.05rem/1.2 var(--cr-hand)}\`;
+  static css = \`.ig{display:flex;align-items:center;gap:.4rem;padding:.2rem .35rem .2rem .6rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.webp") 36 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.ig input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:400 1.05rem/1.2 var(--cr-hand)}\`;
   render() {
     return \`<div class="cr-stack" style="gap:.25rem"><div class="ig">\${fx.iconHtml('search')}<input id="in" placeholder="Find a crayon..."><button class="cr-btn is-solid is-sm" id="go" type="button">Go</button></div><span class="cr-muted" id="st">Type & press Go or Enter</span></div>\`;
   }
@@ -699,7 +831,7 @@ fx.define('crayon-input-group', CrayonInputGroup);`
     demoHtml: `<crayon-sensitive-input value="sk-crayon-9001"></crayon-sensitive-input>`,
     code: `
 class CrayonSensitiveInput extends fx.Base {
-  static css = \`.ig{display:flex;align-items:center;gap:.35rem;padding:.2rem .3rem .2rem .6rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.ig input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:.92rem/1.2 var(--cr-mono)}\`;
+  static css = \`.ig{display:flex;align-items:center;gap:.35rem;padding:.2rem .3rem .2rem .6rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.webp") 36 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.ig input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:.92rem/1.2 var(--cr-mono)}\`;
   render() {
     return \`<div class="ig">\${fx.iconHtml('lock')}<input id="in" type="password" value="\${fx.esc(this.getAttribute('value') || 'secret-123')}"><button class="cr-btn is-outline is-sm" id="tg" type="button" aria-pressed="false">Show</button></div>\`;
   }
@@ -759,10 +891,10 @@ fx.define('crayon-number-field', CrayonNumberField);`
     demoHtml: `<div style="display:flex;gap:14px"><crayon-checkbox checked>Doodles</crayon-checkbox><crayon-checkbox>Paper grain</crayon-checkbox></div>`,
     code: `
 class CrayonCheckbox extends fx.Base {
-  static css = \`.lb{display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;user-select:none;font-size:1.08rem}.ck{font-size:1.05rem;transform:rotate(-4deg)}\`;
+  static css = \`.lb{display:inline-flex;align-items:center;gap:.65rem;cursor:pointer;user-select:none;font-size:1.08rem;position:relative;isolation:isolate}.ck{font-size:1.05rem;transform:rotate(-4deg)}.tx{position:relative;z-index:1}\`;
   render() {
     const on = this.hasAttribute('checked');
-    return \`<label class="lb" tabindex="0" role="checkbox" aria-checked="\${on}"><span class="cr-check-box\${on ? ' on' : ''}" id="bx">\${on ? fx.iconHtml('check', 'ck') : ''}</span><span><slot>Doodles</slot></span></label>\`;
+    return \`<label class="lb" tabindex="0" role="checkbox" aria-checked="\${on}"><span class="cr-check-box\${on ? ' on' : ''}" id="bx">\${on ? fx.iconHtml('check', 'ck') : ''}</span><span class="tx"><slot>Doodles</slot></span></label>\`;
   }
   setup() {
     let on = this.hasAttribute('checked');
@@ -893,8 +1025,8 @@ class CrayonSlider extends fx.Base {
     .wrap::before{content:"";position:absolute;inset:0;background:var(--cr-ink);-webkit-mask:var(--cr-rail) center/100% 72% no-repeat;mask:var(--cr-rail) center/100% 72% no-repeat}
     .fill{position:absolute;left:0;top:0;bottom:0;width:var(--p,72%);background:var(--cr-paint);-webkit-mask:var(--cr-rail) left center/360px 100% no-repeat;mask:var(--cr-rail) left center/360px 100% no-repeat;pointer-events:none}
     input[type=range]{position:relative;z-index:2;width:100%;margin:0;appearance:none;background:transparent;cursor:pointer}
-    input[type=range]::-webkit-slider-thumb{appearance:none;width:1.45rem;height:1.45rem;border-radius:50%;border:2.2px solid var(--cr-ink);background:var(--cr-paint) var(--cr-wax) center/120px;box-shadow:1px 2px 0 var(--cr-ink)}
-    input[type=range]::-moz-range-thumb{width:1.45rem;height:1.45rem;border-radius:50%;border:2.2px solid var(--cr-ink);background:var(--cr-paint) var(--cr-wax) center/120px;box-shadow:1px 2px 0 var(--cr-ink)}
+    input[type=range]::-webkit-slider-thumb{appearance:none;width:1.45rem;height:1.45rem;border-radius:50%;border:2.2px solid var(--cr-ink);background:var(--cr-paint) var(--cr-wax) center/120px;box-shadow:0 2px 0 rgba(23,29,43,.16)}
+    input[type=range]::-moz-range-thumb{width:1.45rem;height:1.45rem;border-radius:50%;border:2.2px solid var(--cr-ink);background:var(--cr-paint) var(--cr-wax) center/120px;box-shadow:0 2px 0 rgba(23,29,43,.16)}
   \`;
   render() {
     const v = Number(this.getAttribute('value') ?? 72);
@@ -913,7 +1045,7 @@ fx.define('crayon-slider', CrayonSlider);`
     demoHtml: `<crayon-range></crayon-range>`,
     code: `
 class CrayonRange extends fx.Base {
-  static css = \`.mt{display:flex;justify-content:space-between;margin-bottom:.25rem;font:700 .98rem/1 var(--cr-marker)}.trk{position:relative;height:1.3rem;display:flex;align-items:center}.bg{position:absolute;inset:.35rem 0;border-radius:99px;background:color-mix(in srgb,var(--cr-ink) 20%,transparent)}.hi{position:absolute;top:.25rem;bottom:.25rem;border-radius:99px;background:var(--cr-paint) var(--cr-wax) center/140px;border:1.5px solid var(--cr-ink)}input{position:absolute;inset:0;width:100%;appearance:none;background:transparent;pointer-events:none}input::-webkit-slider-thumb{pointer-events:auto;appearance:none;width:1.25rem;height:1.25rem;border-radius:50%;border:2px solid var(--cr-ink);background:var(--cr-fill);cursor:grab}\`;
+  static css = \`.mt{display:flex;justify-content:space-between;align-items:baseline;gap:1.1rem;min-width:13rem;margin-bottom:.28rem;font:700 .98rem/1 var(--cr-marker)}.trk{position:relative;height:1.45rem;display:flex;align-items:center;min-width:13rem}.bg{position:absolute;inset:.38rem 0;border-radius:99px;background:color-mix(in srgb,var(--cr-ink) 20%,transparent)}.hi{position:absolute;top:.28rem;bottom:.28rem;border-radius:99px;background:var(--cr-paint) var(--cr-wax) center/140px;border:1.6px solid var(--cr-ink)}input{position:absolute;inset:0;width:100%;appearance:none;background:transparent;pointer-events:none}input::-webkit-slider-thumb{pointer-events:auto;appearance:none;width:1.3rem;height:1.3rem;border-radius:50%;border:2px solid var(--cr-ink);background:var(--cr-fill) var(--cr-wax) center/100px;cursor:grab}\`;
   render() {
     return \`<div class="mt"><span>Range</span><span class="cr-accent" id="out">20 – 75</span></div><div class="trk"><div class="bg"></div><div class="hi" id="hi"></div><input type="range" id="a" min="0" max="100" value="20"><input type="range" id="b" min="0" max="100" value="75"></div>\`;
   }
@@ -1030,7 +1162,7 @@ fx.define('crayon-autocomplete', CrayonAutocomplete);`
     demoHtml: `<crayon-tags></crayon-tags>`,
     code: `
 class CrayonTags extends fx.Base {
-  static css = \`.box{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.35rem .5rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.svg") 26 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.chip{display:inline-flex;align-items:center;gap:.25rem;padding:.1rem .45rem;border:1.6px solid var(--cr-ink);border-radius:.45rem;background:color-mix(in srgb,var(--cr-fill) 55%,var(--cr-sheet));font:700 .88rem/1.1 var(--cr-marker)}.chip button{border:0;background:transparent;padding:0;cursor:pointer;display:inline-grid;place-items:center;font-size:.9rem}input{flex:1;min-width:90px;border:0;outline:0;background:transparent;font:400 1rem/1.2 var(--cr-hand)}\`;
+  static css = \`.box{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.35rem .5rem;border:.24rem solid transparent;border-image:url("\${fx.assets}frame.webp") 36 / .8rem stretch;background:var(--cr-sheet);border-radius:.7rem}.chip{display:inline-flex;align-items:center;gap:.25rem;padding:.1rem .45rem;border:1.6px solid var(--cr-ink);border-radius:.45rem;background:color-mix(in srgb,var(--cr-fill) 55%,var(--cr-sheet));font:700 .88rem/1.1 var(--cr-marker)}.chip button{border:0;background:transparent;padding:0;cursor:pointer;display:inline-grid;place-items:center;font-size:.9rem}input{flex:1;min-width:90px;border:0;outline:0;background:transparent;font:400 1rem/1.2 var(--cr-hand)}\`;
   render() { return \`<div class="box" id="box"><input id="in" placeholder="Add tag + Enter"></div>\`; }
   setup() {
     let tags = ['sketch', 'wax', 'zero-dep'];
@@ -1056,32 +1188,65 @@ fx.define('crayon-tags', CrayonTags);`
   },
   {
     id: 'date-picker', cat: 'Forms & Inputs', name: 'Sketch Date Picker',
-    how: 'Calendar trigger opening a crayon-drawn month grid with scrawl day selection.',
+    how: 'Full interactive month calendar with overflow muted days, wax scribble selected date, Clear, Today & close.',
     demoHtml: `<crayon-date-picker></crayon-date-picker>`,
     code: `
 class CrayonDatePicker extends fx.Base {
-  static css = \`.wrap{position:relative}.tg{display:flex;align-items:center;gap:.5rem;width:100%;cursor:pointer}.tg span:last-of-type{margin-left:auto}.pop{position:relative;margin-top:.4rem;padding:.6rem}.pop[hidden]{display:none}.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.35rem;font:700 1.02rem/1 var(--cr-marker)}.gd{display:grid;grid-template-columns:repeat(7,1fr);gap:.15rem;text-align:center;font-size:.9rem}.gd b{color:var(--cr-accent);font-family:var(--cr-marker)}.dy{border:0;background:transparent;padding:.24rem 0;border-radius:6px;cursor:pointer}.dy.on{background:var(--cr-fill) var(--cr-wax) center/120px;font-weight:700;outline:1.6px solid var(--cr-ink)}\`;
+  static css = \`
+    .wrap{position:relative;width:100%}
+    .tg{display:flex;align-items:center;gap:.5rem;width:100%;cursor:pointer;text-align:left}
+    .tg span:last-of-type{margin-left:auto}
+    .pop{position:relative;margin-top:.45rem;padding:.7rem .8rem;width:100%}
+    .pop[hidden]{display:none}
+    .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.42rem;font:700 1.05rem/1 var(--cr-marker)}
+    .gd{display:grid;grid-template-columns:repeat(7,1fr);gap:.12rem;text-align:center;font-size:.9rem}
+    .gd b{color:var(--cr-accent);font:700 .86rem/1.4 var(--cr-marker)}
+    .dy{border:0;background:transparent;padding:.28rem 0;cursor:pointer;position:relative;isolation:isolate;font-size:.92rem}
+    .dy.dim{color:color-mix(in srgb,var(--cr-muted) 55%,transparent)}
+    .dy.on{font-weight:700;color:var(--cr-ink)}
+    .dy.on::before{content:"";position:absolute;inset:-4% 6%;z-index:-1;background:var(--cr-fill) var(--cr-wax) center/120px;-webkit-mask:var(--cr-scrawl-sq) center/100% 100% no-repeat;mask:var(--cr-scrawl-sq) center/100% 100% no-repeat;transform:rotate(-4deg)}
+    .ft{display:flex;justify-content:space-between;align-items:center;margin-top:.55rem;padding-top:.4rem}
+  \`;
   render() {
-    return \`<div class="wrap"><button class="cr-input tg" id="tg" type="button">\${fx.iconHtml('calendar')}<span id="lbl">Dec 24, 2026</span><span>\${fx.iconHtml('chevron-down')}</span></button><div class="cr-popup pop" id="pop" hidden><div class="hd"><button class="cr-ibtn is-sm" id="p" type="button">\${fx.iconHtml('chevron-left')}</button><span id="mo"></span><button class="cr-ibtn is-sm" id="n" type="button">\${fx.iconHtml('chevron-right')}</button></div><div class="gd" id="gd"></div></div></div>\`;
+    return \`<div class="wrap">
+      <button class="cr-input tg" id="tg" type="button">\${fx.iconHtml('calendar')}<span id="lbl">Dec 24, 2026</span><span>\${fx.iconHtml('chevron-down')}</span></button>
+      <div class="cr-popup pop" id="pop" hidden>
+        <div class="hd"><button class="cr-ibtn is-ghost is-sm" id="p" type="button">\${fx.iconHtml('chevron-left')}</button><span id="mo"></span><button class="cr-ibtn is-ghost is-sm" id="n" type="button">\${fx.iconHtml('chevron-right')}</button></div>
+        <div class="gd" id="gd"></div>
+        <div class="ft"><button class="cr-btn is-ghost is-sm" id="cl" type="button">Clear</button><button class="cr-btn is-solid is-sm" id="td" type="button">Today</button><button class="cr-ibtn is-ghost is-sm" id="x" type="button" aria-label="Close">\${fx.iconHtml('close')}</button></div>
+      </div>
+    </div>\`;
   }
   setup() {
-    let yr = 2026, mo = 11, sel = 24;
-    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    let yr = 2026, mo = 11, sel = 24, selM = 11, selY = 2026;
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const shortM = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const pop = this.$('#pop'), lbl = this.$('#lbl');
     const draw = () => {
       this.$('#mo').textContent = months[mo] + ' ' + yr;
-      const first = new Date(yr, mo, 1).getDay(), days = new Date(yr, mo + 1, 0).getDate();
-      const gd = this.$('#gd');
-      gd.innerHTML = ['S','M','T','W','T','F','S'].map((d) => \`<b>\${d}</b>\`).join('') + '<span></span>'.repeat(first) + Array.from({ length: days }, (_, i) => \`<button type="button" class="dy\${i + 1 === sel ? ' on' : ''}" data-d="\${i + 1}">\${i + 1}</button>\`).join('');
-      gd.querySelectorAll('.dy').forEach((b) => b.addEventListener('click', () => {
-        sel = Number(b.dataset.d); this.$('#lbl').textContent = \`\${months[mo]} \${sel}, \${yr}\`;
-        this.$('#pop').hidden = true; fx.sfx('pop'); this.emit('change', { date: this.$('#lbl').textContent });
+      const first = new Date(yr, mo, 1).getDay();
+      const dim = new Date(yr, mo + 1, 0).getDate();
+      const prevDim = new Date(yr, mo, 0).getDate();
+      let h = ['S','M','T','W','T','F','S'].map((d) => '<b>' + d + '</b>').join('');
+      for (let i = first - 1; i >= 0; i--) h += \`<span class="dy dim">\${prevDim - i}</span>\`;
+      for (let d = 1; d <= dim; d++) h += \`<button class="dy\${d === sel && mo === selM && yr === selY ? ' on' : ''}" data-d="\${d}" type="button">\${d}</button>\`;
+      const rem = (first + dim) % 7;
+      if (rem) for (let i = 1; i <= 7 - rem; i++) h += \`<span class="dy dim">\${i}</span>\`;
+      this.$('#gd').innerHTML = h;
+      this.$$('.dy[data-d]').forEach((b) => b.addEventListener('click', () => {
+        sel = Number(b.dataset.d); selM = mo; selY = yr;
+        lbl.textContent = shortM[mo] + ' ' + sel + ', ' + yr;
+        pop.hidden = true; fx.sfx('pop'); this.emit('change', { date: lbl.textContent });
       }));
     };
+    this.$('#tg').addEventListener('click', () => { pop.hidden = !pop.hidden; draw(); fx.sfx('tap'); });
+    this.$('#p').addEventListener('click', () => { mo--; if (mo < 0) { mo = 11; yr--; } draw(); fx.sfx('tick'); });
+    this.$('#n').addEventListener('click', () => { mo++; if (mo > 11) { mo = 0; yr++; } draw(); fx.sfx('tick'); });
+    this.$('#cl').addEventListener('click', () => { lbl.textContent = 'Pick a date'; pop.hidden = true; fx.sfx('tap'); });
+    this.$('#td').addEventListener('click', () => { const now = new Date(); yr = selY = now.getFullYear(); mo = selM = now.getMonth(); sel = now.getDate(); lbl.textContent = shortM[mo] + ' ' + sel + ', ' + yr; pop.hidden = true; fx.sfx('pop'); draw(); });
+    this.$('#x').addEventListener('click', () => { pop.hidden = true; fx.sfx('tap'); });
+    this.onCleanup(fx.bindDismiss(this, () => { pop.hidden = true; }));
     draw();
-    this.$('#tg').addEventListener('click', () => { this.$('#pop').hidden = !this.$('#pop').hidden; fx.sfx('tap'); });
-    this.$('#p').addEventListener('click', () => { mo--; if (mo < 0) { mo = 11; yr--; } draw(); });
-    this.$('#n').addEventListener('click', () => { mo++; if (mo > 11) { mo = 0; yr++; } draw(); });
-    this.onCleanup(fx.bindDismiss(this, () => { this.$('#pop').hidden = true; }));
   }
 }
 fx.define('crayon-date-picker', CrayonDatePicker);`
