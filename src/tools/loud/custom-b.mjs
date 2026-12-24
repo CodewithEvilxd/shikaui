@@ -1,0 +1,684 @@
+// ShikaUI Z-Loud Vol. 04 — 25 Original Comic-Physics Controls (Part B: #50–#74).
+// Built directly on the shared `window.LoudKit` Stage, Rope, Spring, Halftone, GLYPH & MP3 engine.
+export const CUSTOM_B = [
+  {
+    id: 'tilt-card', tag: 'loud-tilt-card', name: 'Halftone Foil Card', cat: 'Meters & Gauges',
+    word: 'ピカッ', says: 'Pointer-tracking comic foil shine',
+    sub: 'Collectible manga card tilting toward the cursor with sweeping sheen.',
+    demoHtml: '<loud-tilt-card></loud-tilt-card>',
+    code: `
+class LoudTiltCard extends Stage {
+  static css = \`:host{width:230px;height:112px}.cd{position:relative;z-index:2;height:112px;padding:14px 16px;display:grid;align-content:center;gap:4px;cursor:pointer;transition:transform .16s ease-out}\`;
+  bleed = [120, 100, 120, 100];
+  html() { return '<div class="cd" id="cd"><strong style="font-size:18px">Z-LOUD #01</strong><span style="font-size:13px;font-weight:700;color:#555">Hover to glint &middot; Click to stamp</span></div>'; }
+  setup() {
+    this.hx = 0.5; this.hy = 0.5; const cd = this.$('#cd');
+    cd.addEventListener('pointermove', (e) => {
+      const r = this.getBoundingClientRect();
+      this.hx = (e.clientX - r.left) / r.width; this.hy = (e.clientY - r.top) / r.height;
+      cd.style.transform = \`perspective(380px) rotateY(\${(this.hx-0.5)*16}deg) rotateX(\${(0.5-this.hy)*12}deg)\`;
+      go(this);
+    });
+    cd.addEventListener('pointerleave', () => { cd.style.transform = ''; go(this); });
+    cd.addEventListener('click', () => { wake(); play('kira', 0.65, 1.15); this.mark('star', { x: this.hx * this.W, y: this.hy * 112, s: 20 }); this.emit('stamp', { x: +this.hx.toFixed(2) }); go(this); });
+  }
+  paint(g) {
+    const W = this.W, p = slab(0, 0, W, 112, 18); box(g, p, 4.8);
+    g.save(); g.clip(p); g.fillStyle = T.flat; g.globalAlpha = 0.28; g.fillRect(this.hx * W - 36, 0, 72, 112); g.globalAlpha = 1;
+    dots(g, 0, 0, W, 112, (x, y) => 0.45 * (y / 112) * Math.max(0.25, 1 - Math.abs(x / W - this.hx))); g.restore();
+    edge(g, p); this.marks('star');
+  }
+}
+define('loud-tilt-card', LoudTiltCard);`,
+  },
+  {
+    id: 'power-bar', tag: 'loud-power-bar', name: 'Tap Power Bar', cat: 'Meters & Gauges',
+    word: 'ゴゴゴ', says: 'Tap rapidly to max out burst',
+    sub: 'Mash the bar to charge power up to 100% with shaking impact burst.',
+    demoHtml: '<loud-power-bar></loud-power-bar>',
+    code: `
+class LoudPowerBar extends Stage {
+  static css = \`:host{width:280px;height:52px}button{position:absolute;inset:0;z-index:2;font-weight:900;font-size:15px}\`;
+  bleed = [180, 170, 180, 130];
+  html() { return '<button type="button"><span class="t" id="tx">Tap to Charge!</span></button>'; }
+  setup() {
+    this.v = 0.2; this.rope = new Rope(0, 280, 30, 3000, 18, 1500);
+    this.$('button').addEventListener('click', () => {
+      wake(); this.v = Math.min(1, this.v + 0.16);
+      this.rope.kick(this.W * this.v, 480, 32);
+      play('don', 0.55, 0.85 + this.v * 0.55);
+      if (this.v >= 1) {
+        play('boom', 0.85, 1); this.burst(this.W / 2, 26, 0.9);
+        this.mark('word', { g: ['do','n','e'], x: this.W / 2, y: -12, h: 58 * T.word, vx: 0, life: 0.55 });
+        this.v = 0.15;
+      }
+      this.$('#tx').textContent = Math.round(this.v * 100) + '% POWER';
+      this.emit('charge', { power: Math.round(this.v * 100) }); go(this);
+    });
+  }
+  sized() { this.rope.span(0, this.W); }
+  step(dt) { return this.rope.step(dt); }
+  paint(g) {
+    const W = this.W, p = slab(0, 0, W, 52, 16, (x) => this.rope.at(x)); box(g, p, 4.4);
+    g.save(); g.clip(p); g.fillStyle = T.flat; g.fillRect(0, 0, W * this.v, 52); dots(g, 0, 0, W * this.v, 52, (x, y) => 0.65 * (y / 52)); g.restore();
+    edge(g, p); this.marks('word');
+  }
+}
+define('loud-power-bar', LoudPowerBar);`,
+  },
+  {
+    id: 'volume-bars', tag: 'loud-volume-bars', name: 'Loudness Steps', cat: 'Meters & Gauges',
+    word: 'ドーン', says: 'Click ascending sound bars',
+    sub: 'Interactive 6-step speaker loudness ramp with pitch-scaled clicks.',
+    demoHtml: '<loud-volume-bars></loud-volume-bars>',
+    code: `
+class LoudVolumeBars extends Stage {
+  static css = \`:host{width:210px;height:62px}.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:62px;align-items:end}.row button{height:100%}\`;
+  bleed = [120, 120, 120, 100];
+  html() { return '<div class="row">' + [1,2,3,4,5,6].map((n)=>'<button type="button" data-n="'+n+'" aria-label="Step '+n+'"></button>').join('') + '</div>'; }
+  setup() {
+    this.v = 4;
+    this.root.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      wake(); this.v = Number(b.dataset.n); play('tick', 0.7, 0.75 + this.v * 0.12);
+      this.emit('change', { level: this.v }); go(this);
+    }));
+  }
+  paint(g) {
+    const W = this.W, bw = (W - 40) / 6;
+    for (let i = 0; i < 6; i++) {
+      const h = 16 + i * 8, y = 58 - h, p = slab(i * (bw + 8), y, bw, h, 7);
+      box(g, p, i < this.v ? 3.5 : 1.5);
+      if (i < this.v) { g.save(); g.clip(p); g.fillStyle = T.flat; g.fill(p); dots(g, 0, y, W, 58, (x, yy) => 0.48 * (yy / 58)); g.restore(); }
+      edge(g, p, 2.5);
+    }
+  }
+}
+define('loud-volume-bars', LoudVolumeBars);`,
+  },
+  {
+    id: 'alert', tag: 'loud-alert', name: 'Shock Alert Bar', cat: 'Feedback & Overlays',
+    word: 'ガーン', says: 'Warning card with shake & puff exit',
+    sub: 'Dismissible warning card vibrating on press and puffing away cleanly.',
+    demoHtml: '<loud-alert>Heads up! Sound FX are loud.</loud-alert>',
+    code: `
+class LoudAlert extends Stage {
+  static css = \`:host{width:300px;height:60px}.row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px;padding:0 14px;font-size:14.5px;font-weight:800}button{width:30px;height:30px;border-radius:50%;font-size:18px;font-weight:900}\`;
+  bleed = [150, 140, 150, 120];
+  html() { return '<div class="row" id="rw"><span>&#9888; <slot>Warning!</slot></span><button id="x" type="button" aria-label="Dismiss">&times;</button></div>'; }
+  setup() {
+    this.gone = false;
+    this.$('#x').addEventListener('click', () => {
+      wake(); this.gone = true; this.$('#rw').style.opacity = '0.25';
+      play('swish', 0.65, 1.15); this.puff(this.W - 24, 30, 40, -16, 40);
+      this.emit('dismiss');
+      setTimeout(() => { this.gone = false; this.$('#rw').style.opacity = '1'; go(this); }, 1400);
+      go(this);
+    });
+  }
+  paint(g) {
+    if (this.gone) { this.marks('puff'); return; }
+    const p = slab(0, 0, this.W, 60, 16); box(g, p, 4.4);
+    g.save(); g.clip(p); g.fillStyle = T.flat; g.globalAlpha = 0.25; g.fill(p); g.globalAlpha = 1; dots(g, 0, 0, this.W, 60, (x, y) => 0.42 * (x / this.W)); g.restore();
+    edge(g, p); this.marks('puff');
+  }
+}
+define('loud-alert', LoudAlert);`,
+  },
+  {
+    id: 'banner', tag: 'loud-banner', name: 'Impact Banner', cat: 'Feedback & Overlays',
+    word: 'ジャーン!', says: 'Loud announcement strip with action',
+    sub: 'Full-width comic announcement strip with yellow burst CTA button.',
+    demoHtml: '<loud-banner></loud-banner>',
+    code: `
+class LoudBanner extends Stage {
+  static css = \`:host{width:320px;height:56px}.row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px;padding:0 12px 0 16px;font-weight:900;font-size:14.5px}.cta{padding:6px 12px;border:2.6px solid \${INK};border-radius:10px;background:\${PAPER};font-size:13px;font-weight:800}\`;
+  bleed = [150, 130, 150, 120];
+  html() { return '<div class="row"><span>NEW &middot; Vol. 04 Live!</span><button class="cta" id="b" type="button">Check it</button></div>'; }
+  setup() {
+    this.pop = this.spring(1, 500, 14);
+    this.$('#b').addEventListener('click', () => { wake(); this.pop.v += 2.4; play('jan', 0.65, 1.1); this.mark('star', { x: this.W - 24, y: 0, s: 18 }); this.emit('action'); go(this); });
+  }
+  paint(g) {
+    const W = this.W, p = slab(0, 0, W, 56, 16); box(g, p, 4.4);
+    g.save(); g.clip(p); g.fillStyle = T.flat; g.fill(p); dots(g, 0, 0, W, 56, (x, y) => 0.4 * (y / 56)); g.restore();
+    edge(g, p); this.marks('star');
+  }
+}
+define('loud-banner', LoudBanner);`,
+  },
+  {
+    id: 'tooltip', tag: 'loud-tooltip', name: 'Speech Tooltip', cat: 'Feedback & Overlays',
+    word: 'ポン!', says: 'Speech bubble pops on hover/tap',
+    sub: 'Comic speech-bubble tooltip snapping out cleanly above the trigger.',
+    demoHtml: '<loud-tooltip tip="POW! Crisp ink hint.">Hover me</loud-tooltip>',
+    code: `
+class LoudTooltip extends Stage {
+  static css = \`:host{width:160px;height:50px}.tg{position:relative;z-index:2;width:100%;height:50px;display:grid;place-items:center;font-weight:800}.bb{position:absolute;left:50%;bottom:58px;transform:translateX(-50%) scale(.85);opacity:0;pointer-events:none;white-space:nowrap;padding:7px 12px;border:3px solid \${INK};border-radius:12px;background:\${PAPER};box-shadow:3px 3px 0 \${T.flat};font-size:13px;font-weight:800;transition:transform .16s cubic-bezier(.25,1.5,.4,1),opacity .14s;z-index:40}.bb.on{opacity:1;transform:translateX(-50%) scale(1)}\`;
+  bleed = [160, 140, 160, 100];
+  html() { return '<div class="bb" id="bb">' + this.safe('tip', 'Loud tip!') + '</div><button class="tg" id="tg" type="button"><slot>Hover me</slot></button>'; }
+  setup() {
+    const bb = this.$('#bb'), tg = this.$('#tg');
+    const show = (v) => { bb.style.boxShadow = '3px 3px 0 ' + T.flat; bb.classList.toggle('on', v); if (v) { wake(); play('pop', 0.4, 1.25); go(this); } };
+    tg.addEventListener('pointerenter', () => show(true));
+    tg.addEventListener('pointerleave', () => show(false));
+    tg.addEventListener('click', () => { show(!bb.classList.contains('on')); this.emit('toggle'); });
+  }
+  paint(g) { const p = slab(0, 0, this.W, 50, 14); box(g, p, 4); edge(g, p); }
+}
+define('loud-tooltip', LoudTooltip);`,
+  },
+  {
+    id: 'popover', tag: 'loud-popover', name: 'Hinged Popover', cat: 'Feedback & Overlays',
+    word: 'パカッ', says: 'Snaps open with outside-click close',
+    sub: 'Interactive info popover card dismissed cleanly by Escape or outside tap.',
+    demoHtml: '<loud-popover>Quick Spec</loud-popover>',
+    code: `
+class LoudPopover extends Stage {
+  static css = \`:host{width:170px;height:50px}.tg{position:relative;z-index:2;width:100%;height:50px;display:grid;place-items:center;font-weight:800}.pp{position:absolute;left:0;top:58px;width:210px;padding:12px 14px;border:3px solid \${INK};border-radius:14px;background:\${PAPER};box-shadow:4px 4px 0 \${T.flat};font-size:13.5px;z-index:45}.pp[hidden]{display:none}\`;
+  bleed = [150, 110, 180, 180];
+  html() { return '<button class="tg" id="tg" type="button"><slot>Quick Spec</slot></button><div class="pp" id="pp" hidden><strong>Shadow DOM</strong><div style="color:#555;margin-top:4px;font-weight:600">Zero deps, halftone ink, Escape closes.</div></div>'; }
+  setup() {
+    const pp = this.$('#pp');
+    this.$('#tg').addEventListener('click', () => {
+      wake(); pp.hidden = !pp.hidden; pp.style.boxShadow = '4px 4px 0 ' + T.flat;
+      play('paka', 0.6, pp.hidden ? 0.9 : 1.15); this.emit('toggle', { open: !pp.hidden }); go(this);
+    });
+    document.addEventListener('pointerdown', (e) => { if (!e.composedPath().includes(this)) pp.hidden = true; }, true);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pp.hidden = true; });
+  }
+  paint(g) { const p = slab(0, 0, this.W, 50, 14); box(g, p, 4); edge(g, p); }
+}
+define('loud-popover', LoudPopover);`,
+  },
+  {
+    id: 'badge', tag: 'loud-badge', name: 'Cycle Stamp Badge', cat: 'Feedback & Overlays',
+    word: 'バン!', says: 'Click to stamp NEW/LIVE/HOT/DONE',
+    sub: 'Compact comic badge cycling states with bounce pop and crisp tick.',
+    demoHtml: '<loud-badge></loud-badge>',
+    code: `
+class LoudBadge extends Stage {
+  static css = \`:host{width:130px;height:40px}button{position:absolute;inset:0;z-index:2;font-weight:900;font-size:13.5px;letter-spacing:.04em}\`;
+  bleed = [100, 100, 100, 100];
+  html() { return '<button type="button"><span id="tx">LIVE</span></button>'; }
+  setup() {
+    const list = ['LIVE','NEW','HOT','DONE']; let i = 0; this.pop = this.spring(1, 560, 13);
+    this.$('button').addEventListener('click', () => {
+      wake(); i = (i + 1) % list.length; this.$('#tx').textContent = list[i]; this.pop.v += 3.2;
+      play('pop', 0.6, 0.95 + i * 0.08); this.mark('star', { x: this.W - 8, y: 2, s: 14 });
+      this.emit('change', { status: list[i] }); go(this);
+    });
+  }
+  paint(g) {
+    const W = this.W;
+    g.save(); g.translate(W / 2, 20); g.scale(this.pop.x, this.pop.x); g.translate(-W / 2, -20);
+    const p = slab(0, 2, W, 36, 18); box(g, p, 3.6); g.save(); g.clip(p); g.fillStyle = T.flat; g.fill(p); dots(g, 0, 2, W, 38, (x, y) => 0.45 * (y / 38)); g.restore(); edge(g, p, 2.8); g.restore();
+    this.marks('star');
+  }
+}
+define('loud-badge', LoudBadge);`,
+  },
+  {
+    id: 'spinner', tag: 'loud-spinner', name: 'Swirl Loader', cat: 'Feedback & Overlays',
+    word: 'クルクル', says: 'Halftone ring spins faster on click',
+    sub: 'Spinning ink loader arc toggling between calm idle and turbo spin.',
+    demoHtml: '<loud-spinner></loud-spinner>',
+    code: `
+class LoudSpinner extends Stage {
+  static css = \`:host{width:84px;height:84px}button{position:absolute;inset:0;z-index:2;border-radius:50%}\`;
+  bleed = [100, 100, 100, 100];
+  html() { return '<button type="button" aria-label="Toggle spin speed"></button>'; }
+  setup() {
+    this.a = 0; this.fast = false;
+    this.$('button').addEventListener('click', () => { wake(); this.fast = !this.fast; play('swish', 0.6, this.fast ? 1.3 : 0.9); this.emit('toggle', { turbo: this.fast }); go(this); });
+  }
+  step(dt) { this.a += dt * (this.fast ? 11 : 4.2); return true; }
+  paint(g) {
+    const cx = 42, cy = 42, r = 28;
+    const bg = slab(cx - r, cy - r, r * 2, r * 2, r); box(g, bg, 3.6); edge(g, bg);
+    g.beginPath(); g.arc(cx, cy, 18, this.a, this.a + 4.1); g.strokeStyle = this.fast ? T.flat : INK; g.lineWidth = 6.5; g.lineCap = 'round'; g.stroke();
+    if (this.fast) { g.beginPath(); g.arc(cx, cy, 18, this.a, this.a + 4.1); g.strokeStyle = INK; g.lineWidth = 2.4; g.stroke(); }
+  }
+}
+define('loud-spinner', LoudSpinner);`,
+  },
+  {
+    id: 'skeleton', tag: 'loud-skeleton', name: 'Halftone Skeleton', cat: 'Feedback & Overlays',
+    word: 'ゴゴゴ', says: 'Breathing halftone bars & reveal',
+    sub: 'Animated halftone shimmer bars that pop open real content when clicked.',
+    demoHtml: '<loud-skeleton></loud-skeleton>',
+    code: `
+class LoudSkeleton extends Stage {
+  static css = \`:host{width:260px;height:78px}.bx{position:relative;z-index:2;padding:12px 14px;cursor:pointer;display:grid;gap:6px;height:78px;align-content:center}\`;
+  bleed = [100, 100, 100, 100];
+  html() { return '<div class="bx" id="bx"></div>'; }
+  setup() {
+    this.loaded = false; this.ph = 0;
+    const bx = this.$('#bx');
+    const draw = () => { bx.innerHTML = this.loaded ? '<strong>Ready to ship!</strong><span style="font-size:13px;color:#555;font-weight:700">Click to reset shimmer</span>' : ''; };
+    bx.addEventListener('click', () => { wake(); this.loaded = !this.loaded; play(this.loaded ? 'pop' : 'tick', 0.6, 1); draw(); this.emit('toggle', { loaded: this.loaded }); go(this); });
+    draw();
+  }
+  step(dt) { this.ph += dt * 3; return !this.loaded; }
+  paint(g) {
+    const W = this.W, p = slab(0, 0, W, 78, 16); box(g, p, 4.2);
+    if (!this.loaded) {
+      const sh = (Math.sin(this.ph) * 0.5 + 0.5);
+      for (const [y, w] of [[18, W * 0.52], [38, W * 0.84], [55, W * 0.66]]) {
+        const b = slab(16, y, w, 11, 5.5); g.fillStyle = '#e8e4de'; g.fill(b);
+        g.save(); g.clip(b); dots(g, 16, y, 16 + w, y + 11, (x) => 0.4 + 0.45 * sh * (1 - Math.abs(x / W - sh))); g.restore();
+      }
+    }
+    edge(g, p);
+  }
+}
+define('loud-skeleton', LoudSkeleton);`,
+  },
+  {
+    id: 'confetti', tag: 'loud-confetti', name: 'Comic Burst Blast', cat: 'Feedback & Overlays',
+    word: 'ジャーン!', says: 'Full impact frame + flying rubble',
+    sub: 'Blasts halftone chips, comic puffs, yellow impact frame & stars on tap.',
+    demoHtml: '<loud-confetti>Celebrate!</loud-confetti>',
+    code: `
+class LoudConfetti extends Stage {
+  static css = \`:host{width:200px;height:54px}button{position:absolute;inset:0;width:100%;z-index:1;border-radius:18px;font-weight:900}\`;
+  bleed = [300, 280, 300, 180];
+  html() { return '<button type="button"><span class="t"><slot>Celebrate!</slot></span></button>'; }
+  setup() {
+    this.pop = this.spring(1, 440, 12);
+    this.$('button').addEventListener('click', () => {
+      wake(); this.pop.v += 3.5;
+      play('jan', 0.85, 1); play('boom', 0.55, 1.15);
+      this.burst(this.W / 2, 27, 0.95);
+      this.chips(this.W / 2, 8, 12, 1.05, 0.9);
+      this.puff(-6, 42, -70, -25, 44); this.puff(this.W + 6, 42, 70, -25, 44);
+      this.mark('star', { x: 18, y: -22, s: 22 }); this.mark('star', { x: this.W - 18, y: -24, s: 24 });
+      this.mark('word', { g: ['ba','n','e'], x: this.W / 2, y: -14, h: 66 * T.word, vx: 0, life: 0.7 });
+      this.emit('blast'); go(this);
+    });
+  }
+  paint(g) {
+    const W = this.W;
+    g.save(); g.translate(W / 2, 27); g.scale(this.pop.x, this.pop.x); g.translate(-W / 2, -27);
+    const p = slab(0, 0, W, 54, 18); box(g, p, 4.6); g.save(); g.clip(p); g.fillStyle = T.flat; g.fill(p); dots(g, 0, 0, W, 54, (x, y) => 0.48 * (y / 54)); g.restore(); edge(g, p); g.restore();
+    this.marks('puff', 'star', 'word'); this.loose();
+  }
+}
+define('loud-confetti', LoudConfetti);`,
+  },
+  {
+    id: 'modal-trigger', tag: 'loud-modal-trigger', name: 'Comic Modal Portal', cat: 'Feedback & Overlays',
+    word: 'ドン!', says: 'Viewport-centered dialog portal',
+    sub: 'Opens a body-level comic modal with halftone shadow & Escape close.',
+    demoHtml: '<loud-modal-trigger>Open Modal</loud-modal-trigger>',
+    code: `
+class LoudModalTrigger extends Stage {
+  static css = \`:host{width:190px;height:52px}button{position:absolute;inset:0;width:100%;z-index:1;border-radius:16px}\`;
+  bleed = [150, 140, 150, 120];
+  html() { return '<button type="button"><span class="t"><slot>Open Modal</slot></span></button>'; }
+  setup() {
+    this.$('button').addEventListener('click', () => {
+      wake(); play('don', 0.7, 1.05); this.emit('open');
+      const ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;background:rgba(11,11,11,.46);display:grid;place-items:center;padding:20px;z-index:2147483000';
+      const sr = ov.attachShadow({ mode: 'open' });
+      sr.innerHTML = \`<style>*{box-sizing:border-box;font-family:\${FONT}}.bx{width:min(380px,100%);background:\${PAPER};border:3.5px solid \${INK};border-radius:20px;box-shadow:8px 8px 0 \${T.flat};padding:22px;display:grid;gap:12px}.hd{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:21px}.btn{padding:9px 16px;border:3px solid \${INK};border-radius:12px;background:\${T.flat};font-weight:900;cursor:pointer;box-shadow:3px 3px 0 \${INK}}.btn.alt{background:\${PAPER}}</style><div class="bx" role="dialog" aria-modal="true"><div class="hd"><span>Loud Dialog!</span><button class="btn alt" id="x" type="button" style="padding:4px 10px">&times;</button></div><p style="margin:0;color:#444;font-weight:600">Body-level Shadow DOM portal with zero clipping. Press Escape or click outside to close.</p><div style="display:flex;justify-content:flex-end;gap:10px"><button class="btn alt" id="c" type="button">Cancel</button><button class="btn" id="ok" type="button">Awesome!</button></div></div>\`;
+      const close = () => { document.removeEventListener('keydown', onKey); ov.remove(); this.emit('close'); };
+      const onKey = (e) => { if (e.key === 'Escape') close(); };
+      document.addEventListener('keydown', onKey);
+      ov.addEventListener('pointerdown', (e) => { if (e.target === ov) close(); });
+      sr.querySelector('#x').onclick = close; sr.querySelector('#c').onclick = close;
+      sr.querySelector('#ok').onclick = () => { play('kira', 0.7, 1.15); this.emit('confirm'); close(); };
+      document.body.appendChild(ov);
+    });
+  }
+  paint(g) { const p = slab(0, 0, this.W, 52, 16); box(g, p, 4.4); edge(g, p); }
+}
+define('loud-modal-trigger', LoudModalTrigger);`,
+  },
+  {
+    id: 'drawer-trigger', tag: 'loud-drawer-trigger', name: 'Slide Drawer Portal', cat: 'Feedback & Overlays',
+    word: 'シュッ', says: 'Full-height edge drawer slides in',
+    sub: 'Launches an ink-framed side drawer portal with Escape/backdrop close.',
+    demoHtml: '<loud-drawer-trigger>Open Drawer</loud-drawer-trigger>',
+    code: `
+class LoudDrawerTrigger extends Stage {
+  static css = \`:host{width:190px;height:52px}button{position:absolute;inset:0;width:100%;z-index:1;border-radius:16px}\`;
+  bleed = [150, 140, 150, 120];
+  html() { return '<button type="button"><span class="t"><slot>Open Drawer</slot></span></button>'; }
+  setup() {
+    this.$('button').addEventListener('click', () => {
+      wake(); play('whoosh', 0.7, 1.05); this.emit('open');
+      const ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;background:rgba(11,11,11,.42);display:flex;justify-content:flex-end;z-index:2147483000';
+      const sr = ov.attachShadow({ mode: 'open' });
+      sr.innerHTML = \`<style>*{box-sizing:border-box;font-family:\${FONT}}.pn{width:min(320px,90vw);height:100%;background:\${PAPER};border-left:4px solid \${INK};box-shadow:-6px 0 0 \${T.flat};padding:22px;display:grid;align-content:start;gap:12px;animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(100%)}to{transform:translateX(0)}}.it{padding:11px 14px;border:3px solid \${INK};border-radius:12px;background:\${PAPER};font-weight:800;text-align:left;cursor:pointer}.it:hover{background:\${T.flat}}</style><aside class="pn" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:21px">Z-Loud Menu</strong><button id="x" type="button" style="border:3px solid \${INK};border-radius:10px;padding:3px 9px;background:\${T.flat};font-weight:900;cursor:pointer">&times;</button></div><button class="it" type="button">Overview</button><button class="it" type="button">Soundboard</button><button class="it" type="button">Accent Ink</button></aside>\`;
+      const close = () => { document.removeEventListener('keydown', onKey); ov.remove(); this.emit('close'); };
+      const onKey = (e) => { if (e.key === 'Escape') close(); };
+      document.addEventListener('keydown', onKey);
+      ov.addEventListener('pointerdown', (e) => { if (e.target === ov) close(); });
+      sr.querySelector('#x').onclick = close;
+      sr.querySelectorAll('.it').forEach((b) => b.onclick = () => { play('pop', 0.65, 1.1); this.emit('navigate', { item: b.textContent }); close(); });
+      document.body.appendChild(ov);
+    });
+  }
+  paint(g) { const p = slab(0, 0, this.W, 52, 16); box(g, p, 4.4); edge(g, p); }
+}
+define('loud-drawer-trigger', LoudDrawerTrigger);`,
+  },
+  {
+    id: 'accordion', tag: 'loud-accordion', name: 'Slam Accordion', cat: 'Data & Fun Widgets',
+    word: 'パカッ', says: 'FAQ rows dent open smoothly',
+    sub: 'Expandable comic FAQ card with crisp yellow indicator bars.',
+    demoHtml: '<loud-accordion></loud-accordion>',
+    code: `
+class LoudAccordion extends Stage {
+  static css = \`:host{width:300px;min-height:110px}.ls{position:relative;z-index:2;display:grid;padding:6px 12px}.hd{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;font-weight:900;font-size:14.5px;border-bottom:2.5px dashed #ccc}.bd{padding:6px 4px 10px;font-size:13.5px;font-weight:600;color:#444}\`;
+  bleed = [100, 90, 100, 90];
+  html() {
+    const qs = [['Real MP3 sounds?','Yes — 26 studio recordings built in.'],['Zero dependencies?','100% pure custom elements.']];
+    return '<div class="ls">' + qs.map(([q,a],i)=>'<button class="hd" type="button" data-i="'+i+'"><span>'+q+'</span><span>'+(i===0?'-':'+')+'</span></button><div class="bd" '+(i===0?'':'hidden')+'>'+a+'</div>').join('') + '</div>';
+  }
+  setup() {
+    const bds = [...this.root.querySelectorAll('.bd')];
+    this.root.querySelectorAll('.hd').forEach((h, i) => h.addEventListener('click', () => {
+      wake(); const open = bds[i].hidden; bds[i].hidden = !open; h.lastChild.textContent = open ? '-' : '+';
+      play('paka', 0.55, open ? 1.1 : 0.9); this._size(); this.emit('toggle', { index: i, open }); go(this);
+    }));
+  }
+  paint(g) { const p = slab(0, 0, this.W, Math.max(96, this.HH), 16); box(g, p, 4.4); edge(g, p); }
+}
+define('loud-accordion', LoudAccordion);`,
+  },
+  {
+    id: 'breadcrumb', tag: 'loud-breadcrumb', name: 'Trail Breadcrumb', cat: 'Data & Fun Widgets',
+    word: 'カチッ', says: 'Highlights clicked trail stop',
+    sub: 'Clickable comic path stamping electric yellow behind the active stop.',
+    demoHtml: '<loud-breadcrumb></loud-breadcrumb>',
+    code: `
+class LoudBreadcrumb extends Stage {
+  static css = \`:host{width:280px;height:44px}.row{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;font-size:14px;font-weight:800}.row button{padding:4px 8px;border-radius:8px}.row button.on{background:\${T.flat}}\`;
+  bleed = [100, 90, 100, 90];
+  html() { return '<div class="row">' + ['Home','Vault','Z-Loud'].map((t,i)=>(i?'<span>&rsaquo;</span>':'')+'<button type="button" data-i="'+i+'" class="'+(i===2?'on':'')+'">'+t+'</button>').join('') + '</div>'; }
+  setup() {
+    const btns = [...this.root.querySelectorAll('button')];
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      wake(); btns.forEach((x) => { x.classList.toggle('on', x === b); x.style.background = x === b ? T.flat : 'transparent'; });
+      play('tick', 0.65, 1 + i * 0.1); this.emit('select', { path: b.textContent }); go(this);
+    }));
+  }
+  paint(g) { const p = slab(0, 0, this.W, 44, 14); box(g, p, 4); edge(g, p); }
+}
+define('loud-breadcrumb', LoudBreadcrumb);`,
+  },
+  {
+    id: 'pagination', tag: 'loud-pagination', name: 'Page Flipper', cat: 'Data & Fun Widgets',
+    word: 'パチッ', says: 'Yellow block hops across pages 1–5',
+    sub: 'Chunky numbered pager hopping a halftone yellow pill on click.',
+    demoHtml: '<loud-pagination></loud-pagination>',
+    code: `
+class LoudPagination extends Stage {
+  static css = \`:host{width:250px;height:48px}.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);height:48px}.row button{font-weight:900;font-size:15px}\`;
+  bleed = [100, 90, 100, 90];
+  html() { return '<div class="row">' + [1,2,3,4,5].map((n)=>'<button type="button" data-n="'+n+'">'+n+'</button>').join('') + '</div>'; }
+  setup() {
+    this.pg = 1; this.x = this.spring(0, 440, 20);
+    this.root.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      wake(); this.pg = Number(b.dataset.n); this.x.to = (this.pg - 1) * (this.W / 5);
+      play('tick', 0.65, 0.9 + this.pg * 0.08); this.emit('change', { page: this.pg }); go(this);
+    }));
+  }
+  paint(g) {
+    const W = this.W, sw = W / 5, p = slab(0, 0, W, 48, 14); box(g, p, 4.2);
+    const pill = slab(this.x.x + 5, 5, sw - 10, 38, 10); g.fillStyle = T.flat; g.fill(pill); edge(g, pill, 2.4);
+    edge(g, p);
+  }
+}
+define('loud-pagination', LoudPagination);`,
+  },
+  {
+    id: 'card', tag: 'loud-card', name: 'Flip Comic Card', cat: 'Data & Fun Widgets',
+    word: 'パカッ', says: 'Toggles Front <-> Back face',
+    sub: 'Interactive two-sided manga card with halftone edge & flip pop.',
+    demoHtml: '<loud-card></loud-card>',
+    code: `
+class LoudCard extends Stage {
+  static css = \`:host{width:250px;height:106px}button{position:relative;z-index:2;width:100%;height:106px;padding:14px 16px;display:grid;align-content:center;gap:4px;text-align:left}\`;
+  bleed = [120, 100, 120, 100];
+  html() { return '<button type="button"><strong id="tt" style="font-size:18px">Side A &middot; Slam</strong><span id="sb" style="font-size:13.5px;color:#555;font-weight:700">Click to flip card</span></button>'; }
+  setup() {
+    this.back = false; this.sq = this.spring(1, 480, 14);
+    this.$('button').addEventListener('click', () => {
+      wake(); this.back = !this.back; this.sq.x = 0.25;
+      this.$('#tt').textContent = this.back ? 'Side B \u00b7 Encore' : 'Side A \u00b7 Slam';
+      this.$('#sb').textContent = this.back ? 'Back side halftone revealed!' : 'Click to flip card';
+      play('paka', 0.65, this.back ? 1.1 : 0.9); this.emit('flip', { back: this.back }); go(this);
+    });
+  }
+  paint(g) {
+    const W = this.W; g.save(); g.translate(W / 2, 53); g.scale(this.sq.x, 1); g.translate(-W / 2, -53);
+    const p = slab(0, 0, W, 106, 18); box(g, p, 4.6);
+    if (this.back) { g.save(); g.clip(p); g.fillStyle = T.flat; g.globalAlpha = 0.3; g.fill(p); g.globalAlpha = 1; dots(g, 0, 0, W, 106, (x, y) => 0.45 * (y / 106)); g.restore(); }
+    edge(g, p); g.restore();
+  }
+}
+define('loud-card', LoudCard);`,
+  },
+  {
+    id: 'table', tag: 'loud-table', name: 'Sortable Ink Table', cat: 'Data & Fun Widgets',
+    word: 'カチッ', says: 'Click header to snap-sort rows',
+    sub: 'Comic data table with halftone yellow header row and live sorting.',
+    demoHtml: '<loud-table></loud-table>',
+    code: `
+class LoudTable extends Stage {
+  static css = \`:host{width:286px;min-height:112px}table{position:relative;z-index:2;width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;padding:8px 12px;border-bottom:3px solid \${INK};cursor:pointer;font-weight:900}td{padding:6px 12px;border-bottom:1.5px dashed #ccc;font-weight:700}tr:last-child td{border-bottom:0}\`;
+  bleed = [100, 90, 100, 90];
+  html() { return '<table><thead><tr><th id="th">Control &#8597;</th><th>SFX</th></tr></thead><tbody id="tb"></tbody></table>'; }
+  setup() {
+    const rows = [['Button','DON!'],['Toggle','KACHI'],['Progress','GOGOGO']]; let asc = true;
+    const draw = () => { this.$('#tb').innerHTML = rows.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join(''); };
+    draw();
+    this.$('#th').addEventListener('click', () => { wake(); asc = !asc; rows.sort((a,b)=>asc?a[0].localeCompare(b[0]):b[0].localeCompare(a[0])); draw(); play('tick', 0.65, 1.1); this.emit('sort', { asc }); go(this); });
+  }
+  paint(g) {
+    const W = this.W, H = Math.max(108, this.HH), p = slab(0, 0, W, H, 16); box(g, p, 4.4);
+    g.save(); g.clip(p); g.fillStyle = T.flat; g.fillRect(0, 0, W, 34); dots(g, 0, 0, W, 34, (x, y) => 0.45 * (y / 34)); g.restore();
+    edge(g, p);
+  }
+}
+define('loud-table', LoudTable);`,
+  },
+  {
+    id: 'kanban', tag: 'loud-kanban', name: 'Slam Kanban', cat: 'Data & Fun Widgets',
+    word: 'ポコ', says: 'Click card to bounce across columns',
+    sub: 'Mini 3-column comic sprint board with + Task stamping button.',
+    demoHtml: '<loud-kanban></loud-kanban>',
+    code: `
+class LoudKanban extends Stage {
+  static css = \`:host{width:300px;min-height:112px}.wrap{position:relative;z-index:2;padding:10px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.col b{display:block;font-size:11px;margin-bottom:4px}.tk{width:100%;padding:4px 6px;border:2.2px solid \${INK};border-radius:7px;background:\${T.flat};font-size:11.5px;font-weight:800;margin-bottom:4px;text-align:left}.ad{margin-top:4px;padding:3px 10px;border:2.2px solid \${INK};border-radius:8px;background:\${PAPER};font-size:12px;font-weight:800}\`;
+  bleed = [100, 90, 100, 90];
+  html() { return '<div class="wrap"><div class="cols" id="c"></div><button class="ad" id="ad" type="button">+ Task</button></div>'; }
+  setup() {
+    const tasks = [{t:'Ink',s:0},{t:'FX',s:1},{t:'Ship',s:2}]; const names = ['Todo','Doing','Done'];
+    const draw = () => {
+      this.$('#c').innerHTML = names.map((nm,ci)=>'<div class="col"><b>'+nm+'</b>'+tasks.map((tk,ti)=>tk.s===ci?'<button class="tk" type="button" data-i="'+ti+'" style="background:'+T.flat+'">'+tk.t+' &rarr;</button>':'').join('')+'</div>').join('');
+      this.root.querySelectorAll('.tk').forEach((b)=>b.onclick=()=>{ wake(); const i=Number(b.dataset.i); tasks[i].s=(tasks[i].s+1)%3; play('poko',0.6,1.1); draw(); this.emit('move',{task:tasks[i].t,col:tasks[i].s}); this._size(); go(this); });
+    };
+    this.$('#ad').onclick = () => { wake(); tasks.push({t:'Hit '+(tasks.length+1),s:0}); play('don',0.55,1.25); draw(); this.emit('add',{count:tasks.length}); this._size(); go(this); };
+    draw();
+  }
+  paint(g) { const p = slab(0, 0, this.W, Math.max(106, this.HH), 16); box(g, p, 4.4); edge(g, p); }
+}
+define('loud-kanban', LoudKanban);`,
+  },
+  {
+    id: 'checklist', tag: 'loud-checklist', name: 'RE Checklist', cat: 'Data & Fun Widgets',
+    word: 'レ', says: 'Check all items for fanfare burst',
+    sub: 'Mini todo list where checking every row bursts gold stars & chime.',
+    demoHtml: '<loud-checklist></loud-checklist>',
+    code: `
+class LoudChecklist extends Stage {
+  static css = \`:host{width:250px;height:118px}.ls{position:relative;z-index:2;padding:12px 14px;display:grid;gap:6px}.it{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;text-align:left}.bx{width:22px;height:22px;border:2.6px solid \${INK};border-radius:6px;display:grid;place-items:center;font-size:14px;background:\${PAPER}}.it.on .bx{background:\${T.flat}}.it.on span:last-child{text-decoration:line-through;color:#666}\`;
+  bleed = [120, 110, 120, 100];
+  html() { return '<div class="ls" id="ls"></div>'; }
+  setup() {
+    const items = [['Draft art',true],['Wire SFX',false],['Ship Live',false]];
+    const draw = () => {
+      this.$('#ls').innerHTML = items.map(([t,on],i)=>'<button class="it'+(on?' on':'')+'" type="button" data-i="'+i+'"><span class="bx" style="background:'+(on?T.flat:PAPER)+'">'+(on?'&#10003;':'')+'</span><span>'+t+'</span></button>').join('');
+      this.root.querySelectorAll('.it').forEach((b)=>b.onclick=()=>{
+        wake(); const i=Number(b.dataset.i); items[i][1]=!items[i][1]; draw();
+        const all = items.every((x)=>x[1]);
+        play(all?'pinpon':'switch', 0.7, all?1.1:1.05);
+        if (all) { this.mark('star',{x:this.W-14,y:4,s:20}); this.chips(this.W/2,6,6,0.65,0.6); }
+        this.emit('change',{done:items.filter((x)=>x[1]).length}); go(this);
+      });
+    }; draw();
+  }
+  paint(g) { const p = slab(0, 0, this.W, 118, 16); box(g, p, 4.4); edge(g, p); this.marks('star'); this.loose(); }
+}
+define('loud-checklist', LoudChecklist);`,
+  },
+  {
+    id: 'stopwatch', tag: 'loud-stopwatch', name: 'Tick Stopwatch', cat: 'Data & Fun Widgets',
+    word: 'チク', says: 'Live stopwatch with lap stamps',
+    sub: 'Real ticking comic stopwatch with Start/Pause, Reset & chime ticks.',
+    demoHtml: '<loud-stopwatch></loud-stopwatch>',
+    code: `
+class LoudStopwatch extends Stage {
+  static css = \`:host{width:236px;height:98px}.in{position:relative;z-index:2;padding:12px;text-align:center;display:grid;gap:8px}.tm{font:900 28px/1 \${FONT};font-variant-numeric:tabular-nums}.bts{display:flex;justify-content:center;gap:8px}.bts button{padding:5px 14px;border:2.6px solid \${INK};border-radius:10px;background:\${PAPER};font-weight:800;font-size:13px}.bts button.p{background:\${T.flat}}\`;
+  bleed = [100, 90, 100, 90];
+  html() { return '<div class="in"><div class="tm" id="tm">00:00.0</div><div class="bts"><button class="p" id="go" type="button">Start</button><button id="rs" type="button">Reset</button></div></div>'; }
+  setup() {
+    this.ms = 0; this.run = false;
+    this.$('#go').onclick = () => { wake(); this.run = !this.run; this.$('#go').textContent = this.run ? 'Pause' : 'Start'; play('switch', 0.65, this.run ? 1.1 : 0.9); this.emit(this.run?'start':'pause',{ms:Math.round(this.ms)}); go(this); };
+    this.$('#rs').onclick = () => { wake(); this.run = false; this.ms = 0; this.$('#go').textContent = 'Start'; this.$('#tm').textContent = '00:00.0'; play('drop', 0.55, 1.1); this.emit('reset'); go(this); };
+  }
+  step(dt) {
+    if (!this.run) return false;
+    this.ms += dt * 1000;
+    const s = Math.floor(this.ms / 1000), m = Math.floor(s / 60), d = Math.floor((this.ms % 1000) / 100);
+    this.$('#tm').textContent = String(m).padStart(2,'0') + ':' + String(s%60).padStart(2,'0') + '.' + d;
+    return true;
+  }
+  paint(g) { const p = slab(0, 0, this.W, 98, 18); box(g, p, 4.4); edge(g, p); }
+}
+define('loud-stopwatch', LoudStopwatch);`,
+  },
+  {
+    id: 'dice', tag: 'loud-dice', name: 'Impact Dice', cat: 'Data & Fun Widgets',
+    word: 'ドン!', says: 'Tumbles onto a denting slab 1–6',
+    sub: 'Physics comic die slamming down with a random roll & flying chips.',
+    demoHtml: '<loud-dice></loud-dice>',
+    code: `
+class LoudDice extends Stage {
+  static css = \`:host{width:96px;height:96px}button{position:absolute;inset:0;z-index:2;font:900 36px/1 \${FONT}}\`;
+  bleed = [140, 140, 140, 130];
+  html() { return '<button type="button"><span id="n">6</span></button>'; }
+  setup() {
+    this.hop = this.spring(0, 420, 12); this.rot = this.spring(0, 320, 11);
+    this.$('button').addEventListener('click', () => {
+      wake(); const v = 1 + Math.floor(Math.random() * 6); this.$('#n').textContent = v;
+      this.hop.v = -340; this.rot.x = rnd(-1.1, 1.1); this.rot.to = 0;
+      play('don', 0.72, 0.9 + v * 0.06); this.chips(48, 86, 5, 0.6, 0.55);
+      this.mark('ticks', { x: 48, y: 48, r: 42, len: 14, w: 0.8 });
+      this.emit('roll', { value: v }); go(this);
+    });
+  }
+  paint(g) {
+    g.save(); g.translate(48, 48 + this.hop.x * 0.08); g.rotate(this.rot.x); g.translate(-48, -48);
+    const p = slab(12, 12, 72, 72, 18); box(g, p, 4.6);
+    g.save(); g.clip(p); g.fillStyle = T.flat; g.globalAlpha = 0.25; g.fill(p); g.globalAlpha = 1; dots(g, 12, 12, 84, 84, (x, y) => 0.45 * (y / 84)); g.restore();
+    edge(g, p); g.restore(); this.marks('ticks'); this.loose();
+  }
+}
+define('loud-dice', LoudDice);`,
+  },
+  {
+    id: 'coin-flip', tag: 'loud-coin-flip', name: 'Coin Flip Chime', cat: 'Data & Fun Widgets',
+    word: 'ピーン', says: 'Spins & lands HEADS / TAILS',
+    sub: 'Shiny halftone comic coin flipping with crisp chime & star glint.',
+    demoHtml: '<loud-coin-flip></loud-coin-flip>',
+    code: `
+class LoudCoinFlip extends Stage {
+  static css = \`:host{width:96px;height:96px}button{position:absolute;inset:0;z-index:2;border-radius:50%;font-weight:900;font-size:15px}\`;
+  bleed = [140, 140, 140, 130];
+  html() { return '<button type="button"><span id="lb">HEADS</span></button>'; }
+  setup() {
+    this.sp = this.spring(1, 360, 10); this.hop = this.spring(0, 420, 13);
+    this.$('button').addEventListener('click', () => {
+      wake(); const res = Math.random() > 0.5 ? 'HEADS' : 'TAILS';
+      this.$('#lb').textContent = res; this.sp.x = 0.08; this.hop.v = -320;
+      play('rin', 0.72, 1.15); this.mark('star', { x: 74, y: 14, s: 18 });
+      this.emit('flip', { result: res }); go(this);
+    });
+  }
+  paint(g) {
+    g.save(); g.translate(48, 48 + this.hop.x * 0.08); g.scale(this.sp.x, 1); g.translate(-48, -48);
+    const p = slab(10, 10, 76, 76, 38); box(g, p, 4.4);
+    g.save(); g.clip(p); g.fillStyle = T.flat; g.fill(p); dots(g, 10, 10, 86, 86, (x, y) => 0.45 * (y / 86)); g.restore();
+    edge(g, p); g.restore(); this.marks('star');
+  }
+}
+define('loud-coin-flip', LoudCoinFlip);`,
+  },
+  {
+    id: 'drum-pad', tag: 'loud-drum-pad', name: '4-Pad SFX Board', cat: 'Data & Fun Widgets',
+    word: 'ドン・バン', says: 'Real studio MP3 drum triggers',
+    sub: 'Four comic pads triggering real recorded DON, BOOM, CLANG & GONG hits.',
+    demoHtml: '<loud-drum-pad></loud-drum-pad>',
+    code: `
+class LoudDrumPad extends Stage {
+  static css = \`:host{width:280px;height:66px}.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:66px}.row button{font-weight:900;font-size:12.5px}\`;
+  bleed = [150, 150, 150, 120];
+  html() { return '<div class="row">' + [['DON','don'],['BOOM','boom'],['CLANG','clang'],['GONG','gong']].map(([l,s],i)=>'<button type="button" data-i="'+i+'" data-s="'+s+'">'+l+'</button>').join('') + '</div>'; }
+  setup() {
+    this.dp = [0,0,0,0].map(()=>this.spring(0,560,15));
+    this.root.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      wake(); const i = Number(b.dataset.i), snd = b.dataset.s;
+      this.dp[i].x = 6; this.dp[i].to = 0; play(snd, 0.85, 1);
+      const cx = i * ((this.W - 24) / 4 + 8) + ((this.W - 24) / 8);
+      this.mark('ticks', { x: cx, y: 12, r: 22, len: 12, w: 0.75 });
+      this.emit('hit', { sound: snd }); go(this);
+    }));
+  }
+  paint(g) {
+    const bw = (this.W - 24) / 4;
+    for (let i = 0; i < 4; i++) {
+      const y = this.dp[i].x, p = slab(i * (bw + 8), y, bw, 60 - y * 0.4, 12);
+      box(g, p, 4 - y * 0.5);
+      if (y > 0.4 || i === 0) { g.save(); g.clip(p); g.fillStyle = T.flat; g.globalAlpha = y > 0.4 ? 0.9 : 0.25; g.fill(p); g.globalAlpha = 1; dots(g, 0, 0, this.W, 64, (x, yy) => 0.4 * (yy / 64)); g.restore(); }
+      edge(g, p);
+    }
+    this.marks('ticks');
+  }
+}
+define('loud-drum-pad', LoudDrumPad);`,
+  },
+  {
+    id: 'kbd-combo', tag: 'loud-kbd-combo', name: 'Live Keycap Row', cat: 'Data & Fun Widgets',
+    word: 'カタッ', says: 'Click or press real keys to slam',
+    sub: 'Interactive Ctrl + Shift + K keycaps reacting to click or keyboard press.',
+    demoHtml: '<loud-kbd-combo></loud-kbd-combo>',
+    code: `
+class LoudKbdCombo extends Stage {
+  static css = \`:host{width:236px;height:52px}.row{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;height:52px;font-weight:900;font-size:14px}.row button{padding:8px 14px;font-weight:900}\`;
+  bleed = [120, 110, 120, 100];
+  html() { return '<div class="row"><button type="button" data-i="0">Ctrl</button>+<button type="button" data-i="1">Shift</button>+<button type="button" data-i="2">K</button></div>'; }
+  setup() {
+    this.kp = [0,1,2].map(()=>this.spring(0,560,15));
+    const hit = (i) => { wake(); this.kp[i].x = 5; this.kp[i].to = 0; play('key', 0.65, 0.9 + i * 0.14); this.emit('key', { key: ['Ctrl','Shift','K'][i] }); go(this); };
+    this.root.querySelectorAll('button').forEach((b)=>b.onclick=()=>hit(Number(b.dataset.i)));
+    this._onK = (e) => { if (e.key === 'Control') hit(0); if (e.key === 'Shift') hit(1); if (e.key.toLowerCase() === 'k') hit(2); };
+  }
+  _in() { window.addEventListener('keydown', this._onK); }
+  _out() { window.removeEventListener('keydown', this._onK); }
+  paint(g) {
+    const pos = [[4,58],[78,66],[164,56]];
+    pos.forEach(([x,w],i) => {
+      const y = this.kp[i].x, p = slab(x, 6 + y, w, 38, 10);
+      box(g, p, 4 - y * 0.6); if (y > 0.3) { g.save(); g.clip(p); g.fillStyle = T.flat; g.fill(p); g.restore(); } edge(g, p, 2.8);
+    });
+  }
+}
+define('loud-kbd-combo', LoudKbdCombo);`,
+  },
+];

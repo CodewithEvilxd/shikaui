@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Z-Loud Studio · Vol. 04 · 74 Manga SFX Web Components · ShikaUI</title>
+<link rel="icon" type="image/webp" href="assets/mascots/cat-loud.webp">
+<meta name="description" content="74 manga sound-effect Web Components: all 24 MIT Loud UI controls plus 50 original ShikaUI comic-physics controls with painted Katakana brush strokes, Rope dent physics, halftone dots & 26 real MP3 sound effects.">
+<style>
+:root{--page:#FEF9F5;--loud-page:#FEF9F5;--ink:#0b0b0b;--soft:#6d6862;--rule:#ded6cc;--flat:#FFD900;--paper:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;background:var(--page)}
+body{margin:0;color:var(--ink);background:var(--page);font:500 16px/1.45 "Avenir Next","Nunito Sans",Inter,-apple-system,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+.bar{position:sticky;top:0;z-index:300;background:rgba(254,249,245,.94);backdrop-filter:blur(10px);border-bottom:2.5px solid var(--ink)}
+.bar-in{max-width:1360px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:10px;border:2.4px solid var(--ink);object-fit:cover;background:#fff;box-shadow:2px 2px 0 var(--flat)}
+.brand b{font-weight:900;font-size:20px;letter-spacing:-.03em}
+.brand small{padding:3px 8px;border:2px solid var(--ink);border-radius:6px;background:var(--flat);font:800 11px/1 ui-monospace,monospace}
+.srch{flex:1;min-width:170px;max-width:290px;display:flex;align-items:center;gap:6px;padding:6px 12px;border:2.4px solid var(--ink);border-radius:999px;background:#fff}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:700 14px/1.2 inherit}
+.nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nb{appearance:none;padding:6px 12px;border:2.4px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;font:800 13px/1 inherit;box-shadow:2.5px 2.5px 0 var(--flat);transition:transform .12s}
+.nb.pri{background:var(--flat);box-shadow:2.5px 2.5px 0 var(--ink)}
+.nb:hover{transform:translateY(-1px)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:28px 20px 88px}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px;align-items:center;padding:30px;margin-bottom:32px;border:3px solid var(--ink);border-radius:24px;background:#fff;box-shadow:7px 7px 0 var(--flat);position:relative}
+.hero>*{min-width:0}
+.eye{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--flat);font:800 11px/1 ui-monospace,monospace;letter-spacing:.05em}
+.hero h1{margin:14px 0 10px;font:900 clamp(38px,5.2vw,64px)/.95 inherit;letter-spacing:-.045em;text-wrap:balance}
+.hero h1 mark{background:var(--flat);padding:0 .16em;border-radius:6px;color:var(--ink)}
+.lead{margin:0 0 18px;max-width:52ch;color:#3d3a36;font-size:16.5px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.cta{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:2.8px solid var(--ink);border-radius:999px;background:var(--flat);font:900 14.5px/1 inherit;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.cta.alt{background:#fff;box-shadow:4px 4px 0 var(--flat)}
+.cli{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:2.4px solid var(--ink);border-radius:12px;background:var(--page);margin-bottom:16px;max-width:min(540px,100%);min-width:0}
+.cli code{flex:1;min-width:0;font:600 12.5px/1.2 ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cli button{border:2px solid var(--ink);border-radius:8px;background:var(--flat);padding:5px 11px;font-weight:900;font-size:12.5px;cursor:pointer;flex:none}
+.stats{display:flex;flex-wrap:wrap;gap:18px 26px;padding-top:14px;border-top:2px dashed var(--rule)}
+.st b{display:block;font-weight:900;font-size:20px;line-height:1.1}
+.st span{font-size:12.5px;color:var(--soft);font-weight:700}
+
+.hero-r{display:grid;gap:16px;justify-items:center}
+.dial-box{width:100%;padding:20px 16px;border:2.6px solid var(--ink);border-radius:20px;background:var(--page);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.dial-box p{margin:0;font-size:13px;color:var(--soft);font-weight:700}
+.mascots{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.mascots img{width:76px;height:76px;border-radius:16px;border:2.6px solid var(--ink);object-fit:cover;background:#fff;box-shadow:3px 3px 0 var(--flat)}
+
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);gap:26px;align-items:start}
+.rail{position:sticky;top:76px;display:grid;gap:16px}
+.panel{padding:14px;border:2.6px solid var(--ink);border-radius:18px;background:#fff;box-shadow:4px 4px 0 var(--flat)}
+.ph{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font:900 14.5px/1 inherit}
+.ph small{font:700 11.5px/1 ui-monospace,monospace;color:var(--soft)}
+.cats{display:grid;gap:5px}
+.cb{display:flex;justify-content:space-between;align-items:center;width:100%;border:2px solid transparent;border-radius:10px;background:transparent;padding:7px 10px;cursor:pointer;font:800 13.5px/1 inherit;text-align:left}
+.cb:hover{background:var(--page)}
+.cb.on{background:var(--flat);border-color:var(--ink)}
+.inks{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.ink{height:28px;border:2.4px solid var(--ink);border-radius:9px;cursor:pointer;transition:transform .12s}
+.ink.on{transform:translateY(-3px) scale(1.08);box-shadow:0 3px 0 var(--ink)}
+.evlog{max-height:185px;overflow:auto;display:grid;gap:5px;font:600 11.5px/1.3 ui-monospace,monospace}
+.ev{padding:5px 7px;border:1.5px solid var(--rule);border-radius:8px;background:var(--page);word-break:break-word}
+.clr{border:0;background:none;font:800 11.5px/1 inherit;color:var(--soft);cursor:pointer;text-decoration:underline}
+
+.grid-hd{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 16px}
+.grid-hd h2{margin:0;font:900 28px/1.1 inherit;letter-spacing:-.03em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{display:flex;flex-direction:column;gap:7px;padding:18px;border:2.6px solid var(--ink);border-radius:20px;background:#fff;box-shadow:5px 5px 0 var(--flat);scroll-margin-top:86px;overflow:visible;min-width:0}
+.card[hidden]{display:none}
+.chd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{font:800 11.5px/1 ui-monospace,monospace;color:var(--soft)}
+.chd h3{margin:0;font:900 19px/1.15 inherit;letter-spacing:-.02em;flex:1;min-width:0}
+.src{padding:3px 8px;border:1.8px solid var(--ink);border-radius:999px;font:800 10.5px/1 inherit}
+.src.vendor{background:var(--page)}
+.src.custom{background:var(--flat)}
+.wd{font:800 13.5px/1.2 inherit}.wd span{color:var(--soft);font-weight:600}
+.sub{margin:0;font-size:13.5px;color:#4a4642;min-height:2.4em}
+.code-tag code{font:700 11.5px/1 ui-monospace,monospace;color:var(--soft);background:var(--page);padding:3px 7px;border-radius:6px;border:1px solid var(--rule)}
+.stage{min-height:178px;padding:42px 14px 36px;margin:4px 0;border-radius:14px;background:var(--page);border:1.6px dashed var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:visible;position:relative}
+.wdemo{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.wbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:relative;z-index:20}
+.wbtns button{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:4px 9px;font:800 12px/1 inherit;cursor:pointer;box-shadow:2px 2px 0 var(--flat)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pill{appearance:none;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;font:800 12.5px/1 inherit}
+.pill.pri{background:var(--flat)}
+
+.foot{margin-top:52px;padding-top:18px;border-top:2px dashed var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--soft)}
+.foot a{font-weight:800;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 48px));opacity:0;padding:10px 18px;border:2.6px solid var(--ink);border-radius:999px;background:var(--flat);font:900 14px/1 inherit;box-shadow:3px 3px 0 var(--ink);transition:transform .2s,opacity .2s;z-index:999;pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+
+@media(max-width:1040px){.hero{grid-template-columns:minmax(0,1fr)}.shell{grid-template-columns:minmax(0,1fr)}.rail{position:static}.cats{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
+@media(max-width:720px){.wrap{padding:18px 14px 72px}.grid{grid-template-columns:minmax(0,1fr)}.bar-in{justify-content:center}.srch{max-width:none;order:3;flex-basis:100%}.hero{padding:18px 16px;gap:20px;box-shadow:5px 5px 0 var(--flat)}.hero h1{font-size:clamp(30px,8.5vw,44px)}.cta-row{gap:8px}.cta{padding:9px 14px;font-size:13.5px}.stats{gap:12px 18px}.mascots img{width:68px;height:68px}.dial-box{padding:16px 10px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../" aria-label="ShikaUI Home">
+      <img src="assets/mascots/cat-loud.webp" alt="Z-Loud Cat" width="34" height="34">
+      <b>Z-LOUD</b>
+      <small>VOL. 04</small>
+    </a>
+    <label class="srch" aria-label="Search 74 Z-Loud controls">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2l4.8 4.8"/></svg>
+      <input id="q" type="search" placeholder="Search 74 loud controls...">
+    </label>
+    <nav class="nav">
+      <a class="nb pri" href="#catalog">74 Controls</a>
+      <a class="nb" href="../">Home</a>
+      <a class="nb" href="../z-capsule/">Z-Capsule</a>
+      <a class="nb" href="../z-sakuga/">Z-Sakuga</a>
+      <a class="nb" href="../z-crayon/">Z-Crayon</a>
+      <button class="nb" id="snd" type="button">Sound: On</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eye">VOL. 04 &middot; 24 CLASSIC + 50 ORIGINAL</span>
+      <h1>UI that <mark>hits back</mark> with manga physics.</h1>
+      <p class="lead">Seventy-four standalone Shadow DOM Web Components combining all 24 MIT-licensed Loud UI controls with 50 original ShikaUI comic-physics controls — painted Katakana brush lettering, Rope denting, halftone screentones &amp; 26 studio MP3 sound effects.</p>
+      <div class="cta-row">
+        <a class="cta" href="#catalog">Browse 74 Controls &darr;</a>
+        <a class="cta alt" href="LICENSE-MIT">MIT Attribution</a>
+      </div>
+      <div class="cli">
+        <code>npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-button.json</code>
+        <button type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-button.json">Copy</button>
+      </div>
+      <div class="stats">
+        <div class="st"><b>74</b><span>Working Controls</span></div>
+        <div class="st"><b>24 + 50</b><span>Classic + Original</span></div>
+        <div class="st"><b>26</b><span>Studio MP3 SFX</span></div>
+        <div class="st"><b>0 Deps</b><span>Pure Custom Elements</span></div>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="dial-box">
+        <loud-dial label="Master Loudness" value="70" master></loud-dial>
+        <p>Turns word size, shake, debris &amp; MP3 volume up or down across all 74 controls live.</p>
+      </div>
+      <div class="mascots" id="hero-mascots">
+        <img src="assets/mascots/cat-loud.webp" alt="Megaphone Cat" width="84" height="84">
+        <img src="assets/mascots/bot-loud.webp" alt="Button Bot" width="84" height="84">
+        <img src="assets/mascots/shiba-loud.webp" alt="DJ Shiba" width="84" height="84">
+      </div>
+    </div>
+  </section>
+
+  <div class="shell" id="catalog">
+    <aside class="rail">
+      <div class="panel">
+        <h3 class="ph"><span>Categories</span><small id="cnt">74 / 74</small></h3>
+        <div class="cats">
+          <button class="cb on" type="button" data-cat="All"><span>All</span><small>74</small></button>
+          <button class="cb" type="button" data-cat="Classic Loud"><span>Classic Loud</span><small>24</small></button>
+          <button class="cb" type="button" data-cat="Actions &amp; Stamps"><span>Actions &amp; Stamps</span><small>10</small></button>
+          <button class="cb" type="button" data-cat="Forms &amp; Inputs"><span>Forms &amp; Inputs</span><small>10</small></button>
+          <button class="cb" type="button" data-cat="Meters &amp; Gauges"><span>Meters &amp; Gauges</span><small>8</small></button>
+          <button class="cb" type="button" data-cat="Feedback &amp; Overlays"><span>Feedback &amp; Overlays</span><small>10</small></button>
+          <button class="cb" type="button" data-cat="Data &amp; Fun Widgets"><span>Data &amp; Fun Widgets</span><small>12</small></button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 class="ph"><span>Second Ink</span><small id="ink-hex">#FFD900</small></h3>
+        <div class="inks" id="inks">
+          <button class="ink on" type="button" data-ink="#FFD900" style="background:#FFD900" aria-label="Ink #FFD900"></button><button class="ink" type="button" data-ink="#FF5A36" style="background:#FF5A36" aria-label="Ink #FF5A36"></button><button class="ink" type="button" data-ink="#FF4095" style="background:#FF4095" aria-label="Ink #FF4095"></button><button class="ink" type="button" data-ink="#38BDF8" style="background:#38BDF8" aria-label="Ink #38BDF8"></button><button class="ink" type="button" data-ink="#22C55E" style="background:#22C55E" aria-label="Ink #22C55E"></button><button class="ink" type="button" data-ink="#A855F7" style="background:#A855F7" aria-label="Ink #A855F7"></button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 class="ph"><span>Live Events</span><button class="clr" id="ev-clr" type="button">Clear</button></h3>
+        <div class="evlog" id="evlog"><div class="ev">Click any control to watch live slams &amp; events!</div></div>
+      </div>
+    </aside>
+    <div>
+      <div class="grid-hd"><h2>All 74 Loud Controls</h2><span id="shw" style="font:800 13px ui-monospace,monospace;color:var(--soft)">Showing 74</span></div>
+      <div class="grid" id="grid">
+        <article class="card" id="c-slider" data-cat="Classic Loud" data-search="slider slider loud-slider classic loud ドーン!! the long dash in the word is the fill.">
+  <div class="chd"><span class="num">#01</span><h3>Slider</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ドーン!! <span>&middot; DOOON, a huge impact</span></div>
+  <p class="sub">The long dash in the word is the fill.</p>
+  <div class="code-tag"><code>&lt;loud-slider&gt;</code></div>
+  <div class="stage"><loud-slider label="Volume" value="40" style="width:min(320px,100%)"></loud-slider></div>
+  <div class="acts">
+    <a class="pill pri" href="slider/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-slider.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Slider&quot; (&lt;loud-slider&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/slider/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-slider.json or load slider.js as a classic script. The long dash in the word is the fill.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-button" data-cat="Classic Loud" data-search="button button loud-button classic loud ドン! the word lands on it and dents it.">
+  <div class="chd"><span class="num">#02</span><h3>Button</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ドン! <span>&middot; DON, a hit</span></div>
+  <p class="sub">The word lands on it and dents it.</p>
+  <div class="code-tag"><code>&lt;loud-button&gt;</code></div>
+  <div class="stage"><loud-button>Confirm</loud-button></div>
+  <div class="acts">
+    <a class="pill pri" href="button/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-button.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Button&quot; (&lt;loud-button&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/button/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-button.json or load button.js as a classic script. The word lands on it and dents it.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-toggle" data-cat="Classic Loud" data-search="toggle toggle loud-toggle classic loud カチッ the word shoves the knob across and stays as the fill.">
+  <div class="chd"><span class="num">#03</span><h3>Toggle</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">カチッ <span>&middot; KACHI, a click</span></div>
+  <p class="sub">The word shoves the knob across and stays as the fill.</p>
+  <div class="code-tag"><code>&lt;loud-toggle&gt;</code></div>
+  <div class="stage"><loud-toggle label="Notifications"></loud-toggle></div>
+  <div class="acts">
+    <a class="pill pri" href="toggle/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-toggle.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Toggle&quot; (&lt;loud-toggle&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/toggle/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-toggle.json or load toggle.js as a classic script. The word shoves the knob across and stays as the fill.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-checkbox" data-cat="Classic Loud" data-search="checkbox checkbox loud-checkbox classic loud レ the tick is a letter.">
+  <div class="chd"><span class="num">#04</span><h3>Checkbox</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">レ <span>&middot; RE, the letter that is a tick</span></div>
+  <p class="sub">The tick is a letter.</p>
+  <div class="code-tag"><code>&lt;loud-checkbox&gt;</code></div>
+  <div class="stage"><loud-checkbox>Remember me</loud-checkbox></div>
+  <div class="acts">
+    <a class="pill pri" href="checkbox/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-checkbox.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Checkbox&quot; (&lt;loud-checkbox&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/checkbox/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-checkbox.json or load checkbox.js as a classic script. The tick is a letter.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-input" data-cat="Classic Loud" data-search="text field input loud-input classic loud カタカタ, ターン! a letter hops off the caret for every key.">
+  <div class="chd"><span class="num">#05</span><h3>Text field</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">カタカタ, ターン! <span>&middot; KATA KATA, typing; TAAAN, the Enter key</span></div>
+  <p class="sub">A letter hops off the caret for every key.</p>
+  <div class="code-tag"><code>&lt;loud-input&gt;</code></div>
+  <div class="stage"><loud-input label="Message" placeholder="Type &amp; hit Enter" style="width:min(280px,100%)"></loud-input></div>
+  <div class="acts">
+    <a class="pill pri" href="input/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-input.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Text field&quot; (&lt;loud-input&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/input/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-input.json or load input.js as a classic script. A letter hops off the caret for every key.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-progress" data-cat="Classic Loud" data-search="progress progress loud-progress classic loud ゴゴゴ each letter breaks out of the bar as the fill gets there.">
+  <div class="chd"><span class="num">#06</span><h3>Progress</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ゴゴゴ <span>&middot; GO GO GO, something big is coming</span></div>
+  <p class="sub">Each letter breaks out of the bar as the fill gets there.</p>
+  <div class="code-tag"><code>&lt;loud-progress&gt;</code></div>
+  <div class="stage"><div class="wdemo"><loud-progress id="ld-prog" value="35" label="Download" style="width:min(290px,100%)"></loud-progress><div class="wbtns"><button type="button" data-prog="run">Download</button><button type="button" data-prog="reset">Reset</button></div></div></div>
+  <div class="acts">
+    <a class="pill pri" href="progress/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-progress.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Progress&quot; (&lt;loud-progress&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/progress/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-progress.json or load progress.js as a classic script. Each letter breaks out of the bar as the fill gets there.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-inbox" data-cat="Classic Loud" data-search="inbox inbox loud-inbox classic loud サッ, シーン empty it and the silence gets a sound effect.">
+  <div class="chd"><span class="num">#07</span><h3>Inbox</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">サッ, シーン <span>&middot; SA, a quick swipe; SHIIIN, silence</span></div>
+  <p class="sub">Empty it and the silence gets a sound effect.</p>
+  <div class="code-tag"><code>&lt;loud-inbox&gt;</code></div>
+  <div class="stage"><div class="wdemo"><loud-inbox id="ld-inb" style="width:min(310px,100%)"><div data-from="Mina" data-time="9:12">Push the loud build?</div><div data-from="Ren" data-time="9:04">Katakana brush sheets ready</div><div data-from="Kai" data-time="8:55">Swipe all three rows</div></loud-inbox><div class="wbtns"><button type="button" data-inbox="reset">Refill 3</button></div></div></div>
+  <div class="acts">
+    <a class="pill pri" href="inbox/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-inbox.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Inbox&quot; (&lt;loud-inbox&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/inbox/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-inbox.json or load inbox.js as a classic script. Empty it and the silence gets a sound effect.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-toast" data-cat="Classic Loud" data-search="toast toast loud-toast classic loud ポン the word pops, the message inflates under it.">
+  <div class="chd"><span class="num">#08</span><h3>Toast</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ポン <span>&middot; PON, a light pop</span></div>
+  <p class="sub">The word pops, the message inflates under it.</p>
+  <div class="code-tag"><code>&lt;loud-toast&gt;</code></div>
+  <div class="stage"><div class="wdemo"><loud-toast id="ld-tst"></loud-toast><div class="wbtns"><button type="button" data-toast="Saved">Save</button><button type="button" data-toast="Sent!">Send</button></div></div></div>
+  <div class="acts">
+    <a class="pill pri" href="toast/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-toast.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Toast&quot; (&lt;loud-toast&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/toast/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-toast.json or load toast.js as a classic script. The word pops, the message inflates under it.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-orb" data-cat="Classic Loud" data-search="agent orb orb loud-orb classic loud グルグル and six more eight states, one ball. the word is what it is doing.">
+  <div class="chd"><span class="num">#09</span><h3>Agent orb</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">グルグル and six more <span>&middot; one word for each thing an agent does</span></div>
+  <p class="sub">Eight states, one ball. The word is what it is doing.</p>
+  <div class="code-tag"><code>&lt;loud-orb&gt;</code></div>
+  <div class="stage"><div class="wdemo"><loud-orb id="ld-orb" state="thinking"></loud-orb><div class="wbtns"><button type="button" data-orb="idle">Idle</button><button type="button" data-orb="thinking">Think</button><button type="button" data-orb="working">Work</button><button type="button" data-orb="done">Done</button><button type="button" data-orb="error">Error</button></div></div></div>
+  <div class="acts">
+    <a class="pill pri" href="orb/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-orb.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Agent orb&quot; (&lt;loud-orb&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/orb/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-orb.json or load orb.js as a classic script. Eight states, one ball. The word is what it is doing.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-range" data-cat="Classic Loud" data-search="range slider range loud-range classic loud ビヨーン the word is printed on the rubber between the thumbs.">
+  <div class="chd"><span class="num">#10</span><h3>Range slider</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ビヨーン <span>&middot; BIYOOON, elastic</span></div>
+  <p class="sub">The word is printed on the rubber between the thumbs.</p>
+  <div class="code-tag"><code>&lt;loud-range&gt;</code></div>
+  <div class="stage"><loud-range label="Budget" min="0" max="100" low="20" high="80" style="width:min(300px,100%)"></loud-range></div>
+  <div class="acts">
+    <a class="pill pri" href="range/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-range.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Range slider&quot; (&lt;loud-range&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/range/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-range.json or load range.js as a classic script. The word is printed on the rubber between the thumbs.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-approve" data-cat="Classic Loud" data-search="slide to approve approve loud-approve classic loud ズズズ, ガシャン! push it all the way across and it locks.">
+  <div class="chd"><span class="num">#11</span><h3>Slide to approve</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ズズズ, ガシャン! <span>&middot; ZU ZU ZU, dragging something heavy; GASHAN, a gate</span></div>
+  <p class="sub">Push it all the way across and it locks.</p>
+  <div class="code-tag"><code>&lt;loud-approve&gt;</code></div>
+  <div class="stage"><loud-approve label="Slide to approve" style="width:min(300px,100%)"></loud-approve></div>
+  <div class="acts">
+    <a class="pill pri" href="approve/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-approve.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Slide to approve&quot; (&lt;loud-approve&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/approve/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-approve.json or load approve.js as a classic script. Push it all the way across and it locks.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-tabs" data-cat="Classic Loud" data-search="tabs tabs loud-tabs classic loud シュッ the pill stops dead. the word does not.">
+  <div class="chd"><span class="num">#12</span><h3>Tabs</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">シュッ <span>&middot; SHU, a dash</span></div>
+  <p class="sub">The pill stops dead. The word does not.</p>
+  <div class="code-tag"><code>&lt;loud-tabs&gt;</code></div>
+  <div class="stage"><loud-tabs tabs="Day,Week,Month" style="width:min(300px,100%)"></loud-tabs></div>
+  <div class="acts">
+    <a class="pill pri" href="tabs/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-tabs.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Tabs&quot; (&lt;loud-tabs&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/tabs/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-tabs.json or load tabs.js as a classic script. The pill stops dead. The word does not.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-stepper" data-cat="Classic Loud" data-search="stepper stepper loud-stepper classic loud ポコ, ペコ plus pops up. minus dents in.">
+  <div class="chd"><span class="num">#13</span><h3>Stepper</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ポコ, ペコ <span>&middot; POKO, popping up; PEKO, denting in</span></div>
+  <p class="sub">Plus pops up. Minus dents in.</p>
+  <div class="code-tag"><code>&lt;loud-stepper&gt;</code></div>
+  <div class="stage"><loud-stepper label="Guests" value="2" min="0" max="12"></loud-stepper></div>
+  <div class="acts">
+    <a class="pill pri" href="stepper/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-stepper.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Stepper&quot; (&lt;loud-stepper&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/stepper/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-stepper.json or load stepper.js as a classic script. Plus pops up. Minus dents in.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-rating" data-cat="Classic Loud" data-search="star rating rating loud-rating classic loud キラッ, キラキラ the last star glints. all five sparkle.">
+  <div class="chd"><span class="num">#14</span><h3>Star rating</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">キラッ, キラキラ <span>&middot; KIRA, a glint; KIRA KIRA, sparkling</span></div>
+  <p class="sub">The last star glints. All five sparkle.</p>
+  <div class="code-tag"><code>&lt;loud-rating&gt;</code></div>
+  <div class="stage"><loud-rating label="Score" value="3"></loud-rating></div>
+  <div class="acts">
+    <a class="pill pri" href="rating/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-rating.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Star rating&quot; (&lt;loud-rating&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/rating/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-rating.json or load rating.js as a classic script. The last star glints. All five sparkle.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-like" data-cat="Classic Loud" data-search="like like loud-like classic loud ドキッ, シュン one heartbeat, two thumps, one letter each.">
+  <div class="chd"><span class="num">#15</span><h3>Like</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ドキッ, シュン <span>&middot; DOKI, a heartbeat; SHUN, losing heart</span></div>
+  <p class="sub">One heartbeat, two thumps, one letter each.</p>
+  <div class="code-tag"><code>&lt;loud-like&gt;</code></div>
+  <div class="stage"><loud-like count="128"></loud-like></div>
+  <div class="acts">
+    <a class="pill pri" href="like/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-like.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Like&quot; (&lt;loud-like&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/like/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-like.json or load like.js as a classic script. One heartbeat, two thumps, one letter each.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-dropdown" data-cat="Classic Loud" data-search="dropdown dropdown loud-dropdown classic loud パカッ, パタン the button is a lid.">
+  <div class="chd"><span class="num">#16</span><h3>Dropdown</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">パカッ, パタン <span>&middot; PAKA, a lid coming open; PATAN, falling shut</span></div>
+  <p class="sub">The button is a lid.</p>
+  <div class="code-tag"><code>&lt;loud-dropdown&gt;</code></div>
+  <div class="stage"><loud-dropdown label="Sort by" options="Newest,Oldest,Price,Name"></loud-dropdown></div>
+  <div class="acts">
+    <a class="pill pri" href="dropdown/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-dropdown.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Dropdown&quot; (&lt;loud-dropdown&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/dropdown/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-dropdown.json or load dropdown.js as a classic script. The button is a lid.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-dial" data-cat="Classic Loud" data-search="volume dial dial loud-dial classic loud ドドドド it can turn the whole page up and down.">
+  <div class="chd"><span class="num">#17</span><h3>Volume dial</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ドドドド <span>&middot; DO DO DO DO, from a mutter to a shout</span></div>
+  <p class="sub">It can turn the whole page up and down.</p>
+  <div class="code-tag"><code>&lt;loud-dial&gt;</code></div>
+  <div class="stage"><loud-dial label="Loudness" value="70" master></loud-dial></div>
+  <div class="acts">
+    <a class="pill pri" href="dial/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-dial.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Volume dial&quot; (&lt;loud-dial&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/dial/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-dial.json or load dial.js as a classic script. It can turn the whole page up and down.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-voice" data-cat="Classic Loud" data-search="voice button voice loud-voice classic loud ボソボソ, ペラペラ, ワーッ! the word is as loud as you are.">
+  <div class="chd"><span class="num">#18</span><h3>Voice button</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ボソボソ, ペラペラ, ワーッ! <span>&middot; BOSO, mumbling; PERA, chatting; WAAA, shouting</span></div>
+  <p class="sub">The word is as loud as you are.</p>
+  <div class="code-tag"><code>&lt;loud-voice&gt;</code></div>
+  <div class="stage"><loud-voice></loud-voice></div>
+  <div class="acts">
+    <a class="pill pri" href="voice/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-voice.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Voice button&quot; (&lt;loud-voice&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/voice/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-voice.json or load voice.js as a classic script. The word is as loud as you are.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-chat" data-cat="Classic Loud" data-search="chat box chat loud-chat classic loud ビュン your line is thrown. the answer is stamped in, word by word.">
+  <div class="chd"><span class="num">#19</span><h3>Chat box</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ビュン <span>&middot; BYUN, something thrown hard</span></div>
+  <p class="sub">Your line is thrown. The answer is stamped in, word by word.</p>
+  <div class="code-tag"><code>&lt;loud-chat&gt;</code></div>
+  <div class="stage"><loud-chat style="width:min(300px,100%)"><p data-from="it">Send a line to see it fly.</p><p data-from="me">Ready!</p></loud-chat></div>
+  <div class="acts">
+    <a class="pill pri" href="chat/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-chat.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Chat box&quot; (&lt;loud-chat&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/chat/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-chat.json or load chat.js as a classic script. Your line is thrown. The answer is stamped in, word by word.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-delete" data-cat="Classic Loud" data-search="delete delete loud-delete classic loud シーン, バキッ! it goes quiet before it breaks.">
+  <div class="chd"><span class="num">#20</span><h3>Delete</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">シーン, バキッ! <span>&middot; SHIIIN, silence; BAKI, something snapping</span></div>
+  <p class="sub">It goes quiet before it breaks.</p>
+  <div class="code-tag"><code>&lt;loud-delete&gt;</code></div>
+  <div class="stage"><loud-delete item="Summer photos" count="248" style="width:min(300px,100%)"></loud-delete></div>
+  <div class="acts">
+    <a class="pill pri" href="delete/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-delete.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Delete&quot; (&lt;loud-delete&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/delete/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-delete.json or load delete.js as a classic script. It goes quiet before it breaks.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-drop" data-cat="Classic Loud" data-search="file drop drop loud-drop classic loud ポトッ, ドサッ, ズシーン a file weighs what it weighs.">
+  <div class="chd"><span class="num">#21</span><h3>File drop</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ポトッ, ドサッ, ズシーン <span>&middot; POTO, a drip; DOSA, a sack; ZUSHIIIN, a giant sitting down</span></div>
+  <p class="sub">A file weighs what it weighs.</p>
+  <div class="code-tag"><code>&lt;loud-drop&gt;</code></div>
+  <div class="stage"><div class="wdemo"><loud-drop id="ld-drp" style="width:min(300px,100%)"></loud-drop><div class="wbtns"><button type="button" data-drop="note.txt|2048">2 KB</button><button type="button" data-drop="photo.jpg|4200000">4 MB</button><button type="button" data-drop="film.mov|2000000000">2 GB</button></div></div></div>
+  <div class="acts">
+    <a class="pill pri" href="drop/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-drop.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;File drop&quot; (&lt;loud-drop&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/drop/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-drop.json or load drop.js as a classic script. A file weighs what it weighs.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-timer" data-cat="Classic Loud" data-search="countdown timer loud-timer classic loud ゴゴゴゴ, ジリリリリ! dread, then noise.">
+  <div class="chd"><span class="num">#22</span><h3>Countdown</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ゴゴゴゴ, ジリリリリ! <span>&middot; GO GO GO GO, dread; JIRIRIRI, an alarm clock</span></div>
+  <p class="sub">Dread, then noise.</p>
+  <div class="code-tag"><code>&lt;loud-timer&gt;</code></div>
+  <div class="stage"><loud-timer seconds="10" style="width:min(280px,100%)"></loud-timer></div>
+  <div class="acts">
+    <a class="pill pri" href="timer/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-timer.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Countdown&quot; (&lt;loud-timer&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/timer/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-timer.json or load timer.js as a classic script. Dread, then noise.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-keypad" data-cat="Classic Loud" data-search="pin keypad keypad loud-keypad classic loud ピ ポ パ, ブブー, ピンポーン every key has its own knock.">
+  <div class="chd"><span class="num">#23</span><h3>PIN keypad</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">ピ ポ パ, ブブー, ピンポーン <span>&middot; a knock for each key; BU BUUU, wrong; PIN POON, right</span></div>
+  <p class="sub">Every key has its own knock.</p>
+  <div class="code-tag"><code>&lt;loud-keypad&gt;</code></div>
+  <div class="stage"><loud-keypad code="2580"></loud-keypad></div>
+  <div class="acts">
+    <a class="pill pri" href="keypad/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-keypad.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;PIN keypad&quot; (&lt;loud-keypad&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/keypad/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-keypad.json or load keypad.js as a classic script. Every key has its own knock.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-bell" data-cat="Classic Loud" data-search="notification bell bell loud-bell classic loud リン one message, one ring. ten is a heap.">
+  <div class="chd"><span class="num">#24</span><h3>Notification bell</h3><span class="src vendor">Classic</span></div>
+  <div class="wd">リン <span>&middot; RIN, one ring</span></div>
+  <p class="sub">One message, one ring. Ten is a heap.</p>
+  <div class="code-tag"><code>&lt;loud-bell&gt;</code></div>
+  <div class="stage"><div class="wdemo"><loud-bell id="ld-bel"></loud-bell><div class="wbtns"><button type="button" data-bell="1">+1 msg</button><button type="button" data-bell="5">+5 msgs</button></div></div></div>
+  <div class="acts">
+    <a class="pill pri" href="bell/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-bell.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Notification bell&quot; (&lt;loud-bell&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/bell/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-bell.json or load bell.js as a classic script. One message, one ring. Ten is a heap.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-copy" data-cat="Actions &amp; Stamps" data-search="copy slam copy loud-copy actions &amp; stamps パチッ copies text to clipboard as a word stamps and flashes yellow.">
+  <div class="chd"><span class="num">#25</span><h3>Copy Slam</h3><span class="src custom">Original</span></div>
+  <div class="wd">パチッ <span>&middot; PACHI, crisp snap copy</span></div>
+  <p class="sub">Copies text to clipboard as a word stamps and flashes yellow.</p>
+  <div class="code-tag"><code>&lt;loud-copy&gt;</code></div>
+  <div class="stage"><loud-copy text="npx shadcn add https://shikaui.vercel.app/r/z-loud-button.json">Copy CLI</loud-copy></div>
+  <div class="acts">
+    <a class="pill pri" href="copy/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-copy.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Copy Slam&quot; (&lt;loud-copy&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/copy/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-copy.json or load copy.js as a classic script. Copies text to clipboard as a word stamps and flashes yellow.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-hold-confirm" data-cat="Actions &amp; Stamps" data-search="hold to smash hold-confirm loud-hold-confirm actions &amp; stamps ゴゴゴ → ドン! hold down to build pressure and halftone, exploding at 100%.">
+  <div class="chd"><span class="num">#26</span><h3>Hold to Smash</h3><span class="src custom">Original</span></div>
+  <div class="wd">ゴゴゴ → ドン! <span>&middot; Charge rumble then slam</span></div>
+  <p class="sub">Hold down to build pressure and halftone, exploding at 100%.</p>
+  <div class="code-tag"><code>&lt;loud-hold-confirm&gt;</code></div>
+  <div class="stage"><loud-hold-confirm>Hold to Fire</loud-hold-confirm></div>
+  <div class="acts">
+    <a class="pill pri" href="hold-confirm/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-hold-confirm.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Hold to Smash&quot; (&lt;loud-hold-confirm&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/hold-confirm/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-hold-confirm.json or load hold-confirm.js as a classic script. Hold down to build pressure and halftone, exploding at 100%.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-split-btn" data-cat="Actions &amp; Stamps" data-search="split action lid split-btn loud-split-btn actions &amp; stamps パカッ primary action plus a hinged comic lid revealing 3 quick choices.">
+  <div class="chd"><span class="num">#27</span><h3>Split Action Lid</h3><span class="src custom">Original</span></div>
+  <div class="wd">パカッ <span>&middot; PAKA, hinged lid opens</span></div>
+  <p class="sub">Primary action plus a hinged comic lid revealing 3 quick choices.</p>
+  <div class="code-tag"><code>&lt;loud-split-btn&gt;</code></div>
+  <div class="stage"><loud-split-btn></loud-split-btn></div>
+  <div class="acts">
+    <a class="pill pri" href="split-btn/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-split-btn.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Split Action Lid&quot; (&lt;loud-split-btn&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/split-btn/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-split-btn.json or load split-btn.js as a classic script. Primary action plus a hinged comic lid revealing 3 quick choices.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-fab" data-cat="Actions &amp; Stamps" data-search="orbiting fab burst fab loud-fab actions &amp; stamps ポン! round ink action trigger bursting 3 comic mini-buttons around it.">
+  <div class="chd"><span class="num">#28</span><h3>Orbiting FAB Burst</h3><span class="src custom">Original</span></div>
+  <div class="wd">ポン! <span>&middot; PON, pops 3 action orbs</span></div>
+  <p class="sub">Round ink action trigger bursting 3 comic mini-buttons around it.</p>
+  <div class="code-tag"><code>&lt;loud-fab&gt;</code></div>
+  <div class="stage"><loud-fab></loud-fab></div>
+  <div class="acts">
+    <a class="pill pri" href="fab/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-fab.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Orbiting FAB Burst&quot; (&lt;loud-fab&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/fab/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-fab.json or load fab.js as a classic script. Round ink action trigger bursting 3 comic mini-buttons around it.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-undo-btn" data-cat="Actions &amp; Stamps" data-search="rewind undo undo-btn loud-undo-btn actions &amp; stamps シュッ rewinds the last step throwing backward speedlines and popping a chip.">
+  <div class="chd"><span class="num">#29</span><h3>Rewind Undo</h3><span class="src custom">Original</span></div>
+  <div class="wd">シュッ <span>&middot; Rewind whoosh &amp; reverse lines</span></div>
+  <p class="sub">Rewinds the last step throwing backward speedlines and popping a chip.</p>
+  <div class="code-tag"><code>&lt;loud-undo-btn&gt;</code></div>
+  <div class="stage"><loud-undo-btn></loud-undo-btn></div>
+  <div class="acts">
+    <a class="pill pri" href="undo-btn/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-undo-btn.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Rewind Undo&quot; (&lt;loud-undo-btn&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/undo-btn/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-undo-btn.json or load undo-btn.js as a classic script. Rewinds the last step throwing backward speedlines and popping a chip.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-download" data-cat="Actions &amp; Stamps" data-search="drop download download loud-download actions &amp; stamps ドスン animated download fill slamming down a ready chip at 100%.">
+  <div class="chd"><span class="num">#30</span><h3>Drop Download</h3><span class="src custom">Original</span></div>
+  <div class="wd">ドスン <span>&middot; Fill &amp; drop completed stamp</span></div>
+  <p class="sub">Animated download fill slamming down a ready chip at 100%.</p>
+  <div class="code-tag"><code>&lt;loud-download&gt;</code></div>
+  <div class="stage"><loud-download></loud-download></div>
+  <div class="acts">
+    <a class="pill pri" href="download/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-download.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Drop Download&quot; (&lt;loud-download&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/download/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-download.json or load download.js as a classic script. Animated download fill slamming down a ready chip at 100%.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-share" data-cat="Actions &amp; Stamps" data-search="burst share share loud-share actions &amp; stamps バン! shares url with a punchy comic burst, star sparks &amp; clipboard copy.">
+  <div class="chd"><span class="num">#31</span><h3>Burst Share</h3><span class="src custom">Original</span></div>
+  <div class="wd">バン! <span>&middot; BAN, share shockwave</span></div>
+  <p class="sub">Shares URL with a punchy comic burst, star sparks &amp; clipboard copy.</p>
+  <div class="code-tag"><code>&lt;loud-share&gt;</code></div>
+  <div class="stage"><loud-share url="https://shikaui.vercel.app/z-loud/">Share Link</loud-share></div>
+  <div class="acts">
+    <a class="pill pri" href="share/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-share.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Burst Share&quot; (&lt;loud-share&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/share/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-share.json or load share.js as a classic script. Shares URL with a punchy comic burst, star sparks &amp; clipboard copy.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-refresh" data-cat="Actions &amp; Stamps" data-search="spin reload disc refresh loud-refresh actions &amp; stamps クルクル round comic refresh disc whipping 360 degrees with whoosh &amp; chime.">
+  <div class="chd"><span class="num">#32</span><h3>Spin Reload Disc</h3><span class="src custom">Original</span></div>
+  <div class="wd">クルクル <span>&middot; Whip spin &amp; chime reload</span></div>
+  <p class="sub">Round comic refresh disc whipping 360 degrees with whoosh &amp; chime.</p>
+  <div class="code-tag"><code>&lt;loud-refresh&gt;</code></div>
+  <div class="stage"><loud-refresh></loud-refresh></div>
+  <div class="acts">
+    <a class="pill pri" href="refresh/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-refresh.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Spin Reload Disc&quot; (&lt;loud-refresh&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/refresh/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-refresh.json or load refresh.js as a classic script. Round comic refresh disc whipping 360 degrees with whoosh &amp; chime.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-bookmark" data-cat="Actions &amp; Stamps" data-search="stamp bookmark bookmark loud-bookmark actions &amp; stamps ガチッ toggles saved state dropping a yellow halftone bookmark slam.">
+  <div class="chd"><span class="num">#33</span><h3>Stamp Bookmark</h3><span class="src custom">Original</span></div>
+  <div class="wd">ガチッ <span>&middot; GACHI, lock bookmark ribbon</span></div>
+  <p class="sub">Toggles saved state dropping a yellow halftone bookmark slam.</p>
+  <div class="code-tag"><code>&lt;loud-bookmark&gt;</code></div>
+  <div class="stage"><loud-bookmark>Save Note</loud-bookmark></div>
+  <div class="acts">
+    <a class="pill pri" href="bookmark/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-bookmark.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Stamp Bookmark&quot; (&lt;loud-bookmark&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/bookmark/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-bookmark.json or load bookmark.js as a classic script. Toggles saved state dropping a yellow halftone bookmark slam.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-upvote" data-cat="Actions &amp; Stamps" data-search="rocket upvote upvote loud-upvote actions &amp; stamps ポコ vote badge that bounces upward launching flying yellow ticks on each tap.">
+  <div class="chd"><span class="num">#34</span><h3>Rocket Upvote</h3><span class="src custom">Original</span></div>
+  <div class="wd">ポコ <span>&middot; POKO, counter hops up</span></div>
+  <p class="sub">Vote badge that bounces upward launching flying yellow ticks on each tap.</p>
+  <div class="code-tag"><code>&lt;loud-upvote&gt;</code></div>
+  <div class="stage"><loud-upvote value="42"></loud-upvote></div>
+  <div class="acts">
+    <a class="pill pri" href="upvote/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-upvote.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Rocket Upvote&quot; (&lt;loud-upvote&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/upvote/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-upvote.json or load upvote.js as a classic script. Vote badge that bounces upward launching flying yellow ticks on each tap.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-search" data-cat="Forms &amp; Inputs" data-search="comic search bar search loud-search forms &amp; inputs カタカタ search input showing live match count and slamming clear key.">
+  <div class="chd"><span class="num">#35</span><h3>Comic Search Bar</h3><span class="src custom">Original</span></div>
+  <div class="wd">カタカタ <span>&middot; Clatter keys &amp; slam clear</span></div>
+  <p class="sub">Search input showing live match count and slamming clear key.</p>
+  <div class="code-tag"><code>&lt;loud-search&gt;</code></div>
+  <div class="stage"><loud-search placeholder="Find a comic control..."></loud-search></div>
+  <div class="acts">
+    <a class="pill pri" href="search/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-search.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Comic Search Bar&quot; (&lt;loud-search&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/search/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-search.json or load search.js as a classic script. Search input showing live match count and slamming clear key.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-password" data-cat="Forms &amp; Inputs" data-search="shutter password password loud-password forms &amp; inputs パカッ password box with a hinged eye-shutter snapping open to reveal secrets.">
+  <div class="chd"><span class="num">#36</span><h3>Shutter Password</h3><span class="src custom">Original</span></div>
+  <div class="wd">パカッ <span>&middot; Peek shutter snaps open</span></div>
+  <p class="sub">Password box with a hinged eye-shutter snapping open to reveal secrets.</p>
+  <div class="code-tag"><code>&lt;loud-password&gt;</code></div>
+  <div class="stage"><loud-password></loud-password></div>
+  <div class="acts">
+    <a class="pill pri" href="password/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-password.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Shutter Password&quot; (&lt;loud-password&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/password/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-password.json or load password.js as a classic script. Password box with a hinged eye-shutter snapping open to reveal secrets.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-textarea" data-cat="Forms &amp; Inputs" data-search="loud note pad textarea loud-textarea forms &amp; inputs カタカタ multi-line manga note box whose border shakes as you type faster.">
+  <div class="chd"><span class="num">#37</span><h3>Loud Note Pad</h3><span class="src custom">Original</span></div>
+  <div class="wd">カタカタ <span>&middot; Keys bounce the pad frame</span></div>
+  <p class="sub">Multi-line manga note box whose border shakes as you type faster.</p>
+  <div class="code-tag"><code>&lt;loud-textarea&gt;</code></div>
+  <div class="stage"><loud-textarea></loud-textarea></div>
+  <div class="acts">
+    <a class="pill pri" href="textarea/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-textarea.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Loud Note Pad&quot; (&lt;loud-textarea&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/textarea/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-textarea.json or load textarea.js as a classic script. Multi-line manga note box whose border shakes as you type faster.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-otp" data-cat="Forms &amp; Inputs" data-search="4-box otp slam otp loud-otp forms &amp; inputs ジャーン! four chunky digit slots checking code 1234 with shake or chime burst.">
+  <div class="chd"><span class="num">#38</span><h3>4-Box OTP Slam</h3><span class="src custom">Original</span></div>
+  <div class="wd">ジャーン! <span>&middot; 1234 bursts gold, wrong drops</span></div>
+  <p class="sub">Four chunky digit slots checking code 1234 with shake or chime burst.</p>
+  <div class="code-tag"><code>&lt;loud-otp&gt;</code></div>
+  <div class="stage"><loud-otp code="1234"></loud-otp></div>
+  <div class="acts">
+    <a class="pill pri" href="otp/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-otp.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;4-Box OTP Slam&quot; (&lt;loud-otp&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/otp/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-otp.json or load otp.js as a classic script. Four chunky digit slots checking code 1234 with shake or chime burst.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-tags" data-cat="Forms &amp; Inputs" data-search="stamp tag box tags loud-tags forms &amp; inputs バン! interactive chip field — press enter to stamp a tag, click to flick off.">
+  <div class="chd"><span class="num">#39</span><h3>Stamp Tag Box</h3><span class="src custom">Original</span></div>
+  <div class="wd">バン! <span>&middot; Press Enter to stamp tags</span></div>
+  <p class="sub">Interactive chip field — press Enter to stamp a tag, click to flick off.</p>
+  <div class="code-tag"><code>&lt;loud-tags&gt;</code></div>
+  <div class="stage"><loud-tags></loud-tags></div>
+  <div class="acts">
+    <a class="pill pri" href="tags/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-tags.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Stamp Tag Box&quot; (&lt;loud-tags&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/tags/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-tags.json or load tags.js as a classic script. Interactive chip field — press Enter to stamp a tag, click to flick off.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-radio" data-cat="Forms &amp; Inputs" data-search="slam radio stack radio loud-radio forms &amp; inputs カチッ three-option radio stack with halftone dot bounce and crisp click.">
+  <div class="chd"><span class="num">#40</span><h3>Slam Radio Stack</h3><span class="src custom">Original</span></div>
+  <div class="wd">カチッ <span>&middot; Ink dot slams selected choice</span></div>
+  <p class="sub">Three-option radio stack with halftone dot bounce and crisp click.</p>
+  <div class="code-tag"><code>&lt;loud-radio&gt;</code></div>
+  <div class="stage"><loud-radio></loud-radio></div>
+  <div class="acts">
+    <a class="pill pri" href="radio/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-radio.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Slam Radio Stack&quot; (&lt;loud-radio&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/radio/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-radio.json or load radio.js as a classic script. Three-option radio stack with halftone dot bounce and crisp click.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-switch-group" data-cat="Forms &amp; Inputs" data-search="switch panel switch-group loud-switch-group forms &amp; inputs カチカチ tactile settings panel flipping halftone toggle pills with audio clicks.">
+  <div class="chd"><span class="num">#41</span><h3>Switch Panel</h3><span class="src custom">Original</span></div>
+  <div class="wd">カチカチ <span>&middot; Compact 3-row quick settings</span></div>
+  <p class="sub">Tactile settings panel flipping halftone toggle pills with audio clicks.</p>
+  <div class="code-tag"><code>&lt;loud-switch-group&gt;</code></div>
+  <div class="stage"><loud-switch-group></loud-switch-group></div>
+  <div class="acts">
+    <a class="pill pri" href="switch-group/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-switch-group.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Switch Panel&quot; (&lt;loud-switch-group&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/switch-group/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-switch-group.json or load switch-group.js as a classic script. Tactile settings panel flipping halftone toggle pills with audio clicks.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-segmented" data-cat="Forms &amp; Inputs" data-search="dash segmented segmented loud-segmented forms &amp; inputs シュッ three-option capsule where a hard halftone pill slams to the active tab.">
+  <div class="chd"><span class="num">#42</span><h3>Dash Segmented</h3><span class="src custom">Original</span></div>
+  <div class="wd">シュッ <span>&middot; Yellow pill rockets to choice</span></div>
+  <p class="sub">Three-option capsule where a hard halftone pill slams to the active tab.</p>
+  <div class="code-tag"><code>&lt;loud-segmented&gt;</code></div>
+  <div class="stage"><loud-segmented></loud-segmented></div>
+  <div class="acts">
+    <a class="pill pri" href="segmented/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-segmented.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Dash Segmented&quot; (&lt;loud-segmented&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/segmented/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-segmented.json or load segmented.js as a classic script. Three-option capsule where a hard halftone pill slams to the active tab.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-date-pill" data-cat="Forms &amp; Inputs" data-search="flip date pill date-pill loud-date-pill forms &amp; inputs カチッ steps dates backward/forward with a snappy comic card bounce.">
+  <div class="chd"><span class="num">#43</span><h3>Flip Date Pill</h3><span class="src custom">Original</span></div>
+  <div class="wd">カチッ <span>&middot; Day stepper with crisp flip click</span></div>
+  <p class="sub">Steps dates backward/forward with a snappy comic card bounce.</p>
+  <div class="code-tag"><code>&lt;loud-date-pill&gt;</code></div>
+  <div class="stage"><loud-date-pill></loud-date-pill></div>
+  <div class="acts">
+    <a class="pill pri" href="date-pill/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-date-pill.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Flip Date Pill&quot; (&lt;loud-date-pill&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/date-pill/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-date-pill.json or load date-pill.js as a classic script. Steps dates backward/forward with a snappy comic card bounce.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-color-swatch" data-cat="Forms &amp; Inputs" data-search="second-ink swapper color-swatch loud-color-swatch forms &amp; inputs ドン! switches the global second-ink accent across all controls on the page.">
+  <div class="chd"><span class="num">#44</span><h3>Second-Ink Swapper</h3><span class="src custom">Original</span></div>
+  <div class="wd">ドン! <span>&middot; Re-inks every Loud control live</span></div>
+  <p class="sub">Switches the global second-ink accent across all controls on the page.</p>
+  <div class="code-tag"><code>&lt;loud-color-swatch&gt;</code></div>
+  <div class="stage"><loud-color-swatch></loud-color-swatch></div>
+  <div class="acts">
+    <a class="pill pri" href="color-swatch/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-color-swatch.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Second-Ink Swapper&quot; (&lt;loud-color-swatch&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/color-swatch/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-color-swatch.json or load color-swatch.js as a classic script. Switches the global second-ink accent across all controls on the page.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-meter" data-cat="Meters &amp; Gauges" data-search="block power meter meter loud-meter meters &amp; gauges カチッ interactive 8-block gauge — click any bar to slam levels upward.">
+  <div class="chd"><span class="num">#45</span><h3>Block Power Meter</h3><span class="src custom">Original</span></div>
+  <div class="wd">カチッ <span>&middot; 8 chunky halftone level blocks</span></div>
+  <p class="sub">Interactive 8-block gauge — click any bar to slam levels upward.</p>
+  <div class="code-tag"><code>&lt;loud-meter&gt;</code></div>
+  <div class="stage"><loud-meter value="5"></loud-meter></div>
+  <div class="acts">
+    <a class="pill pri" href="meter/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-meter.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Block Power Meter&quot; (&lt;loud-meter&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/meter/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-meter.json or load meter.js as a classic script. Interactive 8-block gauge — click any bar to slam levels upward.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-speedometer" data-cat="Meters &amp; Gauges" data-search="redline gauge speedometer loud-speedometer meters &amp; gauges ブーン tap to rev the needle higher until it sparks and shakes at max.">
+  <div class="chd"><span class="num">#46</span><h3>Redline Gauge</h3><span class="src custom">Original</span></div>
+  <div class="wd">ブーン <span>&middot; Manga dial needle climbs to redline</span></div>
+  <p class="sub">Tap to rev the needle higher until it sparks and shakes at max.</p>
+  <div class="code-tag"><code>&lt;loud-speedometer&gt;</code></div>
+  <div class="stage"><loud-speedometer></loud-speedometer></div>
+  <div class="acts">
+    <a class="pill pri" href="speedometer/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-speedometer.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Redline Gauge&quot; (&lt;loud-speedometer&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/speedometer/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-speedometer.json or load speedometer.js as a classic script. Tap to rev the needle higher until it sparks and shakes at max.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-battery" data-cat="Meters &amp; Gauges" data-search="charge battery battery loud-battery meters &amp; gauges ピーン tap to step charge 0% -&gt; 100% with electric yellow halftone sparks.">
+  <div class="chd"><span class="num">#47</span><h3>Charge Battery</h3><span class="src custom">Original</span></div>
+  <div class="wd">ピーン <span>&middot; Chimes &amp; sparks at 100% full</span></div>
+  <p class="sub">Tap to step charge 0% -&gt; 100% with electric yellow halftone sparks.</p>
+  <div class="code-tag"><code>&lt;loud-battery&gt;</code></div>
+  <div class="stage"><loud-battery value="60"></loud-battery></div>
+  <div class="acts">
+    <a class="pill pri" href="battery/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-battery.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Charge Battery&quot; (&lt;loud-battery&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/battery/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-battery.json or load battery.js as a classic script. Tap to step charge 0% -&gt; 100% with electric yellow halftone sparks.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-equalizer" data-cat="Meters &amp; Gauges" data-search="bouncing eq equalizer loud-equalizer meters &amp; gauges ボイーン tap to toggle bouncing halftone equalizer bars dancing on audio.">
+  <div class="chd"><span class="num">#48</span><h3>Bouncing EQ</h3><span class="src custom">Original</span></div>
+  <div class="wd">ボイーン <span>&middot; 5 animated comic EQ sliders</span></div>
+  <p class="sub">Tap to toggle bouncing halftone equalizer bars dancing on audio.</p>
+  <div class="code-tag"><code>&lt;loud-equalizer&gt;</code></div>
+  <div class="stage"><loud-equalizer></loud-equalizer></div>
+  <div class="acts">
+    <a class="pill pri" href="equalizer/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-equalizer.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Bouncing EQ&quot; (&lt;loud-equalizer&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/equalizer/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-equalizer.json or load equalizer.js as a classic script. Tap to toggle bouncing halftone equalizer bars dancing on audio.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-pitch-pad" data-cat="Meters &amp; Gauges" data-search="xy synth pad pitch-pad loud-pitch-pad meters &amp; gauges ピーン 2d halftone touch pad moving a crosshair and firing pitch chimes.">
+  <div class="chd"><span class="num">#49</span><h3>XY Synth Pad</h3><span class="src custom">Original</span></div>
+  <div class="wd">ピーン <span>&middot; Drag anywhere for pitch &amp; spark</span></div>
+  <p class="sub">2D halftone touch pad moving a crosshair and firing pitch chimes.</p>
+  <div class="code-tag"><code>&lt;loud-pitch-pad&gt;</code></div>
+  <div class="stage"><loud-pitch-pad></loud-pitch-pad></div>
+  <div class="acts">
+    <a class="pill pri" href="pitch-pad/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-pitch-pad.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;XY Synth Pad&quot; (&lt;loud-pitch-pad&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/pitch-pad/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-pitch-pad.json or load pitch-pad.js as a classic script. 2D halftone touch pad moving a crosshair and firing pitch chimes.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-tilt-card" data-cat="Meters &amp; Gauges" data-search="halftone foil card tilt-card loud-tilt-card meters &amp; gauges ピカッ collectible manga card tilting toward the cursor with sweeping sheen.">
+  <div class="chd"><span class="num">#50</span><h3>Halftone Foil Card</h3><span class="src custom">Original</span></div>
+  <div class="wd">ピカッ <span>&middot; Pointer-tracking comic foil shine</span></div>
+  <p class="sub">Collectible manga card tilting toward the cursor with sweeping sheen.</p>
+  <div class="code-tag"><code>&lt;loud-tilt-card&gt;</code></div>
+  <div class="stage"><loud-tilt-card></loud-tilt-card></div>
+  <div class="acts">
+    <a class="pill pri" href="tilt-card/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-tilt-card.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Halftone Foil Card&quot; (&lt;loud-tilt-card&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/tilt-card/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-tilt-card.json or load tilt-card.js as a classic script. Collectible manga card tilting toward the cursor with sweeping sheen.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-power-bar" data-cat="Meters &amp; Gauges" data-search="tap power bar power-bar loud-power-bar meters &amp; gauges ゴゴゴ mash the bar to charge power up to 100% with shaking impact burst.">
+  <div class="chd"><span class="num">#51</span><h3>Tap Power Bar</h3><span class="src custom">Original</span></div>
+  <div class="wd">ゴゴゴ <span>&middot; Tap rapidly to max out burst</span></div>
+  <p class="sub">Mash the bar to charge power up to 100% with shaking impact burst.</p>
+  <div class="code-tag"><code>&lt;loud-power-bar&gt;</code></div>
+  <div class="stage"><loud-power-bar></loud-power-bar></div>
+  <div class="acts">
+    <a class="pill pri" href="power-bar/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-power-bar.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Tap Power Bar&quot; (&lt;loud-power-bar&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/power-bar/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-power-bar.json or load power-bar.js as a classic script. Mash the bar to charge power up to 100% with shaking impact burst.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-volume-bars" data-cat="Meters &amp; Gauges" data-search="loudness steps volume-bars loud-volume-bars meters &amp; gauges ドーン interactive 6-step speaker loudness ramp with pitch-scaled clicks.">
+  <div class="chd"><span class="num">#52</span><h3>Loudness Steps</h3><span class="src custom">Original</span></div>
+  <div class="wd">ドーン <span>&middot; Click ascending sound bars</span></div>
+  <p class="sub">Interactive 6-step speaker loudness ramp with pitch-scaled clicks.</p>
+  <div class="code-tag"><code>&lt;loud-volume-bars&gt;</code></div>
+  <div class="stage"><loud-volume-bars></loud-volume-bars></div>
+  <div class="acts">
+    <a class="pill pri" href="volume-bars/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-volume-bars.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Loudness Steps&quot; (&lt;loud-volume-bars&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/volume-bars/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-volume-bars.json or load volume-bars.js as a classic script. Interactive 6-step speaker loudness ramp with pitch-scaled clicks.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-alert" data-cat="Feedback &amp; Overlays" data-search="shock alert bar alert loud-alert feedback &amp; overlays ガーン dismissible warning card vibrating on press and puffing away cleanly.">
+  <div class="chd"><span class="num">#53</span><h3>Shock Alert Bar</h3><span class="src custom">Original</span></div>
+  <div class="wd">ガーン <span>&middot; Warning card with shake &amp; puff exit</span></div>
+  <p class="sub">Dismissible warning card vibrating on press and puffing away cleanly.</p>
+  <div class="code-tag"><code>&lt;loud-alert&gt;</code></div>
+  <div class="stage"><loud-alert>Heads up! Sound FX are loud.</loud-alert></div>
+  <div class="acts">
+    <a class="pill pri" href="alert/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-alert.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Shock Alert Bar&quot; (&lt;loud-alert&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/alert/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-alert.json or load alert.js as a classic script. Dismissible warning card vibrating on press and puffing away cleanly.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-banner" data-cat="Feedback &amp; Overlays" data-search="impact banner banner loud-banner feedback &amp; overlays ジャーン! full-width comic announcement strip with yellow burst cta button.">
+  <div class="chd"><span class="num">#54</span><h3>Impact Banner</h3><span class="src custom">Original</span></div>
+  <div class="wd">ジャーン! <span>&middot; Loud announcement strip with action</span></div>
+  <p class="sub">Full-width comic announcement strip with yellow burst CTA button.</p>
+  <div class="code-tag"><code>&lt;loud-banner&gt;</code></div>
+  <div class="stage"><loud-banner></loud-banner></div>
+  <div class="acts">
+    <a class="pill pri" href="banner/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-banner.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Impact Banner&quot; (&lt;loud-banner&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/banner/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-banner.json or load banner.js as a classic script. Full-width comic announcement strip with yellow burst CTA button.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-tooltip" data-cat="Feedback &amp; Overlays" data-search="speech tooltip tooltip loud-tooltip feedback &amp; overlays ポン! comic speech-bubble tooltip snapping out cleanly above the trigger.">
+  <div class="chd"><span class="num">#55</span><h3>Speech Tooltip</h3><span class="src custom">Original</span></div>
+  <div class="wd">ポン! <span>&middot; Speech bubble pops on hover/tap</span></div>
+  <p class="sub">Comic speech-bubble tooltip snapping out cleanly above the trigger.</p>
+  <div class="code-tag"><code>&lt;loud-tooltip&gt;</code></div>
+  <div class="stage"><loud-tooltip tip="POW! Crisp ink hint.">Hover me</loud-tooltip></div>
+  <div class="acts">
+    <a class="pill pri" href="tooltip/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-tooltip.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Speech Tooltip&quot; (&lt;loud-tooltip&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/tooltip/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-tooltip.json or load tooltip.js as a classic script. Comic speech-bubble tooltip snapping out cleanly above the trigger.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-popover" data-cat="Feedback &amp; Overlays" data-search="hinged popover popover loud-popover feedback &amp; overlays パカッ interactive info popover card dismissed cleanly by escape or outside tap.">
+  <div class="chd"><span class="num">#56</span><h3>Hinged Popover</h3><span class="src custom">Original</span></div>
+  <div class="wd">パカッ <span>&middot; Snaps open with outside-click close</span></div>
+  <p class="sub">Interactive info popover card dismissed cleanly by Escape or outside tap.</p>
+  <div class="code-tag"><code>&lt;loud-popover&gt;</code></div>
+  <div class="stage"><loud-popover>Quick Spec</loud-popover></div>
+  <div class="acts">
+    <a class="pill pri" href="popover/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-popover.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Hinged Popover&quot; (&lt;loud-popover&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/popover/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-popover.json or load popover.js as a classic script. Interactive info popover card dismissed cleanly by Escape or outside tap.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-badge" data-cat="Feedback &amp; Overlays" data-search="cycle stamp badge badge loud-badge feedback &amp; overlays バン! compact comic badge cycling states with bounce pop and crisp tick.">
+  <div class="chd"><span class="num">#57</span><h3>Cycle Stamp Badge</h3><span class="src custom">Original</span></div>
+  <div class="wd">バン! <span>&middot; Click to stamp NEW/LIVE/HOT/DONE</span></div>
+  <p class="sub">Compact comic badge cycling states with bounce pop and crisp tick.</p>
+  <div class="code-tag"><code>&lt;loud-badge&gt;</code></div>
+  <div class="stage"><loud-badge></loud-badge></div>
+  <div class="acts">
+    <a class="pill pri" href="badge/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-badge.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Cycle Stamp Badge&quot; (&lt;loud-badge&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/badge/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-badge.json or load badge.js as a classic script. Compact comic badge cycling states with bounce pop and crisp tick.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-spinner" data-cat="Feedback &amp; Overlays" data-search="swirl loader spinner loud-spinner feedback &amp; overlays クルクル spinning ink loader arc toggling between calm idle and turbo spin.">
+  <div class="chd"><span class="num">#58</span><h3>Swirl Loader</h3><span class="src custom">Original</span></div>
+  <div class="wd">クルクル <span>&middot; Halftone ring spins faster on click</span></div>
+  <p class="sub">Spinning ink loader arc toggling between calm idle and turbo spin.</p>
+  <div class="code-tag"><code>&lt;loud-spinner&gt;</code></div>
+  <div class="stage"><loud-spinner></loud-spinner></div>
+  <div class="acts">
+    <a class="pill pri" href="spinner/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-spinner.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Swirl Loader&quot; (&lt;loud-spinner&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/spinner/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-spinner.json or load spinner.js as a classic script. Spinning ink loader arc toggling between calm idle and turbo spin.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-skeleton" data-cat="Feedback &amp; Overlays" data-search="halftone skeleton skeleton loud-skeleton feedback &amp; overlays ゴゴゴ animated halftone shimmer bars that pop open real content when clicked.">
+  <div class="chd"><span class="num">#59</span><h3>Halftone Skeleton</h3><span class="src custom">Original</span></div>
+  <div class="wd">ゴゴゴ <span>&middot; Breathing halftone bars &amp; reveal</span></div>
+  <p class="sub">Animated halftone shimmer bars that pop open real content when clicked.</p>
+  <div class="code-tag"><code>&lt;loud-skeleton&gt;</code></div>
+  <div class="stage"><loud-skeleton></loud-skeleton></div>
+  <div class="acts">
+    <a class="pill pri" href="skeleton/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-skeleton.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Halftone Skeleton&quot; (&lt;loud-skeleton&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/skeleton/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-skeleton.json or load skeleton.js as a classic script. Animated halftone shimmer bars that pop open real content when clicked.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-confetti" data-cat="Feedback &amp; Overlays" data-search="comic burst blast confetti loud-confetti feedback &amp; overlays ジャーン! blasts halftone chips, comic puffs, yellow impact frame &amp; stars on tap.">
+  <div class="chd"><span class="num">#60</span><h3>Comic Burst Blast</h3><span class="src custom">Original</span></div>
+  <div class="wd">ジャーン! <span>&middot; Full impact frame + flying rubble</span></div>
+  <p class="sub">Blasts halftone chips, comic puffs, yellow impact frame &amp; stars on tap.</p>
+  <div class="code-tag"><code>&lt;loud-confetti&gt;</code></div>
+  <div class="stage"><loud-confetti>Celebrate!</loud-confetti></div>
+  <div class="acts">
+    <a class="pill pri" href="confetti/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-confetti.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Comic Burst Blast&quot; (&lt;loud-confetti&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/confetti/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-confetti.json or load confetti.js as a classic script. Blasts halftone chips, comic puffs, yellow impact frame &amp; stars on tap.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-modal-trigger" data-cat="Feedback &amp; Overlays" data-search="comic modal portal modal-trigger loud-modal-trigger feedback &amp; overlays ドン! opens a body-level comic modal with halftone shadow &amp; escape close.">
+  <div class="chd"><span class="num">#61</span><h3>Comic Modal Portal</h3><span class="src custom">Original</span></div>
+  <div class="wd">ドン! <span>&middot; Viewport-centered dialog portal</span></div>
+  <p class="sub">Opens a body-level comic modal with halftone shadow &amp; Escape close.</p>
+  <div class="code-tag"><code>&lt;loud-modal-trigger&gt;</code></div>
+  <div class="stage"><loud-modal-trigger>Open Modal</loud-modal-trigger></div>
+  <div class="acts">
+    <a class="pill pri" href="modal-trigger/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-modal-trigger.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Comic Modal Portal&quot; (&lt;loud-modal-trigger&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/modal-trigger/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-modal-trigger.json or load modal-trigger.js as a classic script. Opens a body-level comic modal with halftone shadow &amp; Escape close.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-drawer-trigger" data-cat="Feedback &amp; Overlays" data-search="slide drawer portal drawer-trigger loud-drawer-trigger feedback &amp; overlays シュッ launches an ink-framed side drawer portal with escape/backdrop close.">
+  <div class="chd"><span class="num">#62</span><h3>Slide Drawer Portal</h3><span class="src custom">Original</span></div>
+  <div class="wd">シュッ <span>&middot; Full-height edge drawer slides in</span></div>
+  <p class="sub">Launches an ink-framed side drawer portal with Escape/backdrop close.</p>
+  <div class="code-tag"><code>&lt;loud-drawer-trigger&gt;</code></div>
+  <div class="stage"><loud-drawer-trigger>Open Drawer</loud-drawer-trigger></div>
+  <div class="acts">
+    <a class="pill pri" href="drawer-trigger/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-drawer-trigger.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Slide Drawer Portal&quot; (&lt;loud-drawer-trigger&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/drawer-trigger/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-drawer-trigger.json or load drawer-trigger.js as a classic script. Launches an ink-framed side drawer portal with Escape/backdrop close.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-accordion" data-cat="Data &amp; Fun Widgets" data-search="slam accordion accordion loud-accordion data &amp; fun widgets パカッ expandable comic faq card with crisp yellow indicator bars.">
+  <div class="chd"><span class="num">#63</span><h3>Slam Accordion</h3><span class="src custom">Original</span></div>
+  <div class="wd">パカッ <span>&middot; FAQ rows dent open smoothly</span></div>
+  <p class="sub">Expandable comic FAQ card with crisp yellow indicator bars.</p>
+  <div class="code-tag"><code>&lt;loud-accordion&gt;</code></div>
+  <div class="stage"><loud-accordion></loud-accordion></div>
+  <div class="acts">
+    <a class="pill pri" href="accordion/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-accordion.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Slam Accordion&quot; (&lt;loud-accordion&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/accordion/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-accordion.json or load accordion.js as a classic script. Expandable comic FAQ card with crisp yellow indicator bars.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-breadcrumb" data-cat="Data &amp; Fun Widgets" data-search="trail breadcrumb breadcrumb loud-breadcrumb data &amp; fun widgets カチッ clickable comic path stamping electric yellow behind the active stop.">
+  <div class="chd"><span class="num">#64</span><h3>Trail Breadcrumb</h3><span class="src custom">Original</span></div>
+  <div class="wd">カチッ <span>&middot; Highlights clicked trail stop</span></div>
+  <p class="sub">Clickable comic path stamping electric yellow behind the active stop.</p>
+  <div class="code-tag"><code>&lt;loud-breadcrumb&gt;</code></div>
+  <div class="stage"><loud-breadcrumb></loud-breadcrumb></div>
+  <div class="acts">
+    <a class="pill pri" href="breadcrumb/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-breadcrumb.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Trail Breadcrumb&quot; (&lt;loud-breadcrumb&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/breadcrumb/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-breadcrumb.json or load breadcrumb.js as a classic script. Clickable comic path stamping electric yellow behind the active stop.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-pagination" data-cat="Data &amp; Fun Widgets" data-search="page flipper pagination loud-pagination data &amp; fun widgets パチッ chunky numbered pager hopping a halftone yellow pill on click.">
+  <div class="chd"><span class="num">#65</span><h3>Page Flipper</h3><span class="src custom">Original</span></div>
+  <div class="wd">パチッ <span>&middot; Yellow block hops across pages 1–5</span></div>
+  <p class="sub">Chunky numbered pager hopping a halftone yellow pill on click.</p>
+  <div class="code-tag"><code>&lt;loud-pagination&gt;</code></div>
+  <div class="stage"><loud-pagination></loud-pagination></div>
+  <div class="acts">
+    <a class="pill pri" href="pagination/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-pagination.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Page Flipper&quot; (&lt;loud-pagination&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/pagination/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-pagination.json or load pagination.js as a classic script. Chunky numbered pager hopping a halftone yellow pill on click.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-card" data-cat="Data &amp; Fun Widgets" data-search="flip comic card card loud-card data &amp; fun widgets パカッ interactive two-sided manga card with halftone edge &amp; flip pop.">
+  <div class="chd"><span class="num">#66</span><h3>Flip Comic Card</h3><span class="src custom">Original</span></div>
+  <div class="wd">パカッ <span>&middot; Toggles Front &lt;-&gt; Back face</span></div>
+  <p class="sub">Interactive two-sided manga card with halftone edge &amp; flip pop.</p>
+  <div class="code-tag"><code>&lt;loud-card&gt;</code></div>
+  <div class="stage"><loud-card></loud-card></div>
+  <div class="acts">
+    <a class="pill pri" href="card/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-card.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Flip Comic Card&quot; (&lt;loud-card&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/card/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-card.json or load card.js as a classic script. Interactive two-sided manga card with halftone edge &amp; flip pop.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-table" data-cat="Data &amp; Fun Widgets" data-search="sortable ink table table loud-table data &amp; fun widgets カチッ comic data table with halftone yellow header row and live sorting.">
+  <div class="chd"><span class="num">#67</span><h3>Sortable Ink Table</h3><span class="src custom">Original</span></div>
+  <div class="wd">カチッ <span>&middot; Click header to snap-sort rows</span></div>
+  <p class="sub">Comic data table with halftone yellow header row and live sorting.</p>
+  <div class="code-tag"><code>&lt;loud-table&gt;</code></div>
+  <div class="stage"><loud-table></loud-table></div>
+  <div class="acts">
+    <a class="pill pri" href="table/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-table.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Sortable Ink Table&quot; (&lt;loud-table&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/table/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-table.json or load table.js as a classic script. Comic data table with halftone yellow header row and live sorting.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-kanban" data-cat="Data &amp; Fun Widgets" data-search="slam kanban kanban loud-kanban data &amp; fun widgets ポコ mini 3-column comic sprint board with + task stamping button.">
+  <div class="chd"><span class="num">#68</span><h3>Slam Kanban</h3><span class="src custom">Original</span></div>
+  <div class="wd">ポコ <span>&middot; Click card to bounce across columns</span></div>
+  <p class="sub">Mini 3-column comic sprint board with + Task stamping button.</p>
+  <div class="code-tag"><code>&lt;loud-kanban&gt;</code></div>
+  <div class="stage"><loud-kanban></loud-kanban></div>
+  <div class="acts">
+    <a class="pill pri" href="kanban/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-kanban.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Slam Kanban&quot; (&lt;loud-kanban&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/kanban/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-kanban.json or load kanban.js as a classic script. Mini 3-column comic sprint board with + Task stamping button.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-checklist" data-cat="Data &amp; Fun Widgets" data-search="re checklist checklist loud-checklist data &amp; fun widgets レ mini todo list where checking every row bursts gold stars &amp; chime.">
+  <div class="chd"><span class="num">#69</span><h3>RE Checklist</h3><span class="src custom">Original</span></div>
+  <div class="wd">レ <span>&middot; Check all items for fanfare burst</span></div>
+  <p class="sub">Mini todo list where checking every row bursts gold stars &amp; chime.</p>
+  <div class="code-tag"><code>&lt;loud-checklist&gt;</code></div>
+  <div class="stage"><loud-checklist></loud-checklist></div>
+  <div class="acts">
+    <a class="pill pri" href="checklist/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-checklist.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;RE Checklist&quot; (&lt;loud-checklist&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/checklist/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-checklist.json or load checklist.js as a classic script. Mini todo list where checking every row bursts gold stars &amp; chime.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-stopwatch" data-cat="Data &amp; Fun Widgets" data-search="tick stopwatch stopwatch loud-stopwatch data &amp; fun widgets チク real ticking comic stopwatch with start/pause, reset &amp; chime ticks.">
+  <div class="chd"><span class="num">#70</span><h3>Tick Stopwatch</h3><span class="src custom">Original</span></div>
+  <div class="wd">チク <span>&middot; Live stopwatch with lap stamps</span></div>
+  <p class="sub">Real ticking comic stopwatch with Start/Pause, Reset &amp; chime ticks.</p>
+  <div class="code-tag"><code>&lt;loud-stopwatch&gt;</code></div>
+  <div class="stage"><loud-stopwatch></loud-stopwatch></div>
+  <div class="acts">
+    <a class="pill pri" href="stopwatch/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-stopwatch.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Tick Stopwatch&quot; (&lt;loud-stopwatch&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/stopwatch/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-stopwatch.json or load stopwatch.js as a classic script. Real ticking comic stopwatch with Start/Pause, Reset &amp; chime ticks.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-dice" data-cat="Data &amp; Fun Widgets" data-search="impact dice dice loud-dice data &amp; fun widgets ドン! physics comic die slamming down with a random roll &amp; flying chips.">
+  <div class="chd"><span class="num">#71</span><h3>Impact Dice</h3><span class="src custom">Original</span></div>
+  <div class="wd">ドン! <span>&middot; Tumbles onto a denting slab 1–6</span></div>
+  <p class="sub">Physics comic die slamming down with a random roll &amp; flying chips.</p>
+  <div class="code-tag"><code>&lt;loud-dice&gt;</code></div>
+  <div class="stage"><loud-dice></loud-dice></div>
+  <div class="acts">
+    <a class="pill pri" href="dice/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-dice.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Impact Dice&quot; (&lt;loud-dice&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/dice/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-dice.json or load dice.js as a classic script. Physics comic die slamming down with a random roll &amp; flying chips.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-coin-flip" data-cat="Data &amp; Fun Widgets" data-search="coin flip chime coin-flip loud-coin-flip data &amp; fun widgets ピーン shiny halftone comic coin flipping with crisp chime &amp; star glint.">
+  <div class="chd"><span class="num">#72</span><h3>Coin Flip Chime</h3><span class="src custom">Original</span></div>
+  <div class="wd">ピーン <span>&middot; Spins &amp; lands HEADS / TAILS</span></div>
+  <p class="sub">Shiny halftone comic coin flipping with crisp chime &amp; star glint.</p>
+  <div class="code-tag"><code>&lt;loud-coin-flip&gt;</code></div>
+  <div class="stage"><loud-coin-flip></loud-coin-flip></div>
+  <div class="acts">
+    <a class="pill pri" href="coin-flip/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-coin-flip.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Coin Flip Chime&quot; (&lt;loud-coin-flip&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/coin-flip/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-coin-flip.json or load coin-flip.js as a classic script. Shiny halftone comic coin flipping with crisp chime &amp; star glint.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-drum-pad" data-cat="Data &amp; Fun Widgets" data-search="4-pad sfx board drum-pad loud-drum-pad data &amp; fun widgets ドン・バン four comic pads triggering real recorded don, boom, clang &amp; gong hits.">
+  <div class="chd"><span class="num">#73</span><h3>4-Pad SFX Board</h3><span class="src custom">Original</span></div>
+  <div class="wd">ドン・バン <span>&middot; Real studio MP3 drum triggers</span></div>
+  <p class="sub">Four comic pads triggering real recorded DON, BOOM, CLANG &amp; GONG hits.</p>
+  <div class="code-tag"><code>&lt;loud-drum-pad&gt;</code></div>
+  <div class="stage"><loud-drum-pad></loud-drum-pad></div>
+  <div class="acts">
+    <a class="pill pri" href="drum-pad/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-drum-pad.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;4-Pad SFX Board&quot; (&lt;loud-drum-pad&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/drum-pad/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-drum-pad.json or load drum-pad.js as a classic script. Four comic pads triggering real recorded DON, BOOM, CLANG &amp; GONG hits.">Copy Prompt</button>
+  </div>
+</article>
+<article class="card" id="c-kbd-combo" data-cat="Data &amp; Fun Widgets" data-search="live keycap row kbd-combo loud-kbd-combo data &amp; fun widgets カタッ interactive ctrl + shift + k keycaps reacting to click or keyboard press.">
+  <div class="chd"><span class="num">#74</span><h3>Live Keycap Row</h3><span class="src custom">Original</span></div>
+  <div class="wd">カタッ <span>&middot; Click or press real keys to slam</span></div>
+  <p class="sub">Interactive Ctrl + Shift + K keycaps reacting to click or keyboard press.</p>
+  <div class="code-tag"><code>&lt;loud-kbd-combo&gt;</code></div>
+  <div class="stage"><loud-kbd-combo></loud-kbd-combo></div>
+  <div class="acts">
+    <a class="pill pri" href="kbd-combo/">Demo</a>
+    <button class="pill" type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-kbd-combo.json">Copy Install</button>
+    <button class="pill" type="button" data-copy="Add Z-Loud &quot;Live Keycap Row&quot; (&lt;loud-kbd-combo&gt;) from ShikaUI (https://shikaui.vercel.app/z-loud/kbd-combo/). Run npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-kbd-combo.json or load kbd-combo.js as a classic script. Interactive Ctrl + Shift + K keycaps reacting to click or keyboard press.">Copy Prompt</button>
+  </div>
+</article>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>&copy; 2026 ShikaUI &middot; Vol. 04 Z-Loud &middot; 24 MIT base controls by Justin Finkelman (<a href="LICENSE-MIT">LICENSE-MIT</a>) + 50 original controls by codewithevilxd.</span>
+    <span><a href="../">Home</a> &middot; <a href="../z-capsule/">Z-Capsule</a> &middot; <a href="../z-sakuga/">Z-Sakuga</a> &middot; <a href="../z-crayon/">Z-Crayon</a></span>
+  </footer>
+</main>
+<div class="toast" id="toast">Copied!</div>
+<script src="core.js"></script>
+<script src="all.js"></script>
+<script>
+(() => {
+  const toast = document.getElementById('toast');
+  let tt = 0;
+  const pop = (msg) => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1500); };
+
+  // Global Second-Ink switcher
+  const setInk = (c) => {
+    document.documentElement.style.setProperty('--flat', c);
+    document.getElementById('ink-hex').textContent = c;
+    if (window.Loud) window.Loud.flat = c;
+    document.querySelectorAll('.ink').forEach(b => b.classList.toggle('on', b.dataset.ink === c));
+    document.querySelectorAll('*').forEach(el => { if (el._paint && el.cv && window.LoudKit) window.LoudKit.go(el); });
+  };
+  document.querySelectorAll('.ink').forEach(b => b.onclick = () => setInk(b.dataset.ink));
+  window.addEventListener('loud-ink', (e) => { if (e.detail?.color) setInk(e.detail.color); });
+
+  // Sound mute toggle
+  const snd = document.getElementById('snd');
+  snd.onclick = () => {
+    window.Loud.muted = !window.Loud.muted;
+    snd.textContent = window.Loud.muted ? 'Sound: Off' : 'Sound: On';
+  };
+
+  // Search + category filter
+  const cards = [...document.querySelectorAll('.card')];
+  let cat = 'All', query = '';
+  const filter = () => {
+    let n = 0;
+    for (const c of cards) {
+      const ok = (cat === 'All' || c.dataset.cat === cat) && (!query || c.dataset.search.includes(query));
+      c.hidden = !ok; if (ok) n++;
+    }
+    document.getElementById('cnt').textContent = n + ' / 74';
+    document.getElementById('shw').textContent = 'Showing ' + n;
+  };
+  document.querySelectorAll('.cb').forEach(b => b.onclick = () => {
+    cat = b.dataset.cat;
+    document.querySelectorAll('.cb').forEach(x => x.classList.toggle('on', x === b));
+    filter();
+  });
+  document.getElementById('q').oninput = (e) => { query = e.target.value.trim().toLowerCase(); filter(); };
+
+  // Copy buttons
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch {}
+    pop('Copied to clipboard!');
+  });
+
+  // Wire classic vendor helper buttons
+  document.querySelectorAll('[data-toast]').forEach(b => b.onclick = () => { const t = document.getElementById('ld-tst'); if (t && t.show) t.show(b.dataset.toast); });
+  document.querySelectorAll('[data-orb]').forEach(b => b.onclick = () => { const o = document.getElementById('ld-orb'); if (o) o.state = b.dataset.orb; });
+  document.querySelectorAll('[data-bell]').forEach(b => b.onclick = () => { const bl = document.getElementById('ld-bel'); if (bl && bl.ring) bl.ring(Number(b.dataset.bell)); });
+  document.querySelectorAll('[data-prog]').forEach(b => b.onclick = () => {
+    const p = document.getElementById('ld-prog'); if (!p) return;
+    if (b.dataset.prog === 'reset') { p.value = 0; return; }
+    let v = 0; const iv = setInterval(() => { v += 10; p.value = v; if (v >= 100) clearInterval(iv); }, 160);
+  });
+  document.querySelectorAll('[data-inbox]').forEach(b => b.onclick = () => {
+    const ib = document.getElementById('ld-inb');
+    if (ib) ib.items = [
+      { from: 'Mina', time: '9:12', text: 'Push the loud build?' },
+      { from: 'Ren', time: '9:04', text: 'Katakana brush sheets ready' },
+      { from: 'Kai', time: '8:55', text: 'Swipe all three rows' },
+    ];
+  });
+  document.querySelectorAll('[data-drop]').forEach(b => b.onclick = () => { const dr = document.getElementById('ld-drp'); const [nm, sz] = b.dataset.drop.split('|'); if (dr && dr.take) dr.take({ name: nm, size: Number(sz) }); });
+
+  // Live Events Monitor
+  const log = document.getElementById('evlog');
+  let evs = [];
+  window.addEventListener('loud-event', (e) => {
+    const { tag, event, data } = e.detail || {};
+    const txt = tag + ' · ' + event + (data !== undefined ? ' ' + JSON.stringify(data).slice(0, 48) : '');
+    evs.unshift(txt); evs = evs.slice(0, 14);
+    log.innerHTML = evs.map(t => '<div class="ev">' + t.replace(/</g, '&lt;') + '</div>').join('');
+  });
+  document.getElementById('ev-clr').onclick = () => { evs = []; log.innerHTML = '<div class="ev">Cleared — click any control!</div>'; };
+})();
+</script>
+</body>
+</html>

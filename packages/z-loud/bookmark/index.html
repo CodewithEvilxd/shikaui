@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stamp Bookmark · Z-Loud · ShikaUI</title>
+<link rel="icon" type="image/webp" href="../assets/mascots/cat-loud.webp">
+<style>
+:root{--page:#FEF9F5;--loud-page:#FEF9F5;--ink:#0b0b0b;--soft:#6d6862;--flat:#FFD900}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:30px 18px 80px;background:var(--page);color:var(--ink);font:500 17px/1.45 "Avenir Next","Nunito Sans",Inter,-apple-system,system-ui,sans-serif;overflow-x:clip}
+main{width:min(760px,100%);display:grid;gap:22px;text-align:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid #e6dfd6}
+.nav a{padding:7px 14px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;box-shadow:3px 3px 0 var(--flat)}
+h1{margin:0;font:900 clamp(32px,5vw,48px)/1.02 inherit;letter-spacing:-.035em}
+.sub{margin:4px 0 0;color:var(--soft)}
+.wd{font-weight:800;font-size:15px}.wd span{color:var(--soft);font-weight:600}
+.stage{min-height:240px;padding:70px 24px 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:visible}
+.wdemo{display:flex;flex-direction:column;align-items:center;gap:18px}
+.wbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wbtns button{border:2.5px solid var(--ink);background:#fff;border-radius:10px;padding:5px 12px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:2.5px 2.5px 0 var(--flat)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border:2.8px solid var(--ink);border-radius:14px;background:#fff;box-shadow:4px 4px 0 var(--flat)}
+.bar code{font:600 13px/1.3 ui-monospace,monospace;word-break:break-all;text-align:left}
+.cp{border:2.5px solid var(--ink);border-radius:999px;background:var(--flat);padding:6px 14px;font-weight:900;font-size:13.5px;cursor:pointer}
+.embed .nav,.embed .hdr,.embed .bar{display:none}
+</style>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<main>
+  <nav class="nav"><a href="../">&larr; Z-Loud Studio</a><span style="font:700 13px ui-monospace,monospace;color:var(--soft)">#33 &middot; ACTIONS &amp; STAMPS</span><a href="../../">Home</a></nav>
+  <div class="hdr"><h1>Stamp Bookmark</h1><div class="wd">ガチッ <span>GACHI, lock bookmark ribbon</span></div><p class="sub">Toggles saved state dropping a yellow halftone bookmark slam.</p></div>
+  <div class="stage"><loud-bookmark>Save Note</loud-bookmark></div>
+  <div class="bar"><code>npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-bookmark.json</code><button class="cp" type="button" id="cp">Copy install</button></div>
+</main>
+<script src="bookmark.js"></script>
+<script>
+document.getElementById('cp').onclick=async function(){try{await navigator.clipboard.writeText("npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-bookmark.json");this.textContent='Copied!';setTimeout(()=>this.textContent='Copy install',1400)}catch{}};
+document.querySelectorAll('[data-toast]').forEach(b=>b.onclick=()=>{const t=document.getElementById('ld-tst');if(t)t.show(b.dataset.toast)});
+document.querySelectorAll('[data-orb]').forEach(b=>b.onclick=()=>{const o=document.getElementById('ld-orb');if(o)o.state=b.dataset.orb});
+document.querySelectorAll('[data-bell]').forEach(b=>b.onclick=()=>{const bl=document.getElementById('ld-bel');if(bl&&bl.ring)bl.ring(Number(b.dataset.bell))});
+document.querySelectorAll('[data-prog]').forEach(b=>b.onclick=()=>{const p=document.getElementById('ld-prog');if(!p)return;if(b.dataset.prog==='reset'){p.value=0;return}let v=0;const iv=setInterval(()=>{v+=10;p.value=v;if(v>=100)clearInterval(iv)},160)});
+document.querySelectorAll('[data-inbox]').forEach(b=>b.onclick=()=>{const ib=document.getElementById('ld-inb');if(ib)ib.items=[{from:'Mina',time:'9:12',text:'Push the loud build?'},{from:'Ren',time:'9:04',text:'Katakana brush sheets ready'},{from:'Kai',time:'8:55',text:'Swipe all three rows'}]});
+document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{const dr=document.getElementById('ld-drp');const [nm,sz]=b.dataset.drop.split('|');if(dr&&dr.take)dr.take({name:nm,size:Number(sz)})});
+</script>
+</body>
+</html>

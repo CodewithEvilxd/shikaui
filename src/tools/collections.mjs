@@ -118,5 +118,43 @@ export const collections = [
   summary:
    'One hundred original hand-drawn wax-crayon Web Components on cream sketchbook paper: nine live theme crayons, 5 illustrated mascots, 48 inline vector icons, 16 doodle stickers, audio player, avatar studio, kanban, chat, timer, diff viewer & voice memo — zero dependencies.',
   highlights: ['Core Craft (25)', 'Forms & Inputs (25)', 'Overlays (20)', 'Widgets (30)', '9 Wax Crayons']
+ },
+ {
+  id: 'z-loud',
+  vol: 'VOL. 04',
+  status: 'new',
+  title: 'Z-LOUD',
+  subtitle: 'Manga SFX & Rope-Physics Web Component Suite',
+  href: 'z-loud/',
+  count: 74,
+  badge: '74 LOUD CONTROLS · NEW',
+  accent: '#FFD900',
+  tabImg: 'z-loud/assets/mascots/cat-loud.webp',
+  titleImg: 'z-loud/assets/mascots/bot-loud.webp',
+  headImgs: ['z-loud/assets/mascots/cat-loud.webp', 'z-loud/assets/mascots/shiba-loud.webp'],
+  lipImg: 'z-loud/assets/mascots/shiba-loud.webp',
+  pocketTag: 'MANGA SFX · #01–#74',
+  pocketHand: '24 classic + 50 original controls →',
+  vaultTitle: 'Z-Loud Studio',
+  vaultSub: '74 comic-physics controls + 26 MP3 SFX',
+  miniFeatures: [
+   { img: 'z-loud/assets/mascots/cat-loud.webp', label: '24 Classic Base' },
+   { img: 'z-loud/assets/mascots/bot-loud.webp', label: '50 Original Tags' },
+   { img: 'z-loud/assets/mascots/shiba-loud.webp', label: '26 Studio MP3s' },
+   { img: 'z-loud/assets/mascots/cat-loud.webp', label: 'Rope & Halftone' }
+  ],
+  foilCards: [
+   { img: 'z-loud/assets/mascots/cat-loud.webp', tag: 'CAT', r: -10, ty: 8, hx: -12, acc: '#FFD900', bg: 'linear-gradient(155deg,#FFF4A8 0%,#FFD900 100%)' },
+   { img: 'z-loud/assets/mascots/bot-loud.webp', tag: 'BOT', r: 0, ty: -6, hx: 0, acc: '#FF4095', bg: 'linear-gradient(155deg,#FFE4EF 0%,#FFB3D4 100%)', center: true },
+   { img: 'z-loud/assets/mascots/shiba-loud.webp', tag: 'SHIBA', r: 10, ty: 8, hx: 12, acc: '#38BDF8', bg: 'linear-gradient(155deg,#E0F4FF 0%,#93DCFF 100%)' }
+  ],
+  preview: 'gallery/title.jpg',
+  sprites: [
+   { sheet: 'assets/daima-gt.webp', bg: '#fef9f5', label: 'Katakana Brush' },
+   { sheet: 'assets/super-gods.webp', bg: '#fff3a1', label: 'Halftone Dots' }
+  ],
+  summary:
+   'Seventy-four manga sound-effect Web Components uniting all 24 MIT-licensed Loud UI controls with 50 original ShikaUI comic-physics controls: painted Katakana brush strokes, Rope denting, Spring overshoot, halftone screentones, hard second-ink shadows & 26 real MP3 SFX.',
+  highlights: ['Classic Loud (24)', 'Original (50)', '26 MP3 SFX', 'Master Dial', 'MIT License']
  }
 ]

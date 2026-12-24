@@ -24,6 +24,7 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
   '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
   '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
 }
@@ -37,7 +38,7 @@ const API_MODULES = {
 
 const BLOCKED_PREFIXES = ['/src/config/', '/src/engine/', '/src/lib/', '/src/tests/', '/src/tools/', '/.git/']
 const BLOCKED_EXACT = new Set(['/.env', '/.env.local', '/vercel.json'])
-const DIR_REDIRECTS = new Set(['/sponsor', '/sponsor/claim', '/z-capsule', '/z-sakuga', '/z-crayon', '/terms', '/privacy-policy', '/refund-policy', '/pricing-policy', '/business-policies', '/license'])
+const DIR_REDIRECTS = new Set(['/sponsor', '/sponsor/claim', '/z-capsule', '/z-sakuga', '/z-crayon', '/z-loud', '/terms', '/privacy-policy', '/refund-policy', '/pricing-policy', '/business-policies', '/license'])
 
 function loadDotEnv() {
   let raw = ''
@@ -194,6 +195,8 @@ const server = http.createServer(async (req, res) => {
   } else if (pathname === '/z-sakuga/' || pathname.startsWith('/z-sakuga/')) {
     mappedPath = `/packages${pathname}`
   } else if (pathname === '/z-crayon/' || pathname.startsWith('/z-crayon/')) {
+    mappedPath = `/packages${pathname}`
+  } else if (pathname === '/z-loud/' || pathname.startsWith('/z-loud/')) {
     mappedPath = `/packages${pathname}`
   }
 
