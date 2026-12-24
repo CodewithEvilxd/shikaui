@@ -1169,9 +1169,11 @@ class LoudPopover extends Stage {
       wake(); pp.hidden = !pp.hidden; pp.style.boxShadow = '4px 4px 0 ' + T.flat;
       play('paka', 0.6, pp.hidden ? 0.9 : 1.15); this.emit('toggle', { open: !pp.hidden }); go(this);
     });
-    document.addEventListener('pointerdown', (e) => { if (!e.composedPath().includes(this)) pp.hidden = true; }, true);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pp.hidden = true; });
+    this._off = (e) => { if (!e.composedPath().includes(this)) pp.hidden = true; };
+    this._esc = (e) => { if (e.key === 'Escape') pp.hidden = true; };
   }
+  _in() { document.addEventListener('pointerdown', this._off, true); document.addEventListener('keydown', this._esc); }
+  _out() { document.removeEventListener('pointerdown', this._off, true); document.removeEventListener('keydown', this._esc); }
   paint(g) { const p = slab(0, 0, this.W, 50, 14); box(g, p, 4); edge(g, p); }
 }
 define('loud-popover', LoudPopover);

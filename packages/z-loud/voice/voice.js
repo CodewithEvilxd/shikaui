@@ -1174,7 +1174,7 @@ const VW = 350,
   VX = VW / 2,
   VY = 226;
 class LoudVoice extends Stage {
-  static css = `:host{width:${VW}px;height:${VH}px}button{position:absolute;left:calc(50% - ${VR}px);top:${VY - VR}px;width:${VR * 2}px;height:${VR * 2}px;border-radius:50%;z-index:2}button:focus-visible{outline:3px solid ${INK};outline-offset:8px}.t{position:absolute;left:-10px;right:-10px;bottom:0;text-align:center;-webkit-text-stroke:0;min-height:1.2em}`;
+  static css = `:host{width:${VW}px;height:${VH}px}button{position:absolute;left:calc(50% - ${VR}px);top:${VY - VR}px;width:${VR * 2}px;height:${VR * 2}px;border-radius:50%;z-index:2}button:focus-visible{outline:3px solid ${INK};outline-offset:8px}.t{position:absolute;left:0;right:0;bottom:0;text-align:center;-webkit-text-stroke:0;min-height:1.2em}`;
   bleed = [120, 120, 120, 100];
   html() {
     return `<button type="button" aria-pressed="false" aria-label="${this.safe('label', 'Voice')}"></button><span class="t" role="status">Tap to talk</span>`;

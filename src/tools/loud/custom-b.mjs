@@ -183,9 +183,11 @@ class LoudPopover extends Stage {
       wake(); pp.hidden = !pp.hidden; pp.style.boxShadow = '4px 4px 0 ' + T.flat;
       play('paka', 0.6, pp.hidden ? 0.9 : 1.15); this.emit('toggle', { open: !pp.hidden }); go(this);
     });
-    document.addEventListener('pointerdown', (e) => { if (!e.composedPath().includes(this)) pp.hidden = true; }, true);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pp.hidden = true; });
+    this._off = (e) => { if (!e.composedPath().includes(this)) pp.hidden = true; };
+    this._esc = (e) => { if (e.key === 'Escape') pp.hidden = true; };
   }
+  _in() { document.addEventListener('pointerdown', this._off, true); document.addEventListener('keydown', this._esc); }
+  _out() { document.removeEventListener('pointerdown', this._off, true); document.removeEventListener('keydown', this._esc); }
   paint(g) { const p = slab(0, 0, this.W, 50, 14); box(g, p, 4); edge(g, p); }
 }
 define('loud-popover', LoudPopover);`,
@@ -382,7 +384,9 @@ class LoudAccordion extends Stage {
     const bds = [...this.root.querySelectorAll('.bd')];
     this.root.querySelectorAll('.hd').forEach((h, i) => h.addEventListener('click', () => {
       wake(); const open = bds[i].hidden; bds[i].hidden = !open; h.lastChild.textContent = open ? '-' : '+';
-      play('paka', 0.55, open ? 1.1 : 0.9); this._size(); this.emit('toggle', { index: i, open }); go(this);
+      play('paka', 0.55, open ? 1.1 : 0.9);
+      requestAnimationFrame(() => { this._size(); go(this); });
+      this.emit('toggle', { index: i, open }); go(this);
     }));
   }
   paint(g) { const p = slab(0, 0, this.W, Math.max(96, this.HH), 16); box(g, p, 4.4); edge(g, p); }
@@ -660,9 +664,9 @@ define('loud-drum-pad', LoudDrumPad);`,
     demoHtml: '<loud-kbd-combo></loud-kbd-combo>',
     code: `
 class LoudKbdCombo extends Stage {
-  static css = \`:host{width:236px;height:52px}.row{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;height:52px;font-weight:900;font-size:14px}.row button{padding:8px 14px;font-weight:900}\`;
+  static css = \`:host{width:220px;height:52px}.row{position:relative;z-index:2;display:grid;grid-template-columns:62px 18px 66px 18px 56px;align-items:center;height:52px;font-weight:900;font-size:14px;text-align:center}.row button{height:38px;width:100%;font-weight:900;display:grid;place-items:center}\`;
   bleed = [120, 110, 120, 100];
-  html() { return '<div class="row"><button type="button" data-i="0">Ctrl</button>+<button type="button" data-i="1">Shift</button>+<button type="button" data-i="2">K</button></div>'; }
+  html() { return '<div class="row"><button type="button" data-i="0">Ctrl</button><span>+</span><button type="button" data-i="1">Shift</button><span>+</span><button type="button" data-i="2">K</button></div>'; }
   setup() {
     this.kp = [0,1,2].map(()=>this.spring(0,560,15));
     const hit = (i) => { wake(); this.kp[i].x = 5; this.kp[i].to = 0; play('key', 0.65, 0.9 + i * 0.14); this.emit('key', { key: ['Ctrl','Shift','K'][i] }); go(this); };
@@ -672,7 +676,7 @@ class LoudKbdCombo extends Stage {
   _in() { window.addEventListener('keydown', this._onK); }
   _out() { window.removeEventListener('keydown', this._onK); }
   paint(g) {
-    const pos = [[4,58],[78,66],[164,56]];
+    const pos = [[0,62],[80,66],[164,56]];
     pos.forEach(([x,w],i) => {
       const y = this.kp[i].x, p = slab(x, 6 + y, w, 38, 10);
       box(g, p, 4 - y * 0.6); if (y > 0.3) { g.save(); g.clip(p); g.fillStyle = T.flat; g.fill(p); g.restore(); } edge(g, p, 2.8);

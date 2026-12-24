@@ -1170,7 +1170,9 @@ class LoudAccordion extends Stage {
     const bds = [...this.root.querySelectorAll('.bd')];
     this.root.querySelectorAll('.hd').forEach((h, i) => h.addEventListener('click', () => {
       wake(); const open = bds[i].hidden; bds[i].hidden = !open; h.lastChild.textContent = open ? '-' : '+';
-      play('paka', 0.55, open ? 1.1 : 0.9); this._size(); this.emit('toggle', { index: i, open }); go(this);
+      play('paka', 0.55, open ? 1.1 : 0.9);
+      requestAnimationFrame(() => { this._size(); go(this); });
+      this.emit('toggle', { index: i, open }); go(this);
     }));
   }
   paint(g) { const p = slab(0, 0, this.W, Math.max(96, this.HH), 16); box(g, p, 4.4); edge(g, p); }

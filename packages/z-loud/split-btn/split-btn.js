@@ -1169,11 +1169,12 @@ class LoudSplitBtn extends Stage {
     this.open = false; this.pop = this.spring(1, 480, 15); this.rope = new Rope(0, 236, 28, 3000, 20, 1500);
     const m = this.$('#m'), goBtn = this.$('#go');
     goBtn.addEventListener('click', () => { wake(); this.pop.v += 2.5; this.rope.kick(90, 480, 44); play('don', 0.65, 1.05); this.mark('word', { g: ['do','n','e'], x: 90, y: -8, h: 52 * T.word, vx: 0, life: 0.5 }); this.emit('action', { label: goBtn.textContent }); go(this); });
-    this.$('#tg').addEventListener('click', () => { wake(); this.open = !this.open; m.hidden = !this.open; play('paka', 0.65, this.open ? 1 : 1.15); this.mark('ticks', { x: this.W - 24, y: 26, r: 30, len: 14, w: 0.8 }); this.emit('toggle', { open: this.open }); go(this); });
+    this.$('#tg').addEventListener('click', () => { wake(); this.open = !this.open; m.hidden = !this.open; m.style.boxShadow = '4px 4px 0 ' + T.flat; play('paka', 0.65, this.open ? 1 : 1.15); this.mark('ticks', { x: this.W - 24, y: 26, r: 30, len: 14, w: 0.8 }); this.emit('toggle', { open: this.open }); go(this); });
     this.root.querySelectorAll('.it').forEach((b) => b.addEventListener('click', () => { goBtn.textContent = b.textContent; this.open = false; m.hidden = true; play('switch', 0.6, 1.1); this.emit('select', { label: b.textContent }); go(this); }));
-    const off = (e) => { if (!e.composedPath().includes(this)) { this.open = false; m.hidden = true; } };
-    document.addEventListener('pointerdown', off, true);
+    this._off = (e) => { if (!e.composedPath().includes(this)) { this.open = false; m.hidden = true; } };
   }
+  _in() { document.addEventListener('pointerdown', this._off, true); }
+  _out() { document.removeEventListener('pointerdown', this._off, true); }
   sized() { this.rope.span(0, this.W); }
   step(dt) { return this.rope.step(dt); }
   paint(g) {

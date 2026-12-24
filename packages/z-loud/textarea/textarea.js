@@ -1160,7 +1160,7 @@ const define = (tag, cls) => {
 
 
 class LoudTextarea extends Stage {
-  static css = `:host{width:290px;height:108px}textarea{position:relative;z-index:2;width:100%;height:84px;padding:12px 14px;border:0;background:transparent;font:700 14.5px/1.35 ${FONT};resize:none;outline:none}.cnt{position:relative;z-index:2;text-align:right;font-size:12px;font-weight:800;padding:0 12px 4px;color:#555}`;
+  static css = `:host{width:290px;height:108px}textarea{position:relative;z-index:2;width:100%;height:78px;padding:12px 14px 4px;border:0;background:transparent;font:700 14.5px/1.35 ${FONT};resize:none;outline:none}.cnt{position:relative;z-index:2;text-align:right;font-size:12px;font-weight:800;padding:2px 14px 6px;color:#555}`;
   bleed = [150, 140, 150, 120];
   html() { return '<textarea id="ta" placeholder="Write loud notes...">Drop manga SFX here!</textarea><div class="cnt" id="cn">20 / 160</div>'; }
   setup() {

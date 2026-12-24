@@ -16,7 +16,7 @@ const DW = 330,
   A1 = 1.5,
   NM = 9;
 class LoudDial extends Stage {
-  static css = `:host{width:${DW}px;height:${DH}px}.hit{position:absolute;inset:0 0 34px;z-index:2;touch-action:none;cursor:grab;border-radius:40px}.hit:active{cursor:grabbing}input{position:absolute;left:${CX - KN}px;top:${CY - KN}px;width:${KN * 2}px;height:${KN * 2}px;opacity:0;pointer-events:none}.ring{position:absolute;left:${CX - KN}px;top:${CY - KN}px;width:${KN * 2}px;height:${KN * 2}px;border-radius:50%;outline:3px solid ${INK};outline-offset:6px;opacity:0;pointer-events:none}input:focus-visible~.ring{opacity:1}.t{position:absolute;left:0;width:${CX * 2}px;bottom:0;text-align:center;-webkit-text-stroke:0}`;
+  static css = `:host{width:${DW}px;height:${DH}px}.hit{position:absolute;inset:0 0 34px;z-index:2;touch-action:none;cursor:grab;border-radius:40px}.hit:active{cursor:grabbing}input{position:absolute;left:${CX - KN}px;top:${CY - KN}px;width:${KN * 2}px;height:${KN * 2}px;opacity:0;pointer-events:none}.ring{position:absolute;left:${CX - KN}px;top:${CY - KN}px;width:${KN * 2}px;height:${KN * 2}px;border-radius:50%;outline:3px solid ${INK};outline-offset:6px;opacity:0;pointer-events:none}input:focus-visible~.ring{opacity:1}.t{position:absolute;left:0;right:0;max-width:${CX * 2}px;bottom:0;text-align:center;-webkit-text-stroke:0}`;
   bleed = [150, 150, 210, 220];
   html() {
     return `<div class="hit"></div><input type="range" min="0" max="100" step="1" value="${clamp(+this.safe('value', 70), 0, 100)}" aria-label="${this.safe('label', 'Volume')}"><i class="ring"></i><span class="t" aria-hidden="true">${this.safe('label', 'Volume')}</span>`;

@@ -1176,12 +1176,12 @@ class LoudCopy extends Stage {
       try { await navigator.clipboard.writeText(val); } catch {}
       this.copied = 1.3; this.tone.x = 1; this.tone.to = 0; this.pop.v += 2.6;
       this.rope.kick(this.W / 2, 520, 42);
-      this.txt.textContent = 'Copied!';
+      if (this.txt) this.txt.textContent = 'Copied!';
       play('snap', 0.85, 1.05); play('kira', 0.45, 1.15);
       this.mark('star', { x: this.W - 14, y: -6, s: 19 });
       this.mark('ticks', { x: this.W / 2, y: 2, r: 44, len: 18, w: 0.9 });
       this.chips(this.W / 2, 4, 4, 0.7, 0.6);
-      this.st = [];
+      this.st.length = 0;
       const h = 58 * T.word, r = row(['pa','chi','tu'], h, -0.05);
       r.forEach((q, i) => this.stand(q.g, this.W / 2 + q.x - r.w / 2, 2, h, { delay: i * 0.04, from: [0, -130], tilt: [-0.06, 0, 0.06][i], bend: (x) => this.rope.at(x) }));
       setTimeout(() => { for (const s of [...this.st]) this.throw(s, rnd(-130, 130), -420, rnd(-4, 4)); }, 460);

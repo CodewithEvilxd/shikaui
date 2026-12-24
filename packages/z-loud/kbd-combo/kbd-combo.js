@@ -1160,9 +1160,9 @@ const define = (tag, cls) => {
 
 
 class LoudKbdCombo extends Stage {
-  static css = `:host{width:236px;height:52px}.row{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;height:52px;font-weight:900;font-size:14px}.row button{padding:8px 14px;font-weight:900}`;
+  static css = `:host{width:220px;height:52px}.row{position:relative;z-index:2;display:grid;grid-template-columns:62px 18px 66px 18px 56px;align-items:center;height:52px;font-weight:900;font-size:14px;text-align:center}.row button{height:38px;width:100%;font-weight:900;display:grid;place-items:center}`;
   bleed = [120, 110, 120, 100];
-  html() { return '<div class="row"><button type="button" data-i="0">Ctrl</button>+<button type="button" data-i="1">Shift</button>+<button type="button" data-i="2">K</button></div>'; }
+  html() { return '<div class="row"><button type="button" data-i="0">Ctrl</button><span>+</span><button type="button" data-i="1">Shift</button><span>+</span><button type="button" data-i="2">K</button></div>'; }
   setup() {
     this.kp = [0,1,2].map(()=>this.spring(0,560,15));
     const hit = (i) => { wake(); this.kp[i].x = 5; this.kp[i].to = 0; play('key', 0.65, 0.9 + i * 0.14); this.emit('key', { key: ['Ctrl','Shift','K'][i] }); go(this); };
@@ -1172,7 +1172,7 @@ class LoudKbdCombo extends Stage {
   _in() { window.addEventListener('keydown', this._onK); }
   _out() { window.removeEventListener('keydown', this._onK); }
   paint(g) {
-    const pos = [[4,58],[78,66],[164,56]];
+    const pos = [[0,62],[80,66],[164,56]];
     pos.forEach(([x,w],i) => {
       const y = this.kp[i].x, p = slab(x, 6 + y, w, 38, 10);
       box(g, p, 4 - y * 0.6); if (y > 0.3) { g.save(); g.clip(p); g.fillStyle = T.flat; g.fill(p); g.restore(); } edge(g, p, 2.8);

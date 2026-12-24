@@ -1174,6 +1174,7 @@ class LoudTags extends Stage {
         b.onclick = () => { wake(); this.tags.splice(i, 1); play('swish', 0.6, 1.2); this.chips(60 + i * 44, 18, 3, 0.55, 0.5); draw(); this.emit('change', { tags: this.tags }); go(this); };
         w.insertBefore(b, inp);
       });
+      requestAnimationFrame(() => { this._size?.(); go(this); });
     };
     inp.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && inp.value.trim()) {

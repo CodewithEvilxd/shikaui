@@ -1164,30 +1164,56 @@ class LoudHoldConfirm extends Stage {
   bleed = [260, 260, 260, 160];
   html() { return '<button type="button"><span class="t"><slot>Hold to Fire</slot></span></button>'; }
   setup() {
-    this.btn = this.$('button'); this.txt = this.$('.t'); this.p = 0; this.held = false; this.done = 0;
+    this.btn = this.$('button'); this.txt = this.$('.t'); this.base = this.textContent.trim() || 'Hold to Fire';
+    this.p = 0; this.held = false; this.done = 0; this.lastLabel = '';
     this.pop = this.spring(1, 460, 14); this.rope = new Rope(0, 220, 30, 2800, 19, 1400);
-    const down = (e) => { if (e.button) return; wake(); this.held = true; this.done = 0; go(this); };
-    const up = () => { this.held = false; go(this); };
+    const setLbl = (s) => { if (this.lastLabel !== s) { this.lastLabel = s; this.txt.textContent = s; } };
+    this._setLbl = setLbl;
+    const down = (e) => {
+      if (e.button && e.button !== 0) return;
+      wake(); this.held = true; this.done = 0; this.holdStart = performance.now();
+      try { if (e.pointerId !== undefined) this.btn.setPointerCapture(e.pointerId); } catch {}
+      this.emit('hold', { started: true }); go(this);
+    };
+    const up = (e) => {
+      if (!this.held) return;
+      this.held = false;
+      try { if (e?.pointerId !== undefined) this.btn.releasePointerCapture(e.pointerId); } catch {}
+      go(this);
+    };
+    this._up = up;
     this.btn.addEventListener('pointerdown', down);
-    for (const k of ['pointerup','pointerleave','pointercancel']) this.btn.addEventListener(k, up);
-    this.btn.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); down({}); } });
-    this.btn.addEventListener('keyup', up);
+    this.btn.addEventListener('pointerup', up);
+    this.btn.addEventListener('pointercancel', up);
+    this.btn.addEventListener('lostpointercapture', up);
+    this.btn.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down({}); } });
+    this.btn.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') up({}); });
   }
+  _in() { window.addEventListener('pointerup', this._up); }
+  _out() { window.removeEventListener('pointerup', this._up); }
   sized() { this.rope.span(0, this.W); }
   _fire() {
-    this.done = 1.1; this.p = 0; this.held = false; this.pop.v += 3.6;
+    this.done = 1.2; this.p = 0; this.held = false; this.pop.v += 3.6;
     this.rope.kick(this.W / 2, 760, 48);
     play('boom', 0.9, 1); play('don', 0.75, 1.05);
     this.burst(this.W / 2, 28, (this.W + 240) / 1000);
     this.puff(-8, 44, -60, -20, 44); this.puff(this.W + 8, 44, 60, -20, 44);
     this.chips(this.W / 2, 10, 9, 0.95, 0.85);
     this.mark('word', { g: ['do','n','e'], x: this.W / 2, y: -12, h: 72 * T.word, vx: 0, rot: -0.04, life: 0.65 });
+    this._setLbl('SMASHED!');
     this.emit('confirm', { fired: true });
   }
   step(dt) {
-    if (this.held) { this.p = clamp(this.p + dt * 1.15); this.tremble = this.p * 2.5; if (this.p >= 1) this._fire(); }
-    else { this.p = Math.max(0, this.p - dt * 2.6); this.tremble = 0; }
-    if (this.done > 0) this.done = Math.max(0, this.done - dt);
+    if (this.held) {
+      this.p = clamp((performance.now() - (this.holdStart || performance.now())) / 900);
+      this.tremble = this.p * 2.5;
+      this._setLbl(Math.round(this.p * 100) + '%');
+      if (this.p >= 1) this._fire();
+    } else {
+      this.p = Math.max(0, this.p - dt * 2.4); this.tremble = 0;
+      if (this.done <= 0) this._setLbl(this.base);
+    }
+    if (this.done > 0) { this.done = Math.max(0, this.done - dt); if (this.done === 0) this._setLbl(this.base); }
     return this.rope.step(dt) || this.held || this.p > 0 || this.done > 0;
   }
   paint(g) {
@@ -1202,7 +1228,6 @@ class LoudHoldConfirm extends Stage {
       g.restore();
     }
     edge(g, p); g.restore();
-    this.txt.textContent = this.done > 0 ? 'SMASHED!' : this.held ? Math.round(this.p * 100) + '%' : (this.textContent.trim() || 'Hold to Fire');
     this.marks('puff', 'word'); this.loose();
   }
 }

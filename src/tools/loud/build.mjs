@@ -135,18 +135,18 @@ const VENDOR_DEMOS = {
   inbox: '<div class="wdemo"><loud-inbox id="ld-inb" style="width:min(310px,100%)"><div data-from="Mina" data-time="9:12">Push the loud build?</div><div data-from="Ren" data-time="9:04">Katakana brush sheets ready</div><div data-from="Kai" data-time="8:55">Swipe all three rows</div></loud-inbox><div class="wbtns"><button type="button" data-inbox="reset">Refill 3</button></div></div>',
   toast: '<div class="wdemo"><loud-toast id="ld-tst"></loud-toast><div class="wbtns"><button type="button" data-toast="Saved">Save</button><button type="button" data-toast="Sent!">Send</button></div></div>',
   orb: '<div class="wdemo"><loud-orb id="ld-orb" state="thinking"></loud-orb><div class="wbtns"><button type="button" data-orb="idle">Idle</button><button type="button" data-orb="thinking">Think</button><button type="button" data-orb="working">Work</button><button type="button" data-orb="done">Done</button><button type="button" data-orb="error">Error</button></div></div>',
-  range: '<loud-range label="Budget" min="0" max="100" low="20" high="80" style="width:min(300px,100%)"></loud-range>',
-  approve: '<loud-approve label="Slide to approve" style="width:min(300px,100%)"></loud-approve>',
-  tabs: '<loud-tabs tabs="Day,Week,Month" style="width:min(300px,100%)"></loud-tabs>',
+  range: '<loud-range label="Budget" min="0" max="100" low="20" high="80" style="width:min(340px,100%)"></loud-range>',
+  approve: '<loud-approve label="Slide to approve" style="width:min(330px,100%)"></loud-approve>',
+  tabs: '<loud-tabs tabs="Day,Week,Month" style="width:min(348px,100%)"></loud-tabs>',
   stepper: '<loud-stepper label="Guests" value="2" min="0" max="12"></loud-stepper>',
   rating: '<loud-rating label="Score" value="3"></loud-rating>',
   like: '<loud-like count="128"></loud-like>',
   dropdown: '<loud-dropdown label="Sort by" options="Newest,Oldest,Price,Name"></loud-dropdown>',
   dial: '<loud-dial label="Loudness" value="70" master></loud-dial>',
   voice: '<loud-voice></loud-voice>',
-  chat: '<loud-chat style="width:min(300px,100%)"><p data-from="it">Send a line to see it fly.</p><p data-from="me">Ready!</p></loud-chat>',
+  chat: '<loud-chat style="width:min(360px,100%)"><p data-from="it">Send a line to see it fly.</p><p data-from="me">Ready!</p></loud-chat>',
   delete: '<loud-delete item="Summer photos" count="248" style="width:min(300px,100%)"></loud-delete>',
-  drop: '<div class="wdemo"><loud-drop id="ld-drp" style="width:min(300px,100%)"></loud-drop><div class="wbtns"><button type="button" data-drop="note.txt|2048">2 KB</button><button type="button" data-drop="photo.jpg|4200000">4 MB</button><button type="button" data-drop="film.mov|2000000000">2 GB</button></div></div>',
+  drop: '<div class="wdemo"><loud-drop id="ld-drp" style="width:min(360px,100%)"></loud-drop><div class="wbtns"><button type="button" data-drop="note.txt|2048">note.txt &middot; 2 KB</button><button type="button" data-drop="photo.jpg|4200000">photo.jpg &middot; 4 MB</button><button type="button" data-drop="film.mov|2000000000">film.mov &middot; 2 GB</button></div></div>',
   timer: '<loud-timer seconds="10" style="width:min(280px,100%)"></loud-timer>',
   keypad: '<loud-keypad code="2580"></loud-keypad>',
   bell: '<div class="wdemo"><loud-bell id="ld-bel"></loud-bell><div class="wbtns"><button type="button" data-bell="1">+1 msg</button><button type="button" data-bell="5">+5 msgs</button></div></div>',
@@ -276,23 +276,32 @@ writeFileSync(
 
 // Category counts
 const catOrder = ['All', 'Classic Loud', 'Actions & Stamps', 'Forms & Inputs', 'Meters & Gauges', 'Feedback & Overlays', 'Data & Fun Widgets']
+const catShort = { 'All': 'All', 'Classic Loud': 'Classic', 'Actions & Stamps': 'Actions', 'Forms & Inputs': 'Forms', 'Meters & Gauges': 'Meters', 'Feedback & Overlays': 'Overlays', 'Data & Fun Widgets': 'Widgets' }
 const catCounts = Object.fromEntries(catOrder.map((c) => [c, c === 'All' ? ALL_ENTRIES.length : ALL_ENTRIES.filter((x) => x.cat === c).length]))
+
+// Jump index matching loud-ui's open horizontal list of controls under the hero
+const jumpHtml = ALL_ENTRIES.map((e) => `<a href="#c-${esc(e.id)}" data-cat="${esc(e.cat)}">${esc(e.name)}</a>`).join('\n      ')
 
 const cardsHtml = ALL_ENTRIES.map((e, i) => {
   const num = String(i + 1).padStart(2, '0')
   const install = `npx shadcn@latest add ${SITE}r/z-loud-${e.id}.json`
   const prompt = `Add Z-Loud "${e.name}" (<${e.tag}>) from ShikaUI (${SITE}z-loud/${e.id}/). Run ${install} or load ${e.id}.js as a classic script. ${e.sub}`
   const badge = e.source === 'vendor' ? 'Classic' : 'Original'
-  return `<article class="card" id="c-${esc(e.id)}" data-cat="${esc(e.cat)}" data-search="${esc((e.name + ' ' + e.id + ' ' + e.tag + ' ' + e.cat + ' ' + e.word + ' ' + e.sub).toLowerCase())}">
-  <div class="chd"><span class="num">#${num}</span><h3>${esc(e.name)}</h3><span class="src ${e.source}">${badge}</span></div>
-  <div class="wd">${esc(e.word)} <span>&middot; ${esc(e.says)}</span></div>
+  const wideCls = ['chat', 'inbox', 'drop', 'dropdown', 'split-btn', 'popover', 'voice'].includes(e.id) ? ' tall' : ''
+  return `<article class="item${wideCls}" id="c-${esc(e.id)}" data-id="${esc(e.id)}" data-tag="${esc(e.tag)}" data-cat="${esc(e.cat)}" data-search="${esc((e.name + ' ' + e.id + ' ' + e.tag + ' ' + e.cat + ' ' + e.word + ' ' + e.sub).toLowerCase())}">
+  <div class="ihd">
+    <h3>${esc(e.name)}</h3>
+    <span class="meta"><b>#${num}</b><em class="src ${e.source}">${badge}</em></span>
+  </div>
+  <div class="wd"><b>${esc(e.word)}</b> <span>${esc(e.says)}</span></div>
   <p class="sub">${esc(e.sub)}</p>
-  <div class="code-tag"><code>&lt;${esc(e.tag)}&gt;</code></div>
   <div class="stage">${e.demoHtml}</div>
-  <div class="acts">
-    <a class="pill pri" href="${e.id}/">Demo</a>
-    <button class="pill" type="button" data-copy="${esc(install)}">Copy Install</button>
-    <button class="pill" type="button" data-copy="${esc(prompt)}">Copy Prompt</button>
+  <div class="evline" aria-live="polite">&nbsp;</div>
+  <div class="links">
+    <button type="button" data-copy="${esc(install)}">Copy install</button>
+    <button type="button" data-copy="${esc(prompt)}">Copy a prompt</button>
+    <a href="${e.id}/">Its page</a>
+    <code>&lt;${esc(e.tag)}&gt;</code>
   </div>
 </article>`
 }).join('\n')
@@ -302,118 +311,162 @@ const indexHtml = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Z-Loud Studio · Vol. 04 · 74 Manga SFX Web Components · ShikaUI</title>
+<title>Z-Loud · Vol. 04 · 74 Manga SFX Web Components · ShikaUI</title>
 <link rel="icon" type="image/webp" href="assets/mascots/cat-loud.webp">
 <meta name="description" content="74 manga sound-effect Web Components: all 24 MIT Loud UI controls plus 50 original ShikaUI comic-physics controls with painted Katakana brush strokes, Rope dent physics, halftone dots & 26 real MP3 sound effects.">
 <style>
-:root{--page:#FEF9F5;--loud-page:#FEF9F5;--ink:#0b0b0b;--soft:#6d6862;--rule:#ded6cc;--flat:#FFD900;--paper:#FFFFFF}
+:root{--page:#FEF9F5;--loud-page:#FEF9F5;--ink:#0b0b0b;--soft:#6d6862;--rule:#dfd8ce;--flat:#FFD900;--paper:#FFFFFF}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;background:var(--page)}
-body{margin:0;color:var(--ink);background:var(--page);font:500 16px/1.45 "Avenir Next","Nunito Sans",Inter,-apple-system,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);background:var(--page);font:500 17px/1.45 "Avenir Next","Nunito Sans",Inter,-apple-system,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 
-.bar{position:sticky;top:0;z-index:300;background:rgba(254,249,245,.94);backdrop-filter:blur(10px);border-bottom:2.5px solid var(--ink)}
-.bar-in{max-width:1360px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
-.brand img{width:34px;height:34px;border-radius:10px;border:2.4px solid var(--ink);object-fit:cover;background:#fff;box-shadow:2px 2px 0 var(--flat)}
-.brand b{font-weight:900;font-size:20px;letter-spacing:-.03em}
-.brand small{padding:3px 8px;border:2px solid var(--ink);border-radius:6px;background:var(--flat);font:800 11px/1 ui-monospace,monospace}
-.srch{flex:1;min-width:170px;max-width:290px;display:flex;align-items:center;gap:6px;padding:6px 12px;border:2.4px solid var(--ink);border-radius:999px;background:#fff}
-.srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:700 14px/1.2 inherit}
-.nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.nb{appearance:none;padding:6px 12px;border:2.4px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;font:800 13px/1 inherit;box-shadow:2.5px 2.5px 0 var(--flat);transition:transform .12s}
-.nb.pri{background:var(--flat);box-shadow:2.5px 2.5px 0 var(--ink)}
-.nb:hover{transform:translateY(-1px)}
+/* Slim editorial topbar (matches loud-ui minimalism, crisp on mobile) */
+.topbar{position:sticky;top:0;z-index:300;background:rgba(254,249,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(11,11,11,.08)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+.brand img{width:24px;height:24px;border-radius:6px;border:1.8px solid var(--ink);object-fit:cover;background:#fff}
+.brand span{text-decoration:underline;text-decoration-color:rgba(11,11,11,.28);text-underline-offset:4px}
+.tlinks{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end;font-size:13.5px;font-weight:600;color:var(--soft)}
+.tlinks a,.tlinks button{appearance:none;border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:rgba(11,11,11,.22);text-underline-offset:4px;cursor:pointer;white-space:nowrap}
+.tlinks a:hover,.tlinks button:hover{color:var(--ink);text-decoration-color:var(--flat);text-decoration-thickness:2.5px}
 
-.wrap{max-width:1360px;margin:0 auto;padding:28px 20px 88px}
-.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px;align-items:center;padding:30px;margin-bottom:32px;border:3px solid var(--ink);border-radius:24px;background:#fff;box-shadow:7px 7px 0 var(--flat);position:relative}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+
+/* Open editorial hero matching loud-ui: live painted ドン! + Z-Loud + Master Dial */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:36px;align-items:center;padding:42px 0 34px}
 .hero>*{min-width:0}
-.eye{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--flat);font:800 11px/1 ui-monospace,monospace;letter-spacing:.05em}
-.hero h1{margin:14px 0 10px;font:900 clamp(38px,5.2vw,64px)/.95 inherit;letter-spacing:-.045em;text-wrap:balance}
-.hero h1 mark{background:var(--flat);padding:0 .16em;border-radius:6px;color:var(--ink)}
-.lead{margin:0 0 18px;max-width:52ch;color:#3d3a36;font-size:16.5px}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.cta{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:2.8px solid var(--ink);border-radius:999px;background:var(--flat);font:900 14.5px/1 inherit;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
-.cta.alt{background:#fff;box-shadow:4px 4px 0 var(--flat)}
-.cli{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:2.4px solid var(--ink);border-radius:12px;background:var(--page);margin-bottom:16px;max-width:min(540px,100%);min-width:0}
-.cli code{flex:1;min-width:0;font:600 12.5px/1.2 ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cli button{border:2px solid var(--ink);border-radius:8px;background:var(--flat);padding:5px 11px;font-weight:900;font-size:12.5px;cursor:pointer;flex:none}
-.stats{display:flex;flex-wrap:wrap;gap:18px 26px;padding-top:14px;border-top:2px dashed var(--rule)}
-.st b{display:block;font-weight:900;font-size:20px;line-height:1.1}
-.st span{font-size:12.5px;color:var(--soft);font-weight:700}
+.splash{display:block;width:min(310px,78vw);height:132px;margin:0 0 -10px -10px;overflow:visible}
+.hero h1{margin:0 0 18px;font:900 clamp(50px,7.2vw,82px)/.95 inherit;letter-spacing:-.048em}
+.lead{margin:0 0 24px;max-width:44ch;font-size:19px;line-height:1.45;color:#1b1917;font-weight:500}
+.hacts{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin:0}
+.ulink{appearance:none;border:0;background:none;padding:0 0 4px;border-bottom:3px solid var(--flat);font:800 15px/1.1 inherit;color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .12s,transform .12s}
+.ulink:hover{border-color:var(--ink);transform:translateY(-1px)}
+.cli-inline{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 10px;border:1.5px solid var(--rule);border-radius:8px;background:rgba(255,255,255,.7);font:600 12.5px/1.2 ui-monospace,monospace;min-width:0}
+.cli-inline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cli-inline button{appearance:none;border:0;background:none;padding:0 0 1px;border-bottom:2.5px solid var(--flat);font:800 12px/1.1 "Avenir Next",Inter,sans-serif;cursor:pointer;flex:none;color:var(--ink)}
 
-.hero-r{display:grid;gap:16px;justify-items:center}
-.dial-box{width:100%;padding:20px 16px;border:2.6px solid var(--ink);border-radius:20px;background:var(--page);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.dial-box p{margin:0;font-size:13px;color:var(--soft);font-weight:700}
-.mascots{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
-.mascots img{width:76px;height:76px;border-radius:16px;border:2.6px solid var(--ink);object-fit:cover;background:#fff;box-shadow:3px 3px 0 var(--flat)}
+.hero-r{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.hero-r loud-dial{max-width:100%}
+.hero-cap{margin:0;max-width:34ch;font-size:14px;color:var(--soft);font-weight:500}
+.mascots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.mascots img{width:46px;height:46px;border-radius:12px;border:2px solid var(--ink);object-fit:cover;background:#fff;box-shadow:2.5px 2.5px 0 var(--flat)}
 
-.shell{display:grid;grid-template-columns:256px minmax(0,1fr);gap:26px;align-items:start}
-.rail{position:sticky;top:76px;display:grid;gap:16px}
-.panel{padding:14px;border:2.6px solid var(--ink);border-radius:18px;background:#fff;box-shadow:4px 4px 0 var(--flat)}
-.ph{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font:900 14.5px/1 inherit}
-.ph small{font:700 11.5px/1 ui-monospace,monospace;color:var(--soft)}
-.cats{display:grid;gap:5px}
-.cb{display:flex;justify-content:space-between;align-items:center;width:100%;border:2px solid transparent;border-radius:10px;background:transparent;padding:7px 10px;cursor:pointer;font:800 13.5px/1 inherit;text-align:left}
-.cb:hover{background:var(--page)}
-.cb.on{background:var(--flat);border-color:var(--ink)}
-.inks{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.ink{height:28px;border:2.4px solid var(--ink);border-radius:9px;cursor:pointer;transition:transform .12s}
-.ink.on{transform:translateY(-3px) scale(1.08);box-shadow:0 3px 0 var(--ink)}
-.evlog{max-height:185px;overflow:auto;display:grid;gap:5px;font:600 11.5px/1.3 ui-monospace,monospace}
-.ev{padding:5px 7px;border:1.5px solid var(--rule);border-radius:8px;background:var(--page);word-break:break-word}
-.clr{border:0;background:none;font:800 11.5px/1 inherit;color:var(--soft);cursor:pointer;text-decoration:underline}
+/* Open horizontal jump index (exact loud-ui feel) */
+.jump{display:flex;flex-wrap:wrap;gap:6px 15px;padding:18px 0 28px;border-bottom:1px solid var(--rule);font-size:14px;font-weight:600;color:var(--soft)}
+.jump a{text-decoration:none;transition:color .1s}
+.jump a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--flat);text-decoration-thickness:2.5px;text-underline-offset:4px}
+.jump a[hidden]{display:none}
 
-.grid-hd{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 16px}
-.grid-hd h2{margin:0;font:900 28px/1.1 inherit;letter-spacing:-.03em}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.card{display:flex;flex-direction:column;gap:7px;padding:18px;border:2.6px solid var(--ink);border-radius:20px;background:#fff;box-shadow:5px 5px 0 var(--flat);scroll-margin-top:86px;overflow:visible;min-width:0}
-.card[hidden]{display:none}
-.chd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.num{font:800 11.5px/1 ui-monospace,monospace;color:var(--soft)}
-.chd h3{margin:0;font:900 19px/1.15 inherit;letter-spacing:-.02em;flex:1;min-width:0}
-.src{padding:3px 8px;border:1.8px solid var(--ink);border-radius:999px;font:800 10.5px/1 inherit}
-.src.vendor{background:var(--page)}
-.src.custom{background:var(--flat)}
-.wd{font:800 13.5px/1.2 inherit}.wd span{color:var(--soft);font-weight:600}
-.sub{margin:0;font-size:13.5px;color:#4a4642;min-height:2.4em}
-.code-tag code{font:700 11.5px/1 ui-monospace,monospace;color:var(--soft);background:var(--page);padding:3px 7px;border-radius:6px;border:1px solid var(--rule)}
-.stage{min-height:178px;padding:42px 14px 36px;margin:4px 0;border-radius:14px;background:var(--page);border:1.6px dashed var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:visible;position:relative}
-.wdemo{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
-.wbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:relative;z-index:20}
-.wbtns button{border:2px solid var(--ink);background:#fff;border-radius:8px;padding:4px 9px;font:800 12px/1 inherit;cursor:pointer;box-shadow:2px 2px 0 var(--flat)}
-.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.pill{appearance:none;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;font:800 12.5px/1 inherit}
-.pill.pri{background:var(--flat)}
+/* Compact filter + second-ink strip (replaces cramped 256px sidebar!) */
+.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;padding:20px 0 10px;margin-bottom:36px}
+.cats{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.cb{appearance:none;border:0;background:none;padding:2px 0 4px;border-bottom:3px solid transparent;font:800 14px/1.1 inherit;color:var(--soft);cursor:pointer;white-space:nowrap}
+.cb small{font:700 11.5px/1 ui-monospace,monospace;opacity:.7;margin-left:3px}
+.cb:hover{color:var(--ink)}
+.cb.on{color:var(--ink);border-bottom-color:var(--flat)}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.srch{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1.8px solid rgba(11,11,11,.22);border-radius:999px;background:#fff;width:210px;max-width:100%}
+.srch:focus-within{border-color:var(--ink)}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 13.5px/1.2 inherit}
+.inks{display:inline-flex;align-items:center;gap:6px}
+.ink{width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;cursor:pointer;padding:0;transition:transform .12s}
+.ink.on{transform:scale(1.22);box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--ink)}
+.cnt{font:700 12.5px/1 ui-monospace,monospace;color:var(--soft)}
 
-.foot{margin-top:52px;padding-top:18px;border-top:2px dashed var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--soft)}
-.foot a{font-weight:800;color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 48px));opacity:0;padding:10px 18px;border:2.6px solid var(--ink);border-radius:999px;background:var(--flat);font:900 14px/1 inherit;box-shadow:3px 3px 0 var(--ink);transition:transform .2s,opacity .2s;z-index:999;pointer-events:none}
+/* Open-paper 2-column gallery: ZERO boxed borders, ZERO dashed stage traps! */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px;row-gap:88px;align-items:start}
+.item{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;scroll-margin-top:76px;overflow:visible;z-index:1}
+.item:hover,.item:focus-within,.item.is-open{z-index:50}
+.item[hidden]{display:none}
+.ihd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ihd h3{margin:0;font:900 28px/1.08 inherit;letter-spacing:-.035em}
+.meta{display:inline-flex;align-items:center;gap:7px;font:700 11.5px/1 ui-monospace,monospace;color:var(--soft);white-space:nowrap}
+.src{font-style:normal;padding:2px 7px;border-radius:999px;border:1.5px solid rgba(11,11,11,.18);font:800 10px/1.1 "Avenir Next",Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.src.custom{background:var(--flat);border-color:var(--ink)}
+.wd{font-size:15px;line-height:1.35}
+.wd b{font-weight:900}
+.wd span{color:var(--soft);font-weight:500}
+.sub{margin:2px 0 0;font-size:15.5px;line-height:1.4;color:#4a4642;max-width:44ch;min-height:2.8em}
+
+/* Wide, borderless open stage so bursts, Katakana, dropdowns & puffs breathe cleanly */
+.stage{min-height:220px;padding:54px 8px 42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:visible;position:relative}
+.item.tall .stage{min-height:290px;padding:48px 8px 58px}
+#c-chat .stage{min-height:460px;padding:24px 8px}
+#c-inbox .stage{min-height:310px}
+#c-voice .stage{min-height:350px}
+#c-drop .stage{min-height:280px}
+#c-dropdown .stage{justify-content:flex-start;padding-top:80px;min-height:356px}
+#c-split-btn .stage,#c-popover .stage{justify-content:flex-start;padding-top:70px;min-height:260px}
+.stage > *{max-width:100%}
+.wdemo{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.wbtns{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;position:relative;z-index:10}
+.wbtns button{appearance:none;border:0;background:none;padding:2px 0 3px;border-bottom:2.5px solid var(--flat);font:700 13.5px/1.1 inherit;color:var(--ink);cursor:pointer;transition:border-color .12s}
+.wbtns button:hover{border-color:var(--ink)}
+
+/* Tiny event readout line matching loud-ui */
+.evline{min-height:18px;font:600 12.5px/1.3 ui-monospace,monospace;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Clean yellow-underlined editorial links under every control */
+.links{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 20px;margin-top:2px}
+.links button,.links a{appearance:none;border:0;background:none;padding:0 0 3px;border-bottom:3px solid var(--flat);font:800 14.5px/1.1 inherit;color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .12s}
+.links button:hover,.links a:hover{border-color:var(--ink)}
+.links code{margin-left:auto;font:600 11.5px/1.1 ui-monospace,monospace;color:var(--soft);opacity:.78}
+
+.foot{margin-top:110px;padding-top:22px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--soft)}
+.foot a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--flat);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* Collapsible bottom-right Live Events Drawer (zero wasted gallery width!) */
+.evfab{position:fixed;right:18px;bottom:18px;z-index:400;appearance:none;padding:8px 14px;border:2.4px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:800 13px/1 inherit;box-shadow:3px 3px 0 var(--flat);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.evdrawer{position:fixed;right:18px;bottom:64px;z-index:401;width:min(340px,calc(100vw - 36px));max-height:320px;display:flex;flex-direction:column;border:2.6px solid var(--ink);border-radius:16px;background:var(--paper);box-shadow:5px 5px 0 var(--flat);overflow:hidden}
+.evdrawer[hidden]{display:none}
+.evdh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1.5px solid var(--rule);font:900 13.5px/1 inherit}
+.evdh button{appearance:none;border:0;background:none;font:700 12px/1 inherit;color:var(--soft);cursor:pointer;text-decoration:underline}
+.evlog{padding:10px 12px;overflow:auto;display:grid;gap:5px;font:600 11.5px/1.35 ui-monospace,monospace}
+.ev{padding:5px 8px;border-radius:8px;background:var(--page);border:1px solid var(--rule);word-break:break-word}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(calc(100% + 48px));opacity:0;padding:9px 18px;border:2.4px solid var(--ink);border-radius:999px;background:var(--flat);font:900 14px/1 inherit;box-shadow:3px 3px 0 var(--ink);transition:transform .2s,opacity .2s;z-index:999;pointer-events:none}
 .toast.on{transform:translateX(-50%) translateY(0);opacity:1}
 
-@media(max-width:1040px){.hero{grid-template-columns:minmax(0,1fr)}.shell{grid-template-columns:minmax(0,1fr)}.rail{position:static}.cats{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
-@media(max-width:720px){.wrap{padding:18px 14px 72px}.grid{grid-template-columns:minmax(0,1fr)}.bar-in{justify-content:center}.srch{max-width:none;order:3;flex-basis:100%}.hero{padding:18px 16px;gap:20px;box-shadow:5px 5px 0 var(--flat)}.hero h1{font-size:clamp(30px,8.5vw,44px)}.cta-row{gap:8px}.cta{padding:9px 14px;font-size:13.5px}.stats{gap:12px 18px}.mascots img{width:68px;height:68px}.dial-box{padding:16px 10px}}
+@media(max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:30px 0 22px}
+  .hero-r{align-items:flex-start;text-align:left}
+  .grid{column-gap:44px;row-gap:72px}
+}
+@media(max-width:740px){
+  .topbar-in{padding:10px 16px;gap:8px}
+  .tlinks{gap:10px;font-size:12.5px}
+  .tlinks .opt{display:none}
+  .wrap{padding:0 16px 88px}
+  .hero{padding:24px 0 18px}
+  .hero h1{font-size:clamp(42px,13vw,60px)}
+  .lead{font-size:16.5px}
+  .hero-r{align-items:center;text-align:center}
+  .jump{display:none}
+  .controls{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:26px}
+  .srch{width:100%}
+  .grid{grid-template-columns:minmax(0,1fr);row-gap:60px}
+  .item{padding-bottom:36px;border-bottom:1.5px dashed var(--rule)}
+  .item:last-child{border-bottom:0}
+  .ihd h3{font-size:24px}
+  .stage{min-height:185px;padding:42px 0 34px}
+  .links code{margin-left:0;width:100%;margin-top:2px}
+}
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="bar-in">
+<header class="topbar">
+  <div class="topbar-in">
     <a class="brand" href="../" aria-label="ShikaUI Home">
-      <img src="assets/mascots/cat-loud.webp" alt="Z-Loud Cat" width="34" height="34">
-      <b>Z-LOUD</b>
-      <small>VOL. 04</small>
+      <img src="assets/mascots/cat-loud.webp" alt="Z-Loud" width="24" height="24">
+      <span>ShikaUI &middot; Z-Loud Vol. 04</span>
     </a>
-    <label class="srch" aria-label="Search 74 Z-Loud controls">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2l4.8 4.8"/></svg>
-      <input id="q" type="search" placeholder="Search 74 loud controls...">
-    </label>
-    <nav class="nav">
-      <a class="nb pri" href="#catalog">74 Controls</a>
-      <a class="nb" href="../">Home</a>
-      <a class="nb" href="../z-capsule/">Z-Capsule</a>
-      <a class="nb" href="../z-sakuga/">Z-Sakuga</a>
-      <a class="nb" href="../z-crayon/">Z-Crayon</a>
-      <button class="nb" id="snd" type="button">Sound: On</button>
+    <nav class="tlinks" aria-label="Navigation">
+      <a class="opt" href="../z-capsule/">Z-Capsule</a>
+      <a class="opt" href="../z-sakuga/">Z-Sakuga</a>
+      <a class="opt" href="../z-crayon/">Z-Crayon</a>
+      <a href="LICENSE-MIT">MIT License</a>
+      <button id="snd" type="button">Sound on</button>
     </nav>
   </div>
 </header>
@@ -421,62 +474,52 @@ a{color:inherit}
 <main class="wrap">
   <section class="hero">
     <div>
-      <span class="eye">VOL. 04 &middot; 24 CLASSIC + 50 ORIGINAL</span>
-      <h1>UI that <mark>hits back</mark> with manga physics.</h1>
-      <p class="lead">Seventy-four standalone Shadow DOM Web Components combining all 24 MIT-licensed Loud UI controls with 50 original ShikaUI comic-physics controls — painted Katakana brush lettering, Rope denting, halftone screentones &amp; 26 studio MP3 sound effects.</p>
-      <div class="cta-row">
-        <a class="cta" href="#catalog">Browse 74 Controls &darr;</a>
-        <a class="cta alt" href="LICENSE-MIT">MIT Attribution</a>
-      </div>
-      <div class="cli">
-        <code>npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-button.json</code>
-        <button type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-button.json">Copy</button>
-      </div>
-      <div class="stats">
-        <div class="st"><b>74</b><span>Working Controls</span></div>
-        <div class="st"><b>24 + 50</b><span>Classic + Original</span></div>
-        <div class="st"><b>26</b><span>Studio MP3 SFX</span></div>
-        <div class="st"><b>0 Deps</b><span>Pure Custom Elements</span></div>
+      <canvas id="hero-splash" class="splash" width="620" height="264" aria-hidden="true"></canvas>
+      <h1>Z-Loud</h1>
+      <p class="lead">Seventy-four ordinary controls where the sound-effect word is the moving part. Combining all 24 MIT Loud UI controls with 50 original ShikaUI comic-physics controls — painted Katakana strokes, Rope denting, halftones &amp; 26 real MP3 sounds.</p>
+      <div class="hacts">
+        <a class="ulink" href="#catalog">Browse 74</a>
+        <button class="ulink" id="snd2" type="button">Sound on</button>
+        <a class="ulink" href="LICENSE-MIT">MIT License</a>
+        <div class="cli-inline">
+          <span>npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-button.json</span>
+          <button type="button" data-copy="npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-button.json">Copy</button>
+        </div>
       </div>
     </div>
     <div class="hero-r">
-      <div class="dial-box">
-        <loud-dial label="Master Loudness" value="70" master></loud-dial>
-        <p>Turns word size, shake, debris &amp; MP3 volume up or down across all 74 controls live.</p>
-      </div>
-      <div class="mascots" id="hero-mascots">
-        <img src="assets/mascots/cat-loud.webp" alt="Megaphone Cat" width="84" height="84">
-        <img src="assets/mascots/bot-loud.webp" alt="Button Bot" width="84" height="84">
-        <img src="assets/mascots/shiba-loud.webp" alt="DJ Shiba" width="84" height="84">
+      <loud-dial label="Loudness" value="70" master></loud-dial>
+      <p class="hero-cap">This one turns word size, shake, debris &amp; MP3 volume up or down across all 74 controls.</p>
+      <div class="mascots">
+        <img src="assets/mascots/cat-loud.webp" alt="Megaphone Cat" width="46" height="46">
+        <img src="assets/mascots/bot-loud.webp" alt="Button Bot" width="46" height="46">
+        <img src="assets/mascots/shiba-loud.webp" alt="DJ Shiba" width="46" height="46">
       </div>
     </div>
   </section>
 
-  <div class="shell" id="catalog">
-    <aside class="rail">
-      <div class="panel">
-        <h3 class="ph"><span>Categories</span><small id="cnt">74 / 74</small></h3>
-        <div class="cats">
-          ${catOrder.map((c, i) => `<button class="cb${i === 0 ? ' on' : ''}" type="button" data-cat="${esc(c)}"><span>${esc(c)}</span><small>${catCounts[c]}</small></button>`).join('\n          ')}
-        </div>
-      </div>
-      <div class="panel">
-        <h3 class="ph"><span>Second Ink</span><small id="ink-hex">#FFD900</small></h3>
-        <div class="inks" id="inks">
-          ${['#FFD900','#FF5A36','#FF4095','#38BDF8','#22C55E','#A855F7'].map((c, i) => `<button class="ink${i === 0 ? ' on' : ''}" type="button" data-ink="${c}" style="background:${c}" aria-label="Ink ${c}"></button>`).join('')}
-        </div>
-      </div>
-      <div class="panel">
-        <h3 class="ph"><span>Live Events</span><button class="clr" id="ev-clr" type="button">Clear</button></h3>
-        <div class="evlog" id="evlog"><div class="ev">Click any control to watch live slams &amp; events!</div></div>
-      </div>
-    </aside>
-    <div>
-      <div class="grid-hd"><h2>All 74 Loud Controls</h2><span id="shw" style="font:800 13px ui-monospace,monospace;color:var(--soft)">Showing 74</span></div>
-      <div class="grid" id="grid">
-        ${cardsHtml}
-      </div>
+  <nav class="jump" aria-label="Jump to control">
+    ${jumpHtml}
+  </nav>
+
+  <div class="controls" id="catalog">
+    <div class="cats" role="tablist" aria-label="Filter by category">
+      ${catOrder.map((c, i) => `<button class="cb${i === 0 ? ' on' : ''}" type="button" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-cat="${esc(c)}">${esc(catShort[c])}<small>${catCounts[c]}</small></button>`).join('\n      ')}
     </div>
+    <div class="tools">
+      <label class="srch" aria-label="Search 74 controls">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2l4.8 4.8"/></svg>
+        <input id="q" type="search" placeholder="Search 74 controls...">
+      </label>
+      <div class="inks" id="inks" aria-label="Second ink color">
+        ${['#FFD900','#FF5A36','#FF4095','#38BDF8','#22C55E','#A855F7'].map((c, i) => `<button class="ink${i === 0 ? ' on' : ''}" type="button" data-ink="${c}" style="background:${c}" aria-label="Ink ${c}"></button>`).join('')}
+      </div>
+      <span class="cnt" id="cnt">74 / 74</span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+    ${cardsHtml}
   </div>
 
   <footer class="foot">
@@ -484,6 +527,13 @@ a{color:inherit}
     <span><a href="../">Home</a> &middot; <a href="../z-capsule/">Z-Capsule</a> &middot; <a href="../z-sakuga/">Z-Sakuga</a> &middot; <a href="../z-crayon/">Z-Crayon</a></span>
   </footer>
 </main>
+
+<button class="evfab" id="evfab" type="button" aria-expanded="false" aria-controls="evdrawer">Events <span id="evcnt">0</span></button>
+<aside class="evdrawer" id="evdrawer" hidden aria-label="Live events monitor">
+  <div class="evdh"><span>Live Events</span><button id="ev-clr" type="button">Clear</button></div>
+  <div class="evlog" id="evlog"><div class="ev">Click any control to watch live events.</div></div>
+</aside>
+
 <div class="toast" id="toast">Copied!</div>
 <script src="core.js"></script>
 <script src="all.js"></script>
@@ -493,39 +543,79 @@ a{color:inherit}
   let tt = 0;
   const pop = (msg) => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1500); };
 
-  // Global Second-Ink switcher
+  // Render authentic painted Katakana "ドン!" hero splash straight from LoudKit ART
+  const paintSplash = () => {
+    const cv = document.getElementById('hero-splash');
+    if (!cv || !window.LoudKit) return;
+    const { row, letters, GLYPH } = window.LoudKit;
+    const g = cv.getContext('2d');
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const W = 310, H = 132;
+    cv.width = W * dpr; cv.height = H * dpr;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const h = 104, r = row(['do', 'n', 'e'], h, -0.04), list = [];
+    for (const c of r) {
+      for (const [k2, dx, dy] of GLYPH[c.g].l) {
+        list.push({
+          k: k2, s: c.s,
+          m: (o) => {
+            o.translate(W / 2 - 4, H - 10);
+            o.rotate(-0.045);
+            o.translate(c.x - r.w / 2 - (GLYPH[c.g].w * c.s) / 2, -GLYPH[c.g].h * c.s);
+            o.scale(c.s, c.s);
+            o.translate(dx, dy);
+          }
+        });
+      }
+    }
+    letters(g, list);
+  };
+  paintSplash();
+
+  // Global Second-Ink switcher (updates page CSS, hero splash, canvas controls & shadow HTML accents)
   const setInk = (c) => {
     document.documentElement.style.setProperty('--flat', c);
-    document.getElementById('ink-hex').textContent = c;
     if (window.Loud) window.Loud.flat = c;
     document.querySelectorAll('.ink').forEach(b => b.classList.toggle('on', b.dataset.ink === c));
-    document.querySelectorAll('*').forEach(el => { if (el._paint && el.cv && window.LoudKit) window.LoudKit.go(el); });
+    paintSplash();
+    document.querySelectorAll('*').forEach(el => {
+      if (el._paint && el.cv && window.LoudKit) {
+        window.LoudKit.go(el);
+        const sr = el.shadowRoot;
+        if (sr) sr.querySelectorAll('.tg,.sw.on,.it.on .bx,.row button.on,.bts button.p').forEach(n => { n.style.background = c; });
+      }
+    });
   };
   document.querySelectorAll('.ink').forEach(b => b.onclick = () => setInk(b.dataset.ink));
   window.addEventListener('loud-ink', (e) => { if (e.detail?.color) setInk(e.detail.color); });
 
-  // Sound mute toggle
-  const snd = document.getElementById('snd');
-  snd.onclick = () => {
+  // Sound mute toggle (sync both header & hero buttons)
+  const toggleSnd = () => {
     window.Loud.muted = !window.Loud.muted;
-    snd.textContent = window.Loud.muted ? 'Sound: Off' : 'Sound: On';
+    const lbl = window.Loud.muted ? 'Sound off' : 'Sound on';
+    document.getElementById('snd').textContent = lbl;
+    document.getElementById('snd2').textContent = lbl;
   };
+  document.getElementById('snd').onclick = toggleSnd;
+  document.getElementById('snd2').onclick = toggleSnd;
 
-  // Search + category filter
-  const cards = [...document.querySelectorAll('.card')];
+  // Search + category filter (sync jump index too!)
+  const items = [...document.querySelectorAll('.item')];
+  const jumps = [...document.querySelectorAll('.jump a')];
   let cat = 'All', query = '';
   const filter = () => {
     let n = 0;
-    for (const c of cards) {
+    for (const c of items) {
       const ok = (cat === 'All' || c.dataset.cat === cat) && (!query || c.dataset.search.includes(query));
       c.hidden = !ok; if (ok) n++;
     }
+    for (const a of jumps) a.hidden = cat !== 'All' && a.dataset.cat !== cat;
     document.getElementById('cnt').textContent = n + ' / 74';
-    document.getElementById('shw').textContent = 'Showing ' + n;
   };
   document.querySelectorAll('.cb').forEach(b => b.onclick = () => {
     cat = b.dataset.cat;
-    document.querySelectorAll('.cb').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.cb').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
     filter();
   });
   document.getElementById('q').oninput = (e) => { query = e.target.value.trim().toLowerCase(); filter(); };
@@ -533,38 +623,65 @@ a{color:inherit}
   // Copy buttons
   document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); } catch {}
+    const orig = b.textContent;
+    b.textContent = 'Copied!';
     pop('Copied to clipboard!');
+    setTimeout(() => { b.textContent = orig; }, 1200);
   });
 
+  // Live Events Drawer + Per-Card Readout
+  const log = document.getElementById('evlog');
+  const fab = document.getElementById('evfab');
+  const drawer = document.getElementById('evdrawer');
+  const evcnt = document.getElementById('evcnt');
+  let evs = [], totalEvs = 0;
+  const recordEvent = (tag, event, data, hostEl) => {
+    const summary = event + (data !== undefined ? ' · ' + (typeof data === 'string' ? data : JSON.stringify(data)).slice(0, 52) : '');
+    const txt = tag + ' · ' + summary;
+    evs.unshift(txt); evs = evs.slice(0, 24); totalEvs++;
+    evcnt.textContent = totalEvs;
+    log.innerHTML = evs.map(t => '<div class="ev">' + t.replace(/</g, '&lt;') + '</div>').join('');
+    const card = hostEl ? hostEl.closest('.item') : document.querySelector('.item[data-tag="' + tag + '"]');
+    if (card) {
+      const line = card.querySelector('.evline');
+      if (line) line.textContent = summary;
+    }
+  };
+  fab.onclick = () => {
+    const open = drawer.hidden;
+    drawer.hidden = !open;
+    fab.setAttribute('aria-expanded', String(open));
+  };
+  window.addEventListener('loud-event', (e) => {
+    const { tag, event, data } = e.detail || {};
+    recordEvent(tag, event, data);
+  });
+  document.getElementById('ev-clr').onclick = () => { evs = []; totalEvs = 0; evcnt.textContent = '0'; log.innerHTML = '<div class="ev">Cleared — click any control!</div>'; };
+
+  // Also record native click on <loud-button> and helper triggers on <loud-toast>
+  document.querySelectorAll('loud-button').forEach(el => el.addEventListener('click', () => recordEvent('loud-button', 'click', undefined, el)));
+
   // Wire classic vendor helper buttons
-  document.querySelectorAll('[data-toast]').forEach(b => b.onclick = () => { const t = document.getElementById('ld-tst'); if (t && t.show) t.show(b.dataset.toast); });
+  document.querySelectorAll('[data-toast]').forEach(b => b.onclick = () => { const t = document.getElementById('ld-tst'); if (t && t.show) { t.show(b.dataset.toast); recordEvent('loud-toast', 'show', b.dataset.toast, t); } });
   document.querySelectorAll('[data-orb]').forEach(b => b.onclick = () => { const o = document.getElementById('ld-orb'); if (o) o.state = b.dataset.orb; });
-  document.querySelectorAll('[data-bell]').forEach(b => b.onclick = () => { const bl = document.getElementById('ld-bel'); if (bl && bl.ring) bl.ring(Number(b.dataset.bell)); });
+  document.querySelectorAll('[data-bell]').forEach(b => b.onclick = () => { const bl = document.getElementById('ld-bel'); if (bl && bl.ring) { bl.ring(Number(b.dataset.bell)); recordEvent('loud-bell', 'ring', '+' + b.dataset.bell, bl); } });
   document.querySelectorAll('[data-prog]').forEach(b => b.onclick = () => {
     const p = document.getElementById('ld-prog'); if (!p) return;
-    if (b.dataset.prog === 'reset') { p.value = 0; return; }
+    if (b.dataset.prog === 'reset') { p.value = 0; recordEvent('loud-progress', 'reset', 0, p); return; }
     let v = 0; const iv = setInterval(() => { v += 10; p.value = v; if (v >= 100) clearInterval(iv); }, 160);
   });
   document.querySelectorAll('[data-inbox]').forEach(b => b.onclick = () => {
     const ib = document.getElementById('ld-inb');
-    if (ib) ib.items = [
-      { from: 'Mina', time: '9:12', text: 'Push the loud build?' },
-      { from: 'Ren', time: '9:04', text: 'Katakana brush sheets ready' },
-      { from: 'Kai', time: '8:55', text: 'Swipe all three rows' },
-    ];
+    if (ib) {
+      ib.items = [
+        { from: 'Mina', time: '9:12', text: 'Push the loud build?' },
+        { from: 'Ren', time: '9:04', text: 'Katakana brush sheets ready' },
+        { from: 'Kai', time: '8:55', text: 'Swipe all three rows' },
+      ];
+      recordEvent('loud-inbox', 'refill', 3, ib);
+    }
   });
   document.querySelectorAll('[data-drop]').forEach(b => b.onclick = () => { const dr = document.getElementById('ld-drp'); const [nm, sz] = b.dataset.drop.split('|'); if (dr && dr.take) dr.take({ name: nm, size: Number(sz) }); });
-
-  // Live Events Monitor
-  const log = document.getElementById('evlog');
-  let evs = [];
-  window.addEventListener('loud-event', (e) => {
-    const { tag, event, data } = e.detail || {};
-    const txt = tag + ' · ' + event + (data !== undefined ? ' ' + JSON.stringify(data).slice(0, 48) : '');
-    evs.unshift(txt); evs = evs.slice(0, 14);
-    log.innerHTML = evs.map(t => '<div class="ev">' + t.replace(/</g, '&lt;') + '</div>').join('');
-  });
-  document.getElementById('ev-clr').onclick = () => { evs = []; log.innerHTML = '<div class="ev">Cleared — click any control!</div>'; };
 })();
 </script>
 </body>

@@ -24,12 +24,12 @@ class LoudCopy extends Stage {
       try { await navigator.clipboard.writeText(val); } catch {}
       this.copied = 1.3; this.tone.x = 1; this.tone.to = 0; this.pop.v += 2.6;
       this.rope.kick(this.W / 2, 520, 42);
-      this.txt.textContent = 'Copied!';
+      if (this.txt) this.txt.textContent = 'Copied!';
       play('snap', 0.85, 1.05); play('kira', 0.45, 1.15);
       this.mark('star', { x: this.W - 14, y: -6, s: 19 });
       this.mark('ticks', { x: this.W / 2, y: 2, r: 44, len: 18, w: 0.9 });
       this.chips(this.W / 2, 4, 4, 0.7, 0.6);
-      this.st = [];
+      this.st.length = 0;
       const h = 58 * T.word, r = row(['pa','chi','tu'], h, -0.05);
       r.forEach((q, i) => this.stand(q.g, this.W / 2 + q.x - r.w / 2, 2, h, { delay: i * 0.04, from: [0, -130], tilt: [-0.06, 0, 0.06][i], bend: (x) => this.rope.at(x) }));
       setTimeout(() => { for (const s of [...this.st]) this.throw(s, rnd(-130, 130), -420, rnd(-4, 4)); }, 460);
@@ -65,30 +65,56 @@ class LoudHoldConfirm extends Stage {
   bleed = [260, 260, 260, 160];
   html() { return '<button type="button"><span class="t"><slot>Hold to Fire</slot></span></button>'; }
   setup() {
-    this.btn = this.$('button'); this.txt = this.$('.t'); this.p = 0; this.held = false; this.done = 0;
+    this.btn = this.$('button'); this.txt = this.$('.t'); this.base = this.textContent.trim() || 'Hold to Fire';
+    this.p = 0; this.held = false; this.done = 0; this.lastLabel = '';
     this.pop = this.spring(1, 460, 14); this.rope = new Rope(0, 220, 30, 2800, 19, 1400);
-    const down = (e) => { if (e.button) return; wake(); this.held = true; this.done = 0; go(this); };
-    const up = () => { this.held = false; go(this); };
+    const setLbl = (s) => { if (this.lastLabel !== s) { this.lastLabel = s; this.txt.textContent = s; } };
+    this._setLbl = setLbl;
+    const down = (e) => {
+      if (e.button && e.button !== 0) return;
+      wake(); this.held = true; this.done = 0; this.holdStart = performance.now();
+      try { if (e.pointerId !== undefined) this.btn.setPointerCapture(e.pointerId); } catch {}
+      this.emit('hold', { started: true }); go(this);
+    };
+    const up = (e) => {
+      if (!this.held) return;
+      this.held = false;
+      try { if (e?.pointerId !== undefined) this.btn.releasePointerCapture(e.pointerId); } catch {}
+      go(this);
+    };
+    this._up = up;
     this.btn.addEventListener('pointerdown', down);
-    for (const k of ['pointerup','pointerleave','pointercancel']) this.btn.addEventListener(k, up);
-    this.btn.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); down({}); } });
-    this.btn.addEventListener('keyup', up);
+    this.btn.addEventListener('pointerup', up);
+    this.btn.addEventListener('pointercancel', up);
+    this.btn.addEventListener('lostpointercapture', up);
+    this.btn.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down({}); } });
+    this.btn.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') up({}); });
   }
+  _in() { window.addEventListener('pointerup', this._up); }
+  _out() { window.removeEventListener('pointerup', this._up); }
   sized() { this.rope.span(0, this.W); }
   _fire() {
-    this.done = 1.1; this.p = 0; this.held = false; this.pop.v += 3.6;
+    this.done = 1.2; this.p = 0; this.held = false; this.pop.v += 3.6;
     this.rope.kick(this.W / 2, 760, 48);
     play('boom', 0.9, 1); play('don', 0.75, 1.05);
     this.burst(this.W / 2, 28, (this.W + 240) / 1000);
     this.puff(-8, 44, -60, -20, 44); this.puff(this.W + 8, 44, 60, -20, 44);
     this.chips(this.W / 2, 10, 9, 0.95, 0.85);
     this.mark('word', { g: ['do','n','e'], x: this.W / 2, y: -12, h: 72 * T.word, vx: 0, rot: -0.04, life: 0.65 });
+    this._setLbl('SMASHED!');
     this.emit('confirm', { fired: true });
   }
   step(dt) {
-    if (this.held) { this.p = clamp(this.p + dt * 1.15); this.tremble = this.p * 2.5; if (this.p >= 1) this._fire(); }
-    else { this.p = Math.max(0, this.p - dt * 2.6); this.tremble = 0; }
-    if (this.done > 0) this.done = Math.max(0, this.done - dt);
+    if (this.held) {
+      this.p = clamp((performance.now() - (this.holdStart || performance.now())) / 900);
+      this.tremble = this.p * 2.5;
+      this._setLbl(Math.round(this.p * 100) + '%');
+      if (this.p >= 1) this._fire();
+    } else {
+      this.p = Math.max(0, this.p - dt * 2.4); this.tremble = 0;
+      if (this.done <= 0) this._setLbl(this.base);
+    }
+    if (this.done > 0) { this.done = Math.max(0, this.done - dt); if (this.done === 0) this._setLbl(this.base); }
     return this.rope.step(dt) || this.held || this.p > 0 || this.done > 0;
   }
   paint(g) {
@@ -103,7 +129,6 @@ class LoudHoldConfirm extends Stage {
       g.restore();
     }
     edge(g, p); g.restore();
-    this.txt.textContent = this.done > 0 ? 'SMASHED!' : this.held ? Math.round(this.p * 100) + '%' : (this.textContent.trim() || 'Hold to Fire');
     this.marks('puff', 'word'); this.loose();
   }
 }
@@ -125,11 +150,12 @@ class LoudSplitBtn extends Stage {
     this.open = false; this.pop = this.spring(1, 480, 15); this.rope = new Rope(0, 236, 28, 3000, 20, 1500);
     const m = this.$('#m'), goBtn = this.$('#go');
     goBtn.addEventListener('click', () => { wake(); this.pop.v += 2.5; this.rope.kick(90, 480, 44); play('don', 0.65, 1.05); this.mark('word', { g: ['do','n','e'], x: 90, y: -8, h: 52 * T.word, vx: 0, life: 0.5 }); this.emit('action', { label: goBtn.textContent }); go(this); });
-    this.$('#tg').addEventListener('click', () => { wake(); this.open = !this.open; m.hidden = !this.open; play('paka', 0.65, this.open ? 1 : 1.15); this.mark('ticks', { x: this.W - 24, y: 26, r: 30, len: 14, w: 0.8 }); this.emit('toggle', { open: this.open }); go(this); });
+    this.$('#tg').addEventListener('click', () => { wake(); this.open = !this.open; m.hidden = !this.open; m.style.boxShadow = '4px 4px 0 ' + T.flat; play('paka', 0.65, this.open ? 1 : 1.15); this.mark('ticks', { x: this.W - 24, y: 26, r: 30, len: 14, w: 0.8 }); this.emit('toggle', { open: this.open }); go(this); });
     this.root.querySelectorAll('.it').forEach((b) => b.addEventListener('click', () => { goBtn.textContent = b.textContent; this.open = false; m.hidden = true; play('switch', 0.6, 1.1); this.emit('select', { label: b.textContent }); go(this); }));
-    const off = (e) => { if (!e.composedPath().includes(this)) { this.open = false; m.hidden = true; } };
-    document.addEventListener('pointerdown', off, true);
+    this._off = (e) => { if (!e.composedPath().includes(this)) { this.open = false; m.hidden = true; } };
   }
+  _in() { document.addEventListener('pointerdown', this._off, true); }
+  _out() { document.removeEventListener('pointerdown', this._off, true); }
   sized() { this.rope.span(0, this.W); }
   step(dt) { return this.rope.step(dt); }
   paint(g) {
@@ -460,7 +486,7 @@ define('loud-password', LoudPassword);`,
     demoHtml: '<loud-textarea></loud-textarea>',
     code: `
 class LoudTextarea extends Stage {
-  static css = \`:host{width:290px;height:108px}textarea{position:relative;z-index:2;width:100%;height:84px;padding:12px 14px;border:0;background:transparent;font:700 14.5px/1.35 \${FONT};resize:none;outline:none}.cnt{position:relative;z-index:2;text-align:right;font-size:12px;font-weight:800;padding:0 12px 4px;color:#555}\`;
+  static css = \`:host{width:290px;height:108px}textarea{position:relative;z-index:2;width:100%;height:78px;padding:12px 14px 4px;border:0;background:transparent;font:700 14.5px/1.35 \${FONT};resize:none;outline:none}.cnt{position:relative;z-index:2;text-align:right;font-size:12px;font-weight:800;padding:2px 14px 6px;color:#555}\`;
   bleed = [150, 140, 150, 120];
   html() { return '<textarea id="ta" placeholder="Write loud notes...">Drop manga SFX here!</textarea><div class="cnt" id="cn">20 / 160</div>'; }
   setup() {
@@ -488,9 +514,9 @@ define('loud-textarea', LoudTextarea);`,
     demoHtml: '<loud-otp code="1234"></loud-otp>',
     code: `
 class LoudOtp extends Stage {
-  static css = \`:host{width:236px;height:76px}.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.row input{width:100%;height:54px;text-align:center;font:900 22px/1 \${FONT}}.st{position:relative;z-index:2;text-align:center;font-size:12px;font-weight:800;margin-top:6px;color:#555}\`;
+  static css = \`:host{width:236px;height:86px}.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:54px}.row input{width:100%;height:54px;text-align:center;font:900 22px/1 \${FONT}}.ost{position:relative;z-index:2;text-align:center;font-size:12.5px;font-weight:800;margin-top:12px;color:#555}\`;
   bleed = [180, 170, 180, 150];
-  html() { return '<div class="row">' + [0,1,2,3].map((i) => '<input maxlength="1" inputmode="numeric" aria-label="Digit ' + (i+1) + '">').join('') + '</div><div class="st" id="st">Try 1234</div>'; }
+  html() { return '<div class="row">' + [0,1,2,3].map((i) => '<input maxlength="1" inputmode="numeric" aria-label="Digit ' + (i+1) + '">').join('') + '</div><div class="ost" id="st">Try 1234</div>'; }
   setup() {
     this.ok = false; this.bad = 0; this.ins = [...this.root.querySelectorAll('input')];
     const check = () => {
@@ -551,6 +577,7 @@ class LoudTags extends Stage {
         b.onclick = () => { wake(); this.tags.splice(i, 1); play('swish', 0.6, 1.2); this.chips(60 + i * 44, 18, 3, 0.55, 0.5); draw(); this.emit('change', { tags: this.tags }); go(this); };
         w.insertBefore(b, inp);
       });
+      requestAnimationFrame(() => { this._size?.(); go(this); });
     };
     inp.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && inp.value.trim()) {

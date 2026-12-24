@@ -5035,7 +5035,7 @@ const DW = 330,
   A1 = 1.5,
   NM = 9;
 class LoudDial extends Stage {
-  static css = `:host{width:${DW}px;height:${DH}px}.hit{position:absolute;inset:0 0 34px;z-index:2;touch-action:none;cursor:grab;border-radius:40px}.hit:active{cursor:grabbing}input{position:absolute;left:${CX - KN}px;top:${CY - KN}px;width:${KN * 2}px;height:${KN * 2}px;opacity:0;pointer-events:none}.ring{position:absolute;left:${CX - KN}px;top:${CY - KN}px;width:${KN * 2}px;height:${KN * 2}px;border-radius:50%;outline:3px solid ${INK};outline-offset:6px;opacity:0;pointer-events:none}input:focus-visible~.ring{opacity:1}.t{position:absolute;left:0;width:${CX * 2}px;bottom:0;text-align:center;-webkit-text-stroke:0}`;
+  static css = `:host{width:${DW}px;height:${DH}px}.hit{position:absolute;inset:0 0 34px;z-index:2;touch-action:none;cursor:grab;border-radius:40px}.hit:active{cursor:grabbing}input{position:absolute;left:${CX - KN}px;top:${CY - KN}px;width:${KN * 2}px;height:${KN * 2}px;opacity:0;pointer-events:none}.ring{position:absolute;left:${CX - KN}px;top:${CY - KN}px;width:${KN * 2}px;height:${KN * 2}px;border-radius:50%;outline:3px solid ${INK};outline-offset:6px;opacity:0;pointer-events:none}input:focus-visible~.ring{opacity:1}.t{position:absolute;left:0;right:0;max-width:${CX * 2}px;bottom:0;text-align:center;-webkit-text-stroke:0}`;
   bleed = [150, 150, 210, 220];
   html() {
     return `<div class="hit"></div><input type="range" min="0" max="100" step="1" value="${clamp(+this.safe('value', 70), 0, 100)}" aria-label="${this.safe('label', 'Volume')}"><i class="ring"></i><span class="t" aria-hidden="true">${this.safe('label', 'Volume')}</span>`;
@@ -5301,7 +5301,7 @@ const VW = 350,
   VX = VW / 2,
   VY = 226;
 class LoudVoice extends Stage {
-  static css = `:host{width:${VW}px;height:${VH}px}button{position:absolute;left:calc(50% - ${VR}px);top:${VY - VR}px;width:${VR * 2}px;height:${VR * 2}px;border-radius:50%;z-index:2}button:focus-visible{outline:3px solid ${INK};outline-offset:8px}.t{position:absolute;left:-10px;right:-10px;bottom:0;text-align:center;-webkit-text-stroke:0;min-height:1.2em}`;
+  static css = `:host{width:${VW}px;height:${VH}px}button{position:absolute;left:calc(50% - ${VR}px);top:${VY - VR}px;width:${VR * 2}px;height:${VR * 2}px;border-radius:50%;z-index:2}button:focus-visible{outline:3px solid ${INK};outline-offset:8px}.t{position:absolute;left:0;right:0;bottom:0;text-align:center;-webkit-text-stroke:0;min-height:1.2em}`;
   bleed = [120, 120, 120, 100];
   html() {
     return `<button type="button" aria-pressed="false" aria-label="${this.safe('label', 'Voice')}"></button><span class="t" role="status">Tap to talk</span>`;
@@ -8556,12 +8556,12 @@ class LoudCopy extends Stage {
       try { await navigator.clipboard.writeText(val); } catch {}
       this.copied = 1.3; this.tone.x = 1; this.tone.to = 0; this.pop.v += 2.6;
       this.rope.kick(this.W / 2, 520, 42);
-      this.txt.textContent = 'Copied!';
+      if (this.txt) this.txt.textContent = 'Copied!';
       play('snap', 0.85, 1.05); play('kira', 0.45, 1.15);
       this.mark('star', { x: this.W - 14, y: -6, s: 19 });
       this.mark('ticks', { x: this.W / 2, y: 2, r: 44, len: 18, w: 0.9 });
       this.chips(this.W / 2, 4, 4, 0.7, 0.6);
-      this.st = [];
+      this.st.length = 0;
       const h = 58 * T.word, r = row(['pa','chi','tu'], h, -0.05);
       r.forEach((q, i) => this.stand(q.g, this.W / 2 + q.x - r.w / 2, 2, h, { delay: i * 0.04, from: [0, -130], tilt: [-0.06, 0, 0.06][i], bend: (x) => this.rope.at(x) }));
       setTimeout(() => { for (const s of [...this.st]) this.throw(s, rnd(-130, 130), -420, rnd(-4, 4)); }, 460);
@@ -8598,30 +8598,56 @@ class LoudHoldConfirm extends Stage {
   bleed = [260, 260, 260, 160];
   html() { return '<button type="button"><span class="t"><slot>Hold to Fire</slot></span></button>'; }
   setup() {
-    this.btn = this.$('button'); this.txt = this.$('.t'); this.p = 0; this.held = false; this.done = 0;
+    this.btn = this.$('button'); this.txt = this.$('.t'); this.base = this.textContent.trim() || 'Hold to Fire';
+    this.p = 0; this.held = false; this.done = 0; this.lastLabel = '';
     this.pop = this.spring(1, 460, 14); this.rope = new Rope(0, 220, 30, 2800, 19, 1400);
-    const down = (e) => { if (e.button) return; wake(); this.held = true; this.done = 0; go(this); };
-    const up = () => { this.held = false; go(this); };
+    const setLbl = (s) => { if (this.lastLabel !== s) { this.lastLabel = s; this.txt.textContent = s; } };
+    this._setLbl = setLbl;
+    const down = (e) => {
+      if (e.button && e.button !== 0) return;
+      wake(); this.held = true; this.done = 0; this.holdStart = performance.now();
+      try { if (e.pointerId !== undefined) this.btn.setPointerCapture(e.pointerId); } catch {}
+      this.emit('hold', { started: true }); go(this);
+    };
+    const up = (e) => {
+      if (!this.held) return;
+      this.held = false;
+      try { if (e?.pointerId !== undefined) this.btn.releasePointerCapture(e.pointerId); } catch {}
+      go(this);
+    };
+    this._up = up;
     this.btn.addEventListener('pointerdown', down);
-    for (const k of ['pointerup','pointerleave','pointercancel']) this.btn.addEventListener(k, up);
-    this.btn.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); down({}); } });
-    this.btn.addEventListener('keyup', up);
+    this.btn.addEventListener('pointerup', up);
+    this.btn.addEventListener('pointercancel', up);
+    this.btn.addEventListener('lostpointercapture', up);
+    this.btn.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down({}); } });
+    this.btn.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') up({}); });
   }
+  _in() { window.addEventListener('pointerup', this._up); }
+  _out() { window.removeEventListener('pointerup', this._up); }
   sized() { this.rope.span(0, this.W); }
   _fire() {
-    this.done = 1.1; this.p = 0; this.held = false; this.pop.v += 3.6;
+    this.done = 1.2; this.p = 0; this.held = false; this.pop.v += 3.6;
     this.rope.kick(this.W / 2, 760, 48);
     play('boom', 0.9, 1); play('don', 0.75, 1.05);
     this.burst(this.W / 2, 28, (this.W + 240) / 1000);
     this.puff(-8, 44, -60, -20, 44); this.puff(this.W + 8, 44, 60, -20, 44);
     this.chips(this.W / 2, 10, 9, 0.95, 0.85);
     this.mark('word', { g: ['do','n','e'], x: this.W / 2, y: -12, h: 72 * T.word, vx: 0, rot: -0.04, life: 0.65 });
+    this._setLbl('SMASHED!');
     this.emit('confirm', { fired: true });
   }
   step(dt) {
-    if (this.held) { this.p = clamp(this.p + dt * 1.15); this.tremble = this.p * 2.5; if (this.p >= 1) this._fire(); }
-    else { this.p = Math.max(0, this.p - dt * 2.6); this.tremble = 0; }
-    if (this.done > 0) this.done = Math.max(0, this.done - dt);
+    if (this.held) {
+      this.p = clamp((performance.now() - (this.holdStart || performance.now())) / 900);
+      this.tremble = this.p * 2.5;
+      this._setLbl(Math.round(this.p * 100) + '%');
+      if (this.p >= 1) this._fire();
+    } else {
+      this.p = Math.max(0, this.p - dt * 2.4); this.tremble = 0;
+      if (this.done <= 0) this._setLbl(this.base);
+    }
+    if (this.done > 0) { this.done = Math.max(0, this.done - dt); if (this.done === 0) this._setLbl(this.base); }
     return this.rope.step(dt) || this.held || this.p > 0 || this.done > 0;
   }
   paint(g) {
@@ -8636,7 +8662,6 @@ class LoudHoldConfirm extends Stage {
       g.restore();
     }
     edge(g, p); g.restore();
-    this.txt.textContent = this.done > 0 ? 'SMASHED!' : this.held ? Math.round(this.p * 100) + '%' : (this.textContent.trim() || 'Hold to Fire');
     this.marks('puff', 'word'); this.loose();
   }
 }
@@ -8659,11 +8684,12 @@ class LoudSplitBtn extends Stage {
     this.open = false; this.pop = this.spring(1, 480, 15); this.rope = new Rope(0, 236, 28, 3000, 20, 1500);
     const m = this.$('#m'), goBtn = this.$('#go');
     goBtn.addEventListener('click', () => { wake(); this.pop.v += 2.5; this.rope.kick(90, 480, 44); play('don', 0.65, 1.05); this.mark('word', { g: ['do','n','e'], x: 90, y: -8, h: 52 * T.word, vx: 0, life: 0.5 }); this.emit('action', { label: goBtn.textContent }); go(this); });
-    this.$('#tg').addEventListener('click', () => { wake(); this.open = !this.open; m.hidden = !this.open; play('paka', 0.65, this.open ? 1 : 1.15); this.mark('ticks', { x: this.W - 24, y: 26, r: 30, len: 14, w: 0.8 }); this.emit('toggle', { open: this.open }); go(this); });
+    this.$('#tg').addEventListener('click', () => { wake(); this.open = !this.open; m.hidden = !this.open; m.style.boxShadow = '4px 4px 0 ' + T.flat; play('paka', 0.65, this.open ? 1 : 1.15); this.mark('ticks', { x: this.W - 24, y: 26, r: 30, len: 14, w: 0.8 }); this.emit('toggle', { open: this.open }); go(this); });
     this.root.querySelectorAll('.it').forEach((b) => b.addEventListener('click', () => { goBtn.textContent = b.textContent; this.open = false; m.hidden = true; play('switch', 0.6, 1.1); this.emit('select', { label: b.textContent }); go(this); }));
-    const off = (e) => { if (!e.composedPath().includes(this)) { this.open = false; m.hidden = true; } };
-    document.addEventListener('pointerdown', off, true);
+    this._off = (e) => { if (!e.composedPath().includes(this)) { this.open = false; m.hidden = true; } };
   }
+  _in() { document.addEventListener('pointerdown', this._off, true); }
+  _out() { document.removeEventListener('pointerdown', this._off, true); }
   sized() { this.rope.span(0, this.W); }
   step(dt) { return this.rope.step(dt); }
   paint(g) {
@@ -9004,7 +9030,7 @@ const T = Object.create(BASE_T);
 const knobs = (d) => { for (const k in d) T[k] = d[k].value; };
 
 class LoudTextarea extends Stage {
-  static css = `:host{width:290px;height:108px}textarea{position:relative;z-index:2;width:100%;height:84px;padding:12px 14px;border:0;background:transparent;font:700 14.5px/1.35 ${FONT};resize:none;outline:none}.cnt{position:relative;z-index:2;text-align:right;font-size:12px;font-weight:800;padding:0 12px 4px;color:#555}`;
+  static css = `:host{width:290px;height:108px}textarea{position:relative;z-index:2;width:100%;height:78px;padding:12px 14px 4px;border:0;background:transparent;font:700 14.5px/1.35 ${FONT};resize:none;outline:none}.cnt{position:relative;z-index:2;text-align:right;font-size:12px;font-weight:800;padding:2px 14px 6px;color:#555}`;
   bleed = [150, 140, 150, 120];
   html() { return '<textarea id="ta" placeholder="Write loud notes...">Drop manga SFX here!</textarea><div class="cnt" id="cn">20 / 160</div>'; }
   setup() {
@@ -9033,9 +9059,9 @@ const T = Object.create(BASE_T);
 const knobs = (d) => { for (const k in d) T[k] = d[k].value; };
 
 class LoudOtp extends Stage {
-  static css = `:host{width:236px;height:76px}.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.row input{width:100%;height:54px;text-align:center;font:900 22px/1 ${FONT}}.st{position:relative;z-index:2;text-align:center;font-size:12px;font-weight:800;margin-top:6px;color:#555}`;
+  static css = `:host{width:236px;height:86px}.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:54px}.row input{width:100%;height:54px;text-align:center;font:900 22px/1 ${FONT}}.ost{position:relative;z-index:2;text-align:center;font-size:12.5px;font-weight:800;margin-top:12px;color:#555}`;
   bleed = [180, 170, 180, 150];
-  html() { return '<div class="row">' + [0,1,2,3].map((i) => '<input maxlength="1" inputmode="numeric" aria-label="Digit ' + (i+1) + '">').join('') + '</div><div class="st" id="st">Try 1234</div>'; }
+  html() { return '<div class="row">' + [0,1,2,3].map((i) => '<input maxlength="1" inputmode="numeric" aria-label="Digit ' + (i+1) + '">').join('') + '</div><div class="ost" id="st">Try 1234</div>'; }
   setup() {
     this.ok = false; this.bad = 0; this.ins = [...this.root.querySelectorAll('input')];
     const check = () => {
@@ -9097,6 +9123,7 @@ class LoudTags extends Stage {
         b.onclick = () => { wake(); this.tags.splice(i, 1); play('swish', 0.6, 1.2); this.chips(60 + i * 44, 18, 3, 0.55, 0.5); draw(); this.emit('change', { tags: this.tags }); go(this); };
         w.insertBefore(b, inp);
       });
+      requestAnimationFrame(() => { this._size?.(); go(this); });
     };
     inp.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && inp.value.trim()) {
@@ -9614,9 +9641,11 @@ class LoudPopover extends Stage {
       wake(); pp.hidden = !pp.hidden; pp.style.boxShadow = '4px 4px 0 ' + T.flat;
       play('paka', 0.6, pp.hidden ? 0.9 : 1.15); this.emit('toggle', { open: !pp.hidden }); go(this);
     });
-    document.addEventListener('pointerdown', (e) => { if (!e.composedPath().includes(this)) pp.hidden = true; }, true);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pp.hidden = true; });
+    this._off = (e) => { if (!e.composedPath().includes(this)) pp.hidden = true; };
+    this._esc = (e) => { if (e.key === 'Escape') pp.hidden = true; };
   }
+  _in() { document.addEventListener('pointerdown', this._off, true); document.addEventListener('keydown', this._esc); }
+  _out() { document.removeEventListener('pointerdown', this._off, true); document.removeEventListener('keydown', this._esc); }
   paint(g) { const p = slab(0, 0, this.W, 50, 14); box(g, p, 4); edge(g, p); }
 }
 define('loud-popover', LoudPopover);
@@ -9820,7 +9849,9 @@ class LoudAccordion extends Stage {
     const bds = [...this.root.querySelectorAll('.bd')];
     this.root.querySelectorAll('.hd').forEach((h, i) => h.addEventListener('click', () => {
       wake(); const open = bds[i].hidden; bds[i].hidden = !open; h.lastChild.textContent = open ? '-' : '+';
-      play('paka', 0.55, open ? 1.1 : 0.9); this._size(); this.emit('toggle', { index: i, open }); go(this);
+      play('paka', 0.55, open ? 1.1 : 0.9);
+      requestAnimationFrame(() => { this._size(); go(this); });
+      this.emit('toggle', { index: i, open }); go(this);
     }));
   }
   paint(g) { const p = slab(0, 0, this.W, Math.max(96, this.HH), 16); box(g, p, 4.4); edge(g, p); }
@@ -10109,9 +10140,9 @@ const T = Object.create(BASE_T);
 const knobs = (d) => { for (const k in d) T[k] = d[k].value; };
 
 class LoudKbdCombo extends Stage {
-  static css = `:host{width:236px;height:52px}.row{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;height:52px;font-weight:900;font-size:14px}.row button{padding:8px 14px;font-weight:900}`;
+  static css = `:host{width:220px;height:52px}.row{position:relative;z-index:2;display:grid;grid-template-columns:62px 18px 66px 18px 56px;align-items:center;height:52px;font-weight:900;font-size:14px;text-align:center}.row button{height:38px;width:100%;font-weight:900;display:grid;place-items:center}`;
   bleed = [120, 110, 120, 100];
-  html() { return '<div class="row"><button type="button" data-i="0">Ctrl</button>+<button type="button" data-i="1">Shift</button>+<button type="button" data-i="2">K</button></div>'; }
+  html() { return '<div class="row"><button type="button" data-i="0">Ctrl</button><span>+</span><button type="button" data-i="1">Shift</button><span>+</span><button type="button" data-i="2">K</button></div>'; }
   setup() {
     this.kp = [0,1,2].map(()=>this.spring(0,560,15));
     const hit = (i) => { wake(); this.kp[i].x = 5; this.kp[i].to = 0; play('key', 0.65, 0.9 + i * 0.14); this.emit('key', { key: ['Ctrl','Shift','K'][i] }); go(this); };
@@ -10121,7 +10152,7 @@ class LoudKbdCombo extends Stage {
   _in() { window.addEventListener('keydown', this._onK); }
   _out() { window.removeEventListener('keydown', this._onK); }
   paint(g) {
-    const pos = [[4,58],[78,66],[164,56]];
+    const pos = [[0,62],[80,66],[164,56]];
     pos.forEach(([x,w],i) => {
       const y = this.kp[i].x, p = slab(x, 6 + y, w, 38, 10);
       box(g, p, 4 - y * 0.6); if (y > 0.3) { g.save(); g.clip(p); g.fillStyle = T.flat; g.fill(p); g.restore(); } edge(g, p, 2.8);

@@ -1160,9 +1160,9 @@ const define = (tag, cls) => {
 
 
 class LoudOtp extends Stage {
-  static css = `:host{width:236px;height:76px}.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.row input{width:100%;height:54px;text-align:center;font:900 22px/1 ${FONT}}.st{position:relative;z-index:2;text-align:center;font-size:12px;font-weight:800;margin-top:6px;color:#555}`;
+  static css = `:host{width:236px;height:86px}.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:54px}.row input{width:100%;height:54px;text-align:center;font:900 22px/1 ${FONT}}.ost{position:relative;z-index:2;text-align:center;font-size:12.5px;font-weight:800;margin-top:12px;color:#555}`;
   bleed = [180, 170, 180, 150];
-  html() { return '<div class="row">' + [0,1,2,3].map((i) => '<input maxlength="1" inputmode="numeric" aria-label="Digit ' + (i+1) + '">').join('') + '</div><div class="st" id="st">Try 1234</div>'; }
+  html() { return '<div class="row">' + [0,1,2,3].map((i) => '<input maxlength="1" inputmode="numeric" aria-label="Digit ' + (i+1) + '">').join('') + '</div><div class="ost" id="st">Try 1234</div>'; }
   setup() {
     this.ok = false; this.bad = 0; this.ins = [...this.root.querySelectorAll('input')];
     const check = () => {
