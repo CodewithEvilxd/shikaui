@@ -1,0 +1,969 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "z-impact",
+  "homepage": "https://shikaui.vercel.app/z-impact/",
+  "items": [
+    {
+      "name": "z-impact-slider",
+      "type": "registry:component",
+      "title": "Impact Slider",
+      "description": "Plain slider until grabbed: bold ド slams left, brush dash ー stretches as the fill, ン!! blasts at 100%, シーーン writes at 0%.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/slider/slider.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-button",
+      "type": "registry:component",
+      "title": "Slam Button",
+      "description": "Press and bold ド・ン・! fall one by one, denting the elastic edge with creases & puffy clouds. Hold to trigger a splash burst.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/button/button.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-toggle",
+      "type": "registry:component",
+      "title": "Kachi Toggle",
+      "description": "Oversized bold カチッ stamps in, physically shoves the smeared white pill knob right, and fills the track.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/toggle/toggle.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-checkbox",
+      "type": "registry:component",
+      "title": "RE Checkmark",
+      "description": "Razor-sharp Katakana レ slams into the box, punching boldly past the top-right edge with 6 radial wedges.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/checkbox/checkbox.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-input",
+      "type": "registry:component",
+      "title": "Kinetic Field",
+      "description": "Brush カ and タ hop off the exact caret faster & higher as you type. Enter slams ターン! launching your line.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/input/input.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-progress",
+      "type": "registry:component",
+      "title": "Rumble Progress",
+      "description": "Halftone fill drives a continuous Web Audio rumble as 6 larger ゴ burst across the bar; at 100% spiked black ink wipes them flying.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/progress/progress.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-inbox",
+      "type": "registry:component",
+      "title": "Swipe Inbox",
+      "description": "Archive each message with a flying サッ whoosh. Empty all three to reveal ultra-thin シーーン silence and an Undo button.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/inbox/inbox.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-toast",
+      "type": "registry:component",
+      "title": "Cork Toast",
+      "description": "Trigger to burst ポン above an inflating halftone pill with flanking comic puffs.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/toast/toast.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-orb",
+      "type": "registry:component",
+      "title": "Agent Orb",
+      "description": "One ball, eight agent states: idle, listening (ジー), thinking (orbiting グルグル), working (カタカタ), talking (ペラペラ), needs you (トントン), done (ジャーン!) and error (ガーン!).",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/orb/orb.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-range",
+      "type": "registry:component",
+      "title": "Elastic Range",
+      "description": "Pull apart to stretch ビ・ヨ・ー・ン wide & thin; push close for tall & tight; release to twang & fling letters off.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/range/range.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-approve",
+      "type": "registry:component",
+      "title": "Slide to Approve",
+      "description": "Drag the heavy knob across — dust & ズ stamp every quarter until ガシャン! slams down sweeping spiked black ink.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/approve/approve.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-tabs",
+      "type": "registry:component",
+      "title": "Dash Tabs",
+      "description": "Black pill shoots to the chosen tab leaving halftone & spikes behind, stops dead, while シュッ flies past.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/tabs/tabs.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-stepper",
+      "type": "registry:component",
+      "title": "Poko Stepper",
+      "description": "Plus bulges the elastic capsule upward popping ポコ above; minus dents downward squeezing ペコ underneath.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/stepper/stepper.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-rating",
+      "type": "registry:component",
+      "title": "Kira Star Rating",
+      "description": "Crisp white pill with 5 hand-inked stars that stamp solid black & pop up. Hit all 5 for sweeping キラキラ & comic glints.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/rating/rating.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-like",
+      "type": "registry:component",
+      "title": "Doki Like",
+      "description": "One heartbeat lands ド on beat one, キッ on beat two with bold curved arcs and rolling digits. Unlike wilts シュン.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/like/like.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-dropdown",
+      "type": "registry:component",
+      "title": "Lid Dropdown",
+      "description": "Button acts as a comic hinged lid opening a floating halftone list cleanly without overlapping neighbors.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/dropdown/dropdown.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-dial",
+      "type": "registry:component",
+      "title": "Master Dial",
+      "description": "Rotary comic knob encircled by exponentially growing painted ド marks wrapping tight from whisper to shout.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/dial/dial.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-voice",
+      "type": "registry:component",
+      "title": "Pulse Voice",
+      "description": "Toggle to turn solid black ink & emit pulsing comic rings cycling mumble (ボソ), talk (ペラ), and shout (ワーーッ!).",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/voice/voice.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-chat",
+      "type": "registry:component",
+      "title": "Slam Chat",
+      "description": "Hit Enter or Send to hurl your bubble upward with ビュン; canned agent reply stamps back word by word knocking ト off.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/chat/chat.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-delete",
+      "type": "registry:component",
+      "title": "Crack Delete",
+      "description": "First tap dims quiet with thin シーーン. Confirm shatters along jagged lightning cracks into 8 tumbling shards; Undo rewinds.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/delete/delete.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-drop",
+      "type": "registry:component",
+      "title": "Weight File Drop",
+      "description": "Tap a scaled sample file or drop your own — 2 KB taps ポトッ, 4 MB thuds ドサッ, 2 GB slams ズシーン with folded paper sheets.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/drop/drop.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-timer",
+      "type": "registry:component",
+      "title": "Alarm Timer",
+      "description": "Slanted chisel-ink countdown with Start, +10 sec, and Reset. Ominous ゴゴゴ dread rises behind the card while running.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/timer/timer.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-keypad",
+      "type": "registry:component",
+      "title": "PIN Keypad",
+      "description": "Circular halftone keypad with slanted chisel digits. Every tap jolts neighbor keys; wrong code drops bouncing dots.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/keypad/keypad.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-bell",
+      "type": "registry:component",
+      "title": "Heap Bell",
+      "description": "Tap +2 Dings to scatter swaying リ・ン strokes above the comic bell tile. Tap the bell to fling the entire heap flying!",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/bell/bell.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-copy",
+      "type": "registry:component",
+      "title": "Copy Slam",
+      "description": "Copies text to clipboard as a word stamps and flashes yellow.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/copy/copy.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-hold-confirm",
+      "type": "registry:component",
+      "title": "Hold to Smash",
+      "description": "Hold down to build pressure and halftone, exploding at 100%.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/hold-confirm/hold-confirm.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-split-btn",
+      "type": "registry:component",
+      "title": "Split Action Lid",
+      "description": "Primary action plus a hinged comic lid revealing 3 quick choices.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/split-btn/split-btn.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-fab",
+      "type": "registry:component",
+      "title": "Orbiting FAB Burst",
+      "description": "Round ink action trigger bursting 3 comic mini-buttons around it.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/fab/fab.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-undo-btn",
+      "type": "registry:component",
+      "title": "Rewind Undo",
+      "description": "Rewinds the last step throwing backward speedlines and popping a chip.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/undo-btn/undo-btn.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-download",
+      "type": "registry:component",
+      "title": "Drop Download",
+      "description": "Animated download fill slamming down a ready chip at 100%.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/download/download.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-share",
+      "type": "registry:component",
+      "title": "Burst Share",
+      "description": "Shares URL with a punchy comic burst, star sparks & clipboard copy.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/share/share.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-refresh",
+      "type": "registry:component",
+      "title": "Spin Reload Disc",
+      "description": "Round comic refresh disc whipping 360 degrees with whoosh & chime.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/refresh/refresh.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-bookmark",
+      "type": "registry:component",
+      "title": "Stamp Bookmark",
+      "description": "Toggles saved state dropping a yellow halftone bookmark slam.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/bookmark/bookmark.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-upvote",
+      "type": "registry:component",
+      "title": "Rocket Upvote",
+      "description": "Vote badge that bounces upward launching flying yellow ticks on each tap.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/upvote/upvote.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-search",
+      "type": "registry:component",
+      "title": "Comic Search Bar",
+      "description": "Search input showing live match count and slamming clear key.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/search/search.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-password",
+      "type": "registry:component",
+      "title": "Shutter Password",
+      "description": "Password box with a hinged eye-shutter snapping open to reveal secrets.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/password/password.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-textarea",
+      "type": "registry:component",
+      "title": "Impact Note Pad",
+      "description": "Multi-line manga note box whose border shakes as you type faster.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/textarea/textarea.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-otp",
+      "type": "registry:component",
+      "title": "4-Box OTP Slam",
+      "description": "Four chunky digit slots checking code 1234 with shake or chime burst.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/otp/otp.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-tags",
+      "type": "registry:component",
+      "title": "Stamp Tag Box",
+      "description": "Interactive chip field — press Enter to stamp a tag, click to flick off.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/tags/tags.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-radio",
+      "type": "registry:component",
+      "title": "Slam Radio Stack",
+      "description": "Three-option radio stack with halftone dot bounce and crisp click.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/radio/radio.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-switch-group",
+      "type": "registry:component",
+      "title": "Switch Panel",
+      "description": "Tactile settings panel flipping halftone toggle pills with audio clicks.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/switch-group/switch-group.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-segmented",
+      "type": "registry:component",
+      "title": "Dash Segmented",
+      "description": "Three-option capsule where a hard halftone pill slams to the active tab.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/segmented/segmented.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-date-pill",
+      "type": "registry:component",
+      "title": "Flip Date Pill",
+      "description": "Steps dates backward/forward with a snappy comic card bounce.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/date-pill/date-pill.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-color-swatch",
+      "type": "registry:component",
+      "title": "Second-Ink Swapper",
+      "description": "Switches the global second-ink accent across all controls on the page.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/color-swatch/color-swatch.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-meter",
+      "type": "registry:component",
+      "title": "Block Power Meter",
+      "description": "Interactive 8-block gauge — click any bar to slam levels upward.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/meter/meter.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-speedometer",
+      "type": "registry:component",
+      "title": "Redline Gauge",
+      "description": "Tap to rev the needle higher until it sparks and shakes at max.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/speedometer/speedometer.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-battery",
+      "type": "registry:component",
+      "title": "Charge Battery",
+      "description": "Tap to step charge 0% -> 100% with electric yellow halftone sparks.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/battery/battery.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-equalizer",
+      "type": "registry:component",
+      "title": "Bouncing EQ",
+      "description": "Tap to toggle bouncing halftone equalizer bars dancing on audio.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/equalizer/equalizer.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-pitch-pad",
+      "type": "registry:component",
+      "title": "XY Synth Pad",
+      "description": "2D halftone touch pad moving a crosshair and firing pitch chimes.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/pitch-pad/pitch-pad.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-tilt-card",
+      "type": "registry:component",
+      "title": "Halftone Foil Card",
+      "description": "Collectible manga card tilting toward the cursor with sweeping sheen.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/tilt-card/tilt-card.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-power-bar",
+      "type": "registry:component",
+      "title": "Tap Power Bar",
+      "description": "Mash the bar to charge power up to 100% with shaking impact burst.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/power-bar/power-bar.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-volume-bars",
+      "type": "registry:component",
+      "title": "Impactness Steps",
+      "description": "Interactive 6-step speaker impact ramp with pitch-scaled clicks.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/volume-bars/volume-bars.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-alert",
+      "type": "registry:component",
+      "title": "Shock Alert Bar",
+      "description": "Dismissible warning card vibrating on press and puffing away cleanly.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/alert/alert.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-banner",
+      "type": "registry:component",
+      "title": "Impact Banner",
+      "description": "Full-width comic announcement strip with yellow burst CTA button.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/banner/banner.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-tooltip",
+      "type": "registry:component",
+      "title": "Speech Tooltip",
+      "description": "Comic speech-bubble tooltip snapping out cleanly above the trigger.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/tooltip/tooltip.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-popover",
+      "type": "registry:component",
+      "title": "Hinged Popover",
+      "description": "Interactive info popover card dismissed cleanly by Escape or outside tap.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/popover/popover.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-badge",
+      "type": "registry:component",
+      "title": "Cycle Stamp Badge",
+      "description": "Compact comic badge cycling states with bounce pop and crisp tick.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/badge/badge.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-spinner",
+      "type": "registry:component",
+      "title": "Swirl Loader",
+      "description": "Spinning ink loader arc toggling between calm idle and turbo spin.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/spinner/spinner.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-skeleton",
+      "type": "registry:component",
+      "title": "Halftone Skeleton",
+      "description": "Animated halftone shimmer bars that pop open real content when clicked.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/skeleton/skeleton.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-confetti",
+      "type": "registry:component",
+      "title": "Comic Burst Blast",
+      "description": "Blasts halftone chips, comic puffs, yellow impact frame & stars on tap.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/confetti/confetti.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-modal-trigger",
+      "type": "registry:component",
+      "title": "Comic Modal Portal",
+      "description": "Opens a body-level comic modal with halftone shadow & Escape close.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/modal-trigger/modal-trigger.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-drawer-trigger",
+      "type": "registry:component",
+      "title": "Slide Drawer Portal",
+      "description": "Launches an ink-framed side drawer portal with Escape/backdrop close.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/drawer-trigger/drawer-trigger.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-accordion",
+      "type": "registry:component",
+      "title": "Slam Accordion",
+      "description": "Expandable comic FAQ card with crisp yellow indicator bars.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/accordion/accordion.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-breadcrumb",
+      "type": "registry:component",
+      "title": "Trail Breadcrumb",
+      "description": "Clickable comic path stamping electric yellow behind the active stop.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/breadcrumb/breadcrumb.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-pagination",
+      "type": "registry:component",
+      "title": "Page Flipper",
+      "description": "Chunky numbered pager hopping a halftone yellow pill on click.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/pagination/pagination.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-card",
+      "type": "registry:component",
+      "title": "Flip Comic Card",
+      "description": "Interactive two-sided manga card with halftone edge & flip pop.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/card/card.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-table",
+      "type": "registry:component",
+      "title": "Sortable Ink Table",
+      "description": "Comic data table with halftone yellow header row and live sorting.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/table/table.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-kanban",
+      "type": "registry:component",
+      "title": "Slam Kanban",
+      "description": "Mini 3-column comic sprint board with + Task stamping button.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/kanban/kanban.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-checklist",
+      "type": "registry:component",
+      "title": "RE Checklist",
+      "description": "Mini todo list where checking every row bursts gold stars & chime.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/checklist/checklist.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-stopwatch",
+      "type": "registry:component",
+      "title": "Tick Stopwatch",
+      "description": "Real ticking comic stopwatch with Start/Pause, Reset & chime ticks.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/stopwatch/stopwatch.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-dice",
+      "type": "registry:component",
+      "title": "Impact Dice",
+      "description": "Physics comic die slamming down with a random roll & flying chips.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/dice/dice.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-coin-flip",
+      "type": "registry:component",
+      "title": "Coin Flip Chime",
+      "description": "Shiny halftone comic coin flipping with crisp chime & star glint.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/coin-flip/coin-flip.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-drum-pad",
+      "type": "registry:component",
+      "title": "4-Pad SFX Board",
+      "description": "Four comic pads triggering synthesized DON, BOOM, CLANG & GONG hits.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/drum-pad/drum-pad.js",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "z-impact-kbd-combo",
+      "type": "registry:component",
+      "title": "Live Keycap Row",
+      "description": "Interactive Ctrl + Shift + K keycaps reacting to click or keyboard press.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
+      "files": [
+        {
+          "path": "z-impact/kbd-combo/kbd-combo.js",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

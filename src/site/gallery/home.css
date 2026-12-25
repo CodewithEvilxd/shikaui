@@ -3068,21 +3068,21 @@ html[data-day="night"] .pro-weights { background: #1B1916; border-color: rgba(25
   .folder-shell[data-vol="z-crayon"] .db-card { width: 82px; margin-inline: -7px; }
   .folder-shell[data-vol="z-crayon"] .db-card .db-tag { font-size: 9px; padding: 2px 6px; letter-spacing: .04em; }
 }
-.folder-shell[data-vol="z-loud"] .pocket-head-tag { background: #0b0b0b; border-color: #0b0b0b; color: #FFD900; }
-.folder-shell[data-vol="z-loud"] .folder-pocket { background-color: #FEF9F5; background-image: radial-gradient(rgba(11, 11, 11, .11) 1.1px, transparent 1.1px); background-size: 12px 12px; border-color: #0b0b0b; }
-.folder-shell[data-vol="z-loud"] .folder-cta { background: #FFD900; color: #0b0b0b; border-color: #0b0b0b; box-shadow: 4px 4px 0 #0b0b0b; }
-.folder-shell[data-vol="z-loud"] .folder-card:hover .folder-cta { background: #0b0b0b; color: #FFD900; }
-.folder-shell[data-vol="z-loud"] .folder-tab { background: #FFD900; border-color: #0b0b0b; color: #0b0b0b; }
-.folder-shell[data-vol="z-loud"] .folder-mini-cap { background: #FEF9F5; border-color: #0b0b0b; }
-.folder-shell[data-vol="z-loud"] .pocket-hand { color: #0b0b0b; font-weight: 800; }
-.folder-shell[data-vol="z-loud"] .cr-head-dot { width: 28px; height: 28px; border-radius: 9px; border: 2px solid #0b0b0b; object-fit: cover; background: #fff; box-shadow: 2px 2px 0 #FFD900; }
-.folder-shell[data-vol="z-loud"] .db-card { width: 108px; border: 2.5px solid #0b0b0b; box-shadow: 4px 4px 0 #FFD900; margin-inline: -4px; }
-.folder-shell[data-vol="z-loud"] .db-card .cr-mascot { background: #fff; }
+.folder-shell[data-vol="z-impact"] .pocket-head-tag { background: #0b0b0b; border-color: #0b0b0b; color: #FFD900; }
+.folder-shell[data-vol="z-impact"] .folder-pocket { background-color: #FEF9F5; background-image: radial-gradient(rgba(11, 11, 11, .11) 1.1px, transparent 1.1px); background-size: 12px 12px; border-color: #0b0b0b; }
+.folder-shell[data-vol="z-impact"] .folder-cta { background: #FFD900; color: #0b0b0b; border-color: #0b0b0b; box-shadow: 4px 4px 0 #0b0b0b; }
+.folder-shell[data-vol="z-impact"] .folder-card:hover .folder-cta { background: #0b0b0b; color: #FFD900; }
+.folder-shell[data-vol="z-impact"] .folder-tab { background: #FFD900; border-color: #0b0b0b; color: #0b0b0b; }
+.folder-shell[data-vol="z-impact"] .folder-mini-cap { background: #FEF9F5; border-color: #0b0b0b; }
+.folder-shell[data-vol="z-impact"] .pocket-hand { color: #0b0b0b; font-weight: 800; }
+.folder-shell[data-vol="z-impact"] .cr-head-dot { width: 28px; height: 28px; border-radius: 9px; border: 2px solid #0b0b0b; object-fit: cover; background: #fff; box-shadow: 2px 2px 0 #FFD900; }
+.folder-shell[data-vol="z-impact"] .db-card { width: 108px; border: 2.5px solid #0b0b0b; box-shadow: 4px 4px 0 #FFD900; margin-inline: -4px; }
+.folder-shell[data-vol="z-impact"] .db-card .cr-mascot { background: #fff; }
 @media (max-width: 640px) {
-  .folder-shell[data-vol="z-loud"] .pocket-head { position: relative; z-index: 6; margin-bottom: 14px; }
-  .folder-shell[data-vol="z-loud"] .pocket-stickers { margin-top: 12px; height: 158px; }
-  .folder-shell[data-vol="z-loud"] .db-card { width: 96px; margin-inline: -5px; }
-  .folder-shell[data-vol="z-loud"] .db-card-tag { font-size: 9.5px; padding: 2px 6px; letter-spacing: .04em; }
+  .folder-shell[data-vol="z-impact"] .pocket-head { position: relative; z-index: 6; margin-bottom: 14px; }
+  .folder-shell[data-vol="z-impact"] .pocket-stickers { margin-top: 12px; height: 158px; }
+  .folder-shell[data-vol="z-impact"] .db-card { width: 96px; margin-inline: -5px; }
+  .folder-shell[data-vol="z-impact"] .db-card-tag { font-size: 9.5px; padding: 2px 6px; letter-spacing: .04em; }
 }
 .pocket-head-stks { display: inline-flex; align-items: center; gap: 8px; }
 .pocket-head-stks svg.st, .pocket-head-stks img.nb { width: 30px; height: 30px; filter: drop-shadow(0 3px 6px rgba(23, 21, 15, .18)); }
@@ -3185,11 +3185,11 @@ html[data-day="night"] .folder-shell[data-vol="z-sakuga"] .folder-pocket { backg
 html[data-day="night"] .folder-shell[data-vol="z-crayon"] .folder-tab { background: #1A2336; border-color: #364564; border-bottom-color: #1A1814; color: #72B3FF; }
 html[data-day="night"] .folder-shell[data-vol="z-crayon"] .folder-pocket { background-color: #141926; }
 html[data-day="night"] .folder-shell[data-vol="z-crayon"] .pocket-hand { color: #72B3FF; }
-html[data-day="night"] .folder-shell[data-vol="z-loud"] .folder-tab { background: #2A2408; border-color: #FFD900; border-bottom-color: #1A1814; color: #FFD900; }
-html[data-day="night"] .folder-shell[data-vol="z-loud"] .folder-pocket { background-color: #1A1812; background-image: radial-gradient(rgba(255, 217, 0, .14) 1px, transparent 1px); background-size: 12px 12px; border-color: #423B1F; }
-html[data-day="night"] .folder-shell[data-vol="z-loud"] .folder-mini-cap { background: rgba(255, 217, 0, .1); border-color: rgba(255, 217, 0, .28); }
-html[data-day="night"] .folder-shell[data-vol="z-loud"] .pocket-hand { color: #FFD900; }
-html[data-day="night"] .folder-shell[data-vol="z-loud"] .folder-cta { background: #FFD900; color: #0b0b0b; border-color: transparent; box-shadow: 4px 4px 0 rgba(255, 255, 255, .24); }
+html[data-day="night"] .folder-shell[data-vol="z-impact"] .folder-tab { background: #2A2408; border-color: #FFD900; border-bottom-color: #1A1814; color: #FFD900; }
+html[data-day="night"] .folder-shell[data-vol="z-impact"] .folder-pocket { background-color: #1A1812; background-image: radial-gradient(rgba(255, 217, 0, .14) 1px, transparent 1px); background-size: 12px 12px; border-color: #423B1F; }
+html[data-day="night"] .folder-shell[data-vol="z-impact"] .folder-mini-cap { background: rgba(255, 217, 0, .1); border-color: rgba(255, 217, 0, .28); }
+html[data-day="night"] .folder-shell[data-vol="z-impact"] .pocket-hand { color: #FFD900; }
+html[data-day="night"] .folder-shell[data-vol="z-impact"] .folder-cta { background: #FFD900; color: #0b0b0b; border-color: transparent; box-shadow: 4px 4px 0 rgba(255, 255, 255, .24); }
 html[data-day="night"] .pocket-hand { color: #FDE68A; }
 html[data-day="night"] .pocket-head-tag { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .16); color: #FFC629; }
 html[data-day="night"] .folder-shell[data-vol="z-sakuga"] .pocket-head-tag { color: #FCA5A5; }

@@ -120,33 +120,33 @@ export const collections = [
   highlights: ['Core Craft (25)', 'Forms & Inputs (25)', 'Overlays (20)', 'Widgets (30)', '9 Wax Crayons']
  },
  {
-  id: 'z-loud',
+  id: 'z-impact',
   vol: 'VOL. 04',
   status: 'new',
-  title: 'Z-LOUD',
-  subtitle: 'Manga SFX & Rope-Physics Web Component Suite',
-  href: 'z-loud/',
+  title: 'Z-IMPACT',
+  subtitle: 'Manga SFX & Elastic-Physics Web Component Suite',
+  href: 'z-impact/',
   count: 74,
-  badge: '74 LOUD CONTROLS · NEW',
+  badge: '74 IMPACT CONTROLS · NEW',
   accent: '#FFD900',
-  tabImg: 'z-loud/assets/mascots/cat-loud.webp',
-  titleImg: 'z-loud/assets/mascots/bot-loud.webp',
-  headImgs: ['z-loud/assets/mascots/cat-loud.webp', 'z-loud/assets/mascots/shiba-loud.webp'],
-  lipImg: 'z-loud/assets/mascots/shiba-loud.webp',
+  tabImg: 'z-impact/assets/mascots/cat-impact.webp',
+  titleImg: 'z-impact/assets/mascots/bot-impact.webp',
+  headImgs: ['z-impact/assets/mascots/cat-impact.webp', 'z-impact/assets/mascots/shiba-impact.webp'],
+  lipImg: 'z-impact/assets/mascots/shiba-impact.webp',
   pocketTag: 'MANGA SFX · #01–#74',
   pocketHand: '74 original manga-physics controls →',
-  vaultTitle: 'Z-Loud Vault',
+  vaultTitle: 'Z-Impact Vault',
   vaultSub: '74 original controls + 20 synthesized SFX',
   miniFeatures: [
-   { img: 'z-loud/assets/mascots/cat-loud.webp', label: '24 Core Manga' },
-   { img: 'z-loud/assets/mascots/bot-loud.webp', label: '50 Action & Data' },
-   { img: 'z-loud/assets/mascots/shiba-loud.webp', label: '20 Web Audio SFX' },
-   { img: 'z-loud/assets/mascots/cat-loud.webp', label: 'Elastic & Halftone' }
+   { img: 'z-impact/assets/mascots/cat-impact.webp', label: '24 Core Manga' },
+   { img: 'z-impact/assets/mascots/bot-impact.webp', label: '50 Action & Data' },
+   { img: 'z-impact/assets/mascots/shiba-impact.webp', label: '20 Web Audio SFX' },
+   { img: 'z-impact/assets/mascots/cat-impact.webp', label: 'Elastic & Halftone' }
   ],
   foilCards: [
-   { img: 'z-loud/assets/mascots/cat-loud.webp', tag: 'CAT', r: -10, ty: 8, hx: -12, acc: '#FFD900', bg: 'linear-gradient(155deg,#FFF4A8 0%,#FFD900 100%)' },
-   { img: 'z-loud/assets/mascots/bot-loud.webp', tag: 'BOT', r: 0, ty: -6, hx: 0, acc: '#FF4095', bg: 'linear-gradient(155deg,#FFE4EF 0%,#FFB3D4 100%)', center: true },
-   { img: 'z-loud/assets/mascots/shiba-loud.webp', tag: 'SHIBA', r: 10, ty: 8, hx: 12, acc: '#38BDF8', bg: 'linear-gradient(155deg,#E0F4FF 0%,#93DCFF 100%)' }
+   { img: 'z-impact/assets/mascots/cat-impact.webp', tag: 'CAT', r: -10, ty: 8, hx: -12, acc: '#FFD900', bg: 'linear-gradient(155deg,#FFF4A8 0%,#FFD900 100%)' },
+   { img: 'z-impact/assets/mascots/bot-impact.webp', tag: 'BOT', r: 0, ty: -6, hx: 0, acc: '#FF4095', bg: 'linear-gradient(155deg,#FFE4EF 0%,#FFB3D4 100%)', center: true },
+   { img: 'z-impact/assets/mascots/shiba-impact.webp', tag: 'SHIBA', r: 10, ty: 8, hx: 12, acc: '#38BDF8', bg: 'linear-gradient(155deg,#E0F4FF 0%,#93DCFF 100%)' }
   ],
   preview: 'gallery/title.jpg',
   sprites: [

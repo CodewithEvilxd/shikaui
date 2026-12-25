@@ -6,12 +6,12 @@ Homepage: https://shikaui.vercel.app/
 Z-Capsule Collection (Vol. 01 · 100 Controls): https://shikaui.vercel.app/z-capsule/
 Z-Sakuga Collection (Vol. 02 · 100 VFX Controls): https://shikaui.vercel.app/z-sakuga/
 Z-Crayon Collection (Vol. 03 · 100 Wax Controls): https://shikaui.vercel.app/z-crayon/
-Z-Loud Collection (Vol. 04 · 74 Manga SFX Controls): https://shikaui.vercel.app/z-loud/
+Z-Impact Collection (Vol. 04 · 74 Manga SFX Controls): https://shikaui.vercel.app/z-impact/
 Source and license: https://github.com/CodewithEvilxd
 
 ## Z-Capsule Controls
 
-Run npx shadcn@latest add https://shikaui.vercel.app/r/<slug>.json (or r/z-sakuga-<slug>.json / r/z-crayon-<slug>.json / r/z-loud-<slug>.json). Each file registers a custom element with an open shadow root. Preserve the font and MIT licenses. For more controls read https://github.com/CodewithEvilxd/blob/main/src/docs/skills/shikaui/SKILL.md.
+Run npx shadcn@latest add https://shikaui.vercel.app/r/<slug>.json (or r/z-sakuga-<slug>.json / r/z-crayon-<slug>.json / r/z-impact-<slug>.json). Each file registers a custom element with an open shadow root. Preserve the font and MIT licenses. For more controls read https://github.com/CodewithEvilxd/blob/main/src/docs/skills/shikaui/SKILL.md.
 
 - [Cast Call](https://github.com/CodewithEvilxd/tree/main/packages/z-capsule/assignee) — Click a name or drag to choose a fighter. Load /shikaui/assignee.js as a classic script. Insert <shika-assignee></shika-assignee> and listen for change. Read event.detail.value. Three fixed sample fighters.
 - [No Peeking](https://github.com/CodewithEvilxd/tree/main/packages/z-capsule/password) — Type a sample password and slide the star to reveal it. Load /shikaui/password.js as a classic script. Insert <shika-password></shika-password> and listen for change. Read event.detail.value. Use sample text only. The value is the visibility flag. The control never emits the password in change events.

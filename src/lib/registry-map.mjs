@@ -4800,1262 +4800,1262 @@ export const REGISTRY_MAP = {
     "target": "~/public/shikaui/z-crayon/voice-memo.js",
     "docs": "Load /shikaui/z-crayon/voice-memo.js as a classic script. Standalone zero-dependency Shadow DOM wax-crayon custom element with 9 live theme crayons, inline SVG icons & Web Audio SFX."
   },
-  "z-loud-slider": {
-    "name": "z-loud-slider",
+  "z-impact-slider": {
+    "name": "z-impact-slider",
     "type": "registry:file",
     "title": "Impact Slider",
-    "description": "Plain slider until grabbed: ド slams left, ragged brush dash ー stretches as the fill, ン!! explodes at 100%, シーーン writes at 0%.",
+    "description": "Plain slider until grabbed: bold ド slams left, brush dash ー stretches as the fill, ン!! blasts at 100%, シーーン writes at 0%.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "slider",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/slider/slider.js",
-    "target": "~/public/shikaui/z-loud/slider.js",
-    "docs": "Load /shikaui/z-loud/slider.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/slider/slider.js",
+    "target": "~/public/shikaui/z-impact/slider.js",
+    "docs": "Load /shikaui/z-impact/slider.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-button": {
-    "name": "z-loud-button",
+  "z-impact-button": {
+    "name": "z-impact-button",
     "type": "registry:file",
     "title": "Slam Button",
-    "description": "Press and ド・ン・! fall one by one, denting the elastic edge with creases & puffs. Hold to charge a full inverted impact frame.",
+    "description": "Press and bold ド・ン・! fall one by one, denting the elastic edge with creases & puffy clouds. Hold to trigger a splash burst.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "button",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/button/button.js",
-    "target": "~/public/shikaui/z-loud/button.js",
-    "docs": "Load /shikaui/z-loud/button.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/button/button.js",
+    "target": "~/public/shikaui/z-impact/button.js",
+    "docs": "Load /shikaui/z-impact/button.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-toggle": {
-    "name": "z-loud-toggle",
+  "z-impact-toggle": {
+    "name": "z-impact-toggle",
     "type": "registry:file",
     "title": "Kachi Toggle",
-    "description": "Painted カチッ stamps in, physically shoves the smeared pill knob across, and remains inside as the active state.",
+    "description": "Oversized bold カチッ stamps in, physically shoves the smeared white pill knob right, and fills the track.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "toggle",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/toggle/toggle.js",
-    "target": "~/public/shikaui/z-loud/toggle.js",
-    "docs": "Load /shikaui/z-loud/toggle.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/toggle/toggle.js",
+    "target": "~/public/shikaui/z-impact/toggle.js",
+    "docs": "Load /shikaui/z-impact/toggle.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-checkbox": {
-    "name": "z-loud-checkbox",
+  "z-impact-checkbox": {
+    "name": "z-impact-checkbox",
     "type": "registry:file",
     "title": "RE Checkmark",
-    "description": "A painted Katakana レ drops in from above, squashes the halftone box, and hops the label.",
+    "description": "Razor-sharp Katakana レ slams into the box, punching boldly past the top-right edge with 6 radial wedges.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "checkbox",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/checkbox/checkbox.js",
-    "target": "~/public/shikaui/z-loud/checkbox.js",
-    "docs": "Load /shikaui/z-loud/checkbox.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/checkbox/checkbox.js",
+    "target": "~/public/shikaui/z-impact/checkbox.js",
+    "docs": "Load /shikaui/z-impact/checkbox.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-input": {
-    "name": "z-loud-input",
+  "z-impact-input": {
+    "name": "z-impact-input",
     "type": "registry:file",
     "title": "Kinetic Field",
-    "description": "Brush カ and タ hop off the exact caret position faster & higher as you type. Enter slams ターン! launching your line.",
+    "description": "Brush カ and タ hop off the exact caret faster & higher as you type. Enter slams ターン! launching your line.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "input",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/input/input.js",
-    "target": "~/public/shikaui/z-loud/input.js",
-    "docs": "Load /shikaui/z-loud/input.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/input/input.js",
+    "target": "~/public/shikaui/z-impact/input.js",
+    "docs": "Load /shikaui/z-impact/input.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-progress": {
-    "name": "z-loud-progress",
+  "z-impact-progress": {
+    "name": "z-impact-progress",
     "type": "registry:file",
     "title": "Rumble Progress",
-    "description": "Halftone fill drives a continuous Web Audio rumble as 6 larger ゴ burst out; at 100% spiked black ink wipes them all flying.",
+    "description": "Halftone fill drives a continuous Web Audio rumble as 6 larger ゴ burst across the bar; at 100% spiked black ink wipes them flying.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "progress",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/progress/progress.js",
-    "target": "~/public/shikaui/z-loud/progress.js",
-    "docs": "Load /shikaui/z-loud/progress.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/progress/progress.js",
+    "target": "~/public/shikaui/z-impact/progress.js",
+    "docs": "Load /shikaui/z-impact/progress.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-inbox": {
-    "name": "z-loud-inbox",
+  "z-impact-inbox": {
+    "name": "z-impact-inbox",
     "type": "registry:file",
     "title": "Swipe Inbox",
     "description": "Archive each message with a flying サッ whoosh. Empty all three to reveal ultra-thin シーーン silence and an Undo button.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "inbox",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/inbox/inbox.js",
-    "target": "~/public/shikaui/z-loud/inbox.js",
-    "docs": "Load /shikaui/z-loud/inbox.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/inbox/inbox.js",
+    "target": "~/public/shikaui/z-impact/inbox.js",
+    "docs": "Load /shikaui/z-impact/inbox.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-toast": {
-    "name": "z-loud-toast",
+  "z-impact-toast": {
+    "name": "z-impact-toast",
     "type": "registry:file",
     "title": "Cork Toast",
     "description": "Trigger to burst ポン above an inflating halftone pill with flanking comic puffs.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "toast",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/toast/toast.js",
-    "target": "~/public/shikaui/z-loud/toast.js",
-    "docs": "Load /shikaui/z-loud/toast.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/toast/toast.js",
+    "target": "~/public/shikaui/z-impact/toast.js",
+    "docs": "Load /shikaui/z-impact/toast.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-orb": {
-    "name": "z-loud-orb",
+  "z-impact-orb": {
+    "name": "z-impact-orb",
     "type": "registry:file",
     "title": "Agent Orb",
     "description": "One ball, eight agent states: idle, listening (ジー), thinking (orbiting グルグル), working (カタカタ), talking (ペラペラ), needs you (トントン), done (ジャーン!) and error (ガーン!).",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "orb",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/orb/orb.js",
-    "target": "~/public/shikaui/z-loud/orb.js",
-    "docs": "Load /shikaui/z-loud/orb.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/orb/orb.js",
+    "target": "~/public/shikaui/z-impact/orb.js",
+    "docs": "Load /shikaui/z-impact/orb.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-range": {
-    "name": "z-loud-range",
+  "z-impact-range": {
+    "name": "z-impact-range",
     "type": "registry:file",
     "title": "Elastic Range",
     "description": "Pull apart to stretch ビ・ヨ・ー・ン wide & thin; push close for tall & tight; release to twang & fling letters off.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "range",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/range/range.js",
-    "target": "~/public/shikaui/z-loud/range.js",
-    "docs": "Load /shikaui/z-loud/range.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/range/range.js",
+    "target": "~/public/shikaui/z-impact/range.js",
+    "docs": "Load /shikaui/z-impact/range.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-approve": {
-    "name": "z-loud-approve",
+  "z-impact-approve": {
+    "name": "z-impact-approve",
     "type": "registry:file",
     "title": "Slide to Approve",
     "description": "Drag the heavy knob across — dust & ズ stamp every quarter until ガシャン! slams down sweeping spiked black ink.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "approve",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/approve/approve.js",
-    "target": "~/public/shikaui/z-loud/approve.js",
-    "docs": "Load /shikaui/z-loud/approve.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/approve/approve.js",
+    "target": "~/public/shikaui/z-impact/approve.js",
+    "docs": "Load /shikaui/z-impact/approve.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-tabs": {
-    "name": "z-loud-tabs",
+  "z-impact-tabs": {
+    "name": "z-impact-tabs",
     "type": "registry:file",
     "title": "Dash Tabs",
     "description": "Black pill shoots to the chosen tab leaving halftone & spikes behind, stops dead, while シュッ flies past.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "tabs",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/tabs/tabs.js",
-    "target": "~/public/shikaui/z-loud/tabs.js",
-    "docs": "Load /shikaui/z-loud/tabs.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/tabs/tabs.js",
+    "target": "~/public/shikaui/z-impact/tabs.js",
+    "docs": "Load /shikaui/z-impact/tabs.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-stepper": {
-    "name": "z-loud-stepper",
+  "z-impact-stepper": {
+    "name": "z-impact-stepper",
     "type": "registry:file",
     "title": "Poko Stepper",
     "description": "Plus bulges the elastic capsule upward popping ポコ above; minus dents downward squeezing ペコ underneath.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "stepper",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/stepper/stepper.js",
-    "target": "~/public/shikaui/z-loud/stepper.js",
-    "docs": "Load /shikaui/z-loud/stepper.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/stepper/stepper.js",
+    "target": "~/public/shikaui/z-impact/stepper.js",
+    "docs": "Load /shikaui/z-impact/stepper.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-rating": {
-    "name": "z-loud-rating",
+  "z-impact-rating": {
+    "name": "z-impact-rating",
     "type": "registry:file",
     "title": "Kira Star Rating",
-    "description": "Selected stars pop in sequentially with glints. Hit all 5 to shower キラキラ across the capsule.",
+    "description": "Crisp white pill with 5 hand-inked stars that stamp solid black & pop up. Hit all 5 for sweeping キラキラ & comic glints.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "rating",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/rating/rating.js",
-    "target": "~/public/shikaui/z-loud/rating.js",
-    "docs": "Load /shikaui/z-loud/rating.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/rating/rating.js",
+    "target": "~/public/shikaui/z-impact/rating.js",
+    "docs": "Load /shikaui/z-impact/rating.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-like": {
-    "name": "z-loud-like",
+  "z-impact-like": {
+    "name": "z-impact-like",
     "type": "registry:file",
     "title": "Doki Like",
-    "description": "One heartbeat lands ド on beat one, キッ on beat two with curved arcs and rolling digits. Unlike wilts シュン behind.",
+    "description": "One heartbeat lands ド on beat one, キッ on beat two with bold curved arcs and rolling digits. Unlike wilts シュン.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "like",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/like/like.js",
-    "target": "~/public/shikaui/z-loud/like.js",
-    "docs": "Load /shikaui/z-loud/like.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/like/like.js",
+    "target": "~/public/shikaui/z-impact/like.js",
+    "docs": "Load /shikaui/z-impact/like.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-dropdown": {
-    "name": "z-loud-dropdown",
+  "z-impact-dropdown": {
+    "name": "z-impact-dropdown",
     "type": "registry:file",
     "title": "Lid Dropdown",
-    "description": "Button acts as a comic hinged lid opening a floating list without overlapping surrounding controls.",
+    "description": "Button acts as a comic hinged lid opening a floating halftone list cleanly without overlapping neighbors.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "dropdown",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/dropdown/dropdown.js",
-    "target": "~/public/shikaui/z-loud/dropdown.js",
-    "docs": "Load /shikaui/z-loud/dropdown.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/dropdown/dropdown.js",
+    "target": "~/public/shikaui/z-impact/dropdown.js",
+    "docs": "Load /shikaui/z-impact/dropdown.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-dial": {
-    "name": "z-loud-dial",
+  "z-impact-dial": {
+    "name": "z-impact-dial",
     "type": "registry:file",
     "title": "Master Dial",
-    "description": "Rotary comic knob encircled by 9 growing painted brush ド marks, rotating brush needle, and whisper シーーン at 0%.",
+    "description": "Rotary comic knob encircled by exponentially growing painted ド marks wrapping tight from whisper to shout.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "dial",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/dial/dial.js",
-    "target": "~/public/shikaui/z-loud/dial.js",
-    "docs": "Load /shikaui/z-loud/dial.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/dial/dial.js",
+    "target": "~/public/shikaui/z-impact/dial.js",
+    "docs": "Load /shikaui/z-impact/dial.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-voice": {
-    "name": "z-loud-voice",
+  "z-impact-voice": {
+    "name": "z-impact-voice",
     "type": "registry:file",
     "title": "Pulse Voice",
-    "description": "Toggle to animate pulsing comic rings cycling mumble (ボソ), talk (ペラ), and shout (ワーーッ!) brush words.",
+    "description": "Toggle to turn solid black ink & emit pulsing comic rings cycling mumble (ボソ), talk (ペラ), and shout (ワーーッ!).",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "voice",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/voice/voice.js",
-    "target": "~/public/shikaui/z-loud/voice.js",
-    "docs": "Load /shikaui/z-loud/voice.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/voice/voice.js",
+    "target": "~/public/shikaui/z-impact/voice.js",
+    "docs": "Load /shikaui/z-impact/voice.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-chat": {
-    "name": "z-loud-chat",
+  "z-impact-chat": {
+    "name": "z-impact-chat",
     "type": "registry:file",
     "title": "Slam Chat",
     "description": "Hit Enter or Send to hurl your bubble upward with ビュン; canned agent reply stamps back word by word knocking ト off.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "chat",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/chat/chat.js",
-    "target": "~/public/shikaui/z-loud/chat.js",
-    "docs": "Load /shikaui/z-loud/chat.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/chat/chat.js",
+    "target": "~/public/shikaui/z-impact/chat.js",
+    "docs": "Load /shikaui/z-impact/chat.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-delete": {
-    "name": "z-loud-delete",
+  "z-impact-delete": {
+    "name": "z-impact-delete",
     "type": "registry:file",
     "title": "Crack Delete",
-    "description": "First tap dims quiet with thin シーーン. Confirm shatters the card into 8 jagged-ink pieces with gravity; Undo rewinds.",
+    "description": "First tap dims quiet with thin シーーン. Confirm shatters along jagged lightning cracks into 8 tumbling shards; Undo rewinds.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "delete",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/delete/delete.js",
-    "target": "~/public/shikaui/z-loud/delete.js",
-    "docs": "Load /shikaui/z-loud/delete.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/delete/delete.js",
+    "target": "~/public/shikaui/z-impact/delete.js",
+    "docs": "Load /shikaui/z-impact/delete.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-drop": {
-    "name": "z-loud-drop",
+  "z-impact-drop": {
+    "name": "z-impact-drop",
     "type": "registry:file",
     "title": "Weight File Drop",
     "description": "Tap a scaled sample file or drop your own — 2 KB taps ポトッ, 4 MB thuds ドサッ, 2 GB slams ズシーン with folded paper sheets.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "drop",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/drop/drop.js",
-    "target": "~/public/shikaui/z-loud/drop.js",
-    "docs": "Load /shikaui/z-loud/drop.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/drop/drop.js",
+    "target": "~/public/shikaui/z-impact/drop.js",
+    "docs": "Load /shikaui/z-impact/drop.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-timer": {
-    "name": "z-loud-timer",
+  "z-impact-timer": {
+    "name": "z-impact-timer",
     "type": "registry:file",
     "title": "Alarm Timer",
-    "description": "Slanted brush-ink countdown with Start, +10 sec, and Reset. Ominous ゴゴゴ dread rises while counting down to alarm!",
+    "description": "Slanted chisel-ink countdown with Start, +10 sec, and Reset. Ominous ゴゴゴ dread rises behind the card while running.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "timer",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/timer/timer.js",
-    "target": "~/public/shikaui/z-loud/timer.js",
-    "docs": "Load /shikaui/z-loud/timer.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/timer/timer.js",
+    "target": "~/public/shikaui/z-impact/timer.js",
+    "docs": "Load /shikaui/z-impact/timer.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-keypad": {
-    "name": "z-loud-keypad",
+  "z-impact-keypad": {
+    "name": "z-impact-keypad",
     "type": "registry:file",
     "title": "PIN Keypad",
-    "description": "Circular halftone keypad with slanted brush numerals. Every tap jolts neighbor keys; wrong code drops bouncing dots.",
+    "description": "Circular halftone keypad with slanted chisel digits. Every tap jolts neighbor keys; wrong code drops bouncing dots.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "keypad",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/keypad/keypad.js",
-    "target": "~/public/shikaui/z-loud/keypad.js",
-    "docs": "Load /shikaui/z-loud/keypad.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/keypad/keypad.js",
+    "target": "~/public/shikaui/z-impact/keypad.js",
+    "docs": "Load /shikaui/z-impact/keypad.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-bell": {
-    "name": "z-loud-bell",
+  "z-impact-bell": {
+    "name": "z-impact-bell",
     "type": "registry:file",
     "title": "Heap Bell",
-    "description": "Click Add Ding to pile swaying リ・ン letters onto the comic bell roof. Tap the bell to fling the entire heap skyward!",
+    "description": "Tap +2 Dings to scatter swaying リ・ン strokes above the comic bell tile. Tap the bell to fling the entire heap flying!",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "bell",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/bell/bell.js",
-    "target": "~/public/shikaui/z-loud/bell.js",
-    "docs": "Load /shikaui/z-loud/bell.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/bell/bell.js",
+    "target": "~/public/shikaui/z-impact/bell.js",
+    "docs": "Load /shikaui/z-impact/bell.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-copy": {
-    "name": "z-loud-copy",
+  "z-impact-copy": {
+    "name": "z-impact-copy",
     "type": "registry:file",
     "title": "Copy Slam",
     "description": "Copies text to clipboard as a word stamps and flashes yellow.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "copy",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/copy/copy.js",
-    "target": "~/public/shikaui/z-loud/copy.js",
-    "docs": "Load /shikaui/z-loud/copy.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/copy/copy.js",
+    "target": "~/public/shikaui/z-impact/copy.js",
+    "docs": "Load /shikaui/z-impact/copy.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-hold-confirm": {
-    "name": "z-loud-hold-confirm",
+  "z-impact-hold-confirm": {
+    "name": "z-impact-hold-confirm",
     "type": "registry:file",
     "title": "Hold to Smash",
     "description": "Hold down to build pressure and halftone, exploding at 100%.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "hold-confirm",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/hold-confirm/hold-confirm.js",
-    "target": "~/public/shikaui/z-loud/hold-confirm.js",
-    "docs": "Load /shikaui/z-loud/hold-confirm.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/hold-confirm/hold-confirm.js",
+    "target": "~/public/shikaui/z-impact/hold-confirm.js",
+    "docs": "Load /shikaui/z-impact/hold-confirm.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-split-btn": {
-    "name": "z-loud-split-btn",
+  "z-impact-split-btn": {
+    "name": "z-impact-split-btn",
     "type": "registry:file",
     "title": "Split Action Lid",
     "description": "Primary action plus a hinged comic lid revealing 3 quick choices.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "split-btn",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/split-btn/split-btn.js",
-    "target": "~/public/shikaui/z-loud/split-btn.js",
-    "docs": "Load /shikaui/z-loud/split-btn.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/split-btn/split-btn.js",
+    "target": "~/public/shikaui/z-impact/split-btn.js",
+    "docs": "Load /shikaui/z-impact/split-btn.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-fab": {
-    "name": "z-loud-fab",
+  "z-impact-fab": {
+    "name": "z-impact-fab",
     "type": "registry:file",
     "title": "Orbiting FAB Burst",
     "description": "Round ink action trigger bursting 3 comic mini-buttons around it.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "fab",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/fab/fab.js",
-    "target": "~/public/shikaui/z-loud/fab.js",
-    "docs": "Load /shikaui/z-loud/fab.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/fab/fab.js",
+    "target": "~/public/shikaui/z-impact/fab.js",
+    "docs": "Load /shikaui/z-impact/fab.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-undo-btn": {
-    "name": "z-loud-undo-btn",
+  "z-impact-undo-btn": {
+    "name": "z-impact-undo-btn",
     "type": "registry:file",
     "title": "Rewind Undo",
     "description": "Rewinds the last step throwing backward speedlines and popping a chip.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "undo-btn",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/undo-btn/undo-btn.js",
-    "target": "~/public/shikaui/z-loud/undo-btn.js",
-    "docs": "Load /shikaui/z-loud/undo-btn.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/undo-btn/undo-btn.js",
+    "target": "~/public/shikaui/z-impact/undo-btn.js",
+    "docs": "Load /shikaui/z-impact/undo-btn.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-download": {
-    "name": "z-loud-download",
+  "z-impact-download": {
+    "name": "z-impact-download",
     "type": "registry:file",
     "title": "Drop Download",
     "description": "Animated download fill slamming down a ready chip at 100%.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "download",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/download/download.js",
-    "target": "~/public/shikaui/z-loud/download.js",
-    "docs": "Load /shikaui/z-loud/download.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/download/download.js",
+    "target": "~/public/shikaui/z-impact/download.js",
+    "docs": "Load /shikaui/z-impact/download.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-share": {
-    "name": "z-loud-share",
+  "z-impact-share": {
+    "name": "z-impact-share",
     "type": "registry:file",
     "title": "Burst Share",
     "description": "Shares URL with a punchy comic burst, star sparks & clipboard copy.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "share",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/share/share.js",
-    "target": "~/public/shikaui/z-loud/share.js",
-    "docs": "Load /shikaui/z-loud/share.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/share/share.js",
+    "target": "~/public/shikaui/z-impact/share.js",
+    "docs": "Load /shikaui/z-impact/share.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-refresh": {
-    "name": "z-loud-refresh",
+  "z-impact-refresh": {
+    "name": "z-impact-refresh",
     "type": "registry:file",
     "title": "Spin Reload Disc",
     "description": "Round comic refresh disc whipping 360 degrees with whoosh & chime.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "refresh",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/refresh/refresh.js",
-    "target": "~/public/shikaui/z-loud/refresh.js",
-    "docs": "Load /shikaui/z-loud/refresh.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/refresh/refresh.js",
+    "target": "~/public/shikaui/z-impact/refresh.js",
+    "docs": "Load /shikaui/z-impact/refresh.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-bookmark": {
-    "name": "z-loud-bookmark",
+  "z-impact-bookmark": {
+    "name": "z-impact-bookmark",
     "type": "registry:file",
     "title": "Stamp Bookmark",
     "description": "Toggles saved state dropping a yellow halftone bookmark slam.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "bookmark",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/bookmark/bookmark.js",
-    "target": "~/public/shikaui/z-loud/bookmark.js",
-    "docs": "Load /shikaui/z-loud/bookmark.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/bookmark/bookmark.js",
+    "target": "~/public/shikaui/z-impact/bookmark.js",
+    "docs": "Load /shikaui/z-impact/bookmark.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-upvote": {
-    "name": "z-loud-upvote",
+  "z-impact-upvote": {
+    "name": "z-impact-upvote",
     "type": "registry:file",
     "title": "Rocket Upvote",
     "description": "Vote badge that bounces upward launching flying yellow ticks on each tap.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "upvote",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/upvote/upvote.js",
-    "target": "~/public/shikaui/z-loud/upvote.js",
-    "docs": "Load /shikaui/z-loud/upvote.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/upvote/upvote.js",
+    "target": "~/public/shikaui/z-impact/upvote.js",
+    "docs": "Load /shikaui/z-impact/upvote.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-search": {
-    "name": "z-loud-search",
+  "z-impact-search": {
+    "name": "z-impact-search",
     "type": "registry:file",
     "title": "Comic Search Bar",
     "description": "Search input showing live match count and slamming clear key.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "search",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/search/search.js",
-    "target": "~/public/shikaui/z-loud/search.js",
-    "docs": "Load /shikaui/z-loud/search.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/search/search.js",
+    "target": "~/public/shikaui/z-impact/search.js",
+    "docs": "Load /shikaui/z-impact/search.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-password": {
-    "name": "z-loud-password",
+  "z-impact-password": {
+    "name": "z-impact-password",
     "type": "registry:file",
     "title": "Shutter Password",
     "description": "Password box with a hinged eye-shutter snapping open to reveal secrets.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "password",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/password/password.js",
-    "target": "~/public/shikaui/z-loud/password.js",
-    "docs": "Load /shikaui/z-loud/password.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/password/password.js",
+    "target": "~/public/shikaui/z-impact/password.js",
+    "docs": "Load /shikaui/z-impact/password.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-textarea": {
-    "name": "z-loud-textarea",
+  "z-impact-textarea": {
+    "name": "z-impact-textarea",
     "type": "registry:file",
-    "title": "Loud Note Pad",
+    "title": "Impact Note Pad",
     "description": "Multi-line manga note box whose border shakes as you type faster.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "textarea",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/textarea/textarea.js",
-    "target": "~/public/shikaui/z-loud/textarea.js",
-    "docs": "Load /shikaui/z-loud/textarea.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/textarea/textarea.js",
+    "target": "~/public/shikaui/z-impact/textarea.js",
+    "docs": "Load /shikaui/z-impact/textarea.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-otp": {
-    "name": "z-loud-otp",
+  "z-impact-otp": {
+    "name": "z-impact-otp",
     "type": "registry:file",
     "title": "4-Box OTP Slam",
     "description": "Four chunky digit slots checking code 1234 with shake or chime burst.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "otp",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/otp/otp.js",
-    "target": "~/public/shikaui/z-loud/otp.js",
-    "docs": "Load /shikaui/z-loud/otp.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/otp/otp.js",
+    "target": "~/public/shikaui/z-impact/otp.js",
+    "docs": "Load /shikaui/z-impact/otp.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-tags": {
-    "name": "z-loud-tags",
+  "z-impact-tags": {
+    "name": "z-impact-tags",
     "type": "registry:file",
     "title": "Stamp Tag Box",
     "description": "Interactive chip field — press Enter to stamp a tag, click to flick off.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "tags",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/tags/tags.js",
-    "target": "~/public/shikaui/z-loud/tags.js",
-    "docs": "Load /shikaui/z-loud/tags.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/tags/tags.js",
+    "target": "~/public/shikaui/z-impact/tags.js",
+    "docs": "Load /shikaui/z-impact/tags.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-radio": {
-    "name": "z-loud-radio",
+  "z-impact-radio": {
+    "name": "z-impact-radio",
     "type": "registry:file",
     "title": "Slam Radio Stack",
     "description": "Three-option radio stack with halftone dot bounce and crisp click.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "radio",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/radio/radio.js",
-    "target": "~/public/shikaui/z-loud/radio.js",
-    "docs": "Load /shikaui/z-loud/radio.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/radio/radio.js",
+    "target": "~/public/shikaui/z-impact/radio.js",
+    "docs": "Load /shikaui/z-impact/radio.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-switch-group": {
-    "name": "z-loud-switch-group",
+  "z-impact-switch-group": {
+    "name": "z-impact-switch-group",
     "type": "registry:file",
     "title": "Switch Panel",
     "description": "Tactile settings panel flipping halftone toggle pills with audio clicks.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "switch-group",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/switch-group/switch-group.js",
-    "target": "~/public/shikaui/z-loud/switch-group.js",
-    "docs": "Load /shikaui/z-loud/switch-group.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/switch-group/switch-group.js",
+    "target": "~/public/shikaui/z-impact/switch-group.js",
+    "docs": "Load /shikaui/z-impact/switch-group.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-segmented": {
-    "name": "z-loud-segmented",
+  "z-impact-segmented": {
+    "name": "z-impact-segmented",
     "type": "registry:file",
     "title": "Dash Segmented",
     "description": "Three-option capsule where a hard halftone pill slams to the active tab.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "segmented",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/segmented/segmented.js",
-    "target": "~/public/shikaui/z-loud/segmented.js",
-    "docs": "Load /shikaui/z-loud/segmented.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/segmented/segmented.js",
+    "target": "~/public/shikaui/z-impact/segmented.js",
+    "docs": "Load /shikaui/z-impact/segmented.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-date-pill": {
-    "name": "z-loud-date-pill",
+  "z-impact-date-pill": {
+    "name": "z-impact-date-pill",
     "type": "registry:file",
     "title": "Flip Date Pill",
     "description": "Steps dates backward/forward with a snappy comic card bounce.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "date-pill",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/date-pill/date-pill.js",
-    "target": "~/public/shikaui/z-loud/date-pill.js",
-    "docs": "Load /shikaui/z-loud/date-pill.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/date-pill/date-pill.js",
+    "target": "~/public/shikaui/z-impact/date-pill.js",
+    "docs": "Load /shikaui/z-impact/date-pill.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-color-swatch": {
-    "name": "z-loud-color-swatch",
+  "z-impact-color-swatch": {
+    "name": "z-impact-color-swatch",
     "type": "registry:file",
     "title": "Second-Ink Swapper",
     "description": "Switches the global second-ink accent across all controls on the page.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "color-swatch",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/color-swatch/color-swatch.js",
-    "target": "~/public/shikaui/z-loud/color-swatch.js",
-    "docs": "Load /shikaui/z-loud/color-swatch.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/color-swatch/color-swatch.js",
+    "target": "~/public/shikaui/z-impact/color-swatch.js",
+    "docs": "Load /shikaui/z-impact/color-swatch.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-meter": {
-    "name": "z-loud-meter",
+  "z-impact-meter": {
+    "name": "z-impact-meter",
     "type": "registry:file",
     "title": "Block Power Meter",
     "description": "Interactive 8-block gauge — click any bar to slam levels upward.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "meter",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/meter/meter.js",
-    "target": "~/public/shikaui/z-loud/meter.js",
-    "docs": "Load /shikaui/z-loud/meter.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/meter/meter.js",
+    "target": "~/public/shikaui/z-impact/meter.js",
+    "docs": "Load /shikaui/z-impact/meter.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-speedometer": {
-    "name": "z-loud-speedometer",
+  "z-impact-speedometer": {
+    "name": "z-impact-speedometer",
     "type": "registry:file",
     "title": "Redline Gauge",
     "description": "Tap to rev the needle higher until it sparks and shakes at max.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "speedometer",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/speedometer/speedometer.js",
-    "target": "~/public/shikaui/z-loud/speedometer.js",
-    "docs": "Load /shikaui/z-loud/speedometer.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/speedometer/speedometer.js",
+    "target": "~/public/shikaui/z-impact/speedometer.js",
+    "docs": "Load /shikaui/z-impact/speedometer.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-battery": {
-    "name": "z-loud-battery",
+  "z-impact-battery": {
+    "name": "z-impact-battery",
     "type": "registry:file",
     "title": "Charge Battery",
     "description": "Tap to step charge 0% -> 100% with electric yellow halftone sparks.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "battery",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/battery/battery.js",
-    "target": "~/public/shikaui/z-loud/battery.js",
-    "docs": "Load /shikaui/z-loud/battery.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/battery/battery.js",
+    "target": "~/public/shikaui/z-impact/battery.js",
+    "docs": "Load /shikaui/z-impact/battery.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-equalizer": {
-    "name": "z-loud-equalizer",
+  "z-impact-equalizer": {
+    "name": "z-impact-equalizer",
     "type": "registry:file",
     "title": "Bouncing EQ",
     "description": "Tap to toggle bouncing halftone equalizer bars dancing on audio.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "equalizer",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/equalizer/equalizer.js",
-    "target": "~/public/shikaui/z-loud/equalizer.js",
-    "docs": "Load /shikaui/z-loud/equalizer.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/equalizer/equalizer.js",
+    "target": "~/public/shikaui/z-impact/equalizer.js",
+    "docs": "Load /shikaui/z-impact/equalizer.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-pitch-pad": {
-    "name": "z-loud-pitch-pad",
+  "z-impact-pitch-pad": {
+    "name": "z-impact-pitch-pad",
     "type": "registry:file",
     "title": "XY Synth Pad",
     "description": "2D halftone touch pad moving a crosshair and firing pitch chimes.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "pitch-pad",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/pitch-pad/pitch-pad.js",
-    "target": "~/public/shikaui/z-loud/pitch-pad.js",
-    "docs": "Load /shikaui/z-loud/pitch-pad.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/pitch-pad/pitch-pad.js",
+    "target": "~/public/shikaui/z-impact/pitch-pad.js",
+    "docs": "Load /shikaui/z-impact/pitch-pad.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-tilt-card": {
-    "name": "z-loud-tilt-card",
+  "z-impact-tilt-card": {
+    "name": "z-impact-tilt-card",
     "type": "registry:file",
     "title": "Halftone Foil Card",
     "description": "Collectible manga card tilting toward the cursor with sweeping sheen.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "tilt-card",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/tilt-card/tilt-card.js",
-    "target": "~/public/shikaui/z-loud/tilt-card.js",
-    "docs": "Load /shikaui/z-loud/tilt-card.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/tilt-card/tilt-card.js",
+    "target": "~/public/shikaui/z-impact/tilt-card.js",
+    "docs": "Load /shikaui/z-impact/tilt-card.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-power-bar": {
-    "name": "z-loud-power-bar",
+  "z-impact-power-bar": {
+    "name": "z-impact-power-bar",
     "type": "registry:file",
     "title": "Tap Power Bar",
     "description": "Mash the bar to charge power up to 100% with shaking impact burst.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "power-bar",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/power-bar/power-bar.js",
-    "target": "~/public/shikaui/z-loud/power-bar.js",
-    "docs": "Load /shikaui/z-loud/power-bar.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/power-bar/power-bar.js",
+    "target": "~/public/shikaui/z-impact/power-bar.js",
+    "docs": "Load /shikaui/z-impact/power-bar.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-volume-bars": {
-    "name": "z-loud-volume-bars",
+  "z-impact-volume-bars": {
+    "name": "z-impact-volume-bars",
     "type": "registry:file",
-    "title": "Loudness Steps",
-    "description": "Interactive 6-step speaker loudness ramp with pitch-scaled clicks.",
+    "title": "Impactness Steps",
+    "description": "Interactive 6-step speaker impact ramp with pitch-scaled clicks.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "volume-bars",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/volume-bars/volume-bars.js",
-    "target": "~/public/shikaui/z-loud/volume-bars.js",
-    "docs": "Load /shikaui/z-loud/volume-bars.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/volume-bars/volume-bars.js",
+    "target": "~/public/shikaui/z-impact/volume-bars.js",
+    "docs": "Load /shikaui/z-impact/volume-bars.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-alert": {
-    "name": "z-loud-alert",
+  "z-impact-alert": {
+    "name": "z-impact-alert",
     "type": "registry:file",
     "title": "Shock Alert Bar",
     "description": "Dismissible warning card vibrating on press and puffing away cleanly.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "alert",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/alert/alert.js",
-    "target": "~/public/shikaui/z-loud/alert.js",
-    "docs": "Load /shikaui/z-loud/alert.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/alert/alert.js",
+    "target": "~/public/shikaui/z-impact/alert.js",
+    "docs": "Load /shikaui/z-impact/alert.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-banner": {
-    "name": "z-loud-banner",
+  "z-impact-banner": {
+    "name": "z-impact-banner",
     "type": "registry:file",
     "title": "Impact Banner",
     "description": "Full-width comic announcement strip with yellow burst CTA button.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "banner",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/banner/banner.js",
-    "target": "~/public/shikaui/z-loud/banner.js",
-    "docs": "Load /shikaui/z-loud/banner.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/banner/banner.js",
+    "target": "~/public/shikaui/z-impact/banner.js",
+    "docs": "Load /shikaui/z-impact/banner.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-tooltip": {
-    "name": "z-loud-tooltip",
+  "z-impact-tooltip": {
+    "name": "z-impact-tooltip",
     "type": "registry:file",
     "title": "Speech Tooltip",
     "description": "Comic speech-bubble tooltip snapping out cleanly above the trigger.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "tooltip",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/tooltip/tooltip.js",
-    "target": "~/public/shikaui/z-loud/tooltip.js",
-    "docs": "Load /shikaui/z-loud/tooltip.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/tooltip/tooltip.js",
+    "target": "~/public/shikaui/z-impact/tooltip.js",
+    "docs": "Load /shikaui/z-impact/tooltip.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-popover": {
-    "name": "z-loud-popover",
+  "z-impact-popover": {
+    "name": "z-impact-popover",
     "type": "registry:file",
     "title": "Hinged Popover",
     "description": "Interactive info popover card dismissed cleanly by Escape or outside tap.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "popover",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/popover/popover.js",
-    "target": "~/public/shikaui/z-loud/popover.js",
-    "docs": "Load /shikaui/z-loud/popover.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/popover/popover.js",
+    "target": "~/public/shikaui/z-impact/popover.js",
+    "docs": "Load /shikaui/z-impact/popover.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-badge": {
-    "name": "z-loud-badge",
+  "z-impact-badge": {
+    "name": "z-impact-badge",
     "type": "registry:file",
     "title": "Cycle Stamp Badge",
     "description": "Compact comic badge cycling states with bounce pop and crisp tick.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "badge",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/badge/badge.js",
-    "target": "~/public/shikaui/z-loud/badge.js",
-    "docs": "Load /shikaui/z-loud/badge.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/badge/badge.js",
+    "target": "~/public/shikaui/z-impact/badge.js",
+    "docs": "Load /shikaui/z-impact/badge.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-spinner": {
-    "name": "z-loud-spinner",
+  "z-impact-spinner": {
+    "name": "z-impact-spinner",
     "type": "registry:file",
     "title": "Swirl Loader",
     "description": "Spinning ink loader arc toggling between calm idle and turbo spin.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "spinner",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/spinner/spinner.js",
-    "target": "~/public/shikaui/z-loud/spinner.js",
-    "docs": "Load /shikaui/z-loud/spinner.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/spinner/spinner.js",
+    "target": "~/public/shikaui/z-impact/spinner.js",
+    "docs": "Load /shikaui/z-impact/spinner.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-skeleton": {
-    "name": "z-loud-skeleton",
+  "z-impact-skeleton": {
+    "name": "z-impact-skeleton",
     "type": "registry:file",
     "title": "Halftone Skeleton",
     "description": "Animated halftone shimmer bars that pop open real content when clicked.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "skeleton",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/skeleton/skeleton.js",
-    "target": "~/public/shikaui/z-loud/skeleton.js",
-    "docs": "Load /shikaui/z-loud/skeleton.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/skeleton/skeleton.js",
+    "target": "~/public/shikaui/z-impact/skeleton.js",
+    "docs": "Load /shikaui/z-impact/skeleton.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-confetti": {
-    "name": "z-loud-confetti",
+  "z-impact-confetti": {
+    "name": "z-impact-confetti",
     "type": "registry:file",
     "title": "Comic Burst Blast",
     "description": "Blasts halftone chips, comic puffs, yellow impact frame & stars on tap.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "confetti",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/confetti/confetti.js",
-    "target": "~/public/shikaui/z-loud/confetti.js",
-    "docs": "Load /shikaui/z-loud/confetti.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/confetti/confetti.js",
+    "target": "~/public/shikaui/z-impact/confetti.js",
+    "docs": "Load /shikaui/z-impact/confetti.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-modal-trigger": {
-    "name": "z-loud-modal-trigger",
+  "z-impact-modal-trigger": {
+    "name": "z-impact-modal-trigger",
     "type": "registry:file",
     "title": "Comic Modal Portal",
     "description": "Opens a body-level comic modal with halftone shadow & Escape close.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "modal-trigger",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/modal-trigger/modal-trigger.js",
-    "target": "~/public/shikaui/z-loud/modal-trigger.js",
-    "docs": "Load /shikaui/z-loud/modal-trigger.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/modal-trigger/modal-trigger.js",
+    "target": "~/public/shikaui/z-impact/modal-trigger.js",
+    "docs": "Load /shikaui/z-impact/modal-trigger.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-drawer-trigger": {
-    "name": "z-loud-drawer-trigger",
+  "z-impact-drawer-trigger": {
+    "name": "z-impact-drawer-trigger",
     "type": "registry:file",
     "title": "Slide Drawer Portal",
     "description": "Launches an ink-framed side drawer portal with Escape/backdrop close.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "drawer-trigger",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/drawer-trigger/drawer-trigger.js",
-    "target": "~/public/shikaui/z-loud/drawer-trigger.js",
-    "docs": "Load /shikaui/z-loud/drawer-trigger.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/drawer-trigger/drawer-trigger.js",
+    "target": "~/public/shikaui/z-impact/drawer-trigger.js",
+    "docs": "Load /shikaui/z-impact/drawer-trigger.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-accordion": {
-    "name": "z-loud-accordion",
+  "z-impact-accordion": {
+    "name": "z-impact-accordion",
     "type": "registry:file",
     "title": "Slam Accordion",
     "description": "Expandable comic FAQ card with crisp yellow indicator bars.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "accordion",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/accordion/accordion.js",
-    "target": "~/public/shikaui/z-loud/accordion.js",
-    "docs": "Load /shikaui/z-loud/accordion.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/accordion/accordion.js",
+    "target": "~/public/shikaui/z-impact/accordion.js",
+    "docs": "Load /shikaui/z-impact/accordion.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-breadcrumb": {
-    "name": "z-loud-breadcrumb",
+  "z-impact-breadcrumb": {
+    "name": "z-impact-breadcrumb",
     "type": "registry:file",
     "title": "Trail Breadcrumb",
     "description": "Clickable comic path stamping electric yellow behind the active stop.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "breadcrumb",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/breadcrumb/breadcrumb.js",
-    "target": "~/public/shikaui/z-loud/breadcrumb.js",
-    "docs": "Load /shikaui/z-loud/breadcrumb.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/breadcrumb/breadcrumb.js",
+    "target": "~/public/shikaui/z-impact/breadcrumb.js",
+    "docs": "Load /shikaui/z-impact/breadcrumb.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-pagination": {
-    "name": "z-loud-pagination",
+  "z-impact-pagination": {
+    "name": "z-impact-pagination",
     "type": "registry:file",
     "title": "Page Flipper",
     "description": "Chunky numbered pager hopping a halftone yellow pill on click.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "pagination",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/pagination/pagination.js",
-    "target": "~/public/shikaui/z-loud/pagination.js",
-    "docs": "Load /shikaui/z-loud/pagination.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/pagination/pagination.js",
+    "target": "~/public/shikaui/z-impact/pagination.js",
+    "docs": "Load /shikaui/z-impact/pagination.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-card": {
-    "name": "z-loud-card",
+  "z-impact-card": {
+    "name": "z-impact-card",
     "type": "registry:file",
     "title": "Flip Comic Card",
     "description": "Interactive two-sided manga card with halftone edge & flip pop.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "card",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/card/card.js",
-    "target": "~/public/shikaui/z-loud/card.js",
-    "docs": "Load /shikaui/z-loud/card.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/card/card.js",
+    "target": "~/public/shikaui/z-impact/card.js",
+    "docs": "Load /shikaui/z-impact/card.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-table": {
-    "name": "z-loud-table",
+  "z-impact-table": {
+    "name": "z-impact-table",
     "type": "registry:file",
     "title": "Sortable Ink Table",
     "description": "Comic data table with halftone yellow header row and live sorting.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "table",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/table/table.js",
-    "target": "~/public/shikaui/z-loud/table.js",
-    "docs": "Load /shikaui/z-loud/table.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/table/table.js",
+    "target": "~/public/shikaui/z-impact/table.js",
+    "docs": "Load /shikaui/z-impact/table.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-kanban": {
-    "name": "z-loud-kanban",
+  "z-impact-kanban": {
+    "name": "z-impact-kanban",
     "type": "registry:file",
     "title": "Slam Kanban",
     "description": "Mini 3-column comic sprint board with + Task stamping button.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "kanban",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/kanban/kanban.js",
-    "target": "~/public/shikaui/z-loud/kanban.js",
-    "docs": "Load /shikaui/z-loud/kanban.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/kanban/kanban.js",
+    "target": "~/public/shikaui/z-impact/kanban.js",
+    "docs": "Load /shikaui/z-impact/kanban.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-checklist": {
-    "name": "z-loud-checklist",
+  "z-impact-checklist": {
+    "name": "z-impact-checklist",
     "type": "registry:file",
     "title": "RE Checklist",
     "description": "Mini todo list where checking every row bursts gold stars & chime.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "checklist",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/checklist/checklist.js",
-    "target": "~/public/shikaui/z-loud/checklist.js",
-    "docs": "Load /shikaui/z-loud/checklist.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/checklist/checklist.js",
+    "target": "~/public/shikaui/z-impact/checklist.js",
+    "docs": "Load /shikaui/z-impact/checklist.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-stopwatch": {
-    "name": "z-loud-stopwatch",
+  "z-impact-stopwatch": {
+    "name": "z-impact-stopwatch",
     "type": "registry:file",
     "title": "Tick Stopwatch",
     "description": "Real ticking comic stopwatch with Start/Pause, Reset & chime ticks.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "stopwatch",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/stopwatch/stopwatch.js",
-    "target": "~/public/shikaui/z-loud/stopwatch.js",
-    "docs": "Load /shikaui/z-loud/stopwatch.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/stopwatch/stopwatch.js",
+    "target": "~/public/shikaui/z-impact/stopwatch.js",
+    "docs": "Load /shikaui/z-impact/stopwatch.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-dice": {
-    "name": "z-loud-dice",
+  "z-impact-dice": {
+    "name": "z-impact-dice",
     "type": "registry:file",
     "title": "Impact Dice",
     "description": "Physics comic die slamming down with a random roll & flying chips.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "dice",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/dice/dice.js",
-    "target": "~/public/shikaui/z-loud/dice.js",
-    "docs": "Load /shikaui/z-loud/dice.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/dice/dice.js",
+    "target": "~/public/shikaui/z-impact/dice.js",
+    "docs": "Load /shikaui/z-impact/dice.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-coin-flip": {
-    "name": "z-loud-coin-flip",
+  "z-impact-coin-flip": {
+    "name": "z-impact-coin-flip",
     "type": "registry:file",
     "title": "Coin Flip Chime",
     "description": "Shiny halftone comic coin flipping with crisp chime & star glint.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "coin-flip",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/coin-flip/coin-flip.js",
-    "target": "~/public/shikaui/z-loud/coin-flip.js",
-    "docs": "Load /shikaui/z-loud/coin-flip.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/coin-flip/coin-flip.js",
+    "target": "~/public/shikaui/z-impact/coin-flip.js",
+    "docs": "Load /shikaui/z-impact/coin-flip.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-drum-pad": {
-    "name": "z-loud-drum-pad",
+  "z-impact-drum-pad": {
+    "name": "z-impact-drum-pad",
     "type": "registry:file",
     "title": "4-Pad SFX Board",
     "description": "Four comic pads triggering synthesized DON, BOOM, CLANG & GONG hits.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "drum-pad",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/drum-pad/drum-pad.js",
-    "target": "~/public/shikaui/z-loud/drum-pad.js",
-    "docs": "Load /shikaui/z-loud/drum-pad.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/drum-pad/drum-pad.js",
+    "target": "~/public/shikaui/z-impact/drum-pad.js",
+    "docs": "Load /shikaui/z-impact/drum-pad.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   },
-  "z-loud-kbd-combo": {
-    "name": "z-loud-kbd-combo",
+  "z-impact-kbd-combo": {
+    "name": "z-impact-kbd-combo",
     "type": "registry:file",
     "title": "Live Keycap Row",
     "description": "Interactive Ctrl + Shift + K keycaps reacting to click or keyboard press.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [
       "kbd-combo",
-      "z-loud",
+      "z-impact",
       "manga",
       "sfx",
       "physics"
     ],
-    "path": "packages/z-loud/kbd-combo/kbd-combo.js",
-    "target": "~/public/shikaui/z-loud/kbd-combo.js",
-    "docs": "Load /shikaui/z-loud/kbd-combo.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
+    "path": "packages/z-impact/kbd-combo/kbd-combo.js",
+    "target": "~/public/shikaui/z-impact/kbd-combo.js",
+    "docs": "Load /shikaui/z-impact/kbd-combo.js as a classic script. Standalone 100% original zero-dependency Shadow DOM manga-physics custom element with elastic rail denting, halftone dots & procedural Web Audio SFX."
   }
 }

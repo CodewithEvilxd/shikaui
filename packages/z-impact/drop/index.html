@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weight File Drop · Z-Impact Vault · ShikaUI</title>
+<link rel="icon" type="image/webp" href="../assets/mascots/cat-impact.webp">
+<style>
+@font-face{font-family:ShikaGabarito;src:url('../../fonts/gabarito.woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:ShikaGeist;src:url('../../fonts/geist.woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:ShikaGeistMono;src:url('../../fonts/geist-mono.woff2');font-weight:100 900;font-display:swap}
+:root{--page:#fbfaf7;--ink:#17150f;--mute:#645f54;--flat:#FFD900;--line:rgba(23,21,15,.14)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px 18px 80px;background:var(--page);background-image:radial-gradient(rgba(23,21,15,.08) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:400 15.5px/1.5 ShikaGeist,system-ui,sans-serif;overflow-x:clip}
+.para-in{display:inline-flex;align-items:center;gap:6px;transform:skewX(12deg)}
+main{width:min(760px,100%);display:grid;gap:20px;text-align:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1.5px solid var(--line)}
+.nav a{padding:7px 14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:700 12.5px/1 ShikaGabarito,sans-serif;transform:skewX(-12deg)}
+h1{margin:0;font:900 clamp(30px,5vw,46px)/1.02 ShikaGabarito,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.sub{margin:4px 0 0;color:var(--mute)}
+.wd{font:700 15px ShikaGabarito,sans-serif}.wd span{color:var(--mute);font-weight:500}
+.stage{min-height:260px;padding:64px 20px;border:1.5px solid var(--line);border-radius:18px;background:#fffdf7;background-image:radial-gradient(rgba(23,21,15,.08) 1px,transparent 1px);background-size:16px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:visible}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.bar code{font:600 12.5px/1.3 ShikaGeistMono,monospace;word-break:break-all;text-align:left}
+.cp{border:1.5px solid var(--ink);background:var(--flat);padding:7px 14px;font:800 12.5px/1 ShikaGabarito,sans-serif;cursor:pointer;transform:skewX(-12deg)}
+.embed .nav,.embed .hdr,.embed .bar{display:none}
+</style>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<main>
+  <nav class="nav"><a href="../"><span class="para-in">&larr; Z-Impact Vault</span></a><span style="font:700 12px ShikaGeistMono,monospace;color:var(--mute)">#21 &middot; CORE MANGA</span><a href="../../"><span class="para-in">Home</span></a></nav>
+  <div class="hdr"><h1>Weight File Drop</h1><div class="wd">ポトッ / ドサッ / ズシーン <span>Heavier files sag the elastic tray harder</span></div><p class="sub">Tap a scaled sample file or drop your own — 2 KB taps ポトッ, 4 MB thuds ドサッ, 2 GB slams ズシーン with folded paper sheets.</p></div>
+  <div class="stage"><div style="display:flex;flex-direction:column;gap:10px;align-items:center"><impact-drop></impact-drop><div style="display:flex;gap:10px;align-items:flex-end;position:relative;z-index:3"><button type="button" onclick="this.parentElement.previousElementSibling.take({name:'note.txt',size:2000})" style="background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:800 10.5px/1.2 sans-serif"><svg width="26" height="32" viewBox="0 0 26 32" fill="#fff" stroke="#0b0b0b" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0H14L22 8V28H0Z" transform="translate(3 3)" fill="#FFD900" stroke="#FFD900"/><path d="M0 0H14L22 8V28H0Z"/><path d="M14 0V8H22" fill="none"/></svg><span>note.txt</span><small style="color:#635d53;font-weight:600">2 KB</small></button><button type="button" onclick="this.parentElement.previousElementSibling.take({name:'beach.jpg',size:4000000})" style="background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:800 10.5px/1.2 sans-serif"><svg width="34" height="42" viewBox="0 0 34 42" fill="#fff" stroke="#0b0b0b" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0H19L30 11V38H0Z" transform="translate(3 3)" fill="#FFD900" stroke="#FFD900"/><path d="M0 0H19L30 11V38H0Z"/><path d="M19 0V11H30" fill="none"/></svg><span>beach.jpg</span><small style="color:#635d53;font-weight:600">4 MB</small></button><button type="button" onclick="this.parentElement.previousElementSibling.take({name:'film.mov',size:2000000000})" style="background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:800 10.5px/1.2 sans-serif"><svg width="43" height="54" viewBox="0 0 43 54" fill="#fff" stroke="#0b0b0b" stroke-width="2.4" stroke-linejoin="round"><path d="M0 0H25L39 14V50H0Z" transform="translate(3 3)" fill="#FFD900" stroke="#FFD900"/><path d="M0 0H25L39 14V50H0Z"/><path d="M25 0V14H39" fill="none"/></svg><span>film.mov</span><small style="color:#635d53;font-weight:600">2 GB</small></button></div></div></div>
+  <div class="bar"><code>npx shadcn@latest add https://shikaui.vercel.app/r/z-impact-drop.json</code><button class="cp" type="button" id="cp"><span class="para-in">Copy Install</span></button></div>
+</main>
+<script src="drop.js"></script>
+<script>document.getElementById('cp').onclick=async function(){try{await navigator.clipboard.writeText("npx shadcn@latest add https://shikaui.vercel.app/r/z-impact-drop.json");this.innerHTML='<span class="para-in">Copied!</span>';setTimeout(()=>this.innerHTML='<span class="para-in">Copy Install</span>',1400)}catch{}};</script>
+</body>
+</html>

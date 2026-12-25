@@ -1,5 +1,5 @@
 /* Zero-bloat shadcn registry endpoint for ShikaUI (serves all 374 Z-Capsule, Z-Sakuga,
-   Z-Crayon & Z-Loud controls at /r/<slug>.json with inline source content, keeping the source repo private). */
+   Z-Crayon & Z-Impact controls at /r/<slug>.json with inline source content, keeping the source repo private). */
 
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -9,7 +9,7 @@ import { REGISTRY_MAP } from '../src/lib/registry-map.mjs'
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const PROD_ORIGIN = 'https://shikaui.vercel.app'
 const SLUG_RE = /^[a-z0-9-]+$/
-const SAFE_PATH_RE = /^packages\/(?:z-capsule|z-sakuga|z-crayon|z-loud)\/[a-z0-9-]+\/[a-z0-9-]+\.js$/
+const SAFE_PATH_RE = /^packages\/(?:z-capsule|z-sakuga|z-crayon|z-impact)\/[a-z0-9-]+\/[a-z0-9-]+\.js$/
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',

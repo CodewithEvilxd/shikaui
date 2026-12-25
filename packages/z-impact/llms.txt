@@ -1,0 +1,83 @@
+# Z-Impact Vault · Vol. 04 · ShikaUI
+
+> 74 original zero-dependency manga-physics Web Components by codewithevilxd featuring ElasticBand denting, Spring overshoot, halftone shading, painted Katakana impact bursts & 22 procedural Web Audio SFX.
+
+Vault: https://shikaui.vercel.app/z-impact/
+Install: npx shadcn@latest add https://shikaui.vercel.app/r/z-impact-<slug>.json
+
+## Components (74)
+
+- [Impact Slider](https://shikaui.vercel.app/z-impact/slider/) — Plain slider until grabbed: bold ド slams left, brush dash ー stretches as the fill, ン!! blasts at 100%, シーーン writes at 0%.
+- [Slam Button](https://shikaui.vercel.app/z-impact/button/) — Press and bold ド・ン・! fall one by one, denting the elastic edge with creases & puffy clouds. Hold to trigger a splash burst.
+- [Kachi Toggle](https://shikaui.vercel.app/z-impact/toggle/) — Oversized bold カチッ stamps in, physically shoves the smeared white pill knob right, and fills the track.
+- [RE Checkmark](https://shikaui.vercel.app/z-impact/checkbox/) — Razor-sharp Katakana レ slams into the box, punching boldly past the top-right edge with 6 radial wedges.
+- [Kinetic Field](https://shikaui.vercel.app/z-impact/input/) — Brush カ and タ hop off the exact caret faster & higher as you type. Enter slams ターン! launching your line.
+- [Rumble Progress](https://shikaui.vercel.app/z-impact/progress/) — Halftone fill drives a continuous Web Audio rumble as 6 larger ゴ burst across the bar; at 100% spiked black ink wipes them flying.
+- [Swipe Inbox](https://shikaui.vercel.app/z-impact/inbox/) — Archive each message with a flying サッ whoosh. Empty all three to reveal ultra-thin シーーン silence and an Undo button.
+- [Cork Toast](https://shikaui.vercel.app/z-impact/toast/) — Trigger to burst ポン above an inflating halftone pill with flanking comic puffs.
+- [Agent Orb](https://shikaui.vercel.app/z-impact/orb/) — One ball, eight agent states: idle, listening (ジー), thinking (orbiting グルグル), working (カタカタ), talking (ペラペラ), needs you (トントン), done (ジャーン!) and error (ガーン!).
+- [Elastic Range](https://shikaui.vercel.app/z-impact/range/) — Pull apart to stretch ビ・ヨ・ー・ン wide & thin; push close for tall & tight; release to twang & fling letters off.
+- [Slide to Approve](https://shikaui.vercel.app/z-impact/approve/) — Drag the heavy knob across — dust & ズ stamp every quarter until ガシャン! slams down sweeping spiked black ink.
+- [Dash Tabs](https://shikaui.vercel.app/z-impact/tabs/) — Black pill shoots to the chosen tab leaving halftone & spikes behind, stops dead, while シュッ flies past.
+- [Poko Stepper](https://shikaui.vercel.app/z-impact/stepper/) — Plus bulges the elastic capsule upward popping ポコ above; minus dents downward squeezing ペコ underneath.
+- [Kira Star Rating](https://shikaui.vercel.app/z-impact/rating/) — Crisp white pill with 5 hand-inked stars that stamp solid black & pop up. Hit all 5 for sweeping キラキラ & comic glints.
+- [Doki Like](https://shikaui.vercel.app/z-impact/like/) — One heartbeat lands ド on beat one, キッ on beat two with bold curved arcs and rolling digits. Unlike wilts シュン.
+- [Lid Dropdown](https://shikaui.vercel.app/z-impact/dropdown/) — Button acts as a comic hinged lid opening a floating halftone list cleanly without overlapping neighbors.
+- [Master Dial](https://shikaui.vercel.app/z-impact/dial/) — Rotary comic knob encircled by exponentially growing painted ド marks wrapping tight from whisper to shout.
+- [Pulse Voice](https://shikaui.vercel.app/z-impact/voice/) — Toggle to turn solid black ink & emit pulsing comic rings cycling mumble (ボソ), talk (ペラ), and shout (ワーーッ!).
+- [Slam Chat](https://shikaui.vercel.app/z-impact/chat/) — Hit Enter or Send to hurl your bubble upward with ビュン; canned agent reply stamps back word by word knocking ト off.
+- [Crack Delete](https://shikaui.vercel.app/z-impact/delete/) — First tap dims quiet with thin シーーン. Confirm shatters along jagged lightning cracks into 8 tumbling shards; Undo rewinds.
+- [Weight File Drop](https://shikaui.vercel.app/z-impact/drop/) — Tap a scaled sample file or drop your own — 2 KB taps ポトッ, 4 MB thuds ドサッ, 2 GB slams ズシーン with folded paper sheets.
+- [Alarm Timer](https://shikaui.vercel.app/z-impact/timer/) — Slanted chisel-ink countdown with Start, +10 sec, and Reset. Ominous ゴゴゴ dread rises behind the card while running.
+- [PIN Keypad](https://shikaui.vercel.app/z-impact/keypad/) — Circular halftone keypad with slanted chisel digits. Every tap jolts neighbor keys; wrong code drops bouncing dots.
+- [Heap Bell](https://shikaui.vercel.app/z-impact/bell/) — Tap +2 Dings to scatter swaying リ・ン strokes above the comic bell tile. Tap the bell to fling the entire heap flying!
+- [Copy Slam](https://shikaui.vercel.app/z-impact/copy/) — Copies text to clipboard as a word stamps and flashes yellow.
+- [Hold to Smash](https://shikaui.vercel.app/z-impact/hold-confirm/) — Hold down to build pressure and halftone, exploding at 100%.
+- [Split Action Lid](https://shikaui.vercel.app/z-impact/split-btn/) — Primary action plus a hinged comic lid revealing 3 quick choices.
+- [Orbiting FAB Burst](https://shikaui.vercel.app/z-impact/fab/) — Round ink action trigger bursting 3 comic mini-buttons around it.
+- [Rewind Undo](https://shikaui.vercel.app/z-impact/undo-btn/) — Rewinds the last step throwing backward speedlines and popping a chip.
+- [Drop Download](https://shikaui.vercel.app/z-impact/download/) — Animated download fill slamming down a ready chip at 100%.
+- [Burst Share](https://shikaui.vercel.app/z-impact/share/) — Shares URL with a punchy comic burst, star sparks & clipboard copy.
+- [Spin Reload Disc](https://shikaui.vercel.app/z-impact/refresh/) — Round comic refresh disc whipping 360 degrees with whoosh & chime.
+- [Stamp Bookmark](https://shikaui.vercel.app/z-impact/bookmark/) — Toggles saved state dropping a yellow halftone bookmark slam.
+- [Rocket Upvote](https://shikaui.vercel.app/z-impact/upvote/) — Vote badge that bounces upward launching flying yellow ticks on each tap.
+- [Comic Search Bar](https://shikaui.vercel.app/z-impact/search/) — Search input showing live match count and slamming clear key.
+- [Shutter Password](https://shikaui.vercel.app/z-impact/password/) — Password box with a hinged eye-shutter snapping open to reveal secrets.
+- [Impact Note Pad](https://shikaui.vercel.app/z-impact/textarea/) — Multi-line manga note box whose border shakes as you type faster.
+- [4-Box OTP Slam](https://shikaui.vercel.app/z-impact/otp/) — Four chunky digit slots checking code 1234 with shake or chime burst.
+- [Stamp Tag Box](https://shikaui.vercel.app/z-impact/tags/) — Interactive chip field — press Enter to stamp a tag, click to flick off.
+- [Slam Radio Stack](https://shikaui.vercel.app/z-impact/radio/) — Three-option radio stack with halftone dot bounce and crisp click.
+- [Switch Panel](https://shikaui.vercel.app/z-impact/switch-group/) — Tactile settings panel flipping halftone toggle pills with audio clicks.
+- [Dash Segmented](https://shikaui.vercel.app/z-impact/segmented/) — Three-option capsule where a hard halftone pill slams to the active tab.
+- [Flip Date Pill](https://shikaui.vercel.app/z-impact/date-pill/) — Steps dates backward/forward with a snappy comic card bounce.
+- [Second-Ink Swapper](https://shikaui.vercel.app/z-impact/color-swatch/) — Switches the global second-ink accent across all controls on the page.
+- [Block Power Meter](https://shikaui.vercel.app/z-impact/meter/) — Interactive 8-block gauge — click any bar to slam levels upward.
+- [Redline Gauge](https://shikaui.vercel.app/z-impact/speedometer/) — Tap to rev the needle higher until it sparks and shakes at max.
+- [Charge Battery](https://shikaui.vercel.app/z-impact/battery/) — Tap to step charge 0% -> 100% with electric yellow halftone sparks.
+- [Bouncing EQ](https://shikaui.vercel.app/z-impact/equalizer/) — Tap to toggle bouncing halftone equalizer bars dancing on audio.
+- [XY Synth Pad](https://shikaui.vercel.app/z-impact/pitch-pad/) — 2D halftone touch pad moving a crosshair and firing pitch chimes.
+- [Halftone Foil Card](https://shikaui.vercel.app/z-impact/tilt-card/) — Collectible manga card tilting toward the cursor with sweeping sheen.
+- [Tap Power Bar](https://shikaui.vercel.app/z-impact/power-bar/) — Mash the bar to charge power up to 100% with shaking impact burst.
+- [Impactness Steps](https://shikaui.vercel.app/z-impact/volume-bars/) — Interactive 6-step speaker impact ramp with pitch-scaled clicks.
+- [Shock Alert Bar](https://shikaui.vercel.app/z-impact/alert/) — Dismissible warning card vibrating on press and puffing away cleanly.
+- [Impact Banner](https://shikaui.vercel.app/z-impact/banner/) — Full-width comic announcement strip with yellow burst CTA button.
+- [Speech Tooltip](https://shikaui.vercel.app/z-impact/tooltip/) — Comic speech-bubble tooltip snapping out cleanly above the trigger.
+- [Hinged Popover](https://shikaui.vercel.app/z-impact/popover/) — Interactive info popover card dismissed cleanly by Escape or outside tap.
+- [Cycle Stamp Badge](https://shikaui.vercel.app/z-impact/badge/) — Compact comic badge cycling states with bounce pop and crisp tick.
+- [Swirl Loader](https://shikaui.vercel.app/z-impact/spinner/) — Spinning ink loader arc toggling between calm idle and turbo spin.
+- [Halftone Skeleton](https://shikaui.vercel.app/z-impact/skeleton/) — Animated halftone shimmer bars that pop open real content when clicked.
+- [Comic Burst Blast](https://shikaui.vercel.app/z-impact/confetti/) — Blasts halftone chips, comic puffs, yellow impact frame & stars on tap.
+- [Comic Modal Portal](https://shikaui.vercel.app/z-impact/modal-trigger/) — Opens a body-level comic modal with halftone shadow & Escape close.
+- [Slide Drawer Portal](https://shikaui.vercel.app/z-impact/drawer-trigger/) — Launches an ink-framed side drawer portal with Escape/backdrop close.
+- [Slam Accordion](https://shikaui.vercel.app/z-impact/accordion/) — Expandable comic FAQ card with crisp yellow indicator bars.
+- [Trail Breadcrumb](https://shikaui.vercel.app/z-impact/breadcrumb/) — Clickable comic path stamping electric yellow behind the active stop.
+- [Page Flipper](https://shikaui.vercel.app/z-impact/pagination/) — Chunky numbered pager hopping a halftone yellow pill on click.
+- [Flip Comic Card](https://shikaui.vercel.app/z-impact/card/) — Interactive two-sided manga card with halftone edge & flip pop.
+- [Sortable Ink Table](https://shikaui.vercel.app/z-impact/table/) — Comic data table with halftone yellow header row and live sorting.
+- [Slam Kanban](https://shikaui.vercel.app/z-impact/kanban/) — Mini 3-column comic sprint board with + Task stamping button.
+- [RE Checklist](https://shikaui.vercel.app/z-impact/checklist/) — Mini todo list where checking every row bursts gold stars & chime.
+- [Tick Stopwatch](https://shikaui.vercel.app/z-impact/stopwatch/) — Real ticking comic stopwatch with Start/Pause, Reset & chime ticks.
+- [Impact Dice](https://shikaui.vercel.app/z-impact/dice/) — Physics comic die slamming down with a random roll & flying chips.
+- [Coin Flip Chime](https://shikaui.vercel.app/z-impact/coin-flip/) — Shiny halftone comic coin flipping with crisp chime & star glint.
+- [4-Pad SFX Board](https://shikaui.vercel.app/z-impact/drum-pad/) — Four comic pads triggering synthesized DON, BOOM, CLANG & GONG hits.
+- [Live Keycap Row](https://shikaui.vercel.app/z-impact/kbd-combo/) — Interactive Ctrl + Shift + K keycaps reacting to click or keyboard press.

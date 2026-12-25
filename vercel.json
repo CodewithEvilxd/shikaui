@@ -37,7 +37,7 @@
       "continue": true
     },
     {
-      "src": "/z-loud/(assets|sounds)/(.*)",
+      "src": "/z-impact/(assets|sounds)/(.*)",
       "headers": {
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "public, max-age=604800, stale-while-revalidate=2592000"
@@ -45,7 +45,7 @@
       "continue": true
     },
     {
-      "src": "^/(sponsor|sponsor/claim|z-capsule|z-sakuga|z-crayon|z-loud|terms|privacy-policy|refund-policy|pricing-policy|business-policies|license)$",
+      "src": "^/(sponsor|sponsor/claim|z-capsule|z-sakuga|z-crayon|z-impact|terms|privacy-policy|refund-policy|pricing-policy|business-policies|license)$",
       "status": 308,
       "headers": {
         "Location": "/$1/"
@@ -124,16 +124,16 @@
       "dest": "/packages/z-crayon/$1"
     },
     {
-      "src": "^/z-loud/$",
-      "dest": "/packages/z-loud/index.html"
+      "src": "^/z-impact/$",
+      "dest": "/packages/z-impact/index.html"
     },
     {
-      "src": "^/z-loud/([^/]+)/$",
-      "dest": "/packages/z-loud/$1/index.html"
+      "src": "^/z-impact/([^/]+)/$",
+      "dest": "/packages/z-impact/$1/index.html"
     },
     {
-      "src": "^/z-loud/(.*)$",
-      "dest": "/packages/z-loud/$1"
+      "src": "^/z-impact/(.*)$",
+      "dest": "/packages/z-impact/$1"
     },
     {
       "handle": "filesystem"
