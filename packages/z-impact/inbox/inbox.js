@@ -60,15 +60,17 @@ function ribbonPoly(pts, opts = {}) {
     left.push([p[0] + nx * (r + jL), p[1] + ny * (r + jL)]);
     right.push([p[0] - nx * (r + jR), p[1] - ny * (r + jR)]);
   }
-  // Subtle crisp dry-brush notches on flat chisel ends (no bulky sawteeth)
+  // Authentic Japanese fude dry-brush bristle splits (razor-fine hair tips, never bulky sawteeth)
   const endCap = [];
   if (tail === 'stop' && samples.length > 1) {
     const a = samples[samples.length - 1], b = samples[samples.length - 2];
     const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
-    const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.48;
-    for (let k = 0; k < 5; k++) {
-      const f = 0.72 - 1.44 * (k / 4);
-      const ext = k % 2 === 0 ? 5 + rng() * 9 : -4 - rng() * 6;
+    const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.49;
+    const bristles = Math.max(7, Math.min(13, Math.round(a[2] / 18)));
+    const flare = clampBristle(a[2] / 180, 0.35, 1.3);
+    for (let k = 0; k < bristles; k++) {
+      const f = 0.9 - 1.8 * (k / (bristles - 1));
+      const ext = k % 2 === 0 ? (18 + rng() * 34) * flare : -(6 + rng() * 14) * flare;
       endCap.push([a[0] + nx * r0 * f + ux * ext, a[1] + ny * r0 * f + uy * ext]);
     }
   }
@@ -77,15 +79,18 @@ function ribbonPoly(pts, opts = {}) {
     const a = samples[0], b = samples[1];
     const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
     const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.5;
-    // Slight diagonal chisel slant entry heel + tiny ink bristle bite
-    for (let k = 0; k < 3; k++) {
-      const f = -0.66 + 1.32 * (k / 2);
-      const slant = f * 18;
-      startCap.push([a[0] + nx * r0 * f + ux * (slant + (rng() - 0.5) * 6), a[1] + ny * r0 * f + uy * (slant + (rng() - 0.5) * 6)]);
+    const bristles = Math.max(7, Math.min(11, Math.round(a[2] / 20)));
+    const flare = clampBristle(a[2] / 180, 0.35, 1.2);
+    for (let k = 0; k < bristles; k++) {
+      const f = -0.86 + 1.72 * (k / (bristles - 1));
+      const slant = f * 18 * flare;
+      const ext = k % 2 === 0 ? -(14 + rng() * 26) * flare : (4 + rng() * 12) * flare;
+      startCap.push([a[0] + nx * r0 * f + ux * (slant + ext), a[1] + ny * r0 * f + uy * (slant + ext)]);
     }
   }
   return [...left, ...endCap, ...right.reverse(), ...startCap];
 }
+function clampBristle(v, a, b) { return v < a ? a : v > b ? b : v; }
 
 // Straight chisel polygon bar (ideal for razor-sharp manga angles like \u30ec, \u30b4, \u30ab, \u30af!)
 function chiselBar(x0, y0, x1, y1, w0, w1, seed = 1) {
@@ -378,7 +383,7 @@ const GLYPH_SPEC = {
 
 const PIECE = {};
 const GLYPH = {};
-const DASH_POLYS = [ribbonPoly([[10, 16, 238], [300, -10, 204], [690, 8, 208], [990, -12, 158]], { head: 'chisel', tail: 'point', rough: 7, seed: 811, steps: 10 })];
+const DASH_POLYS = [ribbonPoly([[12, 0, 178], [260, -2, 168], [520, 2, 172], [760, -1, 166], [988, 0, 162]], { head: 'chisel', tail: 'stop', rough: 6, seed: 811, steps: 14 })];
 
 function boundsOf(polys) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -414,23 +419,41 @@ for (const [g, strokes] of Object.entries(GLYPH_SPEC)) {
   GLYPH[g] = { l: list.map(([k]) => [k, -minX, -minY]), w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) };
 }
 
-// Compact, dense organic manga splash impact burst (solid core + bold wide/narrow triangular rays \u2014 zero spaghetti!)
-function makeSplash(spikes, rOuter, rInner, seed, stretchX = 1.15, stretchY = 0.85) {
+// Hollow manga speedline needle explosion (individual sharp radiating spikes with open negative space \u2014 zero solid cartoon blob!)
+function makeNeedleRing(count, rInMin, rInMax, rOutMin, rOutMax, seed, stretchX = 1.48, stretchY = 0.78) {
+  const rng = makeRng(seed);
+  const p = new Path2D();
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + (rng() - 0.5) * (Math.PI / count) * 1.1;
+    const isHero = rng() > 0.45;
+    const r0 = rInMin + rng() * (rInMax - rInMin);
+    const r1 = isHero ? rOutMin + rng() * (rOutMax - rOutMin) : r0 + (rOutMin - r0) * (0.38 + rng() * 0.42);
+    const hw = isHero ? (0.016 + rng() * 0.032) : (0.012 + rng() * 0.02);
+    const bx0 = Math.cos(a - hw) * r0 * stretchX, by0 = Math.sin(a - hw) * r0 * stretchY;
+    const bx1 = Math.cos(a + hw) * r0 * stretchX, by1 = Math.sin(a + hw) * r0 * stretchY;
+    const tx = Math.cos(a) * r1 * stretchX, ty = Math.sin(a) * r1 * stretchY;
+    p.moveTo(bx0, by0);
+    p.lineTo(tx, ty);
+    p.lineTo(bx1, by1);
+    p.closePath();
+  }
+  return p;
+}
+PIECE.burstY = { p: makeNeedleRing(36, 156, 238, 290, 470, 911, 1.46, 0.78) };
+PIECE.burstK = { p: makeNeedleRing(38, 146, 224, 276, 446, 912, 1.42, 0.76) };
+function makeHole(spikes, rOuter, rInner, seed, stretchX = 1.38, stretchY = 0.84) {
   const rng = makeRng(seed);
   const p = new Path2D();
   for (let i = 0; i < spikes * 2; i++) {
-    const a = ((i + (rng() - 0.5) * 0.28) * Math.PI) / spikes;
-    const isOut = i % 2 === 0;
-    const r = isOut ? rOuter * (0.72 + rng() * 0.42) : rInner * (0.76 + rng() * 0.34);
+    const a = ((i + (rng() - 0.5) * 0.3) * Math.PI) / spikes;
+    const r = i % 2 === 0 ? rOuter * (0.8 + rng() * 0.34) : rInner * (0.72 + rng() * 0.32);
     const x = Math.cos(a) * r * stretchX, y = Math.sin(a) * r * stretchY;
     if (i === 0) p.moveTo(x, y); else p.lineTo(x, y);
   }
   p.closePath();
   return p;
 }
-PIECE.burstY = { p: makeSplash(24, 340, 178, 911, 1.24, 0.84) };
-PIECE.burstK = { p: makeSplash(22, 248, 128, 912, 1.18, 0.8) };
-const HOLE = makeSplash(34, 1.04, 0.62, 913, 1.16, 0.86);
+const HOLE = makeHole(46, 1.08, 0.56, 913, 1.38, 0.84);
 
 // Five puffy rounded manga smoke clouds (clean billowing lobes)
 for (let i = 0; i < 5; i++) {
@@ -1397,7 +1420,7 @@ class CanvasStage extends HTMLElement {
     if (reduced()) return false;
     const norm = size > 4 ? size / 180 : size;
     const ok = ZImpact.clock - this.lastBurst > 0.95 && LV(0, 1) > 0.3;
-    const S = clamp(norm * 0.68, 0.19, 0.36) * LV(0.55, 1.1);
+    const S = clamp(norm * 0.86, 0.24, 0.44) * LV(0.55, 1.12);
     if (!ok) { this.stop = 0.025; return false; }
     this.lastBurst = ZImpact.clock; this.stop = hold;
     this.shake = Math.min(1.5, this.shake + LV(0, 1.3));
@@ -1431,10 +1454,9 @@ class CanvasStage extends HTMLElement {
     const first = q.t < 0.05, k = clamp((q.t - 0.16) / (q.life - 0.16));
     const z = S * (first ? 0.86 : lerp(1, 1.12, easeOut(clamp((q.t - 0.05) / 0.34))));
     b.save(); b.scale(z, first ? -z : z);
-    // Crisp white sticker halo around outer burst so it pops cleanly above neighboring text
-    b.strokeStyle = PAPER; b.lineWidth = 14; b.lineJoin = 'round'; b.stroke(PIECE.burstY.p);
+    // Crisp hollow speedline needle burst \u2014 zero cartoon blob or muddy outer stroke
     b.fillStyle = first ? INK : ZImpact.accent; b.fill(PIECE.burstY.p);
-    b.fillStyle = first ? ZImpact.accent : INK; b.fill(PIECE.burstK.p);
+    b.save(); b.rotate(first ? -0.06 : 0.08); b.fillStyle = first ? ZImpact.accent : INK; b.fill(PIECE.burstK.p); b.restore();
     b.restore();
     if (k > 0) {
       const h = lerp(6, S * 520, k ** 1.5);
@@ -1495,14 +1517,14 @@ function define(tag, Cls) {
 
 
 class ImpactInbox extends CanvasStage {
-  static css = ':host{width:320px;min-height:178px;display:block}.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;position:relative;z-index:2;font-weight:900;font-size:14px}.undo{padding:4px 10px;border:2px solid #0b0b0b;border-radius:8px;background:#fff;box-shadow:2px 2px 0 #FFD900;font-size:11px;font-weight:900}.rows{display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:3px solid #0b0b0b;border-radius:14px;background:#fff;box-shadow:4px 4px 0 #FFD900;transition:transform .28s cubic-bezier(.2,1.4,.3,1),opacity .22s}.row.out{transform:translateX(120%) skewX(-10deg);opacity:0}.row b{display:block;font-size:13px}.row small{display:block;font-size:11px;color:#635d53;font-weight:600}.arc{padding:5px 9px;border:2.2px solid #0b0b0b;border-radius:8px;font-size:11px;font-weight:900;background:#FEF9F5}';
+  static css = ':host{width:320px;display:block}.cardbox{position:relative;z-index:2;border:3px solid #0b0b0b;border-radius:18px;background:#fff;box-shadow:4.5px 4.5px 0 #FFD900;overflow:hidden}.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 10px;font-weight:900;font-size:15.5px;border-bottom:1.5px solid #e4ddd0}.hd span small{color:#7a746c;font-weight:600;margin-left:6px}.undo{background:none;border:0;border-bottom:2.4px solid #FFD900;padding:0 1px 1px;font-size:12.5px;font-weight:900;color:#0b0b0b}.rows{display:flex;flex-direction:column}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1.5px solid #e4ddd0;background:#fff;transition:transform .26s cubic-bezier(.2,1.4,.3,1),opacity .2s}.row:last-child{border-bottom:0}.row.out{transform:translateX(120%) skewX(-10deg);opacity:0}.row b{display:block;font-size:13px;line-height:1.25}.row small{display:block;font-size:11.5px;color:#635d53;font-weight:500}.rt{display:flex;align-items:center;gap:10px;flex:none;color:#6d6862;font-size:11.5px;font-weight:600}.arc{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;color:#0b0b0b}.arc:hover{background:#FEF3C7}.empty{height:126px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px;font-size:12.5px;font-weight:600;color:#7a746c}';
   bleed = [100, 90, 180, 90];
-  html() { return '<div class="hd"><span>Inbox</span><button class="undo" type="button" hidden>Undo</button></div><div class="rows"></div>'; }
+  html() { return '<div class="cardbox"><div class="hd"><span>Inbox<small id="cnt">3</small></span><button class="undo" type="button" hidden>Undo</button></div><div class="rows"></div></div>'; }
   setup() {
     this.items = [
       { from: 'Mina', time: '9:41', text: 'Dinner moved to 8, still on?' },
-      { from: 'Print shop', time: '8:15', text: 'Your posters are ready' },
-      { from: 'Theo', time: 'Tue', text: 'Found your sketchbook' },
+      { from: 'Print shop', time: '8:15', text: 'Your posters are ready to collect' },
+      { from: 'Theo', time: 'Tue', text: 'Found your umbrella' },
     ];
     this.removed = []; this.quietT = 0; this.render();
     this.$('.undo').onclick = () => {
@@ -1511,22 +1533,24 @@ class ImpactInbox extends CanvasStage {
     };
   }
   render() {
+    this.$('#cnt').textContent = this.items.length ? String(this.items.length) : '';
     this.$('.undo').hidden = !this.removed.length;
     const box = this.$('.rows'); box.innerHTML = '';
+    if (!this.items.length) { box.innerHTML = '<div class="empty">No messages</div>'; return; }
     this.items.forEach((it, idx) => {
       const r = document.createElement('div'); r.className = 'row';
-      r.innerHTML = '<div><b>' + esc(it.from) + ' \u00b7 ' + esc(it.time) + '</b><small>' + esc(it.text) + '</small></div><button class="arc" type="button">Archive</button>';
+      r.innerHTML = '<div><b>' + esc(it.from) + '</b><small>' + esc(it.text) + '</small></div><div class="rt"><span>' + esc(it.time) + '</span><button class="arc" type="button" aria-label="Archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M12 12v5M9.5 14.5L12 17l2.5-2.5"/></svg></button></div>';
       r.querySelector('.arc').onclick = () => {
         ensureAudio(); r.classList.add('out'); sfx('swish', 0.78, 1.15);
-        this.mark('word', { g: ['sa', ['tu', 0.76]], x: this.W - 24, y: 56 + idx * 54, h: 48 * ZImpact.scale, vx: 42, life: 0.48 });
-        this.mark('line', { x: this.W + 30, y: 56 + idx * 54, len: 120, dir: 1, w: 3.2, life: 0.28 });
+        this.mark('word', { g: ['sa', ['tu', 0.76]], x: this.W - 24, y: 64 + idx * 52, h: 48 * ZImpact.scale, vx: 42, life: 0.48 });
+        this.mark('line', { x: this.W + 30, y: 64 + idx * 52, len: 120, dir: 1, w: 3.2, life: 0.28 });
         setTimeout(() => { this.removed.push(this.items.splice(this.items.indexOf(it), 1)[0]); this.emit('archive', it); this.render(); wake(this); }, 190);
       };
       box.appendChild(r);
     });
   }
   step(dt) { if (!this.items.length) { this.quietT = Math.min(1, this.quietT + dt * 1.4); return this.quietT < 1; } return false; }
-  paint(g) { if (!this.items.length) hush(g, 52, Math.max(120, this.W - 104), 106, 0.056, easeOut(this.quietT), 1); }
+  paint(g) { if (!this.items.length) hush(g, 56, Math.max(120, this.W - 112), 106, 0.056, easeOut(this.quietT), 1); }
 }
 define('impact-inbox', ImpactInbox);
 })();

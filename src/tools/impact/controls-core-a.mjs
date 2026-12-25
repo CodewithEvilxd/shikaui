@@ -72,7 +72,7 @@ class ImpactSlider extends CanvasStage {
   }
   _max() {
     this.tail = { t: 0 }; this.rope.kick(this.W, 1380, 42); sfx('boom', 0.95);
-    this.burst(this.W - 20, -2, 0.44); this.chips(this.W - 14, 0, 7, 1, 0.85);
+    this.burst(this.W - 36, -6, 0.42); this.chips(this.W - 14, 0, 7, 1, 0.85);
   }
   _release() {
     if (!this.held) return; this.held = false;
@@ -142,11 +142,10 @@ class ImpactSlider extends CanvasStage {
   }
   _dashPath(x0, x1, th) {
     const L = x1 - x0; if (L < 6) return null;
-    const s = th / 205, grow = 0.28 * this.pos.x, poly = DASH_POLYS[0], p = new Path2D();
+    const s = Math.min(th, 22) / 178, poly = DASH_POLYS[0], p = new Path2D();
     for (let i = 0; i < poly.length; i++) {
       const u = clamp(poly[i][0] / 1000), px = u * L;
-      const arch = -Math.sin(u * Math.PI) * 5 * this.pos.x;
-      const py = poly[i][1] * s * (1 - grow * 0.34 + grow * u) + arch;
+      const py = poly[i][1] * s;
       const x = x0 + px, y = this.rope.at(x) + py;
       if (i === 0) p.moveTo(x, y); else p.lineTo(x, y);
     }
@@ -178,11 +177,11 @@ class ImpactSlider extends CanvasStage {
       }
     }
     if (this.tail) {
-      const ts = Math.min(this.wordH.x * 0.84, 96);
-      const z0 = lerp(1.5, 1, easeOut(clamp(this.tail.t / 0.12)));
-      put(list, 'n', W - 26 + jit(4, 1.4), -ts * 0.42 + jit(5, 1.2), ts, { z: z0, r: 0.04 });
-      put(list, 'e', W + 14 + jit(6, 1.4), -ts * 0.46 + jit(7, 1.2), ts * 0.88, { z: lerp(1.6, 1, easeOut(clamp((this.tail.t - 0.04) / 0.12))), r: 0.08 });
-      put(list, 'e', W + 38 + jit(8, 1.4), -ts * 0.42 + jit(9, 1.2), ts * 0.8, { z: lerp(1.6, 1, easeOut(clamp((this.tail.t - 0.08) / 0.12))), r: 0.14 });
+      const ts = Math.min(this.wordH.x * 0.8, 86);
+      const z0 = lerp(1.45, 1, easeOut(clamp(this.tail.t / 0.12)));
+      put(list, 'n', W - 26 + jit(4, 1.4), -ts * 0.78 + jit(5, 1.2), ts, { z: z0, r: 0.04 });
+      put(list, 'e', W + 16 + jit(6, 1.4), -ts * 0.92 + jit(7, 1.2), ts * 0.88, { z: lerp(1.55, 1, easeOut(clamp((this.tail.t - 0.04) / 0.12))), r: 0.1 });
+      put(list, 'e', W + 42 + jit(8, 1.4), -ts * 0.86 + jit(9, 1.2), ts * 0.82, { z: lerp(1.55, 1, easeOut(clamp((this.tail.t - 0.08) / 0.12))), r: 0.16 });
     }
     if (list.length) letters(g, list, 4.8, -0.16);
     this._pill(g, tx - Math.max(0, sm), tx - Math.min(0, sm), 28, INK);
@@ -219,7 +218,7 @@ class ImpactButton extends CanvasStage {
   sized() { this.rope.span(0, this.W); }
   _don(c) {
     this._throw(true);
-    const h = 92 * ZImpact.scale * (1 + 0.28 * c), r = row(['do', 'n', 'e'], h, -0.06), big = c > 0.88;
+    const h = 86 * ZImpact.scale * (1 + 0.24 * c), r = row(['do', 'n', 'e'], h, -0.02), big = c > 0.78;
     r.forEach((q, i) => this.stand(q.g, this.W / 2 + q.x - r.w / 2, 11, h, {
       delay: i * 0.056, from: [0, -210], tilt: [-0.05, 0, 0.05][i], bend: (x) => this._top(x), is: { i },
       land: (s) => {
@@ -321,7 +320,7 @@ class ImpactToggle extends CanvasStage {
   }
   _word(still) {
     this.st = [];
-    const r = row(['ka', 'chi', ['tu', 0.88]], 40, -0.07), x0 = 12 + (84 - r.w) / 2;
+    const r = row(['ka', 'chi', ['tu', 0.86]], 33, -0.06), x0 = 12 + (82 - r.w) / 2;
     this.gx = x0 - 2;
     r.forEach((q, i) => {
       const s = this.stand(q.g, 0, 0, q.h, {
@@ -330,7 +329,7 @@ class ImpactToggle extends CanvasStage {
           if (st.i) return;
           this.k.to = 1; this.k.v = 19; this.dot.to = 1; sfx('switch', 0.85, 1);
           this.z.x = reduced() ? 1 : 1.7; this.z.v = 0; this.dip.v = reduced() ? 0 : 240;
-          for (const [y, l] of [[10, 44], [25, 62], [40, 40]]) this.mark('line', { x: this.X + 108, y, len: l, dir: 1, w: 2.6, life: 0.24 });
+          for (const [y, l] of [[12, 42], [25, 58], [38, 38]]) this.mark('line', { x: this.X + 106, y, len: l, dir: 1, w: 1.7, life: 0.24 });
         },
       });
       if (still) { s.t = 0; s.down = true; }
@@ -512,7 +511,7 @@ define('impact-input', ImpactInput);`,
     id: 'progress', tag: 'impact-progress', name: 'Rumble Progress', cat: 'Core Manga',
     word: 'ゴゴゴ', says: 'Six growing ゴ rumble out as fill sweeps to 100%',
     sub: 'Halftone fill drives a continuous Web Audio rumble as 6 larger ゴ burst across the bar; at 100% spiked black ink wipes them flying.',
-    demoHtml: '<div style="display:flex;flex-direction:column;gap:12px;align-items:center"><impact-progress label="Charging" value="0"></impact-progress><button type="button" onclick="const el=this.previousElementSibling;let v=0;el.value=0;clearInterval(el._iv);el._iv=setInterval(()=>{v=Math.min(100,v+Math.round(4+Math.random()*9));el.value=v;if(v>=100)clearInterval(el._iv);},110)" style="padding:7px 14px;border:2.5px solid #0b0b0b;border-radius:10px;background:#FFD900;box-shadow:3px 3px 0 #0b0b0b;font:900 12px/1 sans-serif;cursor:pointer">Run Download</button></div>',
+    demoHtml: '<div style="display:flex;flex-direction:column;gap:14px;align-items:center"><impact-progress label="Downloading" value="0"></impact-progress><button type="button" onclick="const el=this.previousElementSibling;let v=0;el.value=0;clearInterval(el._iv);el._iv=setInterval(()=>{v=Math.min(100,v+Math.round(4+Math.random()*9));el.value=v;if(v>=100)clearInterval(el._iv);},110)" style="background:none;border:0;border-bottom:2.8px solid #FFD900;padding:2px 2px 3px;font:800 13.5px/1.1 sans-serif;color:#0b0b0b;cursor:pointer">Download</button></div>',
     code: String.raw`
 class ImpactProgress extends CanvasStage {
   static observedAttributes = ['value', 'label'];
@@ -573,7 +572,7 @@ class ImpactProgress extends CanvasStage {
     const W = this.W, y = (x) => this.rope.at(x), p = slab(0, 0, W, 38, 19, y, (x) => y(x) * 0.55), x1 = clamp(this.pos.x) * W;
     this.marks('puff'); box(g, p);
     g.save(); g.clip(p);
-    if (x1 > 1 && this.wipe < 1) dots(g, 0, -6, x1 + 2, 46, (x, b) => clamp((x1 - x) / 30) * (0.5 + (0.62 * b) / 38), 5.2, 2.7);
+    if (x1 > 1 && this.wipe < 1) dots(g, 0, -6, x1 + 2, 46, (x, b) => clamp((x1 - x) / 28) * (0.62 + (0.68 * b) / 38), 4.9, 2.8);
     if (this.wipe) { const a = this.clear * W, b = this.wipe * W; g.fillStyle = INK; g.fillRect(a, -30, Math.max(0, b - a), 98); if (this.wipe < 1) spikes(g, b, 0, 38, 40); }
     g.restore(); edge(g, p); this.standing(); this.loose(); this.marks('ticks', 'star');
   }
@@ -589,14 +588,14 @@ define('impact-progress', ImpactProgress);`,
     demoHtml: '<impact-inbox></impact-inbox>',
     code: String.raw`
 class ImpactInbox extends CanvasStage {
-  static css = ':host{width:320px;min-height:178px;display:block}.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;position:relative;z-index:2;font-weight:900;font-size:14px}.undo{padding:4px 10px;border:2px solid #0b0b0b;border-radius:8px;background:#fff;box-shadow:2px 2px 0 #FFD900;font-size:11px;font-weight:900}.rows{display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:3px solid #0b0b0b;border-radius:14px;background:#fff;box-shadow:4px 4px 0 #FFD900;transition:transform .28s cubic-bezier(.2,1.4,.3,1),opacity .22s}.row.out{transform:translateX(120%) skewX(-10deg);opacity:0}.row b{display:block;font-size:13px}.row small{display:block;font-size:11px;color:#635d53;font-weight:600}.arc{padding:5px 9px;border:2.2px solid #0b0b0b;border-radius:8px;font-size:11px;font-weight:900;background:#FEF9F5}';
+  static css = ':host{width:320px;display:block}.cardbox{position:relative;z-index:2;border:3px solid #0b0b0b;border-radius:18px;background:#fff;box-shadow:4.5px 4.5px 0 #FFD900;overflow:hidden}.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 10px;font-weight:900;font-size:15.5px;border-bottom:1.5px solid #e4ddd0}.hd span small{color:#7a746c;font-weight:600;margin-left:6px}.undo{background:none;border:0;border-bottom:2.4px solid #FFD900;padding:0 1px 1px;font-size:12.5px;font-weight:900;color:#0b0b0b}.rows{display:flex;flex-direction:column}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1.5px solid #e4ddd0;background:#fff;transition:transform .26s cubic-bezier(.2,1.4,.3,1),opacity .2s}.row:last-child{border-bottom:0}.row.out{transform:translateX(120%) skewX(-10deg);opacity:0}.row b{display:block;font-size:13px;line-height:1.25}.row small{display:block;font-size:11.5px;color:#635d53;font-weight:500}.rt{display:flex;align-items:center;gap:10px;flex:none;color:#6d6862;font-size:11.5px;font-weight:600}.arc{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;color:#0b0b0b}.arc:hover{background:#FEF3C7}.empty{height:126px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px;font-size:12.5px;font-weight:600;color:#7a746c}';
   bleed = [100, 90, 180, 90];
-  html() { return '<div class="hd"><span>Inbox</span><button class="undo" type="button" hidden>Undo</button></div><div class="rows"></div>'; }
+  html() { return '<div class="cardbox"><div class="hd"><span>Inbox<small id="cnt">3</small></span><button class="undo" type="button" hidden>Undo</button></div><div class="rows"></div></div>'; }
   setup() {
     this.items = [
       { from: 'Mina', time: '9:41', text: 'Dinner moved to 8, still on?' },
-      { from: 'Print shop', time: '8:15', text: 'Your posters are ready' },
-      { from: 'Theo', time: 'Tue', text: 'Found your sketchbook' },
+      { from: 'Print shop', time: '8:15', text: 'Your posters are ready to collect' },
+      { from: 'Theo', time: 'Tue', text: 'Found your umbrella' },
     ];
     this.removed = []; this.quietT = 0; this.render();
     this.$('.undo').onclick = () => {
@@ -605,22 +604,24 @@ class ImpactInbox extends CanvasStage {
     };
   }
   render() {
+    this.$('#cnt').textContent = this.items.length ? String(this.items.length) : '';
     this.$('.undo').hidden = !this.removed.length;
     const box = this.$('.rows'); box.innerHTML = '';
+    if (!this.items.length) { box.innerHTML = '<div class="empty">No messages</div>'; return; }
     this.items.forEach((it, idx) => {
       const r = document.createElement('div'); r.className = 'row';
-      r.innerHTML = '<div><b>' + esc(it.from) + ' · ' + esc(it.time) + '</b><small>' + esc(it.text) + '</small></div><button class="arc" type="button">Archive</button>';
+      r.innerHTML = '<div><b>' + esc(it.from) + '</b><small>' + esc(it.text) + '</small></div><div class="rt"><span>' + esc(it.time) + '</span><button class="arc" type="button" aria-label="Archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M12 12v5M9.5 14.5L12 17l2.5-2.5"/></svg></button></div>';
       r.querySelector('.arc').onclick = () => {
         ensureAudio(); r.classList.add('out'); sfx('swish', 0.78, 1.15);
-        this.mark('word', { g: ['sa', ['tu', 0.76]], x: this.W - 24, y: 56 + idx * 54, h: 48 * ZImpact.scale, vx: 42, life: 0.48 });
-        this.mark('line', { x: this.W + 30, y: 56 + idx * 54, len: 120, dir: 1, w: 3.2, life: 0.28 });
+        this.mark('word', { g: ['sa', ['tu', 0.76]], x: this.W - 24, y: 64 + idx * 52, h: 48 * ZImpact.scale, vx: 42, life: 0.48 });
+        this.mark('line', { x: this.W + 30, y: 64 + idx * 52, len: 120, dir: 1, w: 3.2, life: 0.28 });
         setTimeout(() => { this.removed.push(this.items.splice(this.items.indexOf(it), 1)[0]); this.emit('archive', it); this.render(); wake(this); }, 190);
       };
       box.appendChild(r);
     });
   }
   step(dt) { if (!this.items.length) { this.quietT = Math.min(1, this.quietT + dt * 1.4); return this.quietT < 1; } return false; }
-  paint(g) { if (!this.items.length) hush(g, 52, Math.max(120, this.W - 104), 106, 0.056, easeOut(this.quietT), 1); }
+  paint(g) { if (!this.items.length) hush(g, 56, Math.max(120, this.W - 112), 106, 0.056, easeOut(this.quietT), 1); }
 }
 define('impact-inbox', ImpactInbox);`,
   },
@@ -630,7 +631,7 @@ define('impact-inbox', ImpactInbox);`,
     id: 'toast', tag: 'impact-toast', name: 'Cork Toast', cat: 'Core Manga',
     word: 'ポン', says: 'PON cork-pops as the message inflates',
     sub: 'Trigger to burst ポン above an inflating halftone pill with flanking comic puffs.',
-    demoHtml: '<div style="display:flex;flex-direction:column;gap:12px;align-items:center"><impact-toast></impact-toast><button type="button" onclick="this.previousElementSibling.show(\'Saved to vault\')" style="padding:7px 14px;border:2.5px solid #0b0b0b;border-radius:10px;background:#FFD900;box-shadow:3px 3px 0 #0b0b0b;font:900 12px/1 sans-serif;cursor:pointer">Trigger Toast</button></div>',
+    demoHtml: '<div style="display:flex;flex-direction:column;gap:14px;align-items:center"><impact-toast></impact-toast><button type="button" onclick="this.previousElementSibling.show(\'Saved\')" style="background:none;border:0;border-bottom:2.8px solid #FFD900;padding:2px 2px 3px;font:800 13.5px/1.1 sans-serif;color:#0b0b0b;cursor:pointer">Save</button></div>',
     code: String.raw`
 class ImpactToast extends CanvasStage {
   static css = ':host{width:230px;height:52px}.msg{position:relative;z-index:2;height:52px;display:grid;place-items:center;font-weight:900;font-size:15px}';
@@ -642,7 +643,8 @@ class ImpactToast extends CanvasStage {
     this.sc.x = 0.25; this.sc.to = 1; this.sc.v = 11; this.life = 2.8; sfx('pop', 0.85, 1.08);
     this.puff(-8, 26, -54, -18, 32); this.puff(this.W + 8, 26, 54, -18, 32);
     this.mark('word', { g: ['po', 'n'], x: this.W / 2, y: -4, h: 58 * ZImpact.scale, rot: -0.05, life: 0.65 });
-    this.mark('ticks', { x: this.W / 2, y: -8, r: 28, len: 16 }); wake(this);
+    this.mark('arcs', { x: this.W / 2, y: 12, rx: this.W / 2 + 12, ry: 34, life: 0.42 });
+    this.mark('ticks', { x: this.W / 2, y: -8, r: 30, len: 18, set: [[-2.75,1.1,5],[-2.45,1.3,5.5],[-2.15,1,5],[-0.98,1,5],[-0.68,1.3,5.5],[-0.38,1.1,5]] }); wake(this);
   }
   step(dt) { if (this.life > 0 && (this.life -= dt) <= 0) this.sc.to = 0.96; return this.life > 0; }
   paint(g) {
@@ -653,7 +655,7 @@ class ImpactToast extends CanvasStage {
     g.save(); g.clip(p); dots(g, 0, 0, W, 52, (x, y) => 0.48 * (y / 52 - 0.35)); g.restore();
     edge(g, p); g.restore();
     this.$('#m').style.transform = 'scale(' + z.toFixed(3) + ')';
-    this.loose(); this.marks('word', 'ticks');
+    if (this.toastArcs || true) this.marks('word', 'ticks', 'arcs');
   }
 }
 define('impact-toast', ImpactToast);`,
@@ -711,6 +713,9 @@ class ImpactOrb extends CanvasStage {
     else if (this._state === 'error') { put(list, 'ga', cx - 30, -8, 52, { r: -0.08 }); put(list, 'bar', cx + 8, -10, 38); put(list, 'n', cx + 40, -6, 52, { r: 0.08 }); }
     else if (this._state === 'needs') { put(list, 'to', cx + 54 + Math.sin(this.ph * 5) * 4, cy - 10, 38); put(list, 'n', cx + 80, cy - 2, 34); }
     if (backList.length) letters(g, backList, 3);
+    if (this._state === 'thinking') {
+      g.save(); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.ellipse(cx, cy - 4, 62, 18, -0.14, 0, TAU); g.stroke(); g.restore();
+    }
     g.save(); g.translate(cx, cy); g.scale(1 + (1 - this.sq.x) * 0.4, this.sq.x); g.translate(-cx, -cy);
     const p = slab(cx - br, cy - br, br * 2, br * 2, br); box(g, p, 4.4);
     g.save(); g.clip(p); dots(g, cx - br, cy - 12, cx + br, cy + br, (x, y) => 0.65 * ((y - (cy - 10)) / (br * 1.3))); g.restore();
@@ -869,6 +874,10 @@ class ImpactApprove extends CanvasStage {
       g.fillStyle = ZImpact.accent; g.beginPath(); g.arc(x + 3, 33, 22, 0, TAU); g.fill();
       g.fillStyle = PAPER; g.strokeStyle = INK; g.lineWidth = 3.2; g.beginPath(); g.arc(x, 30, 22, 0, TAU); g.fill(); g.stroke();
       g.beginPath(); g.moveTo(x - 6, 30); g.lineTo(x + 6, 30); g.lineTo(x + 1, 24); g.moveTo(x + 6, 30); g.lineTo(x + 1, 36); g.stroke();
+    } else if (this.ink >= 1) {
+      g.fillStyle = PAPER; g.beginPath(); g.arc(W - 30, 30, 17, 0, TAU); g.fill();
+      g.strokeStyle = INK; g.lineWidth = 4.2; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(W - 37, 29); g.lineTo(W - 32, 36); g.lineTo(W - 22, 23); g.stroke();
     } g.restore();
     this.standing(this.st.filter((s) => s.gate)); this.loose(); this.marks('puff');
   }
@@ -937,6 +946,11 @@ class ImpactTabs extends CanvasStage {
     g.restore(); edge(g, p); g.restore();
     if (this.w) {
       const l = [], x = this.w.x.x, sx = 1 + clamp(Math.abs(this.w.x.v) / 1100) * 0.65, sy = 1 / Math.sqrt(sx);
+      g.save(); g.strokeStyle = INK; g.lineCap = 'round';
+      for (const [oy, len, lw] of [[-32, 74, 2.2], [-22, 108, 2.4], [-12, 92, 2.0], [-2, 68, 1.8]]) {
+        g.lineWidth = lw; g.beginPath(); g.moveTo(x - 32 * dir, oy); g.lineTo(x - (32 + len) * dir, oy); g.stroke();
+      }
+      g.restore();
       put(l, 'shi', x - 26, -18, 48 * ZImpact.scale, { sx, sy, k: -dir * 0.25 });
       put(l, 'yu', x + 4, -12, 34 * ZImpact.scale, { sx, sy, k: -dir * 0.25 });
       put(l, 'tu', x + 30, -14, 38 * ZImpact.scale, { sx, sy, k: -dir * 0.25 });

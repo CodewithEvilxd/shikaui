@@ -67,7 +67,7 @@ class ImpactSlider extends CanvasStage {
   }
   _max() {
     this.tail = { t: 0 }; this.rope.kick(this.W, 1380, 42); sfx('boom', 0.95);
-    this.burst(this.W - 20, -2, 0.44); this.chips(this.W - 14, 0, 7, 1, 0.85);
+    this.burst(this.W - 36, -6, 0.42); this.chips(this.W - 14, 0, 7, 1, 0.85);
   }
   _release() {
     if (!this.held) return; this.held = false;
@@ -137,11 +137,10 @@ class ImpactSlider extends CanvasStage {
   }
   _dashPath(x0, x1, th) {
     const L = x1 - x0; if (L < 6) return null;
-    const s = th / 205, grow = 0.28 * this.pos.x, poly = DASH_POLYS[0], p = new Path2D();
+    const s = Math.min(th, 22) / 178, poly = DASH_POLYS[0], p = new Path2D();
     for (let i = 0; i < poly.length; i++) {
       const u = clamp(poly[i][0] / 1000), px = u * L;
-      const arch = -Math.sin(u * Math.PI) * 5 * this.pos.x;
-      const py = poly[i][1] * s * (1 - grow * 0.34 + grow * u) + arch;
+      const py = poly[i][1] * s;
       const x = x0 + px, y = this.rope.at(x) + py;
       if (i === 0) p.moveTo(x, y); else p.lineTo(x, y);
     }
@@ -173,11 +172,11 @@ class ImpactSlider extends CanvasStage {
       }
     }
     if (this.tail) {
-      const ts = Math.min(this.wordH.x * 0.84, 96);
-      const z0 = lerp(1.5, 1, easeOut(clamp(this.tail.t / 0.12)));
-      put(list, 'n', W - 26 + jit(4, 1.4), -ts * 0.42 + jit(5, 1.2), ts, { z: z0, r: 0.04 });
-      put(list, 'e', W + 14 + jit(6, 1.4), -ts * 0.46 + jit(7, 1.2), ts * 0.88, { z: lerp(1.6, 1, easeOut(clamp((this.tail.t - 0.04) / 0.12))), r: 0.08 });
-      put(list, 'e', W + 38 + jit(8, 1.4), -ts * 0.42 + jit(9, 1.2), ts * 0.8, { z: lerp(1.6, 1, easeOut(clamp((this.tail.t - 0.08) / 0.12))), r: 0.14 });
+      const ts = Math.min(this.wordH.x * 0.8, 86);
+      const z0 = lerp(1.45, 1, easeOut(clamp(this.tail.t / 0.12)));
+      put(list, 'n', W - 26 + jit(4, 1.4), -ts * 0.78 + jit(5, 1.2), ts, { z: z0, r: 0.04 });
+      put(list, 'e', W + 16 + jit(6, 1.4), -ts * 0.92 + jit(7, 1.2), ts * 0.88, { z: lerp(1.55, 1, easeOut(clamp((this.tail.t - 0.04) / 0.12))), r: 0.1 });
+      put(list, 'e', W + 42 + jit(8, 1.4), -ts * 0.86 + jit(9, 1.2), ts * 0.82, { z: lerp(1.55, 1, easeOut(clamp((this.tail.t - 0.08) / 0.12))), r: 0.16 });
     }
     if (list.length) letters(g, list, 4.8, -0.16);
     this._pill(g, tx - Math.max(0, sm), tx - Math.min(0, sm), 28, INK);
@@ -211,7 +210,7 @@ class ImpactButton extends CanvasStage {
   sized() { this.rope.span(0, this.W); }
   _don(c) {
     this._throw(true);
-    const h = 92 * ZImpact.scale * (1 + 0.28 * c), r = row(['do', 'n', 'e'], h, -0.06), big = c > 0.88;
+    const h = 86 * ZImpact.scale * (1 + 0.24 * c), r = row(['do', 'n', 'e'], h, -0.02), big = c > 0.78;
     r.forEach((q, i) => this.stand(q.g, this.W / 2 + q.x - r.w / 2, 11, h, {
       delay: i * 0.056, from: [0, -210], tilt: [-0.05, 0, 0.05][i], bend: (x) => this._top(x), is: { i },
       land: (s) => {
@@ -310,7 +309,7 @@ class ImpactToggle extends CanvasStage {
   }
   _word(still) {
     this.st = [];
-    const r = row(['ka', 'chi', ['tu', 0.88]], 40, -0.07), x0 = 12 + (84 - r.w) / 2;
+    const r = row(['ka', 'chi', ['tu', 0.86]], 33, -0.06), x0 = 12 + (82 - r.w) / 2;
     this.gx = x0 - 2;
     r.forEach((q, i) => {
       const s = this.stand(q.g, 0, 0, q.h, {
@@ -319,7 +318,7 @@ class ImpactToggle extends CanvasStage {
           if (st.i) return;
           this.k.to = 1; this.k.v = 19; this.dot.to = 1; sfx('switch', 0.85, 1);
           this.z.x = reduced() ? 1 : 1.7; this.z.v = 0; this.dip.v = reduced() ? 0 : 240;
-          for (const [y, l] of [[10, 44], [25, 62], [40, 40]]) this.mark('line', { x: this.X + 108, y, len: l, dir: 1, w: 2.6, life: 0.24 });
+          for (const [y, l] of [[12, 42], [25, 58], [38, 38]]) this.mark('line', { x: this.X + 106, y, len: l, dir: 1, w: 1.7, life: 0.24 });
         },
       });
       if (still) { s.t = 0; s.down = true; }
@@ -553,7 +552,7 @@ class ImpactProgress extends CanvasStage {
     const W = this.W, y = (x) => this.rope.at(x), p = slab(0, 0, W, 38, 19, y, (x) => y(x) * 0.55), x1 = clamp(this.pos.x) * W;
     this.marks('puff'); box(g, p);
     g.save(); g.clip(p);
-    if (x1 > 1 && this.wipe < 1) dots(g, 0, -6, x1 + 2, 46, (x, b) => clamp((x1 - x) / 30) * (0.5 + (0.62 * b) / 38), 5.2, 2.7);
+    if (x1 > 1 && this.wipe < 1) dots(g, 0, -6, x1 + 2, 46, (x, b) => clamp((x1 - x) / 28) * (0.62 + (0.68 * b) / 38), 4.9, 2.8);
     if (this.wipe) { const a = this.clear * W, b = this.wipe * W; g.fillStyle = INK; g.fillRect(a, -30, Math.max(0, b - a), 98); if (this.wipe < 1) spikes(g, b, 0, 38, 40); }
     g.restore(); edge(g, p); this.standing(); this.loose(); this.marks('ticks', 'star');
   }
@@ -566,14 +565,14 @@ define('impact-progress', ImpactProgress);
 const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeOut, easeIn, rnd, esc, reduced, LV, ZImpact, ensureAudio, sfx, hum, Spring, Rope, ElasticBand, slab, box, comicBox, edge, comicEdge, dots, halftone, lens, spikes, letters, row, put, hush, drawMangaWord, GLYPH, PIECE, DASH_POLYS, wake, CanvasStage, define } = window.ZImpactKit;
 
 class ImpactInbox extends CanvasStage {
-  static css = ':host{width:320px;min-height:178px;display:block}.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;position:relative;z-index:2;font-weight:900;font-size:14px}.undo{padding:4px 10px;border:2px solid #0b0b0b;border-radius:8px;background:#fff;box-shadow:2px 2px 0 #FFD900;font-size:11px;font-weight:900}.rows{display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:3px solid #0b0b0b;border-radius:14px;background:#fff;box-shadow:4px 4px 0 #FFD900;transition:transform .28s cubic-bezier(.2,1.4,.3,1),opacity .22s}.row.out{transform:translateX(120%) skewX(-10deg);opacity:0}.row b{display:block;font-size:13px}.row small{display:block;font-size:11px;color:#635d53;font-weight:600}.arc{padding:5px 9px;border:2.2px solid #0b0b0b;border-radius:8px;font-size:11px;font-weight:900;background:#FEF9F5}';
+  static css = ':host{width:320px;display:block}.cardbox{position:relative;z-index:2;border:3px solid #0b0b0b;border-radius:18px;background:#fff;box-shadow:4.5px 4.5px 0 #FFD900;overflow:hidden}.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 10px;font-weight:900;font-size:15.5px;border-bottom:1.5px solid #e4ddd0}.hd span small{color:#7a746c;font-weight:600;margin-left:6px}.undo{background:none;border:0;border-bottom:2.4px solid #FFD900;padding:0 1px 1px;font-size:12.5px;font-weight:900;color:#0b0b0b}.rows{display:flex;flex-direction:column}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1.5px solid #e4ddd0;background:#fff;transition:transform .26s cubic-bezier(.2,1.4,.3,1),opacity .2s}.row:last-child{border-bottom:0}.row.out{transform:translateX(120%) skewX(-10deg);opacity:0}.row b{display:block;font-size:13px;line-height:1.25}.row small{display:block;font-size:11.5px;color:#635d53;font-weight:500}.rt{display:flex;align-items:center;gap:10px;flex:none;color:#6d6862;font-size:11.5px;font-weight:600}.arc{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;color:#0b0b0b}.arc:hover{background:#FEF3C7}.empty{height:126px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px;font-size:12.5px;font-weight:600;color:#7a746c}';
   bleed = [100, 90, 180, 90];
-  html() { return '<div class="hd"><span>Inbox</span><button class="undo" type="button" hidden>Undo</button></div><div class="rows"></div>'; }
+  html() { return '<div class="cardbox"><div class="hd"><span>Inbox<small id="cnt">3</small></span><button class="undo" type="button" hidden>Undo</button></div><div class="rows"></div></div>'; }
   setup() {
     this.items = [
       { from: 'Mina', time: '9:41', text: 'Dinner moved to 8, still on?' },
-      { from: 'Print shop', time: '8:15', text: 'Your posters are ready' },
-      { from: 'Theo', time: 'Tue', text: 'Found your sketchbook' },
+      { from: 'Print shop', time: '8:15', text: 'Your posters are ready to collect' },
+      { from: 'Theo', time: 'Tue', text: 'Found your umbrella' },
     ];
     this.removed = []; this.quietT = 0; this.render();
     this.$('.undo').onclick = () => {
@@ -582,22 +581,24 @@ class ImpactInbox extends CanvasStage {
     };
   }
   render() {
+    this.$('#cnt').textContent = this.items.length ? String(this.items.length) : '';
     this.$('.undo').hidden = !this.removed.length;
     const box = this.$('.rows'); box.innerHTML = '';
+    if (!this.items.length) { box.innerHTML = '<div class="empty">No messages</div>'; return; }
     this.items.forEach((it, idx) => {
       const r = document.createElement('div'); r.className = 'row';
-      r.innerHTML = '<div><b>' + esc(it.from) + ' \u00b7 ' + esc(it.time) + '</b><small>' + esc(it.text) + '</small></div><button class="arc" type="button">Archive</button>';
+      r.innerHTML = '<div><b>' + esc(it.from) + '</b><small>' + esc(it.text) + '</small></div><div class="rt"><span>' + esc(it.time) + '</span><button class="arc" type="button" aria-label="Archive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M12 12v5M9.5 14.5L12 17l2.5-2.5"/></svg></button></div>';
       r.querySelector('.arc').onclick = () => {
         ensureAudio(); r.classList.add('out'); sfx('swish', 0.78, 1.15);
-        this.mark('word', { g: ['sa', ['tu', 0.76]], x: this.W - 24, y: 56 + idx * 54, h: 48 * ZImpact.scale, vx: 42, life: 0.48 });
-        this.mark('line', { x: this.W + 30, y: 56 + idx * 54, len: 120, dir: 1, w: 3.2, life: 0.28 });
+        this.mark('word', { g: ['sa', ['tu', 0.76]], x: this.W - 24, y: 64 + idx * 52, h: 48 * ZImpact.scale, vx: 42, life: 0.48 });
+        this.mark('line', { x: this.W + 30, y: 64 + idx * 52, len: 120, dir: 1, w: 3.2, life: 0.28 });
         setTimeout(() => { this.removed.push(this.items.splice(this.items.indexOf(it), 1)[0]); this.emit('archive', it); this.render(); wake(this); }, 190);
       };
       box.appendChild(r);
     });
   }
   step(dt) { if (!this.items.length) { this.quietT = Math.min(1, this.quietT + dt * 1.4); return this.quietT < 1; } return false; }
-  paint(g) { if (!this.items.length) hush(g, 52, Math.max(120, this.W - 104), 106, 0.056, easeOut(this.quietT), 1); }
+  paint(g) { if (!this.items.length) hush(g, 56, Math.max(120, this.W - 112), 106, 0.056, easeOut(this.quietT), 1); }
 }
 define('impact-inbox', ImpactInbox);
 })();
@@ -616,7 +617,8 @@ class ImpactToast extends CanvasStage {
     this.sc.x = 0.25; this.sc.to = 1; this.sc.v = 11; this.life = 2.8; sfx('pop', 0.85, 1.08);
     this.puff(-8, 26, -54, -18, 32); this.puff(this.W + 8, 26, 54, -18, 32);
     this.mark('word', { g: ['po', 'n'], x: this.W / 2, y: -4, h: 58 * ZImpact.scale, rot: -0.05, life: 0.65 });
-    this.mark('ticks', { x: this.W / 2, y: -8, r: 28, len: 16 }); wake(this);
+    this.mark('arcs', { x: this.W / 2, y: 12, rx: this.W / 2 + 12, ry: 34, life: 0.42 });
+    this.mark('ticks', { x: this.W / 2, y: -8, r: 30, len: 18, set: [[-2.75,1.1,5],[-2.45,1.3,5.5],[-2.15,1,5],[-0.98,1,5],[-0.68,1.3,5.5],[-0.38,1.1,5]] }); wake(this);
   }
   step(dt) { if (this.life > 0 && (this.life -= dt) <= 0) this.sc.to = 0.96; return this.life > 0; }
   paint(g) {
@@ -627,7 +629,7 @@ class ImpactToast extends CanvasStage {
     g.save(); g.clip(p); dots(g, 0, 0, W, 52, (x, y) => 0.48 * (y / 52 - 0.35)); g.restore();
     edge(g, p); g.restore();
     this.$('#m').style.transform = 'scale(' + z.toFixed(3) + ')';
-    this.loose(); this.marks('word', 'ticks');
+    if (this.toastArcs || true) this.marks('word', 'ticks', 'arcs');
   }
 }
 define('impact-toast', ImpactToast);
@@ -681,6 +683,9 @@ class ImpactOrb extends CanvasStage {
     else if (this._state === 'error') { put(list, 'ga', cx - 30, -8, 52, { r: -0.08 }); put(list, 'bar', cx + 8, -10, 38); put(list, 'n', cx + 40, -6, 52, { r: 0.08 }); }
     else if (this._state === 'needs') { put(list, 'to', cx + 54 + Math.sin(this.ph * 5) * 4, cy - 10, 38); put(list, 'n', cx + 80, cy - 2, 34); }
     if (backList.length) letters(g, backList, 3);
+    if (this._state === 'thinking') {
+      g.save(); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.ellipse(cx, cy - 4, 62, 18, -0.14, 0, TAU); g.stroke(); g.restore();
+    }
     g.save(); g.translate(cx, cy); g.scale(1 + (1 - this.sq.x) * 0.4, this.sq.x); g.translate(-cx, -cy);
     const p = slab(cx - br, cy - br, br * 2, br * 2, br); box(g, p, 4.4);
     g.save(); g.clip(p); dots(g, cx - br, cy - 12, cx + br, cy + br, (x, y) => 0.65 * ((y - (cy - 10)) / (br * 1.3))); g.restore();
@@ -833,6 +838,10 @@ class ImpactApprove extends CanvasStage {
       g.fillStyle = ZImpact.accent; g.beginPath(); g.arc(x + 3, 33, 22, 0, TAU); g.fill();
       g.fillStyle = PAPER; g.strokeStyle = INK; g.lineWidth = 3.2; g.beginPath(); g.arc(x, 30, 22, 0, TAU); g.fill(); g.stroke();
       g.beginPath(); g.moveTo(x - 6, 30); g.lineTo(x + 6, 30); g.lineTo(x + 1, 24); g.moveTo(x + 6, 30); g.lineTo(x + 1, 36); g.stroke();
+    } else if (this.ink >= 1) {
+      g.fillStyle = PAPER; g.beginPath(); g.arc(W - 30, 30, 17, 0, TAU); g.fill();
+      g.strokeStyle = INK; g.lineWidth = 4.2; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(W - 37, 29); g.lineTo(W - 32, 36); g.lineTo(W - 22, 23); g.stroke();
     } g.restore();
     this.standing(this.st.filter((s) => s.gate)); this.loose(); this.marks('puff');
   }
@@ -898,6 +907,11 @@ class ImpactTabs extends CanvasStage {
     g.restore(); edge(g, p); g.restore();
     if (this.w) {
       const l = [], x = this.w.x.x, sx = 1 + clamp(Math.abs(this.w.x.v) / 1100) * 0.65, sy = 1 / Math.sqrt(sx);
+      g.save(); g.strokeStyle = INK; g.lineCap = 'round';
+      for (const [oy, len, lw] of [[-32, 74, 2.2], [-22, 108, 2.4], [-12, 92, 2.0], [-2, 68, 1.8]]) {
+        g.lineWidth = lw; g.beginPath(); g.moveTo(x - 32 * dir, oy); g.lineTo(x - (32 + len) * dir, oy); g.stroke();
+      }
+      g.restore();
       put(l, 'shi', x - 26, -18, 48 * ZImpact.scale, { sx, sy, k: -dir * 0.25 });
       put(l, 'yu', x + 4, -12, 34 * ZImpact.scale, { sx, sy, k: -dir * 0.25 });
       put(l, 'tu', x + 30, -14, 38 * ZImpact.scale, { sx, sy, k: -dir * 0.25 });
@@ -938,9 +952,9 @@ class ImpactStepper extends CanvasStage {
     else { this.pop.x = 1; this.sq.x = 0.6; this.sq.v = -4; }
     sfx('poko', up ? 0.8 : 0.66, up ? 1 + 0.045 * (n - this.min) : 0.72);
     if (up) {
-      this.puff(this.W / 2 - 28, 3, -64, -22, 24); this.puff(this.W / 2 + 28, 3, 64, -22, 24);
-      this.mark('ticks', { x: this.W / 2, y: 12, r: 28, len: 14, w: 0.75, set: [[-2.62,0.8,5],[-2.25,1.2,5.5],[-1.88,1,5]] });
-      this.mark('word', { g: ['po', 'ko'], x: this.W / 2 + 54, y: -12, h: 48 * ZImpact.scale, rot: 0.08, life: 0.58 });
+      this.puff(this.W / 2 - 36, -2, -52, -16, 19); this.puff(this.W / 2 + 36, -2, 52, -16, 19);
+      this.mark('ticks', { x: this.W / 2, y: 10, r: 28, len: 14, w: 0.75, set: [[-2.62,0.8,5],[-2.25,1.2,5.5],[-1.88,1,5]] });
+      this.mark('word', { g: ['po', 'ko'], x: this.W / 2 + 48, y: -14, h: 48 * ZImpact.scale, rot: 0.08, life: 0.58 });
     } else {
       this.mark('ticks', { x: this.W / 2, y: 44, r: 28, len: 13, w: 0.75, set: [[1.1,1,5],[0.75,1.2,5.5],[0.4,0.8,5]] });
       this.mark('word', { g: ['pe', 'ko'], x: this.W / 2 - 54, y: 92, h: 48 * ZImpact.scale, rot: 0.06, life: 0.58 });
@@ -1100,14 +1114,14 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 
 class ImpactDropdown extends CanvasStage {
   bleed = [100, 100, 100, 180];
-  static css = ':host{width:236px;height:52px;z-index:20}:host([data-open]){z-index:99}.lid{position:relative;z-index:2;width:100%;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:900;font-size:15px;transform-origin:left bottom;transition:transform .24s cubic-bezier(.25,1.5,.4,1)}.lid.open{transform:rotate(-5.5deg)}.menu{position:absolute;left:0;right:0;top:56px;z-index:30;border:3px solid #0b0b0b;border-radius:14px;background:#fff;box-shadow:5px 5px 0 #FFD900;padding:6px;display:flex;flex-direction:column;gap:2px;transform-origin:top center;transition:transform .22s cubic-bezier(.2,1.4,.3,1),opacity .16s}.menu.off{opacity:0;pointer-events:none;transform:scaleY(.6) translateY(-8px)}.menu button{padding:8px 10px;border-radius:9px;text-align:left;font-weight:800;font-size:14px}.menu button:hover,.menu button.on{background:#0b0b0b;color:#fff}';
+  static css = ':host{width:236px;height:52px;z-index:20}:host([data-open]){z-index:99}.lid{position:relative;z-index:3;width:100%;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:900;font-size:15px;transform-origin:9px 52px;transition:transform .24s cubic-bezier(.25,1.5,.4,1)}.lid.open{transform:rotate(-5.5deg)}.menu{position:absolute;left:0;right:0;top:52px;z-index:2;border:3px solid #0b0b0b;border-radius:0 0 14px 14px;background:#fff;box-shadow:5px 5px 0 #FFD900;padding:4px 0 0;display:flex;flex-direction:column;transform-origin:top center;transition:transform .22s cubic-bezier(.2,1.4,.3,1),opacity .16s;overflow:hidden}.menu.off{opacity:0;pointer-events:none;transform:scaleY(.6) translateY(-8px)}.menu button{height:44px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;text-align:left;font-weight:800;font-size:14.5px;border-top:2px solid #0b0b0b}.menu button:first-child{border-top:0}.menu button:hover,.menu button.on{background:#0b0b0b;color:#fff}.menu button.on::after{content:"\\2713";font-weight:900;font-size:15px}';
   html() {
     this.opts = this.attr('options', 'Newest,Oldest,Popular,Punchy').split(',').map((s) => s.trim());
     return '<button class="lid" type="button" id="lid" aria-expanded="false"><span><small style="color:#6d6862;font-weight:600;margin-right:6px">' + this.safe('label','Sort') + '</small><b id="val">' + esc(this.opts[0]) + '</b></span><span>\u25be</span></button><div class="menu off" id="menu">' + this.opts.map((o, i) => '<button type="button" data-i="' + i + '" class="' + (i ? '' : 'on') + '">' + esc(o) + '</button>').join('') + '</div>';
   }
   setup() {
     this._manualFx = true;
-    this.open = false; this.sel = 0; this.lid = this.$('#lid'); this.menu = this.$('#menu');
+    this.open = false; this.sel = 0; this.lid = this.$('#lid'); this.menu = this.$('#menu'); this.ang = this.spring(0, 420, 15);
     this.lid.onclick = (e) => { e.stopPropagation(); ensureAudio(); this.toggle(!this.open); };
     this.$$('#menu button').forEach((b) => b.onclick = () => {
       ensureAudio(); this.sel = +b.dataset.i; this.$('#val').textContent = this.opts[this.sel];
@@ -1122,16 +1136,22 @@ class ImpactDropdown extends CanvasStage {
   }
   _out() { document.removeEventListener('click', this._close); }
   toggle(v) {
-    this.open = v; this.toggleAttribute('data-open', v);
+    this.open = v; this.toggleAttribute('data-open', v); this.ang.to = v ? -0.096 : 0;
     this.lid.classList.toggle('open', v); this.menu.classList.toggle('off', !v);
     this.lid.setAttribute('aria-expanded', String(v));
-    if (v) { sfx('paka', 0.72, 1.05); this.mark('word', { g: ['pa', 'ka', ['tu', 0.76]], x: this.W / 2, y: -8, h: 44 * ZImpact.scale, life: 0.52 }); }
+    if (v) { sfx('paka', 0.72, 1.05); this.mark('ticks', { x: 9, y: 52, r: 16, len: 10, set: [[-2.7,0.9,4],[-2.1,1.1,4.5],[2.4,0.9,4]] }); this.mark('word', { g: ['pa', 'ka', ['tu', 0.76]], x: this.W / 2 - 6, y: -12, h: 48 * ZImpact.scale, life: 0.56 }); }
     wake(this);
   }
   paint(g) {
-    const p = slab(0, 0, this.W, 52, 14); this.marks('puff'); box(g, p, 4.4);
-    g.save(); g.clip(p); dots(g, this.W * 0.65, 0, this.W, 52, (x) => 0.35 * ((x - this.W * 0.65) / (this.W * 0.35))); g.restore();
-    edge(g, p); this.loose(); this.marks('word');
+    const p = slab(0, 0, this.W, 52, 14); this.marks('puff');
+    g.save(); g.translate(9, 52); g.rotate(this.ang.x); g.translate(-9, -52);
+    box(g, p, 4.4); g.save(); g.clip(p); dots(g, this.W * 0.65, 0, this.W, 52, (x) => 0.35 * ((x - this.W * 0.65) / (this.W * 0.35))); g.restore();
+    edge(g, p); g.restore();
+    if (Math.abs(this.ang.x) > 0.01) {
+      g.fillStyle = PAPER; g.strokeStyle = INK; g.lineWidth = 2.8;
+      g.beginPath(); g.arc(9, 52, 5.2, 0, TAU); g.fill(); g.stroke();
+    }
+    this.loose(); this.marks('word', 'ticks');
   }
 }
 define('impact-dropdown', ImpactDropdown);
@@ -1193,6 +1213,12 @@ class ImpactDial extends CanvasStage {
     const poly = new Path2D(); poly.moveTo(-4, -14); poly.lineTo(-5.5, -r + 8); poly.lineTo(5.5, -r + 8); poly.lineTo(4, -14); poly.closePath();
     g.fillStyle = INK; g.fill(poly); g.restore(); g.restore();
     if (active.length) letters(g, active, 3);
+    if (this.sv.x >= 82) {
+      const blast = [], k = clamp((this.sv.x - 82) / 18);
+      put(blast, 'do', cx + r + 32, cy - 6, lerp(58, 92, k) * ZImpact.scale, { r: 0.08 });
+      letters(g, blast, 4.5, -0.14);
+      if (this.v >= 92 && Math.random() < 0.06) this.chips(cx + r + 42, cy + 16, 1, 0.5, 0.52);
+    }
   }
 }
 define('impact-dial', ImpactDial);
@@ -1211,7 +1237,7 @@ class ImpactVoice extends CanvasStage {
     this.$('#b').onclick = (e) => {
       ensureAudio(); this.on = !this.on; this.wt = 0;
       e.currentTarget.setAttribute('aria-pressed', String(this.on));
-      e.currentTarget.style.color = this.on ? '#fff' : '#0b0b0b';
+      e.currentTarget.style.color = this.on ? '#FFD900' : '#0b0b0b';
       this.$('#cp').textContent = this.on ? 'Tap to stop' : 'Tap to talk';
       sfx(this.on ? 'pop' : 'drop', 0.65, this.on ? 1.1 : 0.88);
       this.emit(this.on ? 'start' : 'stop'); wake(this);
@@ -1228,10 +1254,12 @@ class ImpactVoice extends CanvasStage {
   paint(g) {
     const cx = 105, cy = 72, pulse = this.on ? 1 + 0.08 * Math.sin(this.ph * 2) : 1;
     if (this.on) {
-      for (let i = 0; i < 3; i++) {
-        const rr = 48 + ((this.ph * 18 + i * 24) % 58);
-        g.save(); g.globalAlpha = clamp(1 - (rr - 48) / 58) * 0.55; g.strokeStyle = i === 0 ? ZImpact.accent : INK; g.lineWidth = 3.5; g.beginPath(); g.arc(cx, cy, rr, 0, TAU); g.stroke(); g.restore();
-      }
+      g.save();
+      dots(g, cx - 102, cy - 84, cx + 102, cy + 62, (x, y) => {
+        const d = Math.hypot(x - cx, (y - cy) * 1.15);
+        return d > 48 && d < 104 ? (1 - (d - 48) / 56) * (0.62 + 0.25 * Math.sin(this.ph * 3 - d * 0.08)) : 0;
+      }, 6.2, 3.1);
+      g.restore();
     }
     const r = 48 * pulse, p = slab(cx - r, cy - r, r * 2, r * 2, r);
     box(g, p, 4.6, LINE, this.on ? INK : PAPER);
@@ -1434,8 +1462,13 @@ class ImpactDrop extends CanvasStage {
     g.save(); g.setLineDash([8, 8]); g.strokeStyle = 'rgba(11,11,11,.28)'; g.lineWidth = 2.4; g.stroke(slab(10, 10, W - 20, 106, 14, (x) => this._top(x) * 0.65)); g.restore();
     edge(g, p);
     this.list.forEach((f, i) => {
-      const cx = this.list.length === 1 ? W / 2 : lerp(68, W - 68, i / (this.list.length - 1));
-      this._sheet(g, f, cx, 98 + this._top(cx) * 0.45);
+      const cx = this.list.length === 1 ? 74 : lerp(58, W - 58, i / (this.list.length - 1));
+      const baseY = 86 + this._top(cx) * 0.45;
+      this._sheet(g, f, cx, baseY);
+      g.fillStyle = INK; g.font = '800 10.5px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'top';
+      g.fillText(f.name.slice(0, 13), cx, baseY + 4);
+      g.fillStyle = SOFT; g.font = '600 9.5px ' + FONT;
+      g.fillText(f.p > 0.84 ? '2 GB' : f.p > 0.32 ? '4 MB' : '2 KB', cx, baseY + 16);
     }); g.restore(); this.loose(); this.marks('word');
   }
 }
@@ -1463,7 +1496,7 @@ class ImpactTimer extends CanvasStage {
   }
   step(dt) {
     if (!this.run) return false; this.acc += dt; this.gt += dt;
-    if (this.gt > 0.68) { this.gt = 0; this.mark('word', { g: ['go'], x: 38 + Math.random() * (this.W - 76), y: -6, h: (34 + Math.random() * 24) * ZImpact.scale, vx: rnd(-10, 10), life: 0.9 }); }
+    if (this.gt > 0.58) { this.gt = 0; }
     if (this.acc >= 1) {
       this.acc -= 1; this.left--; this.pop.x = 1.16;
       if (this.left > 0) sfx('tick', 0.65, this.left <= 3 ? 1.25 : 0.92);
@@ -1476,10 +1509,18 @@ class ImpactTimer extends CanvasStage {
   }
   paint(g) {
     const W = this.W, p = slab(0, 0, W, 132, 22);
+    if (this.run) {
+      const dread = [];
+      for (let i = 0; i < 4; i++) {
+        const bob = Math.sin(ZImpact.clock * 6 + i * 1.4) * 5;
+        put(dread, 'go', 36 + i * 62, -30 + bob + (i % 2) * 8, lerp(44, 60, i / 3) * ZImpact.scale, { r: lerp(-0.08, 0.08, i / 3) });
+      }
+      letters(g, dread, 4.2, -0.14);
+    }
     this.marks('word');
     box(g, p, 4.6); g.save(); g.clip(p); dots(g, 0, 82, W, 132, (x, y) => 0.36 * ((y - 82) / 50)); g.restore(); edge(g, p);
     const m = Math.floor(this.left / 60), s = this.left % 60, str = m + ':' + String(s).padStart(2, '0');
-    const l = [], h = 58 * this.pop.x;
+    const l = [], h = 64 * this.pop.x;
     put(l, str[0], 56, 46, h); g.fillStyle = INK; g.beginPath(); g.arc(96, 36, 5.4, 0, TAU); g.arc(92, 56, 5.4, 0, TAU); g.fill();
     put(l, str[2], 136, 46, h); put(l, str[3], 196, 46, h);
     letters(g, l, 2.8, -0.18); this.loose();
@@ -1561,13 +1602,15 @@ class ImpactKeypad extends CanvasStage {
     const l = [];
     for (const p of this.pads) {
       const cx = p.x + p.ox.x, cy = p.y + p.oy.x, r = 22.5 * p.z.x, kp = slab(cx - r, cy - r, r * 2, r * 2, r);
-      box(g, kp, p.off.x, 2.8);
-      g.save(); g.clip(kp); dots(g, cx - r, cy - r, cx + r, cy + r, (x, y) => clamp(((y - cy) * 0.9 + (x - cx) * 0.3) / r - 0.14)); g.restore();
-      edge(g, kp, 2.8);
       if (p.n === 'back') {
         g.strokeStyle = INK; g.lineWidth = 3.2; g.lineCap = 'round'; g.lineJoin = 'round';
-        g.beginPath(); g.moveTo(cx + 8, cy); g.lineTo(cx - 8, cy); g.lineTo(cx - 2, cy - 6); g.moveTo(cx - 8, cy); g.lineTo(cx - 2, cy + 6); g.stroke();
-      } else put(l, String(p.n), cx, cy + 1, 24 * p.z.x);
+        g.beginPath(); g.moveTo(cx + 10, cy); g.lineTo(cx - 10, cy); g.lineTo(cx - 3, cy - 7); g.moveTo(cx - 10, cy); g.lineTo(cx - 3, cy + 7); g.stroke();
+      } else {
+        box(g, kp, p.off.x, 2.8);
+        g.save(); g.clip(kp); dots(g, cx - r, cy - r, cx + r, cy + r, (x, y) => clamp(((y - cy) * 0.9 + (x - cx) * 0.3) / r - 0.14)); g.restore();
+        edge(g, kp, 2.8);
+        put(l, String(p.n), cx, cy + 1, 24 * p.z.x);
+      }
     }
     if (l.length) letters(g, l, 0, -0.18);
     // Keep the 4 crisp PIN indicator dots on top of everything
@@ -1609,13 +1652,14 @@ class ImpactBell extends CanvasStage {
     this.mark('arcs', { x: 59, y: 54, rx: 40, ry: 34 }); wake(this);
   }
   _push(quiet) {
-    this.n++; if (this.L.length >= 12) return;
-    const k = this.L.length;
-    const xBase = 59 + Math.sin(k * 2.1) * 28 + rnd(-10, 10);
-    const yBase = -14 - k * 14 + rnd(-4, 4);
-    this.L.push({ g: 'ri', x: xBase - 13, y: yBase, r: rnd(-0.32, 0.32), h: clamp(38 - k * 1.4, 24, 38), row: k });
-    this.L.push({ g: 'n', x: xBase + 13, y: yBase + rnd(-4, 4), r: rnd(-0.32, 0.32), h: clamp(36 - k * 1.4, 24, 36), row: k });
-    if (!quiet) this.rope.kick(59, 280, 28);
+    this.n++; if (this.L.length >= 16) return;
+    const k = Math.floor(this.L.length / 2);
+    const col = k % 2, rowIdx = Math.floor(k / 2);
+    const xBase = 59 + (col ? 26 : -26) + rnd(-4, 4);
+    const yBase = -14 - rowIdx * 28 + rnd(-2, 2);
+    this.L.push({ g: 'ri', x: xBase - 11, y: yBase, r: rnd(-0.14, 0.14), h: 30, row: rowIdx });
+    this.L.push({ g: 'n', x: xBase + 11, y: yBase + rnd(-2, 2), r: rnd(-0.14, 0.14), h: 28, row: rowIdx });
+    if (!quiet) this.rope.kick(59, 320, 32);
   }
   clear() {
     const was = this.n; this.n = 0;
@@ -1630,8 +1674,10 @@ class ImpactBell extends CanvasStage {
     const W = this.W, p = slab(0, 0, W, 106, 26, (x) => this.rope.at(x)); box(g, p, 4.8);
     g.save(); g.clip(p); dots(g, 0, 0, W, 106, (x, y) => clamp(((y - 52) * 0.9 + (x - 52) * 0.4) / 56)); g.restore(); edge(g, p);
     g.save(); g.translate(W / 2, 52); g.rotate(this.a.x * 0.08);
-    g.beginPath(); g.arc(0, 19, 6.8, 0, TAU); g.fillStyle = ZImpact.accent; g.fill(); g.lineWidth = 2.6; g.strokeStyle = INK; g.stroke();
-    g.fillStyle = PAPER; g.strokeStyle = INK; g.lineWidth = 3.6; g.fill(this.BELL); g.stroke(this.BELL); g.restore();
+    g.beginPath(); g.arc(0, 18.5, 6.2, 0, TAU); g.fillStyle = INK; g.fill();
+    g.fillStyle = PAPER; g.fill(this.BELL);
+    g.save(); g.clip(this.BELL); dots(g, 2, -26, 26, 15, (x, y) => 0.46 * ((x + 2) / 26)); g.restore();
+    g.strokeStyle = INK; g.lineWidth = 3.6; g.stroke(this.BELL); g.restore();
     if (this.n > 0) {
       g.fillStyle = INK; g.beginPath(); g.arc(W - 14, 14, 14, 0, TAU); g.fill();
       g.fillStyle = '#fff'; g.font = '900 12px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(this.n), W - 14, 14);

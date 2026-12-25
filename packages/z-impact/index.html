@@ -335,7 +335,7 @@ h1 em{font-style:italic;color:var(--crimson)}
     <h3><span class="num">06</span> Rumble Progress <span class="new"><span class="para-in">Core 24</span></span><span class="tag">&lt;impact-progress&gt; &middot; ゴゴゴ</span></h3>
     <p class="how">Halftone fill drives a continuous Web Audio rumble as 6 larger ゴ burst across the bar; at 100% spiked black ink wipes them flying.</p>
   </div>
-  <div class="stage"><div style="display:flex;flex-direction:column;gap:12px;align-items:center"><impact-progress label="Charging" value="0"></impact-progress><button type="button" onclick="const el=this.previousElementSibling;let v=0;el.value=0;clearInterval(el._iv);el._iv=setInterval(()=>{v=Math.min(100,v+Math.round(4+Math.random()*9));el.value=v;if(v>=100)clearInterval(el._iv);},110)" style="padding:7px 14px;border:2.5px solid #0b0b0b;border-radius:10px;background:#FFD900;box-shadow:3px 3px 0 #0b0b0b;font:900 12px/1 sans-serif;cursor:pointer">Run Download</button></div></div>
+  <div class="stage"><div style="display:flex;flex-direction:column;gap:14px;align-items:center"><impact-progress label="Downloading" value="0"></impact-progress><button type="button" onclick="const el=this.previousElementSibling;let v=0;el.value=0;clearInterval(el._iv);el._iv=setInterval(()=>{v=Math.min(100,v+Math.round(4+Math.random()*9));el.value=v;if(v>=100)clearInterval(el._iv);},110)" style="background:none;border:0;border-bottom:2.8px solid #FFD900;padding:2px 2px 3px;font:800 13.5px/1.1 sans-serif;color:#0b0b0b;cursor:pointer">Download</button></div></div>
   <div class="said" aria-live="polite"></div>
   <div class="acts">
     <a class="pill pri" href="progress/"><span class="para-in">Docs &amp; Demo</span></a>
@@ -361,7 +361,7 @@ h1 em{font-style:italic;color:var(--crimson)}
     <h3><span class="num">08</span> Cork Toast <span class="new"><span class="para-in">Core 24</span></span><span class="tag">&lt;impact-toast&gt; &middot; ポン</span></h3>
     <p class="how">Trigger to burst ポン above an inflating halftone pill with flanking comic puffs.</p>
   </div>
-  <div class="stage"><div style="display:flex;flex-direction:column;gap:12px;align-items:center"><impact-toast></impact-toast><button type="button" onclick="this.previousElementSibling.show('Saved to vault')" style="padding:7px 14px;border:2.5px solid #0b0b0b;border-radius:10px;background:#FFD900;box-shadow:3px 3px 0 #0b0b0b;font:900 12px/1 sans-serif;cursor:pointer">Trigger Toast</button></div></div>
+  <div class="stage"><div style="display:flex;flex-direction:column;gap:14px;align-items:center"><impact-toast></impact-toast><button type="button" onclick="this.previousElementSibling.show('Saved')" style="background:none;border:0;border-bottom:2.8px solid #FFD900;padding:2px 2px 3px;font:800 13.5px/1.1 sans-serif;color:#0b0b0b;cursor:pointer">Save</button></div></div>
   <div class="said" aria-live="polite"></div>
   <div class="acts">
     <a class="pill pri" href="toast/"><span class="para-in">Docs &amp; Demo</span></a>
@@ -556,7 +556,7 @@ h1 em{font-style:italic;color:var(--crimson)}
     <h3><span class="num">23</span> PIN Keypad <span class="new"><span class="para-in">Core 24</span></span><span class="tag">&lt;impact-keypad&gt; &middot; ピポパ → ピンポーン!</span></h3>
     <p class="how">Circular halftone keypad with slanted chisel digits. Every tap jolts neighbor keys; wrong code drops bouncing dots.</p>
   </div>
-  <div class="stage"><impact-keypad code="1234"></impact-keypad></div>
+  <div class="stage"><div style="display:flex;flex-direction:column;align-items:center;gap:12px"><impact-keypad code="1234"></impact-keypad><span style="font:600 12px/1.2 sans-serif;color:#635d53">The code is <b style="color:#0b0b0b">1234</b>. <button type="button" onclick="const bs=this.closest('div').querySelector('impact-keypad').shadowRoot.querySelectorAll('.k');[0,1,2,3].forEach((k,i)=>setTimeout(()=>bs[k].onpointerdown(),i*160))" style="background:none;border:0;border-bottom:2.4px solid #FFD900;padding:0 1px 1px;font:800 12px/1 sans-serif;color:#0b0b0b;cursor:pointer">Try 1234</button></span></div></div>
   <div class="said" aria-live="polite"></div>
   <div class="acts">
     <a class="pill pri" href="keypad/"><span class="para-in">Docs &amp; Demo</span></a>
@@ -569,7 +569,7 @@ h1 em{font-style:italic;color:var(--crimson)}
     <h3><span class="num">24</span> Heap Bell <span class="new"><span class="para-in">Core 24</span></span><span class="tag">&lt;impact-bell&gt; &middot; リン × heap</span></h3>
     <p class="how">Tap +2 Dings to scatter swaying リ・ン strokes above the comic bell tile. Tap the bell to fling the entire heap flying!</p>
   </div>
-  <div class="stage"><div style="display:flex;flex-direction:column;align-items:center;gap:10px"><impact-bell count="3"></impact-bell><button type="button" onclick="this.previousElementSibling.ring(2)" style="padding:5px 12px;border:2.2px solid #0b0b0b;border-radius:9px;background:#FFD900;box-shadow:2px 2px 0 #0b0b0b;font:900 11px/1 sans-serif;cursor:pointer">+2 Dings</button></div></div>
+  <div class="stage"><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><impact-bell count="3"></impact-bell><div style="display:flex;gap:16px"><button type="button" onclick="this.parentElement.previousElementSibling.ring(1)" style="background:none;border:0;border-bottom:2.8px solid #FFD900;padding:2px 2px 3px;font:800 12.5px/1.1 sans-serif;color:#0b0b0b;cursor:pointer">One message</button><button type="button" onclick="this.parentElement.previousElementSibling.ring(10)" style="background:none;border:0;border-bottom:2.8px solid #FFD900;padding:2px 2px 3px;font:800 12.5px/1.1 sans-serif;color:#0b0b0b;cursor:pointer">Ten messages</button></div></div></div>
   <div class="said" aria-live="polite"></div>
   <div class="acts">
     <a class="pill pri" href="bell/"><span class="para-in">Docs &amp; Demo</span></a>

@@ -60,15 +60,17 @@ function ribbonPoly(pts, opts = {}) {
     left.push([p[0] + nx * (r + jL), p[1] + ny * (r + jL)]);
     right.push([p[0] - nx * (r + jR), p[1] - ny * (r + jR)]);
   }
-  // Subtle crisp dry-brush notches on flat chisel ends (no bulky sawteeth)
+  // Authentic Japanese fude dry-brush bristle splits (razor-fine hair tips, never bulky sawteeth)
   const endCap = [];
   if (tail === 'stop' && samples.length > 1) {
     const a = samples[samples.length - 1], b = samples[samples.length - 2];
     const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
-    const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.48;
-    for (let k = 0; k < 5; k++) {
-      const f = 0.72 - 1.44 * (k / 4);
-      const ext = k % 2 === 0 ? 5 + rng() * 9 : -4 - rng() * 6;
+    const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.49;
+    const bristles = Math.max(7, Math.min(13, Math.round(a[2] / 18)));
+    const flare = clampBristle(a[2] / 180, 0.35, 1.3);
+    for (let k = 0; k < bristles; k++) {
+      const f = 0.9 - 1.8 * (k / (bristles - 1));
+      const ext = k % 2 === 0 ? (18 + rng() * 34) * flare : -(6 + rng() * 14) * flare;
       endCap.push([a[0] + nx * r0 * f + ux * ext, a[1] + ny * r0 * f + uy * ext]);
     }
   }
@@ -77,15 +79,18 @@ function ribbonPoly(pts, opts = {}) {
     const a = samples[0], b = samples[1];
     const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
     const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.5;
-    // Slight diagonal chisel slant entry heel + tiny ink bristle bite
-    for (let k = 0; k < 3; k++) {
-      const f = -0.66 + 1.32 * (k / 2);
-      const slant = f * 18;
-      startCap.push([a[0] + nx * r0 * f + ux * (slant + (rng() - 0.5) * 6), a[1] + ny * r0 * f + uy * (slant + (rng() - 0.5) * 6)]);
+    const bristles = Math.max(7, Math.min(11, Math.round(a[2] / 20)));
+    const flare = clampBristle(a[2] / 180, 0.35, 1.2);
+    for (let k = 0; k < bristles; k++) {
+      const f = -0.86 + 1.72 * (k / (bristles - 1));
+      const slant = f * 18 * flare;
+      const ext = k % 2 === 0 ? -(14 + rng() * 26) * flare : (4 + rng() * 12) * flare;
+      startCap.push([a[0] + nx * r0 * f + ux * (slant + ext), a[1] + ny * r0 * f + uy * (slant + ext)]);
     }
   }
   return [...left, ...endCap, ...right.reverse(), ...startCap];
 }
+function clampBristle(v, a, b) { return v < a ? a : v > b ? b : v; }
 
 // Straight chisel polygon bar (ideal for razor-sharp manga angles like \u30ec, \u30b4, \u30ab, \u30af!)
 function chiselBar(x0, y0, x1, y1, w0, w1, seed = 1) {
@@ -378,7 +383,7 @@ const GLYPH_SPEC = {
 
 const PIECE = {};
 const GLYPH = {};
-const DASH_POLYS = [ribbonPoly([[10, 16, 238], [300, -10, 204], [690, 8, 208], [990, -12, 158]], { head: 'chisel', tail: 'point', rough: 7, seed: 811, steps: 10 })];
+const DASH_POLYS = [ribbonPoly([[12, 0, 178], [260, -2, 168], [520, 2, 172], [760, -1, 166], [988, 0, 162]], { head: 'chisel', tail: 'stop', rough: 6, seed: 811, steps: 14 })];
 
 function boundsOf(polys) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -414,23 +419,41 @@ for (const [g, strokes] of Object.entries(GLYPH_SPEC)) {
   GLYPH[g] = { l: list.map(([k]) => [k, -minX, -minY]), w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) };
 }
 
-// Compact, dense organic manga splash impact burst (solid core + bold wide/narrow triangular rays \u2014 zero spaghetti!)
-function makeSplash(spikes, rOuter, rInner, seed, stretchX = 1.15, stretchY = 0.85) {
+// Hollow manga speedline needle explosion (individual sharp radiating spikes with open negative space \u2014 zero solid cartoon blob!)
+function makeNeedleRing(count, rInMin, rInMax, rOutMin, rOutMax, seed, stretchX = 1.48, stretchY = 0.78) {
+  const rng = makeRng(seed);
+  const p = new Path2D();
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + (rng() - 0.5) * (Math.PI / count) * 1.1;
+    const isHero = rng() > 0.45;
+    const r0 = rInMin + rng() * (rInMax - rInMin);
+    const r1 = isHero ? rOutMin + rng() * (rOutMax - rOutMin) : r0 + (rOutMin - r0) * (0.38 + rng() * 0.42);
+    const hw = isHero ? (0.016 + rng() * 0.032) : (0.012 + rng() * 0.02);
+    const bx0 = Math.cos(a - hw) * r0 * stretchX, by0 = Math.sin(a - hw) * r0 * stretchY;
+    const bx1 = Math.cos(a + hw) * r0 * stretchX, by1 = Math.sin(a + hw) * r0 * stretchY;
+    const tx = Math.cos(a) * r1 * stretchX, ty = Math.sin(a) * r1 * stretchY;
+    p.moveTo(bx0, by0);
+    p.lineTo(tx, ty);
+    p.lineTo(bx1, by1);
+    p.closePath();
+  }
+  return p;
+}
+PIECE.burstY = { p: makeNeedleRing(36, 156, 238, 290, 470, 911, 1.46, 0.78) };
+PIECE.burstK = { p: makeNeedleRing(38, 146, 224, 276, 446, 912, 1.42, 0.76) };
+function makeHole(spikes, rOuter, rInner, seed, stretchX = 1.38, stretchY = 0.84) {
   const rng = makeRng(seed);
   const p = new Path2D();
   for (let i = 0; i < spikes * 2; i++) {
-    const a = ((i + (rng() - 0.5) * 0.28) * Math.PI) / spikes;
-    const isOut = i % 2 === 0;
-    const r = isOut ? rOuter * (0.72 + rng() * 0.42) : rInner * (0.76 + rng() * 0.34);
+    const a = ((i + (rng() - 0.5) * 0.3) * Math.PI) / spikes;
+    const r = i % 2 === 0 ? rOuter * (0.8 + rng() * 0.34) : rInner * (0.72 + rng() * 0.32);
     const x = Math.cos(a) * r * stretchX, y = Math.sin(a) * r * stretchY;
     if (i === 0) p.moveTo(x, y); else p.lineTo(x, y);
   }
   p.closePath();
   return p;
 }
-PIECE.burstY = { p: makeSplash(24, 340, 178, 911, 1.24, 0.84) };
-PIECE.burstK = { p: makeSplash(22, 248, 128, 912, 1.18, 0.8) };
-const HOLE = makeSplash(34, 1.04, 0.62, 913, 1.16, 0.86);
+const HOLE = makeHole(46, 1.08, 0.56, 913, 1.38, 0.84);
 
 // Five puffy rounded manga smoke clouds (clean billowing lobes)
 for (let i = 0; i < 5; i++) {
@@ -1397,7 +1420,7 @@ class CanvasStage extends HTMLElement {
     if (reduced()) return false;
     const norm = size > 4 ? size / 180 : size;
     const ok = ZImpact.clock - this.lastBurst > 0.95 && LV(0, 1) > 0.3;
-    const S = clamp(norm * 0.68, 0.19, 0.36) * LV(0.55, 1.1);
+    const S = clamp(norm * 0.86, 0.24, 0.44) * LV(0.55, 1.12);
     if (!ok) { this.stop = 0.025; return false; }
     this.lastBurst = ZImpact.clock; this.stop = hold;
     this.shake = Math.min(1.5, this.shake + LV(0, 1.3));
@@ -1431,10 +1454,9 @@ class CanvasStage extends HTMLElement {
     const first = q.t < 0.05, k = clamp((q.t - 0.16) / (q.life - 0.16));
     const z = S * (first ? 0.86 : lerp(1, 1.12, easeOut(clamp((q.t - 0.05) / 0.34))));
     b.save(); b.scale(z, first ? -z : z);
-    // Crisp white sticker halo around outer burst so it pops cleanly above neighboring text
-    b.strokeStyle = PAPER; b.lineWidth = 14; b.lineJoin = 'round'; b.stroke(PIECE.burstY.p);
+    // Crisp hollow speedline needle burst \u2014 zero cartoon blob or muddy outer stroke
     b.fillStyle = first ? INK : ZImpact.accent; b.fill(PIECE.burstY.p);
-    b.fillStyle = first ? ZImpact.accent : INK; b.fill(PIECE.burstK.p);
+    b.save(); b.rotate(first ? -0.06 : 0.08); b.fillStyle = first ? ZImpact.accent : INK; b.fill(PIECE.burstK.p); b.restore();
     b.restore();
     if (k > 0) {
       const h = lerp(6, S * 520, k ** 1.5);
@@ -1515,13 +1537,14 @@ class ImpactBell extends CanvasStage {
     this.mark('arcs', { x: 59, y: 54, rx: 40, ry: 34 }); wake(this);
   }
   _push(quiet) {
-    this.n++; if (this.L.length >= 12) return;
-    const k = this.L.length;
-    const xBase = 59 + Math.sin(k * 2.1) * 28 + rnd(-10, 10);
-    const yBase = -14 - k * 14 + rnd(-4, 4);
-    this.L.push({ g: 'ri', x: xBase - 13, y: yBase, r: rnd(-0.32, 0.32), h: clamp(38 - k * 1.4, 24, 38), row: k });
-    this.L.push({ g: 'n', x: xBase + 13, y: yBase + rnd(-4, 4), r: rnd(-0.32, 0.32), h: clamp(36 - k * 1.4, 24, 36), row: k });
-    if (!quiet) this.rope.kick(59, 280, 28);
+    this.n++; if (this.L.length >= 16) return;
+    const k = Math.floor(this.L.length / 2);
+    const col = k % 2, rowIdx = Math.floor(k / 2);
+    const xBase = 59 + (col ? 26 : -26) + rnd(-4, 4);
+    const yBase = -14 - rowIdx * 28 + rnd(-2, 2);
+    this.L.push({ g: 'ri', x: xBase - 11, y: yBase, r: rnd(-0.14, 0.14), h: 30, row: rowIdx });
+    this.L.push({ g: 'n', x: xBase + 11, y: yBase + rnd(-2, 2), r: rnd(-0.14, 0.14), h: 28, row: rowIdx });
+    if (!quiet) this.rope.kick(59, 320, 32);
   }
   clear() {
     const was = this.n; this.n = 0;
@@ -1536,8 +1559,10 @@ class ImpactBell extends CanvasStage {
     const W = this.W, p = slab(0, 0, W, 106, 26, (x) => this.rope.at(x)); box(g, p, 4.8);
     g.save(); g.clip(p); dots(g, 0, 0, W, 106, (x, y) => clamp(((y - 52) * 0.9 + (x - 52) * 0.4) / 56)); g.restore(); edge(g, p);
     g.save(); g.translate(W / 2, 52); g.rotate(this.a.x * 0.08);
-    g.beginPath(); g.arc(0, 19, 6.8, 0, TAU); g.fillStyle = ZImpact.accent; g.fill(); g.lineWidth = 2.6; g.strokeStyle = INK; g.stroke();
-    g.fillStyle = PAPER; g.strokeStyle = INK; g.lineWidth = 3.6; g.fill(this.BELL); g.stroke(this.BELL); g.restore();
+    g.beginPath(); g.arc(0, 18.5, 6.2, 0, TAU); g.fillStyle = INK; g.fill();
+    g.fillStyle = PAPER; g.fill(this.BELL);
+    g.save(); g.clip(this.BELL); dots(g, 2, -26, 26, 15, (x, y) => 0.46 * ((x + 2) / 26)); g.restore();
+    g.strokeStyle = INK; g.lineWidth = 3.6; g.stroke(this.BELL); g.restore();
     if (this.n > 0) {
       g.fillStyle = INK; g.beginPath(); g.arc(W - 14, 14, 14, 0, TAU); g.fill();
       g.fillStyle = '#fff'; g.font = '900 12px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(this.n), W - 14, 14);

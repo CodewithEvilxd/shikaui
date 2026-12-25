@@ -31,7 +31,7 @@ h1{margin:0;font:900 clamp(30px,5vw,46px)/1.02 ShikaGabarito,sans-serif;letter-s
 <main>
   <nav class="nav"><a href="../"><span class="para-in">&larr; Z-Impact Vault</span></a><span style="font:700 12px ShikaGeistMono,monospace;color:var(--mute)">#23 &middot; CORE MANGA</span><a href="../../"><span class="para-in">Home</span></a></nav>
   <div class="hdr"><h1>PIN Keypad</h1><div class="wd">ピポパ → ピンポーン! <span>Code 1234 unlocks; wrong drops dots &amp; buzzes ブブー!</span></div><p class="sub">Circular halftone keypad with slanted chisel digits. Every tap jolts neighbor keys; wrong code drops bouncing dots.</p></div>
-  <div class="stage"><impact-keypad code="1234"></impact-keypad></div>
+  <div class="stage"><div style="display:flex;flex-direction:column;align-items:center;gap:12px"><impact-keypad code="1234"></impact-keypad><span style="font:600 12px/1.2 sans-serif;color:#635d53">The code is <b style="color:#0b0b0b">1234</b>. <button type="button" onclick="const bs=this.closest('div').querySelector('impact-keypad').shadowRoot.querySelectorAll('.k');[0,1,2,3].forEach((k,i)=>setTimeout(()=>bs[k].onpointerdown(),i*160))" style="background:none;border:0;border-bottom:2.4px solid #FFD900;padding:0 1px 1px;font:800 12px/1 sans-serif;color:#0b0b0b;cursor:pointer">Try 1234</button></span></div></div>
   <div class="bar"><code>npx shadcn@latest add https://shikaui.vercel.app/r/z-impact-keypad.json</code><button class="cp" type="button" id="cp"><span class="para-in">Copy Install</span></button></div>
 </main>
 <script src="keypad.js"></script>

@@ -931,7 +931,7 @@ class CanvasStage extends HTMLElement {
     if (reduced()) return false;
     const norm = size > 4 ? size / 180 : size;
     const ok = ZImpact.clock - this.lastBurst > 0.95 && LV(0, 1) > 0.3;
-    const S = clamp(norm * 0.68, 0.19, 0.36) * LV(0.55, 1.1);
+    const S = clamp(norm * 0.86, 0.24, 0.44) * LV(0.55, 1.12);
     if (!ok) { this.stop = 0.025; return false; }
     this.lastBurst = ZImpact.clock; this.stop = hold;
     this.shake = Math.min(1.5, this.shake + LV(0, 1.3));
@@ -965,10 +965,9 @@ class CanvasStage extends HTMLElement {
     const first = q.t < 0.05, k = clamp((q.t - 0.16) / (q.life - 0.16));
     const z = S * (first ? 0.86 : lerp(1, 1.12, easeOut(clamp((q.t - 0.05) / 0.34))));
     b.save(); b.scale(z, first ? -z : z);
-    // Crisp white sticker halo around outer burst so it pops cleanly above neighboring text
-    b.strokeStyle = PAPER; b.lineWidth = 14; b.lineJoin = 'round'; b.stroke(PIECE.burstY.p);
+    // Crisp hollow speedline needle burst — zero cartoon blob or muddy outer stroke
     b.fillStyle = first ? INK : ZImpact.accent; b.fill(PIECE.burstY.p);
-    b.fillStyle = first ? ZImpact.accent : INK; b.fill(PIECE.burstK.p);
+    b.save(); b.rotate(first ? -0.06 : 0.08); b.fillStyle = first ? ZImpact.accent : INK; b.fill(PIECE.burstK.p); b.restore();
     b.restore();
     if (k > 0) {
       const h = lerp(6, S * 520, k ** 1.5);
