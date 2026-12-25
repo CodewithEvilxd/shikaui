@@ -6,9 +6,9 @@
     {
       "name": "z-loud-slider",
       "type": "registry:component",
-      "title": "Slider",
-      "description": "The long dash in the word is the fill.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Impact Slider",
+      "description": "Plain slider until grabbed: ド slams left, ragged brush dash ー stretches as the fill, ン!! explodes at 100%, シーーン writes at 0%.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/slider/slider.js",
@@ -19,9 +19,9 @@
     {
       "name": "z-loud-button",
       "type": "registry:component",
-      "title": "Button",
-      "description": "The word lands on it and dents it.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Slam Button",
+      "description": "Press and ド・ン・! fall one by one, denting the elastic edge with creases & puffs. Hold to charge a full inverted impact frame.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/button/button.js",
@@ -32,9 +32,9 @@
     {
       "name": "z-loud-toggle",
       "type": "registry:component",
-      "title": "Toggle",
-      "description": "The word shoves the knob across and stays as the fill.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Kachi Toggle",
+      "description": "Painted カチッ stamps in, physically shoves the smeared pill knob across, and remains inside as the active state.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/toggle/toggle.js",
@@ -45,9 +45,9 @@
     {
       "name": "z-loud-checkbox",
       "type": "registry:component",
-      "title": "Checkbox",
-      "description": "The tick is a letter.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "RE Checkmark",
+      "description": "A painted Katakana レ drops in from above, squashes the halftone box, and hops the label.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/checkbox/checkbox.js",
@@ -58,9 +58,9 @@
     {
       "name": "z-loud-input",
       "type": "registry:component",
-      "title": "Text field",
-      "description": "A letter hops off the caret for every key.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Kinetic Field",
+      "description": "Brush カ and タ hop off the exact caret position faster & higher as you type. Enter slams ターン! launching your line.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/input/input.js",
@@ -71,9 +71,9 @@
     {
       "name": "z-loud-progress",
       "type": "registry:component",
-      "title": "Progress",
-      "description": "Each letter breaks out of the bar as the fill gets there.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Rumble Progress",
+      "description": "Halftone fill drives a continuous Web Audio rumble as 6 larger ゴ burst out; at 100% spiked black ink wipes them all flying.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/progress/progress.js",
@@ -84,9 +84,9 @@
     {
       "name": "z-loud-inbox",
       "type": "registry:component",
-      "title": "Inbox",
-      "description": "Empty it and the silence gets a sound effect.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Swipe Inbox",
+      "description": "Archive each message with a flying サッ whoosh. Empty all three to reveal ultra-thin シーーン silence and an Undo button.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/inbox/inbox.js",
@@ -97,9 +97,9 @@
     {
       "name": "z-loud-toast",
       "type": "registry:component",
-      "title": "Toast",
-      "description": "The word pops, the message inflates under it.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Cork Toast",
+      "description": "Trigger to burst ポン above an inflating halftone pill with flanking comic puffs.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/toast/toast.js",
@@ -110,9 +110,9 @@
     {
       "name": "z-loud-orb",
       "type": "registry:component",
-      "title": "Agent orb",
-      "description": "Eight states, one ball. The word is what it is doing.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Agent Orb",
+      "description": "One ball, eight agent states: idle, listening (ジー), thinking (orbiting グルグル), working (カタカタ), talking (ペラペラ), needs you (トントン), done (ジャーン!) and error (ガーン!).",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/orb/orb.js",
@@ -123,9 +123,9 @@
     {
       "name": "z-loud-range",
       "type": "registry:component",
-      "title": "Range slider",
-      "description": "The word is printed on the rubber between the thumbs.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Elastic Range",
+      "description": "Pull apart to stretch ビ・ヨ・ー・ン wide & thin; push close for tall & tight; release to twang & fling letters off.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/range/range.js",
@@ -136,9 +136,9 @@
     {
       "name": "z-loud-approve",
       "type": "registry:component",
-      "title": "Slide to approve",
-      "description": "Push it all the way across and it locks.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Slide to Approve",
+      "description": "Drag the heavy knob across — dust & ズ stamp every quarter until ガシャン! slams down sweeping spiked black ink.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/approve/approve.js",
@@ -149,9 +149,9 @@
     {
       "name": "z-loud-tabs",
       "type": "registry:component",
-      "title": "Tabs",
-      "description": "The pill stops dead. The word does not.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Dash Tabs",
+      "description": "Black pill shoots to the chosen tab leaving halftone & spikes behind, stops dead, while シュッ flies past.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/tabs/tabs.js",
@@ -162,9 +162,9 @@
     {
       "name": "z-loud-stepper",
       "type": "registry:component",
-      "title": "Stepper",
-      "description": "Plus pops up. Minus dents in.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Poko Stepper",
+      "description": "Plus bulges the elastic capsule upward popping ポコ above; minus dents downward squeezing ペコ underneath.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/stepper/stepper.js",
@@ -175,9 +175,9 @@
     {
       "name": "z-loud-rating",
       "type": "registry:component",
-      "title": "Star rating",
-      "description": "The last star glints. All five sparkle.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Kira Star Rating",
+      "description": "Selected stars pop in sequentially with glints. Hit all 5 to shower キラキラ across the capsule.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/rating/rating.js",
@@ -188,9 +188,9 @@
     {
       "name": "z-loud-like",
       "type": "registry:component",
-      "title": "Like",
-      "description": "One heartbeat, two thumps, one letter each.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Doki Like",
+      "description": "One heartbeat lands ド on beat one, キッ on beat two with curved arcs and rolling digits. Unlike wilts シュン behind.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/like/like.js",
@@ -201,9 +201,9 @@
     {
       "name": "z-loud-dropdown",
       "type": "registry:component",
-      "title": "Dropdown",
-      "description": "The button is a lid.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Lid Dropdown",
+      "description": "Button acts as a comic hinged lid opening a floating list without overlapping surrounding controls.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/dropdown/dropdown.js",
@@ -214,9 +214,9 @@
     {
       "name": "z-loud-dial",
       "type": "registry:component",
-      "title": "Volume dial",
-      "description": "It can turn the whole page up and down.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Master Dial",
+      "description": "Rotary comic knob encircled by 9 growing painted brush ド marks, rotating brush needle, and whisper シーーン at 0%.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/dial/dial.js",
@@ -227,9 +227,9 @@
     {
       "name": "z-loud-voice",
       "type": "registry:component",
-      "title": "Voice button",
-      "description": "The word is as loud as you are.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Pulse Voice",
+      "description": "Toggle to animate pulsing comic rings cycling mumble (ボソ), talk (ペラ), and shout (ワーーッ!) brush words.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/voice/voice.js",
@@ -240,9 +240,9 @@
     {
       "name": "z-loud-chat",
       "type": "registry:component",
-      "title": "Chat box",
-      "description": "Your line is thrown. The answer is stamped in, word by word.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Slam Chat",
+      "description": "Hit Enter or Send to hurl your bubble upward with ビュン; canned agent reply stamps back word by word knocking ト off.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/chat/chat.js",
@@ -253,9 +253,9 @@
     {
       "name": "z-loud-delete",
       "type": "registry:component",
-      "title": "Delete",
-      "description": "It goes quiet before it breaks.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Crack Delete",
+      "description": "First tap dims quiet with thin シーーン. Confirm shatters the card into 8 jagged-ink pieces with gravity; Undo rewinds.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/delete/delete.js",
@@ -266,9 +266,9 @@
     {
       "name": "z-loud-drop",
       "type": "registry:component",
-      "title": "File drop",
-      "description": "A file weighs what it weighs.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Weight File Drop",
+      "description": "Tap a scaled sample file or drop your own — 2 KB taps ポトッ, 4 MB thuds ドサッ, 2 GB slams ズシーン with folded paper sheets.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/drop/drop.js",
@@ -279,9 +279,9 @@
     {
       "name": "z-loud-timer",
       "type": "registry:component",
-      "title": "Countdown",
-      "description": "Dread, then noise.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Alarm Timer",
+      "description": "Slanted brush-ink countdown with Start, +10 sec, and Reset. Ominous ゴゴゴ dread rises while counting down to alarm!",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/timer/timer.js",
@@ -292,9 +292,9 @@
     {
       "name": "z-loud-keypad",
       "type": "registry:component",
-      "title": "PIN keypad",
-      "description": "Every key has its own knock.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "PIN Keypad",
+      "description": "Circular halftone keypad with slanted brush numerals. Every tap jolts neighbor keys; wrong code drops bouncing dots.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/keypad/keypad.js",
@@ -305,9 +305,9 @@
     {
       "name": "z-loud-bell",
       "type": "registry:component",
-      "title": "Notification bell",
-      "description": "One message, one ring. Ten is a heap.",
-      "author": "Justin Finkelman / ShikaUI",
+      "title": "Heap Bell",
+      "description": "Click Add Ding to pile swaying リ・ン letters onto the comic bell roof. Tap the bell to fling the entire heap skyward!",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/bell/bell.js",
@@ -320,7 +320,7 @@
       "type": "registry:component",
       "title": "Copy Slam",
       "description": "Copies text to clipboard as a word stamps and flashes yellow.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/copy/copy.js",
@@ -333,7 +333,7 @@
       "type": "registry:component",
       "title": "Hold to Smash",
       "description": "Hold down to build pressure and halftone, exploding at 100%.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/hold-confirm/hold-confirm.js",
@@ -346,7 +346,7 @@
       "type": "registry:component",
       "title": "Split Action Lid",
       "description": "Primary action plus a hinged comic lid revealing 3 quick choices.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/split-btn/split-btn.js",
@@ -359,7 +359,7 @@
       "type": "registry:component",
       "title": "Orbiting FAB Burst",
       "description": "Round ink action trigger bursting 3 comic mini-buttons around it.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/fab/fab.js",
@@ -372,7 +372,7 @@
       "type": "registry:component",
       "title": "Rewind Undo",
       "description": "Rewinds the last step throwing backward speedlines and popping a chip.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/undo-btn/undo-btn.js",
@@ -385,7 +385,7 @@
       "type": "registry:component",
       "title": "Drop Download",
       "description": "Animated download fill slamming down a ready chip at 100%.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/download/download.js",
@@ -398,7 +398,7 @@
       "type": "registry:component",
       "title": "Burst Share",
       "description": "Shares URL with a punchy comic burst, star sparks & clipboard copy.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/share/share.js",
@@ -411,7 +411,7 @@
       "type": "registry:component",
       "title": "Spin Reload Disc",
       "description": "Round comic refresh disc whipping 360 degrees with whoosh & chime.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/refresh/refresh.js",
@@ -424,7 +424,7 @@
       "type": "registry:component",
       "title": "Stamp Bookmark",
       "description": "Toggles saved state dropping a yellow halftone bookmark slam.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/bookmark/bookmark.js",
@@ -437,7 +437,7 @@
       "type": "registry:component",
       "title": "Rocket Upvote",
       "description": "Vote badge that bounces upward launching flying yellow ticks on each tap.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/upvote/upvote.js",
@@ -450,7 +450,7 @@
       "type": "registry:component",
       "title": "Comic Search Bar",
       "description": "Search input showing live match count and slamming clear key.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/search/search.js",
@@ -463,7 +463,7 @@
       "type": "registry:component",
       "title": "Shutter Password",
       "description": "Password box with a hinged eye-shutter snapping open to reveal secrets.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/password/password.js",
@@ -476,7 +476,7 @@
       "type": "registry:component",
       "title": "Loud Note Pad",
       "description": "Multi-line manga note box whose border shakes as you type faster.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/textarea/textarea.js",
@@ -489,7 +489,7 @@
       "type": "registry:component",
       "title": "4-Box OTP Slam",
       "description": "Four chunky digit slots checking code 1234 with shake or chime burst.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/otp/otp.js",
@@ -502,7 +502,7 @@
       "type": "registry:component",
       "title": "Stamp Tag Box",
       "description": "Interactive chip field — press Enter to stamp a tag, click to flick off.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/tags/tags.js",
@@ -515,7 +515,7 @@
       "type": "registry:component",
       "title": "Slam Radio Stack",
       "description": "Three-option radio stack with halftone dot bounce and crisp click.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/radio/radio.js",
@@ -528,7 +528,7 @@
       "type": "registry:component",
       "title": "Switch Panel",
       "description": "Tactile settings panel flipping halftone toggle pills with audio clicks.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/switch-group/switch-group.js",
@@ -541,7 +541,7 @@
       "type": "registry:component",
       "title": "Dash Segmented",
       "description": "Three-option capsule where a hard halftone pill slams to the active tab.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/segmented/segmented.js",
@@ -554,7 +554,7 @@
       "type": "registry:component",
       "title": "Flip Date Pill",
       "description": "Steps dates backward/forward with a snappy comic card bounce.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/date-pill/date-pill.js",
@@ -567,7 +567,7 @@
       "type": "registry:component",
       "title": "Second-Ink Swapper",
       "description": "Switches the global second-ink accent across all controls on the page.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/color-swatch/color-swatch.js",
@@ -580,7 +580,7 @@
       "type": "registry:component",
       "title": "Block Power Meter",
       "description": "Interactive 8-block gauge — click any bar to slam levels upward.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/meter/meter.js",
@@ -593,7 +593,7 @@
       "type": "registry:component",
       "title": "Redline Gauge",
       "description": "Tap to rev the needle higher until it sparks and shakes at max.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/speedometer/speedometer.js",
@@ -606,7 +606,7 @@
       "type": "registry:component",
       "title": "Charge Battery",
       "description": "Tap to step charge 0% -> 100% with electric yellow halftone sparks.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/battery/battery.js",
@@ -619,7 +619,7 @@
       "type": "registry:component",
       "title": "Bouncing EQ",
       "description": "Tap to toggle bouncing halftone equalizer bars dancing on audio.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/equalizer/equalizer.js",
@@ -632,7 +632,7 @@
       "type": "registry:component",
       "title": "XY Synth Pad",
       "description": "2D halftone touch pad moving a crosshair and firing pitch chimes.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/pitch-pad/pitch-pad.js",
@@ -645,7 +645,7 @@
       "type": "registry:component",
       "title": "Halftone Foil Card",
       "description": "Collectible manga card tilting toward the cursor with sweeping sheen.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/tilt-card/tilt-card.js",
@@ -658,7 +658,7 @@
       "type": "registry:component",
       "title": "Tap Power Bar",
       "description": "Mash the bar to charge power up to 100% with shaking impact burst.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/power-bar/power-bar.js",
@@ -671,7 +671,7 @@
       "type": "registry:component",
       "title": "Loudness Steps",
       "description": "Interactive 6-step speaker loudness ramp with pitch-scaled clicks.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/volume-bars/volume-bars.js",
@@ -684,7 +684,7 @@
       "type": "registry:component",
       "title": "Shock Alert Bar",
       "description": "Dismissible warning card vibrating on press and puffing away cleanly.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/alert/alert.js",
@@ -697,7 +697,7 @@
       "type": "registry:component",
       "title": "Impact Banner",
       "description": "Full-width comic announcement strip with yellow burst CTA button.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/banner/banner.js",
@@ -710,7 +710,7 @@
       "type": "registry:component",
       "title": "Speech Tooltip",
       "description": "Comic speech-bubble tooltip snapping out cleanly above the trigger.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/tooltip/tooltip.js",
@@ -723,7 +723,7 @@
       "type": "registry:component",
       "title": "Hinged Popover",
       "description": "Interactive info popover card dismissed cleanly by Escape or outside tap.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/popover/popover.js",
@@ -736,7 +736,7 @@
       "type": "registry:component",
       "title": "Cycle Stamp Badge",
       "description": "Compact comic badge cycling states with bounce pop and crisp tick.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/badge/badge.js",
@@ -749,7 +749,7 @@
       "type": "registry:component",
       "title": "Swirl Loader",
       "description": "Spinning ink loader arc toggling between calm idle and turbo spin.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/spinner/spinner.js",
@@ -762,7 +762,7 @@
       "type": "registry:component",
       "title": "Halftone Skeleton",
       "description": "Animated halftone shimmer bars that pop open real content when clicked.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/skeleton/skeleton.js",
@@ -775,7 +775,7 @@
       "type": "registry:component",
       "title": "Comic Burst Blast",
       "description": "Blasts halftone chips, comic puffs, yellow impact frame & stars on tap.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/confetti/confetti.js",
@@ -788,7 +788,7 @@
       "type": "registry:component",
       "title": "Comic Modal Portal",
       "description": "Opens a body-level comic modal with halftone shadow & Escape close.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/modal-trigger/modal-trigger.js",
@@ -801,7 +801,7 @@
       "type": "registry:component",
       "title": "Slide Drawer Portal",
       "description": "Launches an ink-framed side drawer portal with Escape/backdrop close.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/drawer-trigger/drawer-trigger.js",
@@ -814,7 +814,7 @@
       "type": "registry:component",
       "title": "Slam Accordion",
       "description": "Expandable comic FAQ card with crisp yellow indicator bars.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/accordion/accordion.js",
@@ -827,7 +827,7 @@
       "type": "registry:component",
       "title": "Trail Breadcrumb",
       "description": "Clickable comic path stamping electric yellow behind the active stop.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/breadcrumb/breadcrumb.js",
@@ -840,7 +840,7 @@
       "type": "registry:component",
       "title": "Page Flipper",
       "description": "Chunky numbered pager hopping a halftone yellow pill on click.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/pagination/pagination.js",
@@ -853,7 +853,7 @@
       "type": "registry:component",
       "title": "Flip Comic Card",
       "description": "Interactive two-sided manga card with halftone edge & flip pop.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/card/card.js",
@@ -866,7 +866,7 @@
       "type": "registry:component",
       "title": "Sortable Ink Table",
       "description": "Comic data table with halftone yellow header row and live sorting.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/table/table.js",
@@ -879,7 +879,7 @@
       "type": "registry:component",
       "title": "Slam Kanban",
       "description": "Mini 3-column comic sprint board with + Task stamping button.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/kanban/kanban.js",
@@ -892,7 +892,7 @@
       "type": "registry:component",
       "title": "RE Checklist",
       "description": "Mini todo list where checking every row bursts gold stars & chime.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/checklist/checklist.js",
@@ -905,7 +905,7 @@
       "type": "registry:component",
       "title": "Tick Stopwatch",
       "description": "Real ticking comic stopwatch with Start/Pause, Reset & chime ticks.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/stopwatch/stopwatch.js",
@@ -918,7 +918,7 @@
       "type": "registry:component",
       "title": "Impact Dice",
       "description": "Physics comic die slamming down with a random roll & flying chips.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/dice/dice.js",
@@ -931,7 +931,7 @@
       "type": "registry:component",
       "title": "Coin Flip Chime",
       "description": "Shiny halftone comic coin flipping with crisp chime & star glint.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/coin-flip/coin-flip.js",
@@ -943,8 +943,8 @@
       "name": "z-loud-drum-pad",
       "type": "registry:component",
       "title": "4-Pad SFX Board",
-      "description": "Four comic pads triggering real recorded DON, BOOM, CLANG & GONG hits.",
-      "author": "codewithevilxd",
+      "description": "Four comic pads triggering synthesized DON, BOOM, CLANG & GONG hits.",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/drum-pad/drum-pad.js",
@@ -957,7 +957,7 @@
       "type": "registry:component",
       "title": "Live Keycap Row",
       "description": "Interactive Ctrl + Shift + K keycaps reacting to click or keyboard press.",
-      "author": "codewithevilxd",
+      "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [
         {
           "path": "z-loud/kbd-combo/kbd-combo.js",

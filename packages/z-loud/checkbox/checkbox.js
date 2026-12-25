@@ -1,26 +1,813 @@
-/* Z-Loud #04 \u00b7 Checkbox (<loud-checkbox>) \u2014 ShikaUI Vol. 04.
-   Zero dependencies. Classic script: <script src="checkbox.js"></script>.
-   Base Loud UI control MIT (c) 2026 Justin Finkelman (LICENSE-MIT). */
+/* Z-Loud #04 \u00b7 RE Checkmark (<loud-checkbox>) \u2014 ShikaUI Vol. 04.
+   100% original zero-dependency custom element by codewithevilxd (MIT). */
 (() => {
 'use strict';
-const ART = {"chip0":[["MCCCCCCCCCCCCCCCC",[-75,80,-80,79,-80,79,-84,70,-85,67,-90,57,-93,48,-97,40,-100,33,-100,32,-100,30,-66,-28,-64,-30,-63,-31,-51,-39,-36,-48,-21,-58,-4,-69,3,-73,10,-77,16,-80,17,-80,18,-80,32,-75,48,-68,65,-62,83,-55,88,-53,94,-51,99,-48,99,-48,100,-47,100,-43,98,-32,95,-13,89,25,89,27,89,28,83,34,73,42,65,49,51,60,43,66,35,73,28,79,28,79,27,80,-66,80,-75,80]],["MCCCLLCLLCCCCCCLLCC",[-54,63,-44,60,-28,56,-19,53,-8,50,-1,48,-1,47,0,46,7,37,15,27,30,9,47,2,57,-2,66,-6,68,-7,71,-8,80,-23,89,-42,89,-40,83,-43,54,-54,18,-68,17,-68,17,-68,13,-66,10,-64,-28,-40,-55,-24,-56,-23,-56,-23,-59,-17,-63,-11,-67,-4,-75,8,-80,17,-89,32,-84,43,-78,55,-74,65,-73,67,-73,69,-75,70,-54,63]]],"chip1":[["MCCCLLCLLCCCCCCC",[-51,93,-51,93,-59,84,-67,75,-75,65,-86,53,-90,48,-94,43,-98,38,-99,36,-100,34,-87,11,-64,-28,-54,-44,-49,-54,-43,-63,-24,-69,-2,-76,47,-91,54,-93,61,-95,62,-94,76,-75,83,-65,91,-54,94,-50,97,-46,100,-41,100,-39,100,-36,79,56,78,58,76,62,72,63,17,77,-49,94,-49,94,-51,93]],["MCCCLLCCLLCC",[-15,44,3,28,21,13,25,10,46,-6,83,-36,83,-37,83,-38,66,-61,58,-72,55,-76,33,-70,-3,-59,-31,-50,-32,-49,-33,-48,-70,15,-78,29,-81,33,-65,53,-56,63,-48,72,-47,72,-47,72,-32,59,-15,44]]],"chip2":[["MCCCLLCCCCCCLLCCCC",[-20,81,-29,77,-63,63,-73,58,-85,54,-85,54,-86,48,-87,46,-91,36,-94,26,-100,9,-99,7,-94,0,-61,-46,-56,-52,-53,-57,-50,-61,-50,-61,-50,-61,-42,-64,-32,-66,-8,-73,20,-80,28,-82,31,-83,34,-84,35,-84,36,-84,95,-46,99,-43,100,-41,100,-37,90,22,87,38,84,38,84,38,68,45,49,55,1,78,-11,84,-12,84,-13,84,-16,83,-20,81]],["MCLLLLCCCLLCCCLLCLLCLLC",[4,46,10,42,17,35,22,32,29,26,40,8,51,-11,69,-24,80,-31,88,-37,89,-37,90,-38,90,-38,86,-40,81,-43,48,-65,41,-70,34,-75,18,-70,-12,-62,-37,-55,-41,-55,-44,-54,-44,-54,-56,-37,-60,-32,-69,-19,-76,-9,-90,10,-89,13,-88,15,-85,23,-82,31,-77,46,-75,47,-72,49,-38,63,-31,66,-24,68,-15,61,-10,57,-1,50,4,46]]],"chip3":[["MCCCCCLLLLCCCCCC",[-71,62,-80,53,-98,32,-99,30,-101,27,-102,29,-70,-7,-54,-25,-41,-40,-40,-41,-40,-42,-39,-43,-38,-43,-35,-44,56,-65,66,-66,69,-67,85,-50,100,-34,100,-31,99,-29,97,-22,95,-14,92,-6,88,9,85,20,79,41,78,42,71,43,69,43,55,45,41,48,1,55,-65,66,-66,66,-66,66,-68,65,-71,62]],["MCCLLLLLLCLLCLLCCCCC",[-25,34,16,14,14,15,23,13,27,13,37,11,45,9,59,7,65,-7,72,-20,80,-25,88,-31,85,-34,84,-35,79,-41,74,-46,65,-54,60,-53,55,-53,46,-50,-10,-38,-31,-34,-34,-31,-35,-30,-47,-16,-60,-1,-74,14,-85,27,-85,28,-85,28,-81,34,-75,41,-65,52,-63,53,-62,53,-61,52,-44,44,-25,34]]],"re":[["MCCCCCLLCCCCCCCLLCCCCCCCCCCCCCLLCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCLLCCCCCCCCCCLLLLCCCCCCLLCCCCCCCCLLCLLCCCCCCCCCCLLCCCLLCCCLLCLLLLCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCLLCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",[122,844,122,844,123,841,125,838,127,835,128,833,127,829,126,825,127,823,133,816,140,808,141,806,135,810,128,814,129,809,137,794,141,788,131,796,126,800,118,807,114,811,109,815,105,818,105,818,104,818,101,820,98,823,95,826,93,828,92,828,91,828,93,819,95,817,97,815,97,813,94,814,92,815,92,814,95,808,97,804,92,808,89,811,82,816,77,821,57,838,58,838,62,829,62,828,59,830,55,834,44,844,42,844,48,834,50,831,50,829,49,828,47,828,54,815,60,808,64,802,63,800,59,804,56,807,55,807,54,805,53,803,52,804,48,808,42,814,39,815,41,811,42,809,44,805,44,802,45,799,48,793,50,789,55,782,55,781,50,784,46,787,45,781,45,778,45,774,46,772,49,766,47,767,34,782,28,789,21,795,20,795,19,795,16,796,14,799,5,806,5,804,14,786,16,782,17,780,16,781,9,789,11,773,19,757,26,744,26,741,22,746,18,751,17,750,18,743,19,734,19,734,13,746,8,756,6,758,6,750,6,747,6,746,4,748,2,751,3,749,5,730,6,722,9,696,11,674,13,651,16,624,17,613,19,602,20,587,21,581,22,574,23,564,24,558,24,553,25,548,25,547,24,547,21,558,21,561,21,562,20,564,19,564,18,565,18,563,19,558,20,549,17,552,15,564,14,568,13,574,12,576,11,579,8,591,6,603,3,615,1,625,1,626,-1,627,1,610,5,596,6,589,8,576,10,567,12,549,13,547,20,503,23,486,26,470,27,468,28,462,35,423,36,413,37,409,38,399,39,391,40,384,41,378,40,379,39,380,28,426,22,452,18,470,16,474,16,463,16,459,16,450,15,442,15,432,15,425,18,415,22,398,26,376,29,358,31,349,33,337,35,329,42,294,54,219,53,215,53,214,51,223,48,235,46,247,44,257,44,257,43,257,43,251,44,243,44,236,45,228,45,225,45,215,53,155,56,145,57,143,59,133,60,123,61,106,66,83,68,81,68,80,68,83,68,87,65,111,64,127,63,146,63,159,61,175,60,183,59,191,58,200,58,203,58,209,59,205,68,152,71,138,74,121,75,114,76,108,78,97,79,90,80,76,84,61,86,62,87,62,88,66,89,71,90,84,92,87,93,79,95,68,97,73,97,89,97,105,100,94,101,88,102,82,104,81,105,80,106,75,107,70,108,65,109,60,110,59,111,57,112,51,113,46,114,41,115,36,116,35,116,34,118,31,119,27,121,19,123,19,123,27,123,30,124,33,125,33,126,34,126,39,125,44,125,53,125,54,127,51,129,48,129,56,130,63,131,59,134,51,140,37,142,37,142,37,143,42,143,49,142,59,142,61,144,61,146,60,146,63,146,76,146,93,147,93,152,71,154,64,157,56,159,54,161,50,162,54,163,57,163,56,165,49,167,40,169,37,169,43,169,49,171,45,175,32,177,26,179,20,180,20,181,21,182,18,183,15,186,4,189,4,189,15,189,20,189,23,190,22,193,8,194,21,191,42,190,47,193,42,197,35,198,36,197,46,196,56,200,49,201,44,204,42,205,42,206,42,209,39,211,36,215,30,218,28,219,32,219,33,220,32,220,30,223,25,232,10,233,10,233,10,233,14,233,18,232,25,232,26,234,24,237,21,237,26,235,37,233,43,234,45,235,46,236,47,237,50,236,55,235,63,241,53,244,47,247,42,248,42,249,41,251,39,252,37,254,32,257,32,257,36,258,40,267,30,273,22,276,19,276,21,277,23,278,22,281,16,284,12,288,7,290,4,295,0,294,6,293,10,293,14,292,16,291,19,294,16,296,14,296,21,295,24,294,29,294,30,293,32,293,33,295,32,298,31,298,31,295,43,294,46,295,45,297,41,299,38,301,36,302,36,303,36,305,34,306,32,307,30,310,28,311,28,312,28,314,28,314,27,314,25,326,10,327,11,327,11,326,13,326,16,325,18,324,24,323,28,322,37,319,50,314,62,309,72,303,95,304,97,305,98,304,103,303,108,299,122,293,144,292,152,292,157,288,172,284,187,280,202,274,225,271,236,244,352,243,356,250,335,257,312,254,332,236,411,222,471,217,500,207,568,206,575,206,575,218,569,248,554,299,520,382,459,432,423,464,394,499,355,507,346,508,345,503,352,500,356,497,361,495,363,494,365,490,370,486,375,481,380,478,385,478,386,479,387,475,391,471,395,462,404,455,412,462,405,465,403,467,401,468,402,469,403,459,413,448,424,420,451,428,445,477,402,516,367,537,344,569,298,574,292,577,288,577,289,577,290,569,305,563,314,556,325,556,326,556,326,557,326,560,322,564,317,568,312,572,308,572,308,573,309,563,327,555,337,549,345,571,323,623,270,633,260,642,251,643,251,644,250,654,241,666,230,695,204,708,193,711,191,716,187,716,190,710,198,706,203,705,205,707,205,711,203,710,205,703,212,699,216,698,218,699,217,707,211,701,221,685,240,681,245,678,248,680,247,687,241,683,249,671,265,668,269,668,269,676,262,681,258,690,250,696,245,720,224,720,224,708,240,704,245,700,251,699,254,698,256,695,259,694,261,693,262,689,268,685,273,679,282,683,279,686,277,689,275,691,273,696,269,707,262,708,262,710,262,695,281,670,309,661,318,662,319,673,310,683,302,687,300,687,302,687,303,689,302,690,300,700,289,712,282,703,292,697,300,699,300,707,294,716,286,729,278,730,279,730,279,728,283,724,287,720,292,719,294,721,293,727,290,724,294,706,317,697,328,695,331,700,328,702,327,703,326,703,325,703,325,704,324,705,325,706,325,708,324,711,322,720,314,720,317,712,330,705,341,705,342,711,337,715,333,715,333,714,336,711,340,712,341,715,338,717,337,720,336,721,336,722,336,725,334,728,332,734,327,735,328,731,334,727,341,726,342,723,349,722,353,719,359,716,362,711,369,711,369,719,365,723,363,726,361,727,362,728,363,720,375,711,385,706,390,703,395,702,396,702,397,698,403,694,408,684,420,683,424,691,416,694,413,697,411,697,412,698,412,704,405,712,396,726,379,732,374,725,385,723,389,721,395,721,398,720,402,717,408,713,414,705,425,705,426,712,420,721,412,728,409,722,416,721,417,720,419,719,421,696,462,590,558,491,627,439,663,424,673,436,661,440,658,434,662,424,669,413,676,401,684,397,687,393,690,390,692,390,692,390,693,393,691,397,689,407,683,406,685,395,692,366,714,212,809,207,809,207,809,202,811,198,814,188,820,185,820,190,814,192,812,193,810,193,809,192,808,192,807,193,807,194,806,195,805,195,804,195,803,192,805,189,807,186,809,183,811,182,811,181,811,174,816,167,822,159,828,152,833,151,833,148,833,148,830,151,826,155,822,142,830,136,836,129,842,122,846,122,844]]]};
-const SOUNDS = {"switch":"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9Dbrx/OrCrpbHf0RYAAqIAnWPI7b6smyFkwGVJcaEoyJIBcmLsk0WrmoFwk50JyelrPk7vNEmJKQnAPtsJabWnlyRCEoBkGOLckRQJpkgSlng4C1u+XjlGwaaa8zhaOcZTMfJGXi/lxjzvW/wj38DpzejTboRUkXRmGwpMDQl9fw67/t+vi/+jTRQU6SsiTfxG290zQT0MyVuFNEb0ftVr87Ik8dT57lGfzOEE5Unkw/Lq61TgjqXHKLoLYdpF1K0VRMVQz5kSSzhkfXJBLXmh8VgRD3RqP47uw4uRvBhblIAQWzXUWRwFkmDBwU6khaM9j5mSk0f/2vvGb6zWI/807IXUD/+1jEPgPSFWcYDTDPyg4rokG0mfhmpXfIpV1L9joz9n61CJHb/3UEH5Gfyh04gpigszajh2LQ9ZdeOyGZidX460jdSv7ju5rLMYT8tHiU6i3zxqBqBQ1Sj1IstVhRZmTSN0lBVvZ7D1nsSgXCtZRhYErirR/qhAoykXiSJXq+VCJJyJwFaDa7DgVFE3MsbuXfbuzf42Wi3i7R12rf2360/SnUsgseRQf6wHnmdNUgDK6Qy0KDhZ/YLjL6yyVPrIKoUAhKCQk9Gch1PVVqOpJMcyQKl3IlbeNIoPioDjUGCxoqpotwJ0Og5VIBcXQs2pVOHUqIKkk3AkcWWJEhse9Oq2KyQc3HTWowfWNbZlWUeGb5+tabhjrTmqa1qtUbHMP/+1jEOQMPiVUKLZkLme6jnoWjIfEREhuXgrsn3+zqQCNTqPnMKy6BAIFW4JeWmlMkfqAXFluq7+hTzLUcAkpg4lszOc4KLIzMsaixIBLI4/rcOSeZYkWjVUyRyTbLCzki1rAsdtkgKiLIrBzFCpsWK1f9kmt8C0MoqatNfqvaw0XsxQsmNxRBXxfBf8K0FBLHQVg0Fd9sem7lFAIAQgFVDjawLgMy9NQYNCDCEhnQ5ihwhBkIFLRc4GB/NDYsmRWL5grcjieZZgvT+PjErF5OcL3HZ2//ZymCggRyOz//6dkWi+n7lMqkflMFBghIHjXxXFRQWQaFf/1sxMLCoZpMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/+1jEQoPMcO6nLTBLQAAANIAAAASqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo=","don":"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qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgAzMtBtOYEr7M8JAzuSTKwqMfiE7HDbjMywCSGSaJGIlKWruXKvJbLG2cPPCS0TSUOI1BYIY+Gx6fEkchSJ5IN1Kp1pmCB+J6tmWoYXI3XmWkqZCbc/pmZmZ7Nzcz+tW2wQwhkyoWH/+1jE/YMUVgb+TujAijUfHUHdmDFTIwWFyLv/+L/4oLRZv//xYVxUUyoVbUxBTUU0LjBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1jEuQPPtLa4zmWFQAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=","drop":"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"};
-// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Loud kit: what every control shares \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-// Painted lettering you can bend, drop and throw, a string that carries hits, and one stage to draw them on.
-const TAU = Math.PI * 2,
-  clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
-  lerp = (a, b, k) => a + (b - a) * k;
-const out = (k) => 1 - (1 - k) ** 3,
-  inn = (k) => k * k * k;
+
+// Deterministic PRNG for consistent organic bristle roughness per stroke.
+function makeRng(seed) {
+  let s = seed | 0 || 1337;
+  return () => {
+    s = (s * 1664525 + 1013904223) | 0;
+    return ((s >>> 0) / 4294967296);
+  };
+}
+
+// Interpolate control points [x, y, width] with Catmull-Rom spline.
+function evalSpline(pts, steps = 8) {
+  const n = pts.length;
+  if (n < 2) return pts.slice();
+  const out = [];
+  for (let i = 0; i < n - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(n - 1, i + 2)];
+    const count = i === n - 2 ? steps + 1 : steps;
+    for (let j = 0; j < count; j++) {
+      const t = j / steps;
+      const t2 = t * t, t3 = t2 * t;
+      const x = 0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+      const y = 0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+      const w = 0.5 * (2 * p1[2] + (-p0[2] + p2[2]) * t + (2 * p0[2] - 5 * p1[2] + 4 * p2[2] - p3[2]) * t2 + (-p0[2] + 3 * p1[2] - 3 * p2[2] + p3[2]) * t3);
+      out.push([x, y, Math.max(4, w)]);
+    }
+  }
+  return out;
+}
+
+// Convert a pressure polyline [[x,y,w], ...] into a closed hand-inked brush polygon.
+// head='drop' adds an angled G-pen entry heel; tail='flick' narrows into a razor harai sweep.
+function ribbonPoly(pts, opts = {}) {
+  const rng = makeRng(opts.seed || 42);
+  const samples = evalSpline(pts, opts.steps || 7);
+  const rough = opts.rough ?? 12;
+  const head = opts.head || 'drop';
+  const tail = opts.tail || 'stop';
+  const left = [], right = [];
+  for (let i = 0; i < samples.length; i++) {
+    const p = samples[i];
+    const prev = samples[Math.max(0, i - 1)];
+    const next = samples[Math.min(samples.length - 1, i + 1)];
+    const dx = next[0] - prev[0], dy = next[1] - prev[1];
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    const u = i / Math.max(1, samples.length - 1);
+    let r = p[2] * 0.5;
+    if (head === 'drop' && u < 0.08) r *= 0.85 + 0.25 * (u / 0.08);
+    if (head === 'taper' && u < 0.2) r *= 0.3 + 0.7 * (u / 0.2);
+    if (tail === 'flick' && u > 0.55) r *= Math.max(0.06, 1 - ((u - 0.55) / 0.45) ** 1.35);
+    if (tail === 'stop' && u > 0.88) r *= 0.96 + 0.14 * Math.sin(((u - 0.88) / 0.12) * Math.PI);
+    const jL = (rng() - 0.5) * rough * (u > 0.7 && tail === 'flick' ? 0.5 : 1);
+    const jR = (rng() - 0.5) * rough * (u > 0.7 && tail === 'flick' ? 0.5 : 1);
+    left.push([p[0] + nx * (r + jL), p[1] + ny * (r + jL)]);
+    right.push([p[0] - nx * (r + jR), p[1] - ny * (r + jR)]);
+  }
+  // Add organic dry-brush split-bristle teeth along start and stop ends
+  const endCap = [];
+  if (tail !== 'flick' && samples.length > 1) {
+    const a = samples[samples.length - 1], b = samples[samples.length - 2];
+    const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
+    const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.48;
+    for (let k = 0; k < 5; k++) {
+      const f = 0.8 + (-1.6) * (k / 4);
+      const ext = (k % 2 === 0 ? 18 + rng() * 34 : -6 - rng() * 14);
+      endCap.push([a[0] + nx * r0 * f + ux * ext, a[1] + ny * r0 * f + uy * ext]);
+    }
+  }
+  const startCap = [];
+  if (head === 'drop' && samples.length > 1) {
+    const a = samples[0], b = samples[1];
+    const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
+    const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.44;
+    for (let k = 0; k < 5; k++) {
+      const f = -0.8 + 1.6 * (k / 4);
+      const ext = (k % 2 === 0 ? 16 + rng() * 30 : -4 - rng() * 12);
+      startCap.push([a[0] + nx * r0 * f + ux * ext, a[1] + ny * r0 * f + uy * ext]);
+    }
+  }
+  return [...left, ...endCap, ...right.reverse(), ...startCap];
+}
+
+// Convert a polyline ring into a Path2D (with optional mapping fn).
+function polyToPath(poly, map) {
+  const p = new Path2D();
+  if (!poly.length) return p;
+  for (let i = 0; i < poly.length; i++) {
+    const pt = map ? map(poly[i][0], poly[i][1]) : poly[i];
+    if (i === 0) p.moveTo(pt[0], pt[1]);
+    else p.lineTo(pt[0], pt[1]);
+  }
+  p.closePath();
+  return p;
+}
+
+// Original ShikaUI Katakana & symbol stroke skeletons (0..1000 space).
+// Format per stroke: { p: [[x,y,width],...], head, tail, rough, seed }
+const S = (p, head = 'drop', tail = 'stop', seed = 17, rough = 12) => ({ p, head, tail, seed, rough });
+
+// Shared voiced & semi-voiced marks
+const DAK = [
+  S([[625, 110, 88], [715, 225, 110], [775, 325, 62]], 'drop', 'flick', 701, 10),
+  S([[770, 50, 88], [860, 165, 106], [918, 265, 58]], 'drop', 'flick', 702, 10),
+];
+const HANDAK = [
+  // Closed rough brush ring generated directly below in circleRing()
+  '__ring__',
+];
+
+function ringPoly(cx, cy, ro = 112, ri = 52, seed = 709) {
+  const rng = makeRng(seed);
+  const outer = [], inner = [], seg = 16;
+  for (let i = 0; i < seg; i++) {
+    const a = (i / seg) * Math.PI * 2;
+    const j1 = (rng() - 0.5) * 14, j2 = (rng() - 0.5) * 10;
+    outer.push([cx + Math.cos(a) * (ro + j1), cy + Math.sin(a) * (ro + j1)]);
+    inner.push([cx + Math.cos(a) * (ri + j2), cy + Math.sin(a) * (ri + j2)]);
+  }
+  return [outer, inner.reverse()];
+}
+
+// Dynamic hand-painted Katakana strokes built from original brush skeletons.
+const GLYPH_SPEC = {
+  // \u30c9 (do) / \u30c8 (to)
+  to: [
+    S([[255, 78, 178], [268, 430, 158], [285, 840, 165], [272, 935, 92]], 'drop', 'flick', 11, 14),
+    S([[322, 405, 128], [485, 488, 146], [640, 585, 110], [685, 620, 42]], 'drop', 'flick', 12, 12),
+  ],
+  do: [
+    S([[205, 78, 172], [220, 435, 156], [238, 845, 164], [224, 938, 86]], 'drop', 'flick', 13, 14),
+    S([[274, 402, 124], [435, 485, 144], [585, 580, 96]], 'drop', 'flick', 14, 12),
+    ...DAK,
+  ],
+  // \u30f3 (n)
+  n: [
+    S([[145, 160, 134], [295, 275, 152], [385, 390, 92]], 'drop', 'flick', 21, 12),
+    S([[138, 805, 152], [375, 685, 142], [635, 465, 128], [860, 170, 52]], 'drop', 'flick', 22, 15),
+  ],
+  // ! (e \u2014 impact exclamation)
+  e: [
+    S([[420, 55, 224], [365, 315, 162], [305, 600, 62]], 'drop', 'flick', 31, 16),
+    S([[225, 780, 148], [268, 875, 168], [218, 930, 122]], 'drop', 'stop', 32, 10),
+  ],
+  // \u30fc (long vowel brush dash \u2014 base shape; slider also uses DASH_RAW for flexible bending!)
+  bar: [
+    S([[24, 525, 185], [300, 498, 158], [660, 478, 162], [968, 468, 98]], 'drop', 'flick', 41, 18),
+  ],
+  // \u30ab (ka) / \u30ac (ga)
+  ka: [
+    S([[118, 305, 148], [485, 275, 142], [795, 248, 158], [730, 595, 145], [648, 875, 138], [520, 815, 58]], 'drop', 'flick', 51, 14),
+    S([[465, 86, 156], [395, 440, 138], [265, 730, 114], [115, 925, 42]], 'drop', 'flick', 52, 13),
+  ],
+  ga: [
+    S([[86, 322, 136], [425, 290, 132], [685, 265, 146], [625, 605, 132], [552, 878, 126], [440, 822, 52]], 'drop', 'flick', 53, 14),
+    S([[410, 96, 144], [346, 448, 126], [225, 736, 106], [90, 922, 38]], 'drop', 'flick', 54, 13),
+    ...DAK,
+  ],
+  // \u30c1 (chi)
+  chi: [
+    S([[710, 98, 128], [460, 175, 122], [190, 232, 68]], 'drop', 'flick', 61, 12),
+    S([[78, 488, 148], [470, 445, 138], [895, 412, 150]], 'drop', 'stop', 62, 14),
+    S([[495, 210, 148], [482, 540, 136], [395, 765, 108], [218, 938, 42]], 'drop', 'flick', 63, 12),
+  ],
+  // \u30c3 (tu \u2014 small emphatic double-consonant tsu)
+  tu: [
+    S([[128, 195, 112], [202, 345, 126], [248, 465, 70]], 'drop', 'flick', 71, 10),
+    S([[392, 135, 112], [452, 288, 122], [486, 412, 66]], 'drop', 'flick', 72, 10),
+    S([[835, 195, 136], [715, 495, 128], [525, 745, 102], [250, 910, 38]], 'drop', 'flick', 73, 14),
+  ],
+  // \u30bf (ta) / \u30c0 (da)
+  ta: [
+    S([[432, 85, 140], [295, 315, 124], [128, 535, 48]], 'drop', 'flick', 81, 13),
+    S([[372, 215, 136], [625, 192, 138], [818, 185, 148], [678, 505, 130], [455, 765, 102], [178, 932, 42]], 'drop', 'flick', 82, 14),
+    S([[305, 440, 108], [472, 532, 116], [595, 622, 64]], 'drop', 'flick', 83, 10),
+  ],
+  da: [
+    S([[372, 96, 128], [245, 322, 114], [95, 535, 42]], 'drop', 'flick', 84, 13),
+    S([[328, 222, 126], [545, 200, 128], [712, 195, 136], [585, 508, 120], [392, 768, 94], [148, 930, 38]], 'drop', 'flick', 85, 14),
+    S([[265, 444, 102], [412, 532, 108], [518, 616, 60]], 'drop', 'flick', 86, 10),
+    ...DAK,
+  ],
+  // \u30b4 (go) / \u30b3 (ko)
+  ko: [
+    S([[145, 218, 146], [505, 192, 138], [802, 182, 162], [778, 495, 148], [758, 792, 152]], 'drop', 'stop', 91, 14),
+    S([[118, 798, 152], [455, 782, 142], [802, 772, 158]], 'drop', 'stop', 92, 13),
+  ],
+  go: [
+    S([[96, 232, 140], [410, 205, 134], [662, 196, 154], [642, 502, 140], [625, 798, 146]], 'drop', 'stop', 93, 14),
+    S([[76, 804, 146], [375, 788, 136], [668, 778, 150]], 'drop', 'stop', 94, 13),
+    ...DAK,
+  ],
+  // \u30ec (re \u2014 the Japanese check tick!)
+  re: [
+    S([[225, 120, 156], [220, 520, 142], [218, 845, 162], [495, 675, 132], [765, 420, 92], [905, 235, 38]], 'drop', 'flick', 101, 13),
+  ],
+  // \u30b5 (sa)
+  sa: [
+    S([[92, 345, 146], [485, 318, 138], [895, 292, 154]], 'drop', 'stop', 111, 13),
+    S([[292, 145, 142], [298, 385, 132], [296, 610, 96]], 'drop', 'stop', 112, 11),
+    S([[645, 92, 152], [628, 430, 140], [545, 705, 112], [358, 928, 42]], 'drop', 'flick', 113, 13),
+  ],
+  // \u30b7 (shi) / \u30b8 (ji)
+  shi: [
+    S([[155, 155, 128], [308, 228, 142], [418, 305, 86]], 'drop', 'flick', 121, 11),
+    S([[98, 398, 128], [248, 472, 140], [362, 545, 82]], 'drop', 'flick', 122, 11),
+    S([[168, 868, 152], [428, 718, 142], [685, 475, 122], [892, 195, 46]], 'drop', 'flick', 123, 14),
+  ],
+  ji: [
+    S([[118, 165, 120], [262, 235, 132], [360, 305, 80]], 'drop', 'flick', 124, 11),
+    S([[76, 408, 120], [218, 476, 132], [322, 548, 76]], 'drop', 'flick', 125, 11),
+    S([[135, 868, 144], [378, 725, 132], [612, 488, 112], [798, 225, 42]], 'drop', 'flick', 126, 14),
+    ...DAK,
+  ],
+  // \u30dd (po) / \u30db (ho) / \u30dc (bo)
+  ho: [
+    S([[105, 325, 144], [485, 300, 136], [875, 285, 150]], 'drop', 'stop', 131, 13),
+    S([[495, 88, 154], [492, 495, 142], [486, 895, 142], [420, 825, 62]], 'drop', 'flick', 132, 13),
+    S([[265, 485, 122], [182, 650, 114], [105, 795, 58]], 'drop', 'flick', 133, 11),
+    S([[710, 485, 122], [795, 650, 114], [875, 798, 58]], 'drop', 'flick', 134, 11),
+  ],
+  po: [
+    S([[76, 338, 134], [425, 315, 126], [765, 298, 140]], 'drop', 'stop', 135, 13),
+    S([[428, 102, 144], [424, 502, 132], [418, 892, 132], [362, 828, 56]], 'drop', 'flick', 136, 13),
+    S([[218, 498, 112], [148, 655, 104], [78, 798, 52]], 'drop', 'flick', 137, 11),
+    S([[638, 498, 112], [712, 655, 104], [785, 798, 52]], 'drop', 'flick', 138, 11),
+    ...HANDAK,
+  ],
+  bo: [
+    S([[76, 338, 134], [425, 315, 126], [765, 298, 140]], 'drop', 'stop', 139, 13),
+    S([[428, 102, 144], [424, 502, 132], [418, 892, 132], [362, 828, 56]], 'drop', 'flick', 140, 13),
+    S([[218, 498, 112], [148, 655, 104], [78, 798, 52]], 'drop', 'flick', 141, 11),
+    S([[638, 498, 112], [712, 655, 104], [785, 798, 52]], 'drop', 'flick', 142, 11),
+    ...DAK,
+  ],
+  // \u30af (ku) / \u30b0 (gu)
+  ku: [
+    S([[432, 90, 146], [285, 308, 128], [118, 515, 48]], 'drop', 'flick', 151, 13),
+    S([[355, 210, 138], [615, 188, 140], [820, 182, 152], [680, 505, 130], [450, 775, 102], [195, 932, 42]], 'drop', 'flick', 152, 14),
+  ],
+  gu: [
+    S([[362, 102, 136], [235, 315, 120], [92, 518, 44]], 'drop', 'flick', 153, 13),
+    S([[305, 222, 128], [528, 200, 128], [705, 195, 140], [585, 512, 120], [385, 780, 94], [160, 932, 38]], 'drop', 'flick', 154, 14),
+    ...DAK,
+  ],
+  // \u30eb (ru)
+  ru: [
+    S([[318, 135, 146], [292, 455, 136], [225, 725, 112], [108, 912, 42]], 'drop', 'flick', 161, 12),
+    S([[585, 110, 152], [585, 510, 142], [590, 828, 158], [785, 682, 112], [908, 470, 48]], 'drop', 'flick', 162, 13),
+  ],
+  // \u30e9 (ra)
+  ra: [
+    S([[225, 165, 138], [485, 148, 136], [735, 140, 144]], 'drop', 'stop', 171, 12),
+    S([[118, 405, 142], [495, 378, 138], [825, 365, 156], [685, 625, 130], [490, 808, 100], [285, 928, 42]], 'drop', 'flick', 172, 14),
+  ],
+  // \u30b9 (su) / \u30ba (zu)
+  su: [
+    S([[150, 212, 144], [485, 188, 138], [785, 178, 156], [608, 495, 132], [385, 720, 104], [135, 892, 42]], 'drop', 'flick', 181, 14),
+    S([[525, 535, 132], [692, 685, 142], [862, 855, 86]], 'drop', 'flick', 182, 12),
+  ],
+  zu: [
+    S([[115, 224, 136], [415, 200, 130], [675, 190, 146], [525, 502, 122], [332, 725, 96], [108, 895, 38]], 'drop', 'flick', 183, 14),
+    S([[445, 545, 122], [595, 692, 132], [745, 858, 78]], 'drop', 'flick', 184, 12),
+    ...DAK,
+  ],
+  // \u30d2 (hi) / \u30d3 (bi) / \u30d4 (pi)
+  hi: [
+    S([[265, 435, 136], [555, 355, 134], [795, 285, 122]], 'drop', 'flick', 191, 12),
+    S([[255, 120, 152], [250, 480, 140], [256, 780, 152], [545, 818, 138], [848, 800, 144]], 'drop', 'stop', 192, 14),
+  ],
+  bi: [
+    S([[218, 448, 126], [472, 368, 124], [685, 302, 112]], 'drop', 'flick', 193, 12),
+    S([[210, 132, 140], [206, 485, 130], [212, 782, 140], [472, 820, 128], [735, 802, 132]], 'drop', 'stop', 194, 14),
+    ...DAK,
+  ],
+  pi: [
+    S([[218, 448, 126], [472, 368, 124], [685, 302, 112]], 'drop', 'flick', 195, 12),
+    S([[210, 132, 140], [206, 485, 130], [212, 782, 140], [472, 820, 128], [735, 802, 132]], 'drop', 'stop', 196, 14),
+    ...HANDAK,
+  ],
+  // \u30e8 (yo)
+  yo: [
+    S([[175, 200, 142], [520, 182, 138], [802, 174, 158], [786, 515, 148], [770, 825, 152]], 'drop', 'stop', 201, 13),
+    S([[195, 502, 134], [500, 488, 128], [780, 480, 138]], 'drop', 'stop', 202, 11),
+    S([[155, 828, 146], [485, 812, 136], [782, 804, 148]], 'drop', 'stop', 203, 13),
+  ],
+  // \u30e4 (ya)
+  ya: [
+    S([[96, 448, 142], [475, 355, 138], [858, 285, 156], [762, 468, 116], [648, 608, 62]], 'drop', 'flick', 211, 13),
+    S([[378, 92, 150], [452, 455, 138], [548, 868, 136], [565, 928, 80]], 'drop', 'flick', 212, 13),
+  ],
+  // \u30e6 (yu)
+  yu: [
+    S([[202, 238, 142], [505, 218, 136], [748, 210, 156], [708, 520, 140], [670, 805, 142]], 'drop', 'stop', 221, 13),
+    S([[86, 822, 148], [485, 805, 140], [895, 795, 152]], 'drop', 'stop', 222, 13),
+  ],
+  // \u30cf (ha) / \u30d1 (pa) / \u30d0 (ba)
+  ha: [
+    S([[362, 218, 144], [255, 535, 130], [112, 825, 62]], 'drop', 'flick', 231, 12),
+    S([[608, 212, 144], [745, 528, 134], [895, 828, 72]], 'drop', 'flick', 232, 12),
+  ],
+  pa: [
+    S([[305, 232, 134], [210, 542, 120], [88, 825, 56]], 'drop', 'flick', 233, 12),
+    S([[535, 224, 134], [655, 535, 124], [785, 828, 66]], 'drop', 'flick', 234, 12),
+    ...HANDAK,
+  ],
+  ba: [
+    S([[305, 232, 134], [210, 542, 120], [88, 825, 56]], 'drop', 'flick', 235, 12),
+    S([[535, 224, 134], [655, 535, 124], [785, 828, 66]], 'drop', 'flick', 236, 12),
+    ...DAK,
+  ],
+  // \u30d8 (he) / \u30da (pe)
+  he: [
+    S([[90, 535, 136], [248, 395, 148], [358, 302, 168], [585, 488, 142], [908, 755, 82]], 'drop', 'flick', 241, 13),
+  ],
+  pe: [
+    S([[76, 562, 128], [218, 418, 140], [318, 330, 158], [528, 512, 132], [818, 770, 74]], 'drop', 'flick', 242, 13),
+    ...HANDAK,
+  ],
+  // \u30ad (ki)
+  ki: [
+    S([[155, 315, 138], [480, 272, 134], [798, 228, 146]], 'drop', 'stop', 251, 12),
+    S([[98, 592, 144], [485, 542, 138], [892, 485, 152]], 'drop', 'stop', 252, 13),
+    S([[415, 88, 152], [512, 475, 140], [625, 888, 128], [642, 938, 74]], 'drop', 'flick', 253, 13),
+  ],
+  // \u30ea (ri)
+  ri: [
+    S([[265, 155, 146], [268, 375, 136], [268, 575, 102]], 'drop', 'stop', 261, 11),
+    S([[695, 110, 152], [678, 445, 140], [565, 718, 114], [362, 928, 42]], 'drop', 'flick', 262, 13),
+  ],
+  // \u30ef (wa)
+  wa: [
+    S([[185, 185, 144], [190, 355, 134], [192, 510, 108]], 'drop', 'stop', 271, 11),
+    S([[185, 200, 142], [520, 180, 138], [822, 174, 158], [692, 518, 134], [525, 765, 106], [312, 928, 42]], 'drop', 'flick', 272, 14),
+  ],
+  // \u30bd (so)
+  so: [
+    S([[195, 155, 128], [285, 310, 136], [342, 445, 74]], 'drop', 'flick', 281, 11),
+    S([[805, 165, 150], [675, 488, 138], [488, 738, 108], [238, 912, 42]], 'drop', 'flick', 282, 13),
+  ],
+  // \u30d5 (hu) / \u30d6 (bu)
+  hu: [
+    S([[155, 222, 146], [510, 196, 142], [822, 190, 160], [658, 535, 134], [462, 770, 104], [218, 922, 42]], 'drop', 'flick', 291, 14),
+  ],
+  bu: [
+    S([[118, 232, 136], [428, 206, 132], [702, 198, 148], [558, 540, 124], [385, 772, 96], [178, 920, 38]], 'drop', 'flick', 292, 14),
+    ...DAK,
+  ],
+  // \u30ed (ro)
+  ro: [
+    S([[178, 210, 146], [520, 190, 140], [805, 186, 156], [778, 520, 142], [755, 815, 148]], 'drop', 'stop', 301, 13),
+    S([[185, 200, 146], [202, 525, 138], [218, 825, 148]], 'drop', 'stop', 302, 12),
+    S([[202, 818, 142], [500, 804, 136], [768, 796, 146]], 'drop', 'stop', 303, 12),
+  ],
+  // Whisper silence strokes \u30b7\u30fc\u30fc\u30f3 (ultra-thin hairline strokes!)
+  qs: [
+    S([[260, 210, 38], [390, 275, 42]], 'taper', 'flick', 401, 5),
+    S([[210, 415, 38], [340, 480, 42]], 'taper', 'flick', 402, 5),
+    S([[240, 825, 46], [495, 690, 42], [745, 440, 34], [855, 240, 16]], 'drop', 'flick', 403, 6),
+  ],
+  qu: [
+    S([[90, 520, 40], [500, 505, 36], [910, 495, 26]], 'taper', 'flick', 404, 5),
+  ],
+  qn: [
+    S([[240, 220, 38], [370, 325, 42]], 'taper', 'flick', 405, 5),
+    S([[225, 795, 46], [495, 660, 40], [790, 315, 20]], 'drop', 'flick', 406, 6),
+  ],
+  // Bold comic digits 0-9 (for keypad / countdown slams)
+  0: [S([[500, 120, 142], [235, 285, 134], [215, 710, 138], [505, 880, 144], [775, 715, 136], [775, 285, 136], [500, 120, 138]], 'drop', 'stop', 500, 10)],
+  1: [S([[310, 250, 128], [520, 125, 148], [508, 865, 152]], 'drop', 'stop', 501, 10), S([[285, 872, 136], [728, 865, 138]], 'drop', 'stop', 502, 10)],
+  2: [S([[215, 265, 134], [520, 120, 142], [795, 295, 144], [610, 555, 130], [220, 862, 142], [818, 855, 148]], 'drop', 'stop', 503, 11)],
+  3: [S([[225, 195, 138], [768, 178, 146], [500, 468, 134], [795, 650, 146], [525, 875, 142], [205, 800, 118]], 'drop', 'stop', 504, 11)],
+  4: [S([[628, 880, 148], [620, 135, 146], [190, 610, 138], [848, 595, 142]], 'drop', 'stop', 505, 11)],
+  5: [S([[778, 158, 142], [272, 172, 142], [248, 470, 136], [628, 465, 144], [795, 675, 142], [510, 875, 138], [218, 795, 114]], 'drop', 'stop', 506, 11)],
+  6: [S([[725, 165, 132], [325, 265, 138], [220, 650, 142], [520, 875, 142], [795, 680, 138], [520, 468, 130], [235, 585, 116]], 'drop', 'stop', 507, 11)],
+  7: [S([[185, 192, 144], [810, 168, 156], [540, 520, 136], [385, 880, 132]], 'drop', 'flick', 508, 11)],
+  8: [S([[500, 465, 132], [260, 290, 132], [500, 125, 136], [745, 290, 134], [500, 465, 134], [220, 685, 138], [505, 882, 140], [785, 685, 138], [500, 465, 128]], 'drop', 'stop', 509, 10)],
+  9: [S([[745, 455, 134], [480, 505, 132], [235, 325, 134], [495, 125, 138], [765, 295, 140], [728, 635, 136], [568, 865, 122], [285, 860, 96]], 'drop', 'flick', 510, 11)],
+};
+
+// Compile raw stroke skeleton lists into cached Path2D + bounding boxes.
+const PIECE = {};
+const GLYPH = {};
+const DASH_POLYS = [ribbonPoly([[12, 14, 188], [320, -8, 162], [690, 6, 166], [988, -14, 110]], { head: 'drop', tail: 'flick', rough: 22, seed: 811, steps: 10 })];
+
+function boundsOf(polys) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const poly of polys) {
+    for (const [x, y] of poly) {
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      if (y > y1) y1 = y;
+    }
+  }
+  return { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+}
+
+for (const [g, strokes] of Object.entries(GLYPH_SPEC)) {
+  const list = [];
+  let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  strokes.forEach((st, idx) => {
+    const key = g + '_' + idx;
+    let polys;
+    if (st === '__ring__') {
+      polys = ringPoly(812, 148, 112, 54, 709 + g.charCodeAt(0));
+    } else {
+      polys = [ribbonPoly(st.p, st)];
+    }
+    const p = new Path2D();
+    for (const poly of polys) {
+      for (let i = 0; i < poly.length; i++) {
+        if (i === 0) p.moveTo(poly[i][0], poly[i][1]);
+        else p.lineTo(poly[i][0], poly[i][1]);
+      }
+      p.closePath();
+    }
+    const b = boundsOf(polys);
+    PIECE[key] = { p, ...b };
+    if (b.x0 < minX) minX = b.x0;
+    if (b.y0 < minY) minY = b.y0;
+    if (b.x1 > maxX) maxX = b.x1;
+    if (b.y1 > maxY) maxY = b.y1;
+    list.push([key, 0, 0]);
+  });
+  GLYPH[g] = {
+    l: list.map(([k]) => [k, -minX, -minY]),
+    w: Math.max(1, maxX - minX),
+    h: Math.max(1, maxY - minY),
+  };
+}
+
+// Impact burst dual stars \u2014 horizontal stretched razor manga needles + 42-spike jagged eraser hole
+function makeStar(spikes, rOuter, rInner, seed, jitter = 0.24, stretchX = 1, stretchY = 1) {
+  const rng = makeRng(seed);
+  const p = new Path2D();
+  for (let i = 0; i < spikes * 2; i++) {
+    const a = ((i + (rng() - 0.5) * 0.36) * Math.PI) / spikes;
+    const isOut = i % 2 === 0;
+    const base = isOut ? rOuter : rInner;
+    const r = base * (isOut ? (0.58 + rng() * 0.78) : (0.72 + rng() * 0.54));
+    const x = Math.cos(a) * r * stretchX, y = Math.sin(a) * r * stretchY;
+    if (i === 0) p.moveTo(x, y);
+    else p.lineTo(x, y);
+  }
+  p.closePath();
+  return p;
+}
+PIECE.burstY = { p: makeStar(44, 520, 145, 911, 0.42, 1.32, 0.78) };
+PIECE.burstK = { p: makeStar(38, 390, 92, 912, 0.46, 1.24, 0.74) };
+const HOLE = makeStar(46, 1.08, 0.52, 913, 0.32, 1.15, 0.85);
+
+// Five comic dust puff silhouettes (white face + crescent ink outline)
+for (let i = 0; i < 5; i++) {
+  const rng = makeRng(930 + i * 17);
+  const face = new Path2D();
+  const lobes = 5 + (i % 2);
+  const pts = [];
+  for (let k = 0; k < lobes * 2; k++) {
+    const a = (k / (lobes * 2)) * Math.PI * 2;
+    const r = k % 2 === 0 ? 78 + rng() * 34 : 52 + rng() * 14;
+    pts.push([Math.cos(a) * r, Math.sin(a) * r * 0.78]);
+  }
+  face.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 0; k < pts.length; k++) {
+    const c = pts[(k + 1) % pts.length];
+    const m = [(pts[k][0] + c[0]) / 2, (pts[k][1] + c[1]) / 2];
+    face.quadraticCurveTo(pts[k][0], pts[k][1], m[0], m[1]);
+  }
+  face.closePath();
+  PIECE['puff' + i] = { p: face, face };
+}
+
+// Four jagged debris chip polygons
+for (let i = 0; i < 4; i++) {
+  const rng = makeRng(960 + i * 19);
+  const sides = 4 + (i % 2);
+  const poly = [];
+  for (let k = 0; k < sides; k++) {
+    const a = (k / sides) * Math.PI * 2 + (rng() - 0.5) * 0.4;
+    const r = 68 + rng() * 44;
+    poly.push([Math.cos(a) * r, Math.sin(a) * r * (0.7 + rng() * 0.4)]);
+  }
+  const face = polyToPath(poly);
+  PIECE['chip' + i] = { p: face, face };
+}
+
+const INK = '#0b0b0b';
+const PAPER = '#FFFFFF';
+const CREAM = '#FEF9F5';
+const SOFT = '#635d53';
+const RULE = '#ded7cb';
+const LINE = 3.2;
+const TAU = Math.PI * 2;
+const FONT = 'ShikaGabarito,"Avenir Next","Nunito Sans",Inter,-apple-system,system-ui,sans-serif';
+const MONO = 'ShikaGeistMono,ui-monospace,SFMono-Regular,Menlo,monospace';
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = (t) => 1 - (1 - t) ** 3;
+const easeIn = (t) => t * t * t;
+const rnd = (a = 0, b = 1) => a + Math.random() * (b - a);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const calm = typeof matchMedia !== 'undefined' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+const reduced = () => !!calm.matches;
+
+const ZLoud = (window.ZLoud ||= {
+  accent: '#FFD900',
+  vol: 0.78,
+  scale: 1,
+  muted: false,
+  live: new Set(),
+  raf: 0,
+  last: 0,
+  clock: 0,
+});
+// Loudness curve: 0 -> quietest, 0.7 -> 1.0x reference feel, 1.0 -> boosted
+const LV = (at0, at1) => {
+  const v = ZLoud.vol;
+  if (v === undefined) return 1;
+  return v < 0.78 ? at0 + ((1 - at0) * v) / 0.78 : 1 + ((at1 - 1) * (v - 0.78)) / 0.22;
+};
+
+// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Master-Compressed Layered Foley Web Audio Synthesizer (Zero MP3 Assets) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+let audioCtx = null;
+let masterGain = null;
+let noiseBuf = null;
+const activeLoops = {};
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      audioCtx = new AC();
+      const comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -9;
+      comp.knee.value = 14;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.004;
+      comp.release.value = 0.14;
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.9;
+      masterGain.connect(comp).connect(audioCtx.destination);
+      const len = Math.floor(audioCtx.sampleRate * 1.2);
+      noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const ch = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    } catch {
+      return null;
+    }
+  }
+  if (audioCtx.state === 'suspended') {
+    try { audioCtx.resume(); } catch {}
+  }
+  return audioCtx;
+}
+for (const ev of ['pointerdown', 'pointerup', 'click', 'keydown']) {
+  window.addEventListener(ev, () => { if (!ZLoud.muted) ensureAudio(); }, true);
+}
+
+function voice(ctx, type, f0, f1, dur, gainVal, t0 = 0, attack = 0.003) {
+  const now = ctx.currentTime + t0;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(Math.max(20, f0), now);
+  if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), now + dur);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(Math.max(0.0001, gainVal), now + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  o.connect(g).connect(masterGain);
+  o.start(now);
+  o.stop(now + dur + 0.025);
+}
+
+function foley(ctx, freq, fEnd, q, dur, gainVal, t0 = 0, type = 'bandpass', attack = 0.002) {
+  if (!noiseBuf) return;
+  const now = ctx.currentTime + t0;
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuf;
+  const f = ctx.createBiquadFilter();
+  f.type = type;
+  f.frequency.setValueAtTime(Math.max(40, freq), now);
+  if (fEnd && fEnd !== freq) f.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), now + dur);
+  f.Q.value = q;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(Math.max(0.0001, gainVal), now + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  src.connect(f).connect(g).connect(masterGain);
+  src.start(now, Math.random() * 0.5);
+  src.stop(now + dur + 0.03);
+}
+
+function sfx(name = 'don', vol = 0.75, pitch = 1) {
+  if (ZLoud.muted) return;
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const v = clamp(vol * LV(0, 1.35), 0, 1.6) * 0.52;
+  if (v < 0.004) return;
+  const p = clamp(pitch, 0.45, 2.2);
+  switch (name) {
+    case 'don':
+    case 'slam':
+      // Tight comic taiko punch: sub body + wood skin slap + transient crack
+      voice(ctx, 'sine', 195 * p, 44 * p, 0.21, v * 1.1);
+      voice(ctx, 'triangle', 340 * p, 92 * p, 0.09, v * 0.58);
+      foley(ctx, 1800 * p, 320 * p, 1.1, 0.045, v * 0.5, 0, 'bandpass', 0.001);
+      foley(ctx, 260 * p, 110 * p, 0.8, 0.12, v * 0.36, 0, 'lowpass', 0.002);
+      break;
+    case 'boom':
+      // Heavy manga explosion: low sub drop + crackling mid crunch + tail rumble
+      voice(ctx, 'sine', 142 * p, 26 * p, 0.52, v * 1.25);
+      voice(ctx, 'sawtooth', 98 * p, 28 * p, 0.34, v * 0.38);
+      foley(ctx, 1600 * p, 140 * p, 0.75, 0.11, v * 0.75, 0, 'lowpass', 0.001);
+      foley(ctx, 380 * p, 85 * p, 0.9, 0.48, v * 0.85, 0.01, 'lowpass', 0.006);
+      break;
+    case 'thud':
+      // Solid heavy object landing on paper tray
+      voice(ctx, 'sine', 155 * p, 46 * p, 0.19, v * 1.08);
+      voice(ctx, 'triangle', 220 * p, 68 * p, 0.12, v * 0.5);
+      foley(ctx, 560 * p, 140 * p, 1.0, 0.09, v * 0.58, 0, 'lowpass', 0.001);
+      break;
+    case 'pop':
+    case 'poko':
+      // Hollow buoyant rubber pop
+      voice(ctx, 'sine', 290 * p, 780 * p, 0.075, v * 0.82, 0, 0.002);
+      voice(ctx, 'triangle', 520 * p, 260 * p, 0.055, v * 0.32, 0.02);
+      break;
+    case 'snap':
+      // Sharp wood/card cracking snap
+      foley(ctx, 3200 * p, 900 * p, 1.4, 0.048, v * 1.05, 0, 'highpass', 0.001);
+      voice(ctx, 'square', 1100 * p, 280 * p, 0.036, v * 0.42);
+      voice(ctx, 'sine', 240 * p, 68 * p, 0.08, v * 0.55);
+      break;
+    case 'click':
+    case 'switch':
+      // Crisp mechanical toggle clack
+      foley(ctx, 2600 * p, 1200 * p, 2.8, 0.026, v * 0.72, 0, 'bandpass', 0.001);
+      voice(ctx, 'triangle', 680 * p, 210 * p, 0.042, v * 0.65);
+      voice(ctx, 'sine', 180 * p, 95 * p, 0.036, v * 0.38, 0.012);
+      break;
+    case 'tick':
+    case 'key':
+      // Mechanical typewriter key click
+      foley(ctx, 3400 * p, 1800 * p, 3.2, 0.022, v * 0.48, 0, 'bandpass', 0.001);
+      voice(ctx, 'sine', 860 * p, 390 * p, 0.032, v * 0.46);
+      break;
+    case 'whoosh':
+    case 'swish':
+      // Fast directional air whip
+      foley(ctx, 340 * p, 1950 * p, 1.5, 0.14, v * 0.72, 0, 'bandpass', 0.018);
+      foley(ctx, 1850 * p, 280 * p, 1.2, 0.18, v * 0.52, 0.06, 'bandpass', 0.012);
+      voice(ctx, 'sine', 260 * p, 560 * p, 0.11, v * 0.16);
+      break;
+    case 'paka':
+      // Hinged lid flip open
+      voice(ctx, 'triangle', 280 * p, 680 * p, 0.085, v * 0.64);
+      foley(ctx, 1400 * p, 2600 * p, 2.1, 0.06, v * 0.45, 0.01);
+      break;
+    case 'heart':
+      // Organic double-lub chest thump
+      voice(ctx, 'sine', 112 * p, 42 * p, 0.14, v * 1.15, 0, 0.008);
+      voice(ctx, 'triangle', 160 * p, 58 * p, 0.09, v * 0.48, 0, 0.008);
+      foley(ctx, 190 * p, 80 * p, 1.2, 0.08, v * 0.4, 0, 'lowpass', 0.006);
+      break;
+    case 'spark':
+    case 'kira':
+    case 'chime':
+      // Crisp crystalline anime sparkle triad
+      [659.25, 880, 1174.66, 1567.98].forEach((hz, i) => {
+        voice(ctx, 'sine', hz * p, hz * p * 1.006, 0.28, v * 0.32, i * 0.036, 0.003);
+        voice(ctx, 'triangle', hz * 2 * p, hz * 2 * p, 0.14, v * 0.1, i * 0.036, 0.002);
+      });
+      break;
+    case 'pinpon':
+    case 'unlock':
+    case 'jan':
+      // Bright station/lock chime fanfare
+      voice(ctx, 'triangle', 523.25 * p, 523.25 * p, 0.26, v * 0.48, 0);
+      voice(ctx, 'sine', 1046.5 * p, 1046.5 * p, 0.24, v * 0.24, 0);
+      voice(ctx, 'triangle', 659.25 * p, 659.25 * p, 0.34, v * 0.52, 0.09);
+      voice(ctx, 'sine', 1318.5 * p, 1318.5 * p, 0.3, v * 0.28, 0.09);
+      if (name === 'jan') {
+        voice(ctx, 'triangle', 783.99 * p, 783.99 * p, 0.42, v * 0.52, 0.17);
+        voice(ctx, 'sine', 180 * p, 52 * p, 0.22, v * 0.68, 0);
+      }
+      break;
+    case 'bell':
+    case 'rin':
+      // Bright metallic desk bell with inharmonic partials
+      [1180, 2362, 3510, 4880].forEach((hz, i) => {
+        voice(ctx, 'sine', hz * p, hz * p * 0.996, 0.48 - i * 0.08, v * (0.44 - i * 0.09), 0, 0.001);
+      });
+      break;
+    case 'ring':
+      // Rapid brass alarm clapper bursts
+      for (let i = 0; i < 4; i++) {
+        const t0 = i * 0.07;
+        voice(ctx, 'sine', 1420 * p, 1410 * p, 0.06, v * 0.4, t0);
+        voice(ctx, 'sine', 2890 * p, 2860 * p, 0.05, v * 0.22, t0);
+      }
+      break;
+    case 'gong':
+      [110, 166, 231, 344, 518].forEach((hz, i) => voice(ctx, i ? 'sine' : 'triangle', hz * p, hz * p * 0.985, 0.92, v * (0.48 - i * 0.07), 0, 0.005));
+      foley(ctx, 900 * p, 240 * p, 0.85, 0.35, v * 0.35, 0, 'lowpass', 0.006);
+      break;
+    case 'clang':
+      // Heavy iron gate locking slam
+      [420, 635, 980, 1490].forEach((hz, i) => voice(ctx, i < 2 ? 'square' : 'triangle', hz * p, hz * p * 0.94, 0.22, v * (0.24 - i * 0.03), 0, 0.001));
+      voice(ctx, 'sine', 145 * p, 42 * p, 0.18, v * 0.95);
+      foley(ctx, 2400 * p, 600 * p, 1.8, 0.12, v * 0.65, 0, 'bandpass', 0.001);
+      break;
+    case 'buzz':
+      voice(ctx, 'sawtooth', 142 * p, 128 * p, 0.16, v * 0.38);
+      voice(ctx, 'square', 150 * p, 134 * p, 0.16, v * 0.24);
+      voice(ctx, 'sawtooth', 120 * p, 98 * p, 0.18, v * 0.38, 0.11);
+      break;
+    case 'flip':
+      voice(ctx, 'sine', 520 * p, 1120 * p, 0.09, v * 0.45);
+      foley(ctx, 2200 * p, 3400 * p, 2.2, 0.04, v * 0.38);
+      break;
+    case 'drop':
+      // Light falling wood/letter pluck
+      voice(ctx, 'sine', 310 * p, 96 * p, 0.11, v * 0.62);
+      foley(ctx, 900 * p, 260 * p, 1.5, 0.04, v * 0.28);
+      break;
+    case 'knock':
+      voice(ctx, 'triangle', 210 * p, 92 * p, 0.065, v * 0.72);
+      foley(ctx, 1100 * p, 400 * p, 2.0, 0.03, v * 0.35);
+      voice(ctx, 'triangle', 228 * p, 98 * p, 0.06, v * 0.58, 0.1);
+      break;
+    case 'boing':
+      // Elastic rubber twang with decaying FM wobble
+      {
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(160 * p, now);
+        o.frequency.exponentialRampToValueAtTime(290 * p, now + 0.32);
+        lfo.frequency.value = 18;
+        lg.gain.setValueAtTime(95 * p, now);
+        lg.gain.exponentialRampToValueAtTime(4, now + 0.38);
+        lfo.connect(lg).connect(o.frequency);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(v * 0.72, now + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+        o.connect(g).connect(masterGain);
+        o.start(now); lfo.start(now);
+        o.stop(now + 0.44); lfo.stop(now + 0.44);
+      }
+      break;
+    case 'charge':
+    case 'rumble':
+      voice(ctx, 'sawtooth', 62 * p, 148 * p, 0.24, v * 0.32);
+      foley(ctx, 180 * p, 420 * p, 1.3, 0.22, v * 0.38, 0, 'lowpass');
+      break;
+    default:
+      voice(ctx, 'triangle', 360 * p, 130 * p, 0.09, v * 0.55);
+  }
+}
+
+// Continuous filtered noise/rumble bed for progress & heavy slide dragging
+function hum(kind, gainVal, rate = 1) {
+  if (ZLoud.muted) gainVal = 0;
+  const gVal = clamp(gainVal * LV(0, 1.25), 0, 1) * 0.24;
+  if (!audioCtx || !noiseBuf) {
+    if (gVal > 0.01) ensureAudio();
+    return;
+  }
+  let l = activeLoops[kind];
+  if (!l) {
+    if (gVal < 0.005) return;
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuf;
+    src.loop = true;
+    const f = audioCtx.createBiquadFilter();
+    f.type = kind === 'drag' ? 'bandpass' : 'lowpass';
+    f.frequency.value = kind === 'drag' ? 380 : 120;
+    f.Q.value = kind === 'drag' ? 1.8 : 2.5;
+    const g = audioCtx.createGain();
+    g.gain.value = 0;
+    src.connect(f).connect(g).connect(masterGain);
+    src.start();
+    l = activeLoops[kind] = { src, f, g };
+  }
+  const now = audioCtx.currentTime;
+  l.g.gain.setTargetAtTime(gVal, now, 0.045);
+  l.f.frequency.setTargetAtTime((kind === 'drag' ? 340 : 115) * clamp(rate, 0.5, 2), now, 0.06);
+}
+
+// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Damped Spring Physics \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
 class Spring {
-  constructor(x, k, d) {
-    this.x = this.to = x;
+  constructor(val = 0, k = 420, d = 18) {
+    this.x = this.to = val;
     this.v = 0;
     this.k = k;
     this.d = d;
   }
   step(dt) {
-    for (let n = Math.max(1, Math.ceil(dt * 240)), h = dt / n; n--;) {
+    const n = Math.max(1, Math.ceil(dt * 240));
+    const h = dt / n;
+    for (let i = 0; i < n; i++) {
       this.v += (this.k * (this.to - this.x) - this.d * this.v) * h;
       this.x += this.v * h;
     }
@@ -30,421 +817,88 @@ class Spring {
     return Math.abs(this.to - this.x) < 0.002 && Math.abs(this.v) < 0.02;
   }
 }
-let seed = 7;
-const rnd = (a = 0, b = 1) => {
-  seed = (seed * 16807) % 2147483647;
-  return a + (b - a) * (seed / 2147483647);
-};
-const DEF = {},
-  T = {},
-  knobs = (d) => {
-    for (const k in d) {
-      DEF[k] = d[k];
-      T[k] = d[k].value;
-    }
-  };
-knobs({
-  word: { value: 1, min: 0.6, max: 1.6, step: 0.02, group: 'Word', label: 'Word size' },
-  flat: { value: '#FFD900', group: 'Look', label: 'Second ink' },
-  sound: { value: 0.8, min: 0, max: 1, step: 0.02, group: 'Sound', label: 'Sound' },
-});
-// One volume for the whole page, 0 to 1, set by the volume dial: Loud.vol = 0.4. It turns the word size, the sound, the shake and the debris of every control up or down.
-// Not set means 0.7, the size everything is drawn for. At 0 the words are a third of the size, nothing shakes and nothing sounds.
-const LV = (at0, at1) => {
-  const v = window.Loud?.vol;
-  return v === undefined ? 1 : v < 0.7 ? at0 + ((1 - at0) * v) / 0.7 : 1 + ((at1 - 1) * (v - 0.7)) / 0.3;
-};
-for (const [k, a, b] of [
-  ['word', 0.32, 1.4],
-  ['sound', 0, 1.5],
-]) {
-  let own = DEF[k].value;
-  Object.defineProperty(T, k, {
-    enumerable: true,
-    get: () => own * LV(a, b),
-    set: (v) => {
-      own = v;
-    },
-  });
-}
-// The second ink, for the whole page: Loud.flat = '#ff5a36'.
-{
-  let own = DEF.flat.value;
-  Object.defineProperty(T, 'flat', { enumerable: true, get: () => window.Loud?.flat || own, set: (v) => (own = v) });
-}
-const INK = '#0b0b0b',
-  PAPER = '#ffffff',
-  LINE = 3.2,
-  FONT = '"Avenir Next","Nunito Sans",Inter,-apple-system,"Segoe UI",system-ui,sans-serif';
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 art \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-const toPath = (curves, map) => {
-  const p = new Path2D(),
-    q = [0, 0],
-    a = [0, 0],
-    b = [0, 0];
-  for (const [ops, n] of curves) {
-    let i = 0;
-    for (const o of ops) {
-      if (o === 'C') {
-        map(n[i], n[i + 1], a);
-        map(n[i + 2], n[i + 3], b);
-        map(n[i + 4], n[i + 5], q);
-        p.bezierCurveTo(a[0], a[1], b[0], b[1], q[0], q[1]);
-        i += 6;
-      } else {
-        map(n[i], n[i + 1], q);
-        o === 'M' ? p.moveTo(q[0], q[1]) : p.lineTo(q[0], q[1]);
-        i += 2;
-      }
-    }
-    p.closePath();
-  }
-  return p;
-};
-// the painted dash cut into short pieces, so it can hold a wave
-const fine = (curves, max) =>
-  curves.map(([ops, n]) => {
-    let o = 'M',
-      out = [n[0], n[1]],
-      i = 2,
-      x = n[0],
-      y = n[1];
-    for (const op of ops.slice(1)) {
-      const c = op === 'C',
-        p = c ? [x, y, ...n.slice(i, i + 6)] : [x, y, n[i], n[i + 1]];
-      i += c ? 6 : 2;
-      const ex = p.at(-2),
-        ey = p.at(-1),
-        q = Math.max(1, Math.ceil(Math.abs(ex - x) / max));
-      if (q === 1) {
-        o += op;
-        out.push(...p.slice(2));
-      } else
-        for (let s = 1; s <= q; s++) {
-          const k = s / q,
-            m = 1 - k;
-          o += 'L';
-          c
-            ? out.push(
-                m * m * m * p[0] + 3 * m * m * k * p[2] + 3 * m * k * k * p[4] + k * k * k * p[6],
-                m * m * m * p[1] + 3 * m * m * k * p[3] + 3 * m * k * k * p[5] + k * k * k * p[7],
-              )
-            : out.push(lerp(x, ex, k), lerp(y, ey, k));
-        }
-      x = ex;
-      y = ey;
-    }
-    return [o, out];
-  });
-const same = (x, y, o) => {
-  o[0] = x;
-  o[1] = y;
-};
-const reach = ([, n]) => {
-  let r = 0;
-  for (let i = 0; i < n.length; i += 2) r = Math.max(r, Math.hypot(n[i], n[i + 1]));
-  return r;
-};
-const PIECE = {};
-const bounds = (curves) => {
-  let x0 = 1e9,
-    y0 = 1e9,
-    x1 = -1e9,
-    y1 = -1e9;
-  for (const [, n] of curves)
-    for (let i = 0; i < n.length; i += 2) {
-      x0 = Math.min(x0, n[i]);
-      x1 = Math.max(x1, n[i]);
-      y0 = Math.min(y0, n[i + 1]);
-      y1 = Math.max(y1, n[i + 1]);
-    }
-  return { x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
-};
-for (const k in ART)
-  if (!/Box$|^dash$/.test(k)) {
-    PIECE[k] = { p: toPath(ART[k], same), ...bounds(ART[k]) };
-    if (/^(chip|puff)/.test(k)) PIECE[k].face = toPath([ART[k].reduce((a, b) => (reach(b) > reach(a) ? b : a))], same);
-  }
-// the long-vowel dash cut down to a letter: ragged ends as painted, only the middle shortened
-const bar = (len) => {
-  const W = ART.dashBox[0],
-    cl = 190,
-    cr = 300;
-  return (x, y, o) => {
-    o[0] = x < cl ? x : x > W - cr ? len - (W - x) : cl + ((x - cl) / (W - cl - cr)) * (len - cl - cr);
-    o[1] = y + 100;
-  };
-};
-if (ART.dash) PIECE.bar = { p: toPath(ART.dash, bar(860)), x0: 0, y0: 0, x1: 860, y1: 200, cx: 430, cy: 100, w: 860, h: 200 };
-// a letter is a list of strokes: [piece, dx, dy]
-// the voicing marks are shared: two short strokes, or a ring
-const dak = (x, y) => [
-    ['go1', x - 559, y - 14],
-    ['go2', x - 404, y - 28],
-  ],
-  ring = (x, y) => [['poO', x - 632, y + 16]];
-const GLYPH = {
-  do: ['do', 'da1', 'da2'],
-  to: ['do'],
-  n: ['n1', 'n2'],
-  e: ['e1', 'o1'],
-  ka: ['ka'],
-  ga: ['ka', ...dak(690, -40)],
-  chi: ['chi'],
-  tu: ['tuA', 'tuB', 'tuC'],
-  ta: ['ta'],
-  go: ['go', 'go1', 'go2'],
-  ko: ['go'],
-  re: ['re'],
-  po: ['po', 'poL', 'poR', 'poO'],
-  sa: ['sa'],
-  bar: ['bar'],
-  shi: ['shA', 'shB', 'shC'],
-  ji: ['shA', 'shB', 'shC', ...dak(760, -60)],
-  ku: ['ku'],
-  gu: ['ku', ...dak(3575, -128)],
-  ru: ['ruL', 'ruR'],
-  ra: ['raA', 'raB'],
-  su: ['su'],
-  zu: ['su', ...dak(3560, 1090)],
-  hi: ['hi'],
-  bi: ['hi', ...dak(800, 20)],
-  yo: ['yo'],
-  ya: ['ya'],
-  yu: ['yu'],
-  ha: ['haL', 'haR'],
-  pa: ['haL', 'haR', ...ring(2380, 1190)],
-  he: ['he'],
-  pe: ['he', ...ring(3560, 1290)],
-  ki: ['ki'],
-  pi: ['hi', ...ring(850, -20)],
-  ba: ['haL', 'haR', ...dak(2240, 1150)],
-  ho: ['po', 'poL', 'poR'],
-  bo: ['po', 'poL', 'poR', ...dak(635, -45)],
-  ri: ['riL', 'riR'],
-  wa: ['waL', 'waR'],
-  so: ['soL', 'soR'],
-  hu: ['hu'],
-  bu: ['hu', ...dak(3265, 372)],
-  0: ['d0'],
-  1: ['d1'],
-  2: ['d2'],
-  3: ['d3'],
-  4: ['d4'],
-  5: ['d5'],
-  6: ['d6'],
-  7: ['d7'],
-  8: ['d8'],
-  9: ['d9'],
-};
-for (const g in GLYPH) {
-  const l = GLYPH[g].map((q) => (Array.isArray(q) ? q : [q, 0, 0])).filter((q) => PIECE[q[0]]);
-  if (!l.length) {
-    delete GLYPH[g];
-    continue;
-  }
-  const b = l.map(([k, dx, dy]) => ({ x0: PIECE[k].x0 + dx, x1: PIECE[k].x1 + dx, y0: PIECE[k].y0 + dy, y1: PIECE[k].y1 + dy })),
-    x0 = Math.min(...b.map((q) => q.x0)),
-    y0 = Math.min(...b.map((q) => q.y0));
-  GLYPH[g] = {
-    l: l.map(([k, dx, dy]) => [k, dx - x0, dy - y0]),
-    w: Math.max(...b.map((q) => q.x1)) - x0,
-    h: Math.max(...b.map((q) => q.y1)) - y0,
-  };
-}
-// The eraser that eats the burst from the inside: a star of long uneven spikes, so what is left keeps pointed ends.
-const HOLE = (() => {
-  const p = new Path2D(),
-    n = 46;
-  for (let i = 0; i < n * 2; i++) {
-    const a = ((i + rnd(-0.32, 0.32)) * Math.PI) / n,
-      q = i & 1 ? rnd(0.5, 0.72) : rnd(0.84, 1.12);
-    p.lineTo(Math.cos(a) * q, Math.sin(a) * q);
-  }
-  p.closePath();
-  return p;
-})();
-
-// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 one shared clock \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-// The first Loud file on a page makes window.Loud, the ones after it join in. Settings put there earlier are kept: window.Loud = { muted: true }.
-if (!window.Loud?.tick)
-  window.Loud = Object.assign(
-    {
-      paused: false,
-      clock: 0,
-      live: new Set(),
-      raf: 0,
-      last: 0,
-      tick(ms) {
-        Loud.raf = 0;
-        const dt = Math.min(0.034, Loud.last ? (ms - Loud.last) / 1000 : 0.016);
-        Loud.last = ms;
-        if (!Loud.paused) Loud.advance(dt);
-        if (Loud.live.size && !Loud.paused) Loud.raf = requestAnimationFrame(Loud.tick);
-        else Loud.last = 0;
-      },
-      advance(dt) {
-        Loud.clock += dt;
-        for (const el of [...Loud.live]) if (!el._frame(dt)) Loud.live.delete(el);
-      },
-    },
-    window.Loud,
-  );
-const Loud = window.Loud;
-const go = (el) => {
-  Loud.live.add(el);
-  if (!Loud.raf && !Loud.paused) Loud.raf = requestAnimationFrame(Loud.tick);
-};
-
-// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 sound: recorded hits \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-// one audio context for the page, however many controls are on it
-let ac, master;
-const bufs = (Loud.bufs ||= {}),
-  loops = (Loud.loops ||= {});
-Loud.heard = () =>
-  Object.fromEntries(
-    Object.entries(bufs)
-      .filter(([, b]) => b)
-      .map(([k, b]) => [k, +b.duration.toFixed(2)]),
-  );
-const wake = () => {
-  if (ac) {
-    if (ac.state !== 'running') ac.resume();
-    return;
-  }
-  try {
-    ac = Loud.ac ||= new (window.AudioContext || window.webkitAudioContext)();
-  } catch {
-    return;
-  }
-  if (!Loud.master) {
-    const c = ac.createDynamicsCompressor();
-    c.threshold.value = -8;
-    c.ratio.value = 6;
-    Loud.master = ac.createGain();
-    Loud.master.connect(c).connect(ac.destination);
-  }
-  master = Loud.master;
-  if (ac.state !== 'running') ac.resume();
-  for (const k in SOUNDS) {
-    if (k in bufs) continue;
-    bufs[k] = null;
-    const s = atob(SOUNDS[k]),
-      u = new Uint8Array(s.length);
-    for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
-    ac.decodeAudioData(u.buffer).then(
-      (b) => {
-        bufs[k] = b;
-      },
-      () => {},
-    );
-  }
-};
-// any first touch on the page wakes the sound; phones only allow it once the finger lifts
-for (const k of ['pointerdown', 'pointerup', 'click', 'keydown']) addEventListener(k, wake, true);
-const play = (k, gain = 1, rate = 1) => {
-  gain *= Loud.muted ? 0 : T.sound;
-  if (gain < 0.004) return;
-  window.__sfxlog?.push({ t: Loud.clock, k, gain, rate }); // for the tests: every sound asked for
-  if (!ac || !bufs[k]) return;
-  const s = ac.createBufferSource(),
-    g = ac.createGain();
-  s.buffer = bufs[k];
-  s.playbackRate.value = rate;
-  g.gain.value = gain;
-  s.connect(g).connect(master);
-  s.start();
-};
-// a 3 s loop held at a level; the recording repeats exactly, so the window can sit anywhere inside it
-const hum = (k, gain, rate = 1) => {
-  gain *= Loud.muted ? 0 : T.sound;
-  if (!ac || !bufs[k]) return;
-  let l = loops[k];
-  if (!l) {
-    if (gain < 0.004) return;
-    l = loops[k] = { s: ac.createBufferSource(), g: ac.createGain() };
-    l.s.buffer = bufs[k];
-    l.s.loop = true;
-    l.s.loopStart = 0.2;
-    l.s.loopEnd = 3.2;
-    l.g.gain.value = 0;
-    l.s.connect(l.g).connect(master);
-    l.s.start();
-  }
-  l.g.gain.setTargetAtTime(gain, ac.currentTime, 0.05);
-  l.s.playbackRate.setTargetAtTime(rate, ac.currentTime, 0.08);
-};
-
-// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 a string: hits travel along it \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 High-Frequency 1D Elastic Rope Wave Rail (Catmull-Rom interpolation) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
 class Rope {
-  constructor(x0, x1, n = 40, stiff = 2600, damp = 17, speed = 2300) {
-    Object.assign(this, { x0, x1, n, stiff, damp, speed });
-    this.y = new Float32Array(n);
-    this.u = new Float32Array(n);
+  constructor(x0 = 0, x1 = 240, n = 40, stiff = 2600, damp = 17, speed = 2200) {
+    // Support legacy (len, n) signature gracefully
+    if (arguments.length === 2 || (x1 < 64 && x0 > 64)) {
+      this.x0 = 0; this.x1 = Math.max(40, x0); this.n = Math.max(12, x1 || 28);
+      this.stiff = 2600; this.damp = 17; this.speed = 2100;
+    } else {
+      Object.assign(this, { x0, x1: Math.max(x0 + 40, x1), n, stiff, damp, speed });
+    }
+    this.y = new Float32Array(this.n);
+    this.u = new Float32Array(this.n);
+    this.e = 0;
   }
-  span(x0, x1) {
-    this.x0 = x0;
-    this.x1 = x1;
+  span(a, b) {
+    if (b === undefined) { this.x0 = 0; this.x1 = Math.max(40, a); }
+    else { this.x0 = a; this.x1 = Math.max(a + 40, b); }
   }
   kick(x, v, w = 34) {
-    if (calm.matches) return;
+    if (reduced()) return;
     v *= LV(0.25, 1.3);
     for (let i = 0; i < this.n; i++) {
       const d = (this.x0 + ((this.x1 - this.x0) * i) / (this.n - 1) - x) / w;
       this.u[i] += v * Math.exp(-d * d);
     }
+    this.e = Math.max(this.e, 1);
   }
+  dent(x, v, w = 34) { this.kick(x, v, w); }
   step(dt) {
     const { y, u, n } = this;
-    if (dt) {
-      const q = Math.ceil(dt * 720),
-        h = dt / q,
-        c2 = (this.speed / ((this.x1 - this.x0) / (n - 1))) ** 2,
-        cap = 0.8 / (h * h),
-        c = Math.min(c2, cap);
+    if (dt > 0) {
+      const q = Math.max(1, Math.ceil(dt * 720));
+      const h = dt / q;
+      const dx = Math.max(2, (this.x1 - this.x0) / (n - 1));
+      const c = Math.min((this.speed / dx) ** 2, 0.78 / (h * h));
       for (let s = 0; s < q; s++) {
         for (let i = 0; i < n; i++) {
-          const l = y[i ? i - 1 : 1],
-            r = y[i < n - 1 ? i + 1 : n - 2];
+          const l = y[i ? i - 1 : 1];
+          const r = y[i < n - 1 ? i + 1 : n - 2];
           u[i] += (c * (l + r - 2 * y[i]) - this.stiff * y[i] - this.damp * u[i]) * h;
         }
-        for (let i = 0; i < n; i++) y[i] += u[i] * h;
+        for (let i = 0; i < n; i++) y[i] = clamp(y[i] + u[i] * h, -32, 32);
       }
     }
     let e = 0;
     for (let i = 0; i < n; i++) e = Math.max(e, Math.abs(y[i]), Math.abs(u[i]) / 50);
     this.e = e;
-    return e > 0.04;
+    if (e <= 0.04) { y.fill(0); u.fill(0); return false; }
+    return true;
   }
   at(x) {
-    const f = clamp((x - this.x0) / (this.x1 - this.x0)) * (this.n - 1),
-      i = Math.min(this.n - 2, f | 0),
-      k = f - i,
-      y = this.y,
-      a = y[Math.max(0, i - 1)],
-      b = y[i],
-      c = y[i + 1],
-      d = y[Math.min(this.n - 1, i + 2)];
+    const f = clamp((x - this.x0) / Math.max(1, this.x1 - this.x0)) * (this.n - 1);
+    const i = Math.min(this.n - 2, f | 0);
+    const k = f - i, y = this.y;
+    const a = y[Math.max(0, i - 1)], b = y[i], c = y[i + 1], d = y[Math.min(this.n - 1, i + 2)];
     return b + 0.5 * k * (c - a + k * (2 * a - 5 * b + 4 * c - d + k * (3 * (b - c) + d - a)));
   }
 }
-// a rounded box whose top and bottom edges can move
-const slab = (x, y, w, h, r, top = () => 0, bot = () => 0) => {
-  const p = new Path2D(),
-    pt = (px, py) => {
-      const k = (py - y) / h;
-      p.lineTo(px, py + lerp(top(px), bot(px), k));
-    };
+const ElasticBand = Rope;
+
+// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Comic Geometry, Halftone Dots & Unified 3-Pass Brush Lettering \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+function slab(x, y, w, h, r = 14, top, bot) {
+  const p = new Path2D();
+  w = Math.max(0, w); h = Math.max(0, h);
   r = Math.min(r, h / 2, w / 2);
+  if (!top && !bot) {
+    p.roundRect(x, y, w, h, r);
+    return p;
+  }
+  const tp = top || (() => 0), bt = bot || (() => 0);
+  const pt = (px, py) => {
+    const k = h ? (py - y) / h : 0;
+    p.lineTo(px, py + lerp(tp(px), bt(px), k));
+  };
   const arc = (cx, cy, a) => {
     for (let i = 0; i <= 8; i++) {
       const q = a + ((i / 8) * TAU) / 4;
       pt(cx + Math.cos(q) * r, cy + Math.sin(q) * r);
     }
   };
+  p.moveTo(x, y + r + tp(x));
   arc(x + r, y + r, TAU / 2);
   for (let q = x + r + 5; q < x + w - r; q += 5) pt(q, y);
   arc(x + w - r, y + r, TAU * 0.75);
@@ -453,105 +907,250 @@ const slab = (x, y, w, h, r, top = () => 0, bot = () => 0) => {
   arc(x + r, y + h - r, TAU / 4);
   p.closePath();
   return p;
-};
-const box = (g, p, off = 4.4, lw = LINE) => {
+}
+
+function box(g, p, off = 4.4, lw = LINE, fill = PAPER, shadowCol) {
   if (off > 0.2) {
     g.save();
     g.translate(off, off);
-    g.fillStyle = g.strokeStyle = T.flat;
+    g.fillStyle = g.strokeStyle = shadowCol || ZLoud.accent;
     g.lineWidth = lw;
     g.lineJoin = 'round';
     g.fill(p);
     g.stroke(p);
     g.restore();
   }
-  g.fillStyle = PAPER;
+  g.fillStyle = fill;
   g.fill(p);
-};
-const edge = (g, p, lw = LINE) => {
+}
+const comicBox = (g, p, off = 4.4, fill = PAPER, shadowCol) => box(g, p, off, LINE, fill, shadowCol);
+
+function edge(g, p, lw = LINE) {
   g.strokeStyle = INK;
   g.lineWidth = lw;
   g.lineJoin = 'round';
+  g.lineCap = 'round';
   g.stroke(p);
-};
+}
+const comicEdge = edge;
 
-// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 marks \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-// second ink first, then the white edge, then black, across every letter at once, so no letter's edge cuts into its neighbour
-const letters = (g, list, off = 5.5) => {
-  for (const pass of [0, 1, 2])
-    for (const l of list) {
-      const e = (l.e ?? 1) * clamp(l.s * 10.5, 0.36, 1) * (pass ? 1 : (l.y ?? 1));
-      if (pass < 2 && e < 0.03) continue;
-      const p = PIECE[l.k].p;
-      g.save();
-      if (!pass) g.translate(off * e, off * 0.9 * e);
-      l.m(g);
-      g.lineJoin = 'round';
-      if (pass < 2) {
-        g.fillStyle = g.strokeStyle = pass ? PAPER : T.flat;
-        g.lineWidth = ((pass ? 6.5 : 5) * e) / l.s;
-        g.stroke(p);
-        g.fill(p);
-      } else {
-        g.fillStyle = INK;
-        g.fill(p);
-      }
-      g.restore();
-    }
-};
-const lens = (g, x0, y0, x1, y1, w) => {
-  const nx = -(y1 - y0),
-    ny = x1 - x0,
-    l = Math.hypot(nx, ny) || 1,
-    a = (nx / l) * w,
-    b = (ny / l) * w,
-    mx = lerp(x0, x1, 0.35),
-    my = lerp(y0, y1, 0.35);
+function dots(g, x0, y0, x1, y1, how, S = 5.2, R0 = 2.5, col = '#b8b2ab') {
+  g.save();
+  g.fillStyle = col;
   g.beginPath();
-  g.moveTo(x0, y0);
-  g.quadraticCurveTo(mx + a, my + b, x1, y1);
-  g.quadraticCurveTo(mx - a, my - b, x0, y0);
-  g.fill();
-};
-// halftone on one fixed grid; how(x, y) gives 0..1
-const dots = (g, x0, y0, x1, y1, how, S = 5.2, R0 = 2.5) => {
-  g.fillStyle = '#b8b2ab';
-  g.beginPath();
-  for (let j = Math.floor(y0 / S); j < y1 / S; j++)
+  for (let j = Math.floor(y0 / S); j < y1 / S; j++) {
     for (let i = Math.floor(x0 / S); i < x1 / S; i++) {
-      const x = (i + (j & 1) / 2) * S,
-        y = j * S,
-        r = R0 * how(x, y);
+      const x = (i + (j & 1) / 2) * S;
+      const y = j * S;
+      const k = typeof how === 'function' ? how(x, y) : 0.55;
+      const r = R0 * clamp(k);
       if (r > 0.35) {
         g.moveTo(x + r, y);
         g.arc(x, y, r, 0, TAU);
       }
     }
+  }
   g.fill();
+  g.restore();
+}
+const halftone = (g, x0, y0, x1, y1, fn, step = 5.4, maxR = 2.4) => dots(g, x0, y0, x1, y1, fn, step, maxR);
+
+// Tapered quadratic comic speed-line lens
+function lens(g, x0, y0, x1, y1, w = 2.5) {
+  const nx = -(y1 - y0), ny = x1 - x0;
+  const l = Math.hypot(nx, ny) || 1;
+  const a = (nx / l) * w, b = (ny / l) * w;
+  const mx = lerp(x0, x1, 0.35), my = lerp(y0, y1, 0.35);
+  g.beginPath();
+  g.moveTo(x0, y0);
+  g.quadraticCurveTo(mx + a, my + b, x1, y1);
+  g.quadraticCurveTo(mx - a, my - b, x0, y0);
+  g.fill();
+}
+
+// Jagged ink spikes ahead of a moving wipe front
+function spikes(g, x, y0, y1, len, n = 6) {
+  g.fillStyle = INK;
+  for (let i = 0; i < n; i++) {
+    const y = lerp(y0, y1, (i + 0.5) / n);
+    const h = ((y1 - y0) / n) * 0.64;
+    g.beginPath();
+    g.moveTo(x - 1, y - h);
+    g.lineTo(x + len * [1, 0.55, 0.85, 0.4, 0.95, 0.62][i % 6], y);
+    g.lineTo(x - 1, y + h);
+    g.fill();
+  }
+}
+
+// Unified 3-pass rendering across EVERY letter simultaneously:
+// Pass 0: second ink hard shadow -> Pass 1: shared crisp white halo -> Pass 2: sumi black ink
+function letters(g, list, off = 5.5) {
+  for (const pass of [0, 1, 2]) {
+    for (const l of list) {
+      const e = (l.e ?? 1) * clamp(l.s * 10.5, 0.36, 1) * (pass ? 1 : (l.y ?? 1));
+      if (pass < 2 && e < 0.03) continue;
+      const P = PIECE[l.k];
+      if (!P) continue;
+      g.save();
+      if (!pass) g.translate(off * e, off * 0.9 * e);
+      l.m(g);
+      g.lineJoin = 'round';
+      g.lineCap = 'round';
+      if (pass < 2) {
+        g.fillStyle = g.strokeStyle = pass ? PAPER : ZLoud.accent;
+        g.lineWidth = ((pass ? 6.8 : 5.2) * e) / Math.max(0.01, l.s);
+        g.stroke(P.p);
+        g.fill(P.p);
+      } else {
+        g.fillStyle = INK;
+        g.fill(P.p);
+      }
+      g.restore();
+    }
+  }
+}
+
+const LIFT = { bar: 0.42, he: 0.1, pe: 0.1 };
+function row(gs, h, gap = -0.04) {
+  let x = 0;
+  const r = gs.map((g) => {
+    const k = Array.isArray(g) ? g[1] : 1;
+    const key = Array.isArray(g) ? g[0] : g;
+    const G = GLYPH[key] || GLYPH.do;
+    const s = (h * k) / 1000;
+    const w = G.w * s;
+    const c = { g: key, s, h: h * k, w, x: x + w / 2, lift: (LIFT[key] || 0) * h };
+    x += w + gap * h;
+    return c;
+  });
+  r.w = x - gap * h;
+  return r;
+}
+
+function put(list, gKey, x, y, h, o = {}) {
+  const G = GLYPH[gKey];
+  if (!G) return;
+  const s = h / 1000;
+  for (const [k, dx, dy] of G.l) {
+    list.push({
+      k, s: s * (o.z ?? 1), e: o.e, y: o.y,
+      m: (c) => {
+        c.translate(x, y);
+        if (o.r) c.rotate(o.r);
+        if (o.k) c.transform(1, 0, o.k, 1, 0, 0);
+        c.scale(s * (o.sx ?? 1), s * (o.sy ?? 1));
+        c.translate(dx - G.w / 2, dy - G.h / 2);
+      },
+    });
+  }
+}
+
+// Ultra-thin whisper silence \u30b7\u30fc\u30fc\u30f3 drawn left to right
+function hush(g, x0, w, y, S, k, z = 1) {
+  g.save();
+  g.fillStyle = INK;
+  g.beginPath();
+  g.rect(x0 - 380 * S, y - 480 * S, (w + 760 * S) * clamp(k) * z, 960 * S);
+  g.clip();
+  ['qs', 'qu', 'qn'].forEach((n, i) => {
+    const G = GLYPH[n];
+    if (!G) return;
+    g.save();
+    g.translate(x0 + (w * i) / 2, y);
+    g.scale(S, S);
+    g.translate(-G.w / 2, -G.h / 2);
+    for (const [pk, dx, dy] of G.l) {
+      g.save();
+      g.translate(dx, dy);
+      g.fill(PIECE[pk].p);
+      g.restore();
+    }
+    g.restore();
+  });
+  g.restore();
+}
+
+// Katakana string -> original brush glyph array (so all 50 custom controls ALSO paint real brush strokes!)
+const CHAR_MAP = {
+  '\u30c9': 'do', '\u30c8': 'to', '\u30f3': 'n', '!': 'e', '\uff01': 'e', '\u30fc': 'bar',
+  '\u30ab': 'ka', '\u30ac': 'ga', '\u30c1': 'chi', '\u30c3': 'tu', '\u30c4': 'tu', '\u30bf': 'ta', '\u30c0': 'da',
+  '\u30b4': 'go', '\u30b3': 'ko', '\u30ec': 're', '\u30b5': 'sa', '\u30b7': 'shi', '\u30b8': 'ji',
+  '\u30dd': 'po', '\u30db': 'ho', '\u30dc': 'bo', '\u30da': 'pe', '\u30d8': 'he', '\u30d1': 'pa', '\u30cf': 'ha', '\u30d0': 'ba',
+  '\u30af': 'ku', '\u30b0': 'gu', '\u30eb': 'ru', '\u30e9': 'ra', '\u30b9': 'su', '\u30ba': 'zu',
+  '\u30d2': 'hi', '\u30d3': 'bi', '\u30d4': 'pi', '\u30e8': 'yo', '\u30e4': 'ya', '\u30e6': 'yu',
+  '\u30ad': 'ki', '\u30ea': 'ri', '\u30ef': 'wa', '\u30bd': 'so', '\u30d5': 'hu', '\u30d6': 'bu', '\u30ed': 'ro',
+  '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
 };
+function textToGlyphs(text) {
+  const out = [];
+  for (const ch of String(text || '')) {
+    const mapped = CHAR_MAP[ch];
+    if (mapped && GLYPH[mapped]) out.push(mapped === 'tu' ? ['tu', 0.8] : mapped === 'yu' ? ['yu', 0.78] : mapped);
+  }
+  return out;
+}
+
+function drawMangaWord(g, text, x, y, size = 40, rot = -0.06, scale = 1, alpha = 1) {
+  if (!text || alpha < 0.02 || scale < 0.05) return;
+  const gs = textToGlyphs(text);
+  const h = size * 1.48 * scale * ZLoud.scale;
+  g.save();
+  g.globalAlpha = clamp(alpha);
+  if (gs.length) {
+    const r = row(gs, h, -0.06);
+    const list = [];
+    for (const c of r) {
+      const G = GLYPH[c.g];
+      for (const [k2, dx, dy] of G.l) {
+        list.push({
+          k: k2, s: c.s,
+          m: (o) => {
+            o.translate(x, y);
+            o.rotate(rot);
+            o.translate(c.x - r.w / 2 - (G.w * c.s) / 2, -G.h * c.s * 0.5 - c.lift * 0.25);
+            o.scale(c.s, c.s);
+            o.translate(dx, dy);
+          },
+        });
+      }
+    }
+    letters(g, list, Math.max(3.5, h * 0.075));
+  } else {
+    g.translate(x, y);
+    g.rotate(rot);
+    g.transform(1, 0, -0.18, 1, 0, 0);
+    g.font = '900 ' + (size * scale * ZLoud.scale).toFixed(1) + 'px ' + FONT;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineJoin = 'round';
+    g.fillStyle = g.strokeStyle = ZLoud.accent;
+    g.lineWidth = Math.max(4, size * 0.22);
+    g.strokeText(text, 4, 4); g.fillText(text, 4, 4);
+    g.strokeStyle = PAPER;
+    g.lineWidth = Math.max(3.5, size * 0.2);
+    g.strokeText(text, 0, 0);
+    g.fillStyle = INK;
+    g.fillText(text, 0, 0);
+  }
+  g.restore();
+}
+
+// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Reusable Manga Marks \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
 const MARK = {
   line(g, q, k) {
     g.fillStyle = INK;
-    lens(g, q.x - q.dir * q.len * inn(k) * 0.4, q.y, q.x - q.dir * q.len * (0.35 + 0.65 * out(k)), q.y, q.w * (1 - k));
+    lens(g, q.x - q.dir * q.len * easeIn(k) * 0.4, q.y, q.x - q.dir * q.len * (0.35 + 0.65 * easeOut(k)), q.y, q.w * (1 - k));
   },
   ticks(g, q, k) {
-    const a = out(clamp(k * 1.5)),
-      z = inn(clamp((k - 0.2) / 0.8));
+    const a = easeOut(clamp(k * 1.5)), z = easeIn(clamp((k - 0.2) / 0.8));
     g.fillStyle = INK;
-    for (const [an, len, w] of q.set || [
-      [-2.62, 1, 5],
-      [-2.32, 1.25, 5.5],
-      [-2.0, 0.9, 4.5],
-      [2.5, 0.8, 4.5],
-      [2.2, 0.95, 5],
-      [1.92, 0.7, 4],
-    ]) {
-      const L = q.len || q.r * 0.42,
-        r0 = q.r * 1.02 + L * z * len,
-        r1 = q.r * 1.02 + L * a * len,
-        c = Math.cos(an),
-        s = Math.sin(an);
+    const set = q.set || [[-2.62, 1, 5], [-2.32, 1.25, 5.5], [-2.0, 0.9, 4.5], [2.5, 0.8, 4.5], [2.2, 0.95, 5], [1.92, 0.7, 4]];
+    for (const [an, len, w] of set) {
+      const L = q.len || q.r * 0.42;
+      const r0 = q.r * 1.02 + L * z * len;
+      const r1 = q.r * 1.02 + L * a * len;
       if (r1 - r0 < 1) continue;
+      const c = Math.cos(an), s = Math.sin(an);
       const ww = w * (1 - z) * (q.w || 1);
       g.beginPath();
       g.moveTo(q.x + c * r0, q.y + s * r0);
@@ -561,22 +1160,15 @@ const MARK = {
     }
   },
   tone(g, q, k) {
-    const amp = (1 - inn(k)) * clamp(q.t / 0.05);
-    dots(
-      g,
-      q.x - q.r,
-      q.y - q.r,
-      q.x + q.r,
-      q.y + q.r,
-      (x, y) => amp * (1 - Math.hypot((x - q.x) * 0.8 + (y - q.y) * 0.55, ((y - q.y) * 0.8 - (x - q.x) * 0.3) * 1.35) / q.r),
-    );
+    const amp = (1 - easeIn(k)) * clamp(q.t / 0.05);
+    dots(g, q.x - q.r, q.y - q.r, q.x + q.r, q.y + q.r, (x, y) => amp * (1 - Math.hypot((x - q.x) * 0.8 + (y - q.y) * 0.55, ((y - q.y) * 0.8 - (x - q.x) * 0.3) * 1.35) / q.r));
   },
   star(g, q, k) {
-    const s = (q.s || 17) * out(clamp(k * 3)) * (1 - inn(clamp((k - 0.4) / 0.6)));
+    const s = (q.s || 18) * easeOut(clamp(k * 3)) * (1 - easeIn(clamp((k - 0.4) / 0.6)));
     if (s < 0.6) return;
     g.save();
     g.translate(typeof q.x === 'function' ? q.x() : q.x, q.y);
-    g.rotate(0.35 * (1 - out(k)));
+    g.rotate(0.35 * (1 - easeOut(k)));
     g.beginPath();
     for (let i = 0; i < 4; i++) {
       const a = (i * TAU) / 4 - TAU / 4;
@@ -584,305 +1176,219 @@ const MARK = {
       g.quadraticCurveTo(Math.cos(a) * s * 0.12, Math.sin(a) * s * 0.12, Math.cos(a + TAU / 4) * s, Math.sin(a + TAU / 4) * s);
     }
     g.closePath();
-    g.fillStyle = T.flat;
-    g.fill();
-    g.lineWidth = 2;
-    g.lineJoin = 'miter';
-    g.strokeStyle = INK;
-    g.stroke();
+    g.fillStyle = ZLoud.accent; g.fill();
+    g.lineWidth = 2.2; g.strokeStyle = INK; g.stroke();
     g.restore();
   },
   puff(g, q, k) {
-    const P = PIECE['puff' + q.i],
-      z = out(clamp(k * 3.2)) * (1 - inn(clamp((k - 0.5) / 0.5))),
-      s = (q.s / 200) * z;
-    if (s < 0.02) return;
+    const P = PIECE['puff' + (q.i % 5)];
+    const z = easeOut(clamp(k * 3.2)) * (1 - easeIn(clamp((k - 0.5) / 0.5)));
+    const s = (q.s / 200) * z;
+    if (!P || s < 0.02) return;
     g.save();
-    g.translate(q.x + q.vx * out(k) * 0.4, q.y + q.vy * out(k) * 0.4);
+    g.translate(q.x + q.vx * easeOut(k) * 0.42, q.y + q.vy * easeOut(k) * 0.42);
     g.scale(q.flip ? -s : s, s);
-    g.fillStyle = PAPER;
-    g.fill(P.face);
-    g.fillStyle = INK;
-    g.fill(P.p);
+    g.fillStyle = PAPER; g.fill(P.face);
+    g.strokeStyle = INK; g.lineWidth = 2.4 / s; g.stroke(P.p);
     g.restore();
   },
-  // the two curved marks either side of something that just popped
   arcs(g, q, k) {
-    const z = out(clamp(k * 1.6)),
-      w = 5.5 * (1 - inn(clamp((k - 0.25) / 0.75)));
+    const z = easeOut(clamp(k * 1.6)), w = 5.5 * (1 - easeIn(clamp((k - 0.25) / 0.75)));
     if (w < 0.4) return;
     g.fillStyle = INK;
-    for (const s of [-1, 1]) {
-      const rx = q.rx * lerp(0.8, 1.12, z),
-        ry = q.ry * lerp(0.8, 1.1, z),
-        a = 0.85;
+    for (const side of [-1, 1]) {
+      const rx = q.rx * lerp(0.8, 1.14, z), ry = q.ry * lerp(0.8, 1.1, z), a = 0.85;
       g.beginPath();
       for (let i = 0; i <= 14; i++) {
         const f = lerp(-a, a, i / 14);
-        g.lineTo(q.x + s * Math.cos(f) * rx, q.y + Math.sin(f) * ry);
+        g.lineTo(q.x + side * Math.cos(f) * rx, q.y + Math.sin(f) * ry);
       }
       for (let i = 14; i >= 0; i--) {
-        const f = lerp(-a, a, i / 14),
-          t = w * Math.cos(((f / a) * TAU) / 4);
-        g.lineTo(q.x + s * Math.cos(f) * (rx - t), q.y + Math.sin(f) * (ry - t * 0.4));
+        const f = lerp(-a, a, i / 14), t = w * Math.cos(((f / a) * TAU) / 4);
+        g.lineTo(q.x + side * Math.cos(f) * (rx - t), q.y + Math.sin(f) * (ry - t * 0.4));
       }
       g.fill();
     }
   },
-  // a word thrown in passing: pops up, slides, shrinks
   word(g, q, k) {
-    const z = (k < 0.16 ? lerp(1.7, 0.94, out(k / 0.16)) : 1) * (1 - inn(clamp((k - 0.62) / 0.38)));
+    const z = (k < 0.16 ? lerp(1.7, 0.94, easeOut(k / 0.16)) : 1) * (1 - easeIn(clamp((k - 0.62) / 0.38)));
     if (z < 0.03) return;
-    const r = row(q.g, q.h, q.gap),
-      list = [];
-    for (const c of r)
-      for (const [k2, dx, dy] of GLYPH[c.g].l)
+    const r = row(q.g, q.h, q.gap ?? -0.04);
+    const list = [];
+    for (const c of r) {
+      const G = GLYPH[c.g];
+      for (const [k2, dx, dy] of G.l) {
         list.push({
-          k: k2,
-          s: c.s * z,
+          k: k2, s: c.s * z,
           m: (o) => {
-            o.translate(q.x + q.vx * out(k), q.y);
+            o.translate(q.x + (q.vx || 0) * easeOut(k), q.y);
             o.rotate(q.rot || 0);
             o.scale(z, z);
-            o.translate(c.x - r.w / 2 - (GLYPH[c.g].w * c.s) / 2, -GLYPH[c.g].h * c.s);
+            o.translate(c.x - r.w / 2 - (G.w * c.s) / 2, -G.h * c.s);
             o.scale(c.s, c.s);
             o.translate(dx, dy);
           },
         });
+      }
+    }
     letters(g, list);
   },
 };
-// lay letters out on a line: centres, scales and total width
-// lift is how far a letter floats off the line: the long dash sits half way up. ['ya', 0.7] is a letter at 0.7 of the size.
-const LIFT = { bar: 0.42, he: 0.1, pe: 0.1 };
-const row = (gs, h, gap = -0.03) => {
-  let x = 0;
-  const r = gs.map((g) => {
-    const k = Array.isArray(g) ? g[1] : 1;
-    if (k !== 1) g = g[0];
-    const s = (h * k) / 1000,
-      w = GLYPH[g].w * s,
-      c = { g, s, h: h * k, w, x: x + w / 2, lift: (LIFT[g] || 0) * h };
-    x += w + gap * h;
-    return c;
-  });
-  r.w = x - gap * h;
-  return r;
-};
-// one letter by its middle, for words that fly on their own path: adds its strokes to a list for letters()
-const put = (list, g, x, y, h, o = {}) => {
-  const G = GLYPH[g],
-    s = h / 1000;
-  for (const [k, dx, dy] of G.l)
-    list.push({
-      k,
-      s: s * (o.z ?? 1),
-      e: o.e,
-      y: o.y,
-      m: (c) => {
-        c.translate(x, y);
-        if (o.r) c.rotate(o.r);
-        if (o.k) c.transform(1, 0, o.k, 1, 0, 0);
-        c.scale(s * (o.sx ?? 1), s * (o.sy ?? 1));
-        c.translate(dx - G.w / 2, dy - G.h / 2);
-      },
-    });
-};
 
-// ink spikes running ahead of a moving front
-const spikes = (g, x, y0, y1, len, n = 6) => {
-  g.fillStyle = INK;
-  for (let i = 0; i < n; i++) {
-    const y = lerp(y0, y1, (i + 0.5) / n),
-      h = ((y1 - y0) / n) * 0.62;
-    g.beginPath();
-    g.moveTo(x - 1, y - h);
-    g.lineTo(x + len * [1, 0.55, 0.85, 0.4, 0.95, 0.6][i % 6], y);
-    g.lineTo(x - 1, y + h);
-    g.fill();
+// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Shared Animation Clock \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+function scheduleLoop() {
+  if (ZLoud.raf || !ZLoud.live.size) return;
+  ZLoud.last = performance.now();
+  const tick = (now) => {
+    ZLoud.raf = 0;
+    const dt = Math.min(0.034, Math.max(0.001, (now - ZLoud.last) / 1000));
+    ZLoud.last = now;
+    ZLoud.clock += dt;
+    for (const el of [...ZLoud.live]) {
+      try {
+        if (!el._tick(dt)) ZLoud.live.delete(el);
+      } catch (err) {
+        ZLoud.live.delete(el);
+        console.error('Z-Loud frame error:', el.tagName, err);
+      }
+    }
+    if (ZLoud.live.size) ZLoud.raf = requestAnimationFrame(tick);
+  };
+  ZLoud.raf = requestAnimationFrame(tick);
+}
+
+function wake(el) {
+  if (el) {
+    ZLoud.live.add(el);
+    scheduleLoop();
   }
-};
+}
 
-// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 the stage every control stands on \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-const CSS0 = `:host{display:inline-block;position:relative;isolation:isolate;max-width:100%;color:${INK};font:700 17px/1.2 ${FONT};text-align:left;letter-spacing:normal;word-spacing:normal;text-transform:none;text-indent:0;white-space:normal;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}:host([hidden]){display:none}:host(:is([disabled],:disabled)){opacity:.4;pointer-events:none}*{box-sizing:border-box}canvas.st{position:absolute;pointer-events:none;z-index:0}button,input{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;-webkit-tap-highlight-color:transparent}button{cursor:pointer;touch-action:manipulation}.t{position:relative;z-index:1;paint-order:stroke;-webkit-text-stroke:7px var(--loud-page,#FEF9F5)}:focus{outline:none}`;
-class Stage extends HTMLElement {
-  static formAssociated = true;
-  bleed = [170, 230, 170, 200];
+const BASE_CSS = ':host{display:inline-block;position:relative;isolation:isolate;max-width:100%;color:' + INK + ';font:700 16px/1.2 ' + FONT + ';-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}' +
+  ':host([hidden]){display:none}' +
+  ':host([disabled]){opacity:.45;pointer-events:none}' +
+  '*{box-sizing:border-box}' +
+  'canvas.zl-cv{position:absolute;pointer-events:none;z-index:0}' +
+  'button,input,textarea{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;outline:none}' +
+  'button{cursor:pointer;touch-action:manipulation}' +
+  'button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid ' + INK + ';outline-offset:4px;border-radius:10px}' +
+  '.t,.zl-lbl{position:relative;z-index:1;font-weight:900;letter-spacing:-.01em;paint-order:stroke;-webkit-text-stroke:6px var(--loud-page,' + CREAM + ')}';
+
+class CanvasStage extends HTMLElement {
+  bleed = [220, 260, 220, 180];
   constructor() {
     super();
     this.root = this.attachShadow({ mode: 'open', delegatesFocus: true });
-    this.internals = this.attachInternals?.();
   }
   connectedCallback() {
-    if (this.cv) return this._join(); // taken out of the page and put back
-    this.root.innerHTML = `<style>${CSS0}${this.constructor.css || ''}</style><canvas class="st" aria-hidden="true"></canvas>${this.html()}`;
-    this.cv = this.$('canvas');
+    if (this.cv) { this._join(); return; }
+    this.root.innerHTML = '<style>' + BASE_CSS + (this.constructor.css || '') + '</style><canvas class="zl-cv" aria-hidden="true"></canvas>' + this.html();
+    this.cv = this.$('canvas.zl-cv');
     this.g = this.cv.getContext('2d');
     this.bv = document.createElement('canvas');
     this.b = this.bv.getContext('2d');
+    this.springs = [];
+    this.st = [];
     this.fx = [];
     this.deb = [];
-    this.st = [];
+    this.chipsArr = [];
+    this.words = [];
     this.stop = 0;
     this.shake = 0;
     this.lastBurst = -9;
-    this.springs = [];
+    this.W = 200; this.H = 52; this.dpr = 1;
     this.setup();
-    this.ro = new ResizeObserver(() => {
-      this._size();
-      go(this);
-    });
-    this.onwin = () => {
-      this._size();
-      go(this);
-    };
+    this.ro = new ResizeObserver(() => { this._size(); wake(this); });
     this._join();
   }
   _join() {
-    this.ro.observe(this);
-    addEventListener('resize', this.onwin);
+    this.ro?.observe(this);
     this._in?.();
-    this._able();
     this._size();
-    go(this);
+    this._render();
+    wake(this);
   }
   disconnectedCallback() {
-    Loud.live.delete(this);
-    removeEventListener('resize', this.onwin);
+    ZLoud.live.delete(this);
     this.ro?.disconnect();
-    this.cv && this._out?.();
+    this._out?.();
   }
-  $(s) {
-    return this.root.querySelector(s);
-  }
-  attr(k, d) {
-    return this.getAttribute(k) ?? d;
-  }
-  // the same, made safe to write into html()
-  safe(k, d) {
-    return esc(this.attr(k, d));
-  }
-  // the elements inside the tag, once they are there: a script in the head runs before the page's parser has reached them
-  kids(f) {
-    if (document.readyState !== 'loading' || this.children.length) f([...this.children]);
-    else document.addEventListener('DOMContentLoaded', () => f([...this.children]), { once: true });
-  }
-  get disabled() {
-    return this.hasAttribute('disabled');
-  }
-  set disabled(v) {
-    this.toggleAttribute('disabled', !!v);
-  }
-  // called by the browser, also for a disabled <fieldset> round the control
-  formDisabledCallback() {
-    this._able();
-  }
-  _able() {
-    if (!this.cv) return;
-    const off = this.matches(':disabled') || this.disabled;
-    for (const e of this.root.querySelectorAll('button,input')) e.disabled = off;
-    for (const e of this.root.querySelectorAll('[role=spinbutton]')) {
-      e.tabIndex = off ? -1 : 0;
-      e.setAttribute('aria-disabled', off);
-    }
-  }
-  // <button type="reset">: back to what the attributes say
-  formResetCallback() {
-    if (this.cv) this.start0?.();
-  }
-  html() {
-    return '';
-  }
-  setup() {}
-  origin() {
-    return 0;
-  }
-  sized() {}
-  step() {}
-  paint() {}
-  spring(...a) {
-    const s = new Spring(...a);
+  $(sel) { return this.root.querySelector(sel); }
+  $$(sel) { return [...this.root.querySelectorAll(sel)]; }
+  attr(k, d = '') { return this.getAttribute(k) ?? d; }
+  safe(k, d = '') { return esc(this.attr(k, d)); }
+  origin() { return 0; }
+  spring(v = 0, k = 420, d = 18) {
+    const s = new Spring(v, k, d);
     this.springs.push(s);
     return s;
   }
-  // input and change bubble, like the browser's own. The rest stay on the element, so a form round it never mistakes one for its own submit or reset.
-  emit(t, detail) {
-    const o = { bubbles: /^(input|change)$/.test(t), composed: true };
-    this.dispatchEvent(detail === undefined ? new Event(t, o) : new CustomEvent(t, { ...o, detail }));
-    try { window.dispatchEvent(new CustomEvent('loud-event', { detail: { tag: this.tagName.toLowerCase(), event: t, data: detail } })); } catch {}
+  emit(name, detail) {
+    const o = { bubbles: true, composed: true };
+    const ev = detail === undefined ? new Event(name, o) : new CustomEvent(name, { ...o, detail });
+    this.dispatchEvent(ev);
+    try {
+      window.dispatchEvent(new CustomEvent('loud-event', { detail: { tag: this.tagName.toLowerCase(), event: name, data: detail } }));
+    } catch {}
   }
+  html() { return ''; }
+  setup() {}
+  sized() {}
+  step() { return false; }
+  paint() {}
   _size() {
-    const r = this.getBoundingClientRect(),
-      vw = document.documentElement.clientWidth,
-      [bl, bt, br, bb] = this.bleed;
-    this.W = this.clientWidth || r.width;
-    this.HH = this.clientHeight || r.height;
-    this.bl = Math.round(clamp(r.left, 0, bl));
-    this.br = Math.round(clamp(vw - r.right, 0, br));
-    this.bt = bt;
+    const r = this.getBoundingClientRect();
+    this.W = this.clientWidth || Math.round(r.width) || 200;
+    this.H = this.clientHeight || Math.round(r.height) || 52;
     this.oy = this.origin();
-    this.sized();
-    const w = this.W + this.bl + this.br,
-      h = bt + bb + this.HH,
-      d = Math.min(3, devicePixelRatio || 1);
-    this.cv.style.left = -this.bl + 'px'; // also when only its place on the page changed
-    if (w === this.cw && h === this.ch && d === this.d) return;
-    Object.assign(this, { cw: w, ch: h, d });
-    for (const c of [this.cv, this.bv]) {
-      c.width = Math.round(w * d);
-      c.height = Math.round(h * d);
+    const [bl, bt, br, bb] = this.bleed;
+    const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    const cw = this.W + bl + br, ch = this.H + bt + bb;
+    this.bl = bl; this.br = br; this.bt = bt;
+    if (this._cw === cw && this._ch === ch && this.dpr === dpr) {
+      this.sized();
+      return;
     }
-    Object.assign(this.cv.style, { top: -bt + 'px', width: w + 'px', height: h + 'px' });
+    this._cw = cw; this._ch = ch; this.dpr = dpr;
+    for (const c of [this.cv, this.bv]) {
+      c.width = Math.round(cw * dpr);
+      c.height = Math.round(ch * dpr);
+    }
+    Object.assign(this.cv.style, { left: -bl + 'px', top: -bt + 'px', width: cw + 'px', height: ch + 'px' });
+    this.sized();
   }
 
-  // letters that stand somewhere. t counts up to landing at 0; from = where they come from
-  stand(g, x, base, h, o = {}) {
+  // Standing letters that fly in stretched, squash on impact, dent the elastic edge & tremble
+  stand(gKey, x, base, h, o = {}) {
     const s = {
-      g,
-      x,
-      base,
-      s: h / 1000,
+      g: gKey, x, base, s: h / 1000,
       t: -(o.delay || 0) - (o.dur || 0.075),
       dur: o.dur || 0.075,
-      from: o.from || [0, -190],
+      from: o.from || [0, -195],
       land: o.land,
       big: new Spring(1, 420, o.d || 19),
       sq: new Spring(1, 620, 17),
-      e: 1,
-      down: false,
-      bend: o.bend,
-      after: o.after,
-      jit: rnd(0, 9),
-      tilt: o.tilt || 0,
-      size: o.size || 1,
-      kick: o.kick ?? 0.62,
+      e: 1, y: o.y, down: false, bend: o.bend, after: o.after,
+      jit: rnd(0, 9), tilt: o.tilt || 0, size: o.size || 1, kick: o.kick ?? 0.62,
       ...o.is,
     };
     this.st.push(s);
+    wake(this);
     return s;
   }
-  // the strokes of a standing letter, for drawing and for throwing
   strokes(s) {
-    const G = GLYPH[s.g],
-      k = clamp(1 + s.t / s.dur),
-      far = 1 - k * k,
-      side = Math.abs(s.from[0]) > Math.abs(s.from[1]),
-      sy = s.down ? s.sq.x : side ? 0.8 : lerp(1.7, 1.3, k),
-      sx = s.down ? 1 + (1 - s.sq.x) * 0.55 : side ? lerp(1.7, 1.25, k) : 0.74,
-      z = s.big.x,
-      tr = (this.tremble || 0) * LV(0, 1.7),
-      t = Loud.clock,
-      j = (p, a) => (Math.sin(t * 61 + p * 5.1) * 0.6 + Math.sin(t * 103 + p * 2.3) * 0.4) * tr * a;
+    const G = GLYPH[s.g];
+    if (!G) return [];
+    const k = clamp(1 + s.t / s.dur), far = 1 - k * k;
+    const side = Math.abs(s.from[0]) > Math.abs(s.from[1]);
+    const sy = s.down ? s.sq.x : side ? 0.8 : lerp(1.72, 1.32, k);
+    const sx = s.down ? 1 + (1 - s.sq.x) * 0.55 : side ? lerp(1.72, 1.25, k) : 0.72;
+    const z = s.big.x, tr = (this.tremble || 0) * LV(0, 1.7), t = ZLoud.clock;
+    const j = (p, a) => (Math.sin(t * 61 + p * 5.1) * 0.6 + Math.sin(t * 103 + p * 2.3) * 0.4) * tr * a;
     return G.l.map(([k2, dx, dy], i) => ({
-      k: k2,
-      s: s.s * z,
-      e: s.e,
-      y: s.y,
+      k: k2, s: s.s * z, e: s.e, y: s.y,
       m: (c) => {
-        c.translate(
-          s.x + s.from[0] * far + j(s.jit + i, 1.5),
-          s.base + s.from[1] * far + (s.bend ? s.bend(s.x) : 0) + j(s.jit + i + 7, 1.5),
-        );
+        c.translate(s.x + s.from[0] * far + j(s.jit + i, 1.5), s.base + s.from[1] * far + (s.bend ? s.bend(s.x) : 0) + j(s.jit + i + 7, 1.5));
         c.rotate(s.tilt);
         c.scale(sx * z, sy * z);
         c.translate((-G.w * s.s) / 2, -G.h * s.s);
@@ -893,9 +1399,10 @@ class Stage extends HTMLElement {
   }
   throw(s, vx, vy, w, o = {}) {
     this.st = this.st.filter((q) => q !== s);
-    if (calm.matches || s.t < -s.dur * 0.6) return;
-    const G = GLYPH[s.g],
-      z = s.big.x;
+    if (reduced() || s.t < -s.dur * 0.6) return;
+    const G = GLYPH[s.g];
+    if (!G) return;
+    const z = s.big ? s.big.x : 1;
     G.l.forEach(([k, dx, dy], i) => {
       const P = PIECE[k];
       this.deb.push({
@@ -904,402 +1411,242 @@ class Stage extends HTMLElement {
         y: s.base + (s.bend ? s.bend(s.x) : 0) - G.h * s.s * z + (dy + P.cy) * s.s * z,
         vx: vx + i * 26 - 13 * (G.l.length - 1),
         vy: vy - i * 46,
-        r: s.tilt,
-        w: w + (i ? rnd(-3, 3) : 0),
-        s: s.s * z,
-        t: 0,
-        life: 0.8,
-        ...o,
+        r: s.tilt || 0, w: w + (i ? rnd(-3, 3) : 0),
+        s: s.s * z, t: 0, life: 0.82, ...o,
       });
     });
+    wake(this);
   }
-  toss(g, x, base, h, vx, vy, w, o) {
-    this.throw({ g, x, base, s: h / 1000, big: { x: 1 }, tilt: 0, t: 0, dur: 1 }, vx, vy, w, o);
-  }
-  mark(k, o) {
-    if (!calm.matches) this.fx.push({ k, t: 0, life: 0.34, ...o });
-  }
-  puff(x, y, vx, vy, s) {
-    s *= LV(0.5, 1.25);
-    this.mark('puff', { x, y, vx, vy, s, i: Math.floor(rnd(0, 4.99)), flip: vx < 0, life: rnd(0.5, 0.68) });
-  }
-  chips(x, y, n = 7, power = 1, size = 1) {
-    if (calm.matches) return;
-    n = Math.round(n * LV(0, 1.5));
-    size *= LV(0.6, 1.25);
-    for (let i = 0; i < n; i++) {
-      const a = -Math.PI * rnd(0.12, 0.92),
-        v = rnd(330, 640) * power;
-      this.deb.push({
-        chip: i % 4,
-        x: x + rnd(-8, 8),
-        y: y + rnd(-10, 4),
-        vx: Math.cos(a) * v,
-        vy: Math.sin(a) * v,
-        r: rnd(0, TAU),
-        w: rnd(-9, 9),
-        s: rnd(12, 27) * size * lerp(0.7, 1, clamp(power)),
-        t: 0,
-        life: rnd(0.75, 1.05),
-      });
-    }
-  }
-  // one impact frame, at most one a second
-  burst(x, y, size, hold = 0.075) {
-    if (calm.matches) return false;
-    const ok = Loud.clock - this.lastBurst > 1.1 && LV(0, 1) > 0.5;
-    size *= LV(0.5, 1.2);
-    if (!ok) {
-      this.stop = 0.03;
-      return false;
-    }
-    this.lastBurst = Loud.clock;
-    this.stop = hold;
-    this.shake = LV(0, 1.7);
-    this.fx.push({ k: 'burst', t: 0, life: 0.62, x, y, S: size });
-    return true;
-  }
-
-  _frame(dt) {
-    const real = dt;
-    if (this.stop > 0) {
-      this.stop -= dt;
-      dt = 0;
-    }
-    for (const s of this.springs) s.step(dt);
-    for (const s of [...this.st]) {
-      const was = s.t;
-      s.t += dt;
-      if (!s.down && s.t >= 0) {
-        s.down = true;
-        s.sq.x = calm.matches ? 1 : s.kick;
-        if (s.size !== 1 && !calm.matches) s.big.x = s.size;
-        s.land?.(s);
-      }
-      if (s.down) {
-        s.sq.step(dt);
-        s.big.step(dt);
-        s.after?.(s, dt, was);
-      }
-    }
-    const busy = this.step(dt, real);
-    this.shake *= Math.exp(-real * 7.5);
-    if (this.shake < 0.01) this.shake = 0;
-    for (const f of this.fx) f.t += f.k === 'burst' ? real : dt;
-    this.fx = this.fx.filter((f) => f.t < f.life);
-    for (const p of this.deb) {
-      p.t += dt;
-      p.vy += (p.g ?? (p.piece ? 2300 : 1250)) * dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.r += p.w * dt;
-    }
-    this.deb = this.deb.filter((p) => p.t < p.life);
-    this._paint();
-    return !!(
-      busy ||
-      this.fx.length ||
-      this.deb.length ||
-      this.shake ||
-      this.st.some((s) => !s.down || !s.sq.still || !s.big.still) ||
-      this.springs.some((s) => !s.still)
-    );
-  }
-  _paint() {
-    const g = this.g,
-      t = Loud.clock,
-      sh = this.shake * 7;
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.clearRect(0, 0, this.cv.width, this.cv.height);
-    g.setTransform(
-      this.d,
-      0,
-      0,
-      this.d,
-      (this.bl + Math.sin(t * 91) * sh) * this.d,
-      (this.bt + this.oy + Math.cos(t * 77) * sh) * this.d,
-    );
-    g.lineCap = g.lineJoin = 'round';
-    this.boom = null;
-    for (const q of this.fx)
-      if (q.k === 'burst') {
-        this.boom = q;
-        this._burst(q);
-      }
-    this.marks('tone');
-    this.paint(g);
-  }
-  marks(...ks) {
-    for (const q of this.fx) if (ks.includes(q.k) && q.t > 0) MARK[q.k](this.g, q, q.t / q.life);
+  toss(gKey, x, base, h, vx, vy, w, o = {}) {
+    this.throw({ g: gKey, x, base, s: h / 1000, big: { x: 1 }, tilt: 0, t: 0, dur: 1 }, vx, vy, w, o);
   }
   standing(list = this.st) {
     const l = [];
     for (const s of list) if (s.t > -s.dur * 0.85) l.push(...this.strokes(s));
     if (l.length) letters(this.g, l);
   }
-  // a thrown piece shrinks away before it meets the end of the canvas, so it is never cut in a straight line.
-  // Where the canvas ends because the window does, there is nothing to hide.
   _room(p) {
-    const [bl, , br] = this.bleed,
-      P = p.piece ? PIECE[p.piece] : null,
-      R = P ? Math.hypot(P.w, P.h) * 0.5 * p.s : (p.s || 10) * 0.7;
-    const far = Math.min(
-      this.bl < bl ? 1e9 : p.x + this.bl,
-      this.br < br ? 1e9 : this.W + this.br - p.x,
-      p.vy > 0 ? 1e9 : p.y + this.bt + this.oy,
-      this.ch - this.bt - this.oy - p.y,
-    );
-    return clamp(far / (R + 34));
+    const P = p.piece ? PIECE[p.piece] : null;
+    const R = P ? Math.hypot(P.w, P.h) * 0.5 * p.s : (p.s || 10) * 0.7;
+    const far = Math.min(p.x + this.bl, this.W + this.br - p.x, p.vy > 0 ? 1e9 : p.y + this.bt + this.oy, this._ch - this.bt - this.oy - p.y);
+    return clamp(far / (R + 30));
   }
   loose() {
     const g = this.g;
     for (const p of this.deb) {
-      const k = p.t / p.life,
-        z = (1 - inn(clamp((k - 0.55) / 0.45))) * (p.pop ? lerp(0.3, 1, out(clamp(p.t / 0.07))) : 1) * this._room(p);
+      const k = p.t / p.life;
+      const z = (1 - easeIn(clamp((k - 0.55) / 0.45))) * (p.pop ? lerp(0.3, 1, easeOut(clamp(p.t / 0.07))) : 1) * this._room(p);
       if (z < 0.02 || p.t < 0) continue;
       if (p.piece) {
-        const P = PIECE[p.piece],
-          L = P.h * p.s;
-        if (p.vy > 260 && z > 0.3 && L > 16) {
+        const P = PIECE[p.piece], L = P.h * p.s;
+        if (p.vy > 260 && z > 0.3 && L > 14) {
           g.fillStyle = INK;
-          for (const q of [-0.3, 0, 0.3])
-            lens(
-              g,
-              p.x + q * P.w * p.s * 0.8,
-              p.y - L * 0.62 - 14,
-              p.x + q * P.w * p.s * 0.8,
-              p.y - L * 0.62 - 14 - p.vy * 0.085 * (1 - Math.abs(q)) * clamp(L / 60, 0.4, 1),
-              2.4,
-            );
+          for (const q of [-0.3, 0, 0.3]) {
+            lens(g, p.x + q * P.w * p.s * 0.8, p.y - L * 0.62 - 12, p.x + q * P.w * p.s * 0.8, p.y - L * 0.62 - 12 - p.vy * 0.08 * (1 - Math.abs(q)) * clamp(L / 60, 0.4, 1), 2.3);
+          }
         }
-        letters(g, [
-          {
-            k: p.piece,
-            s: p.s * z,
-            e: p.e,
-            m: (c) => {
-              c.translate(p.x, p.y);
-              c.rotate(p.r);
-              c.scale(p.s * z, p.s * z);
-              c.translate(-P.cx, -P.cy);
-            },
-          },
-        ]);
+        letters(g, [{ k: p.piece, s: p.s * z, e: p.e, m: (c) => { c.translate(p.x, p.y); c.rotate(p.r); c.scale(p.s * z, p.s * z); c.translate(-P.cx, -P.cy); } }]);
       } else if (p.chip !== undefined) {
-        const P = PIECE['chip' + p.chip],
-          s = (p.s / 200) * z;
-        g.save();
-        g.translate(p.x, p.y);
-        g.rotate(p.r);
-        g.scale(s, s);
-        g.lineWidth = 5 / s;
-        g.strokeStyle = PAPER;
-        g.stroke(P.face);
-        g.fillStyle = PAPER;
-        g.fill(P.face);
-        g.fillStyle = INK;
-        g.fill(P.p);
+        const P = PIECE['chip' + (p.chip % 4)], s = (p.s / 200) * z;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.scale(s, s);
+        g.lineWidth = 6 / s; g.strokeStyle = PAPER; g.stroke(P.face);
+        g.fillStyle = ZLoud.accent; g.fill(P.face);
+        g.lineWidth = 2.4 / s; g.strokeStyle = INK; g.stroke(P.p);
         g.restore();
       }
     }
   }
+  mark(k, o) {
+    if (!reduced()) {
+      this.fx.push({ k, t: 0, life: 0.36, ...o });
+      wake(this);
+    }
+  }
+  marks(...ks) {
+    for (const q of this.fx) if (ks.includes(q.k) && q.t > 0 && MARK[q.k]) MARK[q.k](this.g, q, q.t / q.life);
+  }
+  popWord(text, x, y, size = 38, opts = {}) {
+    if (reduced()) return;
+    const gs = textToGlyphs(text);
+    if (gs.length) {
+      this.mark('word', { g: gs, x, y: y + size * 0.5, h: size * 1.48 * ZLoud.scale, vx: opts.vx ?? rnd(-24, 24), rot: opts.rot ?? rnd(-0.1, 0.1), life: opts.life ?? 0.58 });
+    } else {
+      this.words.push({ text, x, y, size, vx: opts.vx ?? rnd(-24, 24), vy: opts.vy ?? -75, rot: opts.rot ?? rnd(-0.12, 0.12), t: 0, life: opts.life ?? 0.58 });
+      wake(this);
+    }
+  }
+  // 2-stage inverted impact-frame burst + hit-stop freeze, eaten by 42-spike jagged HOLE mask
+  burst(x, y, size = 0.65, hold = 0.068) {
+    if (reduced()) return false;
+    const norm = size > 4 ? size / 145 : size;
+    const ok = ZLoud.clock - this.lastBurst > 1.0 && LV(0, 1) > 0.3;
+    const S = clamp(norm, 0.25, 1.35) * LV(0.55, 1.2);
+    if (!ok) { this.stop = 0.025; return false; }
+    this.lastBurst = ZLoud.clock;
+    this.stop = hold;
+    this.shake = Math.min(1.6, this.shake + LV(0, 1.4));
+    this.fx.push({ k: 'burst', t: 0, life: 0.58, x, y, S });
+    wake(this);
+    return true;
+  }
+  star(x, y, s = 18) { this.mark('star', { x, y, s: s * ZLoud.scale, life: 0.44 }); }
+  ticks(x, y, r = 34, count = 6, len = 18) {
+    const set = [];
+    for (let i = 0; i < count; i++) set.push([-2.7 + (i / Math.max(1, count - 1)) * 2.2, i % 2 ? 1.2 : 0.9, 5]);
+    this.mark('ticks', { x, y, r, len, set, life: 0.32 });
+  }
+  puff(x, y, vx = -45, vy = -18, s = 30) {
+    s *= LV(0.5, 1.25);
+    this.mark('puff', { x, y, vx, vy, s, i: Math.floor(rnd(0, 4.99)), flip: vx < 0, life: rnd(0.46, 0.66) });
+  }
+  lines(x, y, dir = 1, len = 72) { this.mark('line', { x, y, dir, len, w: 3.4, life: 0.26 }); }
+  chips(x, y, n = 6, power = 1, size = 1) {
+    if (reduced()) return;
+    n = Math.max(1, Math.round(n * LV(0, 1.45)));
+    size *= LV(0.6, 1.2);
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI * rnd(0.12, 0.92), v = rnd(310, 610) * power;
+      this.deb.push({
+        chip: i % 4, x: x + rnd(-8, 8), y: y + rnd(-8, 4),
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        r: rnd(0, TAU), w: rnd(-9, 9),
+        s: rnd(12, 26) * size * lerp(0.7, 1, clamp(power)),
+        t: 0, life: rnd(0.72, 1.02),
+      });
+    }
+    wake(this);
+  }
   _burst(q) {
-    const b = this.b,
-      g = this.g,
-      d = this.d,
-      S = q.S;
+    const b = this.b, g = this.g, d = this.dpr, S = q.S;
     b.setTransform(1, 0, 0, 1, 0, 0);
     b.clearRect(0, 0, this.bv.width, this.bv.height);
     b.setTransform(d, 0, 0, d, (this.bl + q.x) * d, (this.bt + this.oy + q.y) * d);
-    const first = q.t < 0.05,
-      k = clamp((q.t - 0.17) / (q.life - 0.17)),
-      z = S * (first ? 0.84 : lerp(1, 1.16, out(clamp((q.t - 0.05) / 0.4))));
+    const first = q.t < 0.05;
+    const k = clamp((q.t - 0.16) / (q.life - 0.16));
+    const z = S * (first ? 0.84 : lerp(1, 1.15, easeOut(clamp((q.t - 0.05) / 0.36))));
     b.save();
     b.scale(z, first ? -z : z);
-    b.fillStyle = first ? INK : T.flat;
-    b.fill(PIECE.burstY.p);
-    b.fillStyle = first ? T.flat : INK;
-    b.fill(PIECE.burstK.p);
+    b.fillStyle = first ? INK : ZLoud.accent; b.fill(PIECE.burstY.p);
+    b.fillStyle = first ? ZLoud.accent : INK; b.fill(PIECE.burstK.p);
     b.restore();
     if (k > 0) {
-      const h = lerp(6, S * 860, k ** 1.55);
+      const h = lerp(6, S * 840, k ** 1.55);
       b.globalCompositeOperation = 'destination-out';
-      b.save();
-      b.rotate(0.12);
-      b.translate(-h * 0.2, 0);
-      b.scale(h, h * 0.5);
-      b.fill(HOLE);
-      b.restore();
+      b.save(); b.rotate(0.12); b.translate(-h * 0.18, 0); b.scale(h, h * 0.52); b.fill(HOLE); b.restore();
       b.globalCompositeOperation = 'source-over';
     }
-    g.save();
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.bv, 0, 0); g.restore();
+  }
+  _tick(dt) {
+    const real = dt;
+    if (this.stop > 0) { this.stop -= dt; dt = 0; }
+    for (const s of this.springs) s.step(dt);
+    for (const s of [...this.st]) {
+      const was = s.t;
+      s.t += dt;
+      if (!s.down && s.t >= 0) {
+        s.down = true;
+        s.sq.x = reduced() ? 1 : s.kick;
+        if (s.size !== 1 && !reduced()) s.big.x = s.size;
+        s.land?.(s);
+      }
+      if (s.down) { s.sq.step(dt); s.big.step(dt); s.after?.(s, dt, was); }
+    }
+    const busy = this.step(dt, real);
+    this.shake *= Math.exp(-real * 7.8);
+    if (this.shake < 0.01) this.shake = 0;
+    for (const f of this.fx) f.t += f.k === 'burst' ? real : dt;
+    this.fx = this.fx.filter((f) => f.t < f.life);
+    for (const p of this.deb) {
+      p.t += dt;
+      p.vy += (p.g ?? (p.piece ? 2300 : 1250)) * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.w * dt;
+    }
+    this.deb = this.deb.filter((p) => p.t < p.life);
+    for (const w of this.words) { w.t += dt; w.x += w.vx * dt; w.y += w.vy * dt; w.vy += 120 * dt; }
+    this.words = this.words.filter((w) => w.t < w.life);
+    this._render();
+    return !!(busy || this.fx.length || this.deb.length || this.words.length || this.shake > 0 ||
+      this.st.some((s) => !s.down || !s.sq.still || !s.big.still) || this.springs.some((s) => !s.still));
+  }
+  _render() {
+    const g = this.g;
+    if (!g) return;
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.drawImage(this.bv, 0, 0);
-    g.restore();
+    g.clearRect(0, 0, this.cv.width, this.cv.height);
+    const sh = this.shake * 7;
+    const sx = sh ? Math.sin(ZLoud.clock * 91) * sh : 0;
+    const sy = sh ? Math.cos(ZLoud.clock * 77) * sh : 0;
+    g.setTransform(this.dpr, 0, 0, this.dpr, (this.bl + sx) * this.dpr, (this.bt + this.oy + sy) * this.dpr);
+    g.lineCap = g.lineJoin = 'round';
+    this.boom = null;
+    for (const q of this.fx) if (q.k === 'burst') { this.boom = q; this._burst(q); }
+    this.marks('tone');
+    this.paint(g);
+    // Draw any leftover generic marks/debris for controls that do not invoke loose()/marks() explicitly
+    if (!this._manualFx) {
+      this.loose();
+      this.marks('puff', 'line', 'ticks', 'arcs', 'star', 'word');
+    }
+    for (const w of this.words) {
+      const k = w.t / w.life;
+      const sc = k < 0.16 ? lerp(1.6, 0.96, easeOut(k / 0.16)) : 1 - easeIn(clamp((k - 0.58) / 0.42)) * 0.3;
+      const al = k > 0.65 ? 1 - (k - 0.65) / 0.35 : 1;
+      drawMangaWord(g, w.text, w.x, w.y, w.size, w.rot, sc, al);
+    }
   }
 }
-// the thin word for silence, written left to right between x0 and x0 + w, centred on y
-const hush = (g, x0, w, y, S, k, z = 1) => {
-  g.save();
-  g.fillStyle = INK;
-  g.beginPath();
-  g.rect(x0 - 330 * S, y - 420 * S, (w + 660 * S) * k * z, 840 * S);
-  g.clip();
-  ['qs', 'qu', 'qn'].forEach((n, i) => {
-    g.save();
-    g.translate(x0 + (w * i) / 2, y);
-    g.scale(S, S);
-    g.fill(PIECE[n].p);
-    g.restore();
-  });
-  g.restore();
-};
-const define = (tag, cls) => {
-  if (!customElements.get(tag)) customElements.define(tag, cls);
-};
 
-// uses: art=re,chip snd=switch,don,drop
-// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 loud-checkbox \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-// The tick is the letter \u30ec. In Japanese a check mark is called \u30ec\u70b9, "the re mark". It drops in and dents the box.
-knobs({
-  slam: { value: 3, min: 1, max: 5, step: 0.1, group: 'Word', label: 'Size when it falls' },
-  squash: { value: 1, min: 0, max: 2, step: 0.05, group: 'Motion', label: 'Box squash' },
-});
-const B = 34;
-class LoudCheckbox extends Stage {
-  static observedAttributes = ['checked'];
-  bleed = [130, 190, 130, 180];
-  static css = `button{display:flex;align-items:center;padding:4px 0 4px ${B + 16}px;min-height:44px;text-align:left}button:focus-visible{outline:3px solid ${INK};outline-offset:6px;border-radius:10px}`;
-  html() {
-    return `<button type="button" role="checkbox" aria-checked="false"><span class="t"><slot>Remember me</slot></span></button>`;
-  }
+function define(tag, Cls) {
+  if (!customElements.get(tag)) customElements.define(tag, Cls);
+}
+
+
+class LoudCheckbox extends CanvasStage {
+  bleed = [120, 160, 120, 160];
+  static css = 'button{display:flex;align-items:center;padding:4px 0 4px 50px;min-height:44px;text-align:left}.t{font-weight:900}';
+  html() { return '<button type="button" role="checkbox" aria-checked="false"><span class="t"><slot>Remember me</slot></span></button>'; }
   setup() {
-    this.btn = this.$('button');
-    this.txt = this.$('.t');
-    this.on = this.hasAttribute('checked');
-    this.sq = this.spring(1, 560, 14);
-    this.hop = this.spring(0, 520, 15);
-    this.dot = this.spring(this.on ? 1 : 0, 120, 20);
-    this.press = this.spring(0, 800, 34);
-    this.btn.addEventListener('pointerdown', () => {
-      wake();
-      this.press.to = 2.4;
-      go(this);
-    });
-    for (const k of ['pointerup', 'pointerleave', 'pointercancel'])
-      this.btn.addEventListener(k, () => {
-        this.press.to = 0;
-        go(this);
-      });
-    this.btn.addEventListener('click', () => {
-      wake();
-      this.toggle(!this.on);
-      this.emit('input');
-      this.emit('change');
-    });
-    if (this.on) this._re(true);
-    this._aria();
+    this._manualFx = true;
+    this.btn = this.$('button'); this.txt = this.$('.t'); this.on = this.hasAttribute('checked');
+    this.sq = this.spring(1, 560, 14); this.hop = this.spring(0, 520, 15);
+    this.dot = this.spring(this.on ? 1 : 0, 120, 20); this.press = this.spring(0, 800, 34);
+    this.btn.addEventListener('pointerdown', () => { ensureAudio(); this.press.to = 2.4; wake(this); });
+    for (const k of ['pointerup','pointerleave','pointercancel']) this.btn.addEventListener(k, () => { this.press.to = 0; wake(this); });
+    this.btn.addEventListener('click', () => { ensureAudio(); this.toggle(!this.on); this.emit('change', { checked: this.on }); });
+    this.Y = (this.H - 34) / 2; if (this.on) this._re(true);
+    this.btn.setAttribute('aria-checked', String(this.on));
   }
-  start0() {
-    this.toggle(this.hasAttribute('checked'));
-  }
-  get checked() {
-    return this.on;
-  }
-  set checked(v) {
-    this.toggle(!!v);
-  }
-  attributeChangedCallback(k, a, v) {
-    if (this.cv) this.toggle(v !== null);
-  }
-  _aria() {
-    this.btn.setAttribute('aria-checked', this.on);
-    this.internals?.setFormValue?.(this.on ? this.attr('value', 'on') : null);
-  }
-  sized() {
-    this.Y = (this.HH - B) / 2;
-  }
+  sized() { this.Y = (this.H - 34) / 2; }
   toggle(v) {
     if (v === this.on) return;
-    this.on = v;
-    this._aria();
-    if (v) this._re();
-    else {
-      for (const s of [...this.st]) this.throw(s, 95, -390, 6.5, { life: 0.78 });
-      this.dot.to = 0;
-      this.sq.v += 5 * T.squash;
-      play('drop', 0.42, 1.2);
-    }
-    go(this);
+    this.on = v; this.btn.setAttribute('aria-checked', String(v));
+    if (v) this._re(false);
+    else { for (const s of [...this.st]) this.throw(s, 95, -390, 6.5, { life: 0.78 }); this.dot.to = 0; this.sq.v += 5; sfx('drop', 0.44, 1.2); }
+    wake(this);
   }
   _re(still) {
-    const h = 38;
-    this.sized();
-    const s = this.stand('re', B / 2 + 5.5, 0, h, {
-      tilt: -0.13,
-      from: [70, -190],
-      dur: 0.085,
-      d: 24,
-      size: T.slam * 0.62,
-      kick: 0.7,
-      bend: () => this.Y + B - 5 + this.hop.x * 0.4,
+    const s = this.stand('re', 22, 0, 40, {
+      tilt: -0.1, from: [70, -190], dur: 0.085, d: 24, size: 1.85, kick: 0.7,
+      bend: () => this.Y + 30 + this.hop.x * 0.4,
       land: () => {
-        this.sq.x = calm.matches ? 1 : lerp(1, 0.66, T.squash);
-        this.sq.v = 0;
-        this.dot.to = 1;
-        this.hop.v = calm.matches ? 0 : -150;
-        play('switch', 0.5, 1.28);
-        play('don', 0.4, 1.34);
-        this.mark('ticks', {
-          x: B / 2,
-          y: this.Y + B / 2,
-          r: B * 0.86,
-          len: 15,
-          w: 0.85,
-          set: [
-            [-2.05, 0.9, 5],
-            [-2.4, 1.2, 5.5],
-            [-2.75, 0.9, 5],
-            [2.5, 0.7, 4],
-            [2.15, 0.8, 4],
-          ],
-        });
-        this.chips(B / 2, this.Y, 3, 0.5, 0.45);
+        this.sq.x = reduced() ? 1 : 0.66; this.sq.v = 0; this.dot.to = 1; this.hop.v = reduced() ? 0 : -150;
+        sfx('switch', 0.5, 1.28); sfx('don', 0.42, 1.34);
+        this.mark('ticks', { x: 17, y: this.Y + 17, r: 29, len: 15, w: 0.85, set: [[-2.05,0.9,5],[-2.4,1.2,5.5],[-2.75,0.9,5],[2.5,0.7,4],[2.15,0.8,4]] });
+        this.chips(17, this.Y, 3, 0.52, 0.46);
       },
-      after: (s) => {
-        const k = clamp((s.big.x - 1) / 0.5);
-        s.e = lerp(0.95, 1, k);
-        s.y = k;
-      },
+      after: (st) => { const k = clamp((st.big.x - 1) / 0.5); st.e = lerp(0.95, 1, k); st.y = k; },
     });
-    if (still) {
-      s.t = 0;
-      s.down = true;
-      s.y = 0;
-    }
+    if (still) { s.t = 0; s.down = true; s.y = 0; }
   }
   paint(g) {
-    const y = this.sq.x,
-      w = 1 + (1 - y) * 0.6,
-      pr = this.press.x;
-    g.save();
-    g.translate(B / 2 + pr, this.Y + B + pr);
-    g.scale(w, y);
-    g.translate(-B / 2, -B);
-    const p = slab(0, 0, B, B, 8.5);
-    box(g, p, 4.2 - pr);
-    if (this.dot.x > 0.03) {
-      g.save();
-      g.clip(p);
-      dots(g, 0, 0, B, B, (a, b) => this.dot.x * 1.05 * ((a + b) / (B * 2) - 0.42));
-      g.restore();
-    }
-    edge(g, p);
-    g.restore();
-    this.txt.style.transform = Math.abs(this.hop.x) > 0.05 ? `translateY(${this.hop.x.toFixed(2)}px)` : '';
-    this.standing();
-    this.loose();
-    this.marks('ticks');
+    const y = this.sq.x, w = 1 + (1 - y) * 0.6, pr = this.press.x;
+    g.save(); g.translate(17 + pr, this.Y + 34 + pr); g.scale(w, y); g.translate(-17, -34);
+    const p = slab(0, 0, 34, 34, 8.5); box(g, p, 4.2 - pr);
+    if (this.dot.x > 0.03) { g.save(); g.clip(p); dots(g, 0, 0, 34, 34, (a, b) => this.dot.x * 1.05 * ((a + b) / 68 - 0.42)); g.restore(); }
+    edge(g, p); g.restore();
+    this.txt.style.transform = Math.abs(this.hop.x) > 0.05 ? 'translateY(' + this.hop.x.toFixed(2) + 'px)' : '';
+    this.standing(); this.loose(); this.marks('ticks');
   }
 }
 define('loud-checkbox', LoudCheckbox);

@@ -134,14 +134,14 @@ export const collections = [
   headImgs: ['z-loud/assets/mascots/cat-loud.webp', 'z-loud/assets/mascots/shiba-loud.webp'],
   lipImg: 'z-loud/assets/mascots/shiba-loud.webp',
   pocketTag: 'MANGA SFX · #01–#74',
-  pocketHand: '24 classic + 50 original controls →',
-  vaultTitle: 'Z-Loud Studio',
-  vaultSub: '74 comic-physics controls + 26 MP3 SFX',
+  pocketHand: '74 original manga-physics controls →',
+  vaultTitle: 'Z-Loud Vault',
+  vaultSub: '74 original controls + 20 synthesized SFX',
   miniFeatures: [
-   { img: 'z-loud/assets/mascots/cat-loud.webp', label: '24 Classic Base' },
-   { img: 'z-loud/assets/mascots/bot-loud.webp', label: '50 Original Tags' },
-   { img: 'z-loud/assets/mascots/shiba-loud.webp', label: '26 Studio MP3s' },
-   { img: 'z-loud/assets/mascots/cat-loud.webp', label: 'Rope & Halftone' }
+   { img: 'z-loud/assets/mascots/cat-loud.webp', label: '24 Core Manga' },
+   { img: 'z-loud/assets/mascots/bot-loud.webp', label: '50 Action & Data' },
+   { img: 'z-loud/assets/mascots/shiba-loud.webp', label: '20 Web Audio SFX' },
+   { img: 'z-loud/assets/mascots/cat-loud.webp', label: 'Elastic & Halftone' }
   ],
   foilCards: [
    { img: 'z-loud/assets/mascots/cat-loud.webp', tag: 'CAT', r: -10, ty: 8, hx: -12, acc: '#FFD900', bg: 'linear-gradient(155deg,#FFF4A8 0%,#FFD900 100%)' },
@@ -150,11 +150,11 @@ export const collections = [
   ],
   preview: 'gallery/title.jpg',
   sprites: [
-   { sheet: 'assets/daima-gt.webp', bg: '#fef9f5', label: 'Katakana Brush' },
+   { sheet: 'assets/daima-gt.webp', bg: '#fef9f5', label: 'Katakana FX' },
    { sheet: 'assets/super-gods.webp', bg: '#fff3a1', label: 'Halftone Dots' }
   ],
   summary:
-   'Seventy-four manga sound-effect Web Components uniting all 24 MIT-licensed Loud UI controls with 50 original ShikaUI comic-physics controls: painted Katakana brush strokes, Rope denting, Spring overshoot, halftone screentones, hard second-ink shadows & 26 real MP3 SFX.',
-  highlights: ['Classic Loud (24)', 'Original (50)', '26 MP3 SFX', 'Master Dial', 'MIT License']
+   'Seventy-four 100% original manga-physics Web Components by codewithevilxd: elastic rail denting, damped spring overshoot, halftone Ben-Day dot fills, flying Katakana impact bursts, 5 live ink palettes & 20 procedural Web Audio SFX — zero dependencies.',
+  highlights: ['Core Manga (24)', 'Actions & Forms (25)', 'Widgets & Toys (25)', '20 Synth SFX', 'Zero Deps']
  }
 ]

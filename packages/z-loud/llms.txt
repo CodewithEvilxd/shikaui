@@ -1,36 +1,36 @@
-# Z-Loud · Vol. 04 · ShikaUI
+# Z-Loud Vault · Vol. 04 · ShikaUI
 
-> 74 manga-sound-effect Shadow DOM Web Components (24 MIT Loud UI controls + 50 original ShikaUI controls) with painted Katakana brush strokes, Rope dent physics, halftone shading, 26 real MP3 SFX & global master dial.
+> 74 original zero-dependency manga-physics Web Components by codewithevilxd featuring ElasticBand denting, Spring overshoot, halftone shading, painted Katakana impact bursts & 22 procedural Web Audio SFX.
 
-Studio: https://shikaui.vercel.app/z-loud/
+Vault: https://shikaui.vercel.app/z-loud/
 Install: npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-<slug>.json
 
 ## Components (74)
 
-- [Slider](https://shikaui.vercel.app/z-loud/slider/) — The long dash in the word is the fill.
-- [Button](https://shikaui.vercel.app/z-loud/button/) — The word lands on it and dents it.
-- [Toggle](https://shikaui.vercel.app/z-loud/toggle/) — The word shoves the knob across and stays as the fill.
-- [Checkbox](https://shikaui.vercel.app/z-loud/checkbox/) — The tick is a letter.
-- [Text field](https://shikaui.vercel.app/z-loud/input/) — A letter hops off the caret for every key.
-- [Progress](https://shikaui.vercel.app/z-loud/progress/) — Each letter breaks out of the bar as the fill gets there.
-- [Inbox](https://shikaui.vercel.app/z-loud/inbox/) — Empty it and the silence gets a sound effect.
-- [Toast](https://shikaui.vercel.app/z-loud/toast/) — The word pops, the message inflates under it.
-- [Agent orb](https://shikaui.vercel.app/z-loud/orb/) — Eight states, one ball. The word is what it is doing.
-- [Range slider](https://shikaui.vercel.app/z-loud/range/) — The word is printed on the rubber between the thumbs.
-- [Slide to approve](https://shikaui.vercel.app/z-loud/approve/) — Push it all the way across and it locks.
-- [Tabs](https://shikaui.vercel.app/z-loud/tabs/) — The pill stops dead. The word does not.
-- [Stepper](https://shikaui.vercel.app/z-loud/stepper/) — Plus pops up. Minus dents in.
-- [Star rating](https://shikaui.vercel.app/z-loud/rating/) — The last star glints. All five sparkle.
-- [Like](https://shikaui.vercel.app/z-loud/like/) — One heartbeat, two thumps, one letter each.
-- [Dropdown](https://shikaui.vercel.app/z-loud/dropdown/) — The button is a lid.
-- [Volume dial](https://shikaui.vercel.app/z-loud/dial/) — It can turn the whole page up and down.
-- [Voice button](https://shikaui.vercel.app/z-loud/voice/) — The word is as loud as you are.
-- [Chat box](https://shikaui.vercel.app/z-loud/chat/) — Your line is thrown. The answer is stamped in, word by word.
-- [Delete](https://shikaui.vercel.app/z-loud/delete/) — It goes quiet before it breaks.
-- [File drop](https://shikaui.vercel.app/z-loud/drop/) — A file weighs what it weighs.
-- [Countdown](https://shikaui.vercel.app/z-loud/timer/) — Dread, then noise.
-- [PIN keypad](https://shikaui.vercel.app/z-loud/keypad/) — Every key has its own knock.
-- [Notification bell](https://shikaui.vercel.app/z-loud/bell/) — One message, one ring. Ten is a heap.
+- [Impact Slider](https://shikaui.vercel.app/z-loud/slider/) — Plain slider until grabbed: ド slams left, ragged brush dash ー stretches as the fill, ン!! explodes at 100%, シーーン writes at 0%.
+- [Slam Button](https://shikaui.vercel.app/z-loud/button/) — Press and ド・ン・! fall one by one, denting the elastic edge with creases & puffs. Hold to charge a full inverted impact frame.
+- [Kachi Toggle](https://shikaui.vercel.app/z-loud/toggle/) — Painted カチッ stamps in, physically shoves the smeared pill knob across, and remains inside as the active state.
+- [RE Checkmark](https://shikaui.vercel.app/z-loud/checkbox/) — A painted Katakana レ drops in from above, squashes the halftone box, and hops the label.
+- [Kinetic Field](https://shikaui.vercel.app/z-loud/input/) — Brush カ and タ hop off the exact caret position faster & higher as you type. Enter slams ターン! launching your line.
+- [Rumble Progress](https://shikaui.vercel.app/z-loud/progress/) — Halftone fill drives a continuous Web Audio rumble as 6 larger ゴ burst out; at 100% spiked black ink wipes them all flying.
+- [Swipe Inbox](https://shikaui.vercel.app/z-loud/inbox/) — Archive each message with a flying サッ whoosh. Empty all three to reveal ultra-thin シーーン silence and an Undo button.
+- [Cork Toast](https://shikaui.vercel.app/z-loud/toast/) — Trigger to burst ポン above an inflating halftone pill with flanking comic puffs.
+- [Agent Orb](https://shikaui.vercel.app/z-loud/orb/) — One ball, eight agent states: idle, listening (ジー), thinking (orbiting グルグル), working (カタカタ), talking (ペラペラ), needs you (トントン), done (ジャーン!) and error (ガーン!).
+- [Elastic Range](https://shikaui.vercel.app/z-loud/range/) — Pull apart to stretch ビ・ヨ・ー・ン wide & thin; push close for tall & tight; release to twang & fling letters off.
+- [Slide to Approve](https://shikaui.vercel.app/z-loud/approve/) — Drag the heavy knob across — dust & ズ stamp every quarter until ガシャン! slams down sweeping spiked black ink.
+- [Dash Tabs](https://shikaui.vercel.app/z-loud/tabs/) — Black pill shoots to the chosen tab leaving halftone & spikes behind, stops dead, while シュッ flies past.
+- [Poko Stepper](https://shikaui.vercel.app/z-loud/stepper/) — Plus bulges the elastic capsule upward popping ポコ above; minus dents downward squeezing ペコ underneath.
+- [Kira Star Rating](https://shikaui.vercel.app/z-loud/rating/) — Selected stars pop in sequentially with glints. Hit all 5 to shower キラキラ across the capsule.
+- [Doki Like](https://shikaui.vercel.app/z-loud/like/) — One heartbeat lands ド on beat one, キッ on beat two with curved arcs and rolling digits. Unlike wilts シュン behind.
+- [Lid Dropdown](https://shikaui.vercel.app/z-loud/dropdown/) — Button acts as a comic hinged lid opening a floating list without overlapping surrounding controls.
+- [Master Dial](https://shikaui.vercel.app/z-loud/dial/) — Rotary comic knob encircled by 9 growing painted brush ド marks, rotating brush needle, and whisper シーーン at 0%.
+- [Pulse Voice](https://shikaui.vercel.app/z-loud/voice/) — Toggle to animate pulsing comic rings cycling mumble (ボソ), talk (ペラ), and shout (ワーーッ!) brush words.
+- [Slam Chat](https://shikaui.vercel.app/z-loud/chat/) — Hit Enter or Send to hurl your bubble upward with ビュン; canned agent reply stamps back word by word knocking ト off.
+- [Crack Delete](https://shikaui.vercel.app/z-loud/delete/) — First tap dims quiet with thin シーーン. Confirm shatters the card into 8 jagged-ink pieces with gravity; Undo rewinds.
+- [Weight File Drop](https://shikaui.vercel.app/z-loud/drop/) — Tap a scaled sample file or drop your own — 2 KB taps ポトッ, 4 MB thuds ドサッ, 2 GB slams ズシーン with folded paper sheets.
+- [Alarm Timer](https://shikaui.vercel.app/z-loud/timer/) — Slanted brush-ink countdown with Start, +10 sec, and Reset. Ominous ゴゴゴ dread rises while counting down to alarm!
+- [PIN Keypad](https://shikaui.vercel.app/z-loud/keypad/) — Circular halftone keypad with slanted brush numerals. Every tap jolts neighbor keys; wrong code drops bouncing dots.
+- [Heap Bell](https://shikaui.vercel.app/z-loud/bell/) — Click Add Ding to pile swaying リ・ン letters onto the comic bell roof. Tap the bell to fling the entire heap skyward!
 - [Copy Slam](https://shikaui.vercel.app/z-loud/copy/) — Copies text to clipboard as a word stamps and flashes yellow.
 - [Hold to Smash](https://shikaui.vercel.app/z-loud/hold-confirm/) — Hold down to build pressure and halftone, exploding at 100%.
 - [Split Action Lid](https://shikaui.vercel.app/z-loud/split-btn/) — Primary action plus a hinged comic lid revealing 3 quick choices.
@@ -79,5 +79,5 @@ Install: npx shadcn@latest add https://shikaui.vercel.app/r/z-loud-<slug>.json
 - [Tick Stopwatch](https://shikaui.vercel.app/z-loud/stopwatch/) — Real ticking comic stopwatch with Start/Pause, Reset & chime ticks.
 - [Impact Dice](https://shikaui.vercel.app/z-loud/dice/) — Physics comic die slamming down with a random roll & flying chips.
 - [Coin Flip Chime](https://shikaui.vercel.app/z-loud/coin-flip/) — Shiny halftone comic coin flipping with crisp chime & star glint.
-- [4-Pad SFX Board](https://shikaui.vercel.app/z-loud/drum-pad/) — Four comic pads triggering real recorded DON, BOOM, CLANG & GONG hits.
+- [4-Pad SFX Board](https://shikaui.vercel.app/z-loud/drum-pad/) — Four comic pads triggering synthesized DON, BOOM, CLANG & GONG hits.
 - [Live Keycap Row](https://shikaui.vercel.app/z-loud/kbd-combo/) — Interactive Ctrl + Shift + K keycaps reacting to click or keyboard press.
