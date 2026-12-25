@@ -66,11 +66,11 @@ function ribbonPoly(pts, opts = {}) {
     const a = samples[samples.length - 1], b = samples[samples.length - 2];
     const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
     const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.49;
-    const bristles = Math.max(7, Math.min(13, Math.round(a[2] / 18)));
-    const flare = clampBristle(a[2] / 180, 0.35, 1.3);
+    const bristles = Math.max(5, Math.min(9, Math.round(a[2] / 26)));
+    const flare = clampBristle(a[2] / 220, 0.22, 0.85);
     for (let k = 0; k < bristles; k++) {
-      const f = 0.9 - 1.8 * (k / (bristles - 1));
-      const ext = k % 2 === 0 ? (18 + rng() * 34) * flare : -(6 + rng() * 14) * flare;
+      const f = 0.88 - 1.76 * (k / (bristles - 1));
+      const ext = k % 2 === 0 ? (11 + rng() * 19) * flare : -(4 + rng() * 8) * flare;
       endCap.push([a[0] + nx * r0 * f + ux * ext, a[1] + ny * r0 * f + uy * ext]);
     }
   }
@@ -79,12 +79,12 @@ function ribbonPoly(pts, opts = {}) {
     const a = samples[0], b = samples[1];
     const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
     const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.5;
-    const bristles = Math.max(7, Math.min(11, Math.round(a[2] / 20)));
-    const flare = clampBristle(a[2] / 180, 0.35, 1.2);
+    const bristles = Math.max(5, Math.min(9, Math.round(a[2] / 28)));
+    const flare = clampBristle(a[2] / 220, 0.22, 0.8);
     for (let k = 0; k < bristles; k++) {
-      const f = -0.86 + 1.72 * (k / (bristles - 1));
-      const slant = f * 18 * flare;
-      const ext = k % 2 === 0 ? -(14 + rng() * 26) * flare : (4 + rng() * 12) * flare;
+      const f = -0.84 + 1.68 * (k / (bristles - 1));
+      const slant = f * 14 * flare;
+      const ext = k % 2 === 0 ? -(9 + rng() * 16) * flare : (3 + rng() * 8) * flare;
       startCap.push([a[0] + nx * r0 * f + ux * (slant + ext), a[1] + ny * r0 * f + uy * (slant + ext)]);
     }
   }
@@ -439,8 +439,8 @@ function makeNeedleRing(count, rInMin, rInMax, rOutMin, rOutMax, seed, stretchX 
   }
   return p;
 }
-PIECE.burstY = { p: makeNeedleRing(36, 156, 238, 290, 470, 911, 1.46, 0.78) };
-PIECE.burstK = { p: makeNeedleRing(38, 146, 224, 276, 446, 912, 1.42, 0.76) };
+PIECE.burstY = { p: makeNeedleRing(38, 144, 210, 248, 378, 911, 1.24, 0.76) };
+PIECE.burstK = { p: makeNeedleRing(40, 134, 198, 232, 356, 912, 1.20, 0.74) };
 function makeHole(spikes, rOuter, rInner, seed, stretchX = 1.38, stretchY = 0.84) {
   const rng = makeRng(seed);
   const p = new Path2D();
@@ -962,22 +962,22 @@ function spikes(g, x, y0, y1, len, n = 6) {
 
 // Unified 3-pass slanted comic ink rendering across every letter simultaneously:
 // Pass 0: bold accent offset shadow -> Pass 1: crisp white shared halo -> Pass 2: sumi black chisel ink
-function letters(g, list, off = 5.2, skew = -0.14) {
+function letters(g, list, off = 3.8, skew = -0.14) {
   for (const pass of [0, 1, 2]) {
     for (const l of list) {
-      const e = (l.e ?? 1) * clamp(l.s * 11, 0.38, 1) * (pass ? 1 : (l.y ?? 1));
+      const e = (l.e ?? 1) * clamp(l.s * 12, 0.34, 1) * (pass ? 1 : (l.y ?? 1));
       if (pass < 2 && e < 0.03) continue;
       const P = PIECE[l.k];
       if (!P) continue;
       g.save();
-      if (!pass) g.translate(off * e, off * 0.88 * e);
+      if (!pass) g.translate(off * e, off * 0.86 * e);
       l.m(g);
       if (skew) g.transform(1, 0, skew, 1, 0, 0);
       g.lineJoin = 'round';
       g.lineCap = 'round';
       if (pass < 2) {
         g.fillStyle = g.strokeStyle = pass ? PAPER : ZImpact.accent;
-        g.lineWidth = ((pass ? 6.6 : 4.8) * e) / Math.max(0.01, l.s);
+        g.lineWidth = ((pass ? 4.4 : 3.2) * e) / Math.max(0.01, l.s);
         g.stroke(P.p);
         g.fill(P.p);
       } else {
@@ -990,7 +990,7 @@ function letters(g, list, off = 5.2, skew = -0.14) {
 }
 
 const LIFT = { bar: 0.42, he: 0.1, pe: 0.1 };
-function row(gs, h, gap = -0.05) {
+function row(gs, h, gap = 0.018) {
   let x = 0;
   const r = gs.map((g) => {
     const k = Array.isArray(g) ? g[1] : 1;
@@ -1250,7 +1250,7 @@ const BASE_CSS = ':host{display:inline-block;position:relative;isolation:isolate
   'button,input,textarea{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;outline:none}' +
   'button{cursor:pointer;touch-action:manipulation}' +
   'button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid ' + INK + ';outline-offset:4px;border-radius:10px}' +
-  '.t,.zi-lbl,.zl-lbl{position:relative;z-index:1;font-weight:900;letter-spacing:-.01em;color:' + INK + ';paint-order:stroke fill;-webkit-text-stroke:4.5px var(--impact-page,' + CREAM + ')}';
+  '.t,.zi-lbl,.zl-lbl{position:relative;z-index:1;font-weight:900;letter-spacing:-.015em;color:' + INK + ';display:inline-flex;align-items:center;justify-content:center;gap:7px}';
 
 class CanvasStage extends HTMLElement {
   bleed = [200, 240, 200, 170];
@@ -1414,21 +1414,21 @@ class CanvasStage extends HTMLElement {
   }
   mark(k, o) { if (!reduced()) { this.fx.push({ k, t: 0, life: 0.36, ...o }); wake(this); } }
   marks(...ks) { for (const q of this.fx) if (ks.includes(q.k) && q.t > 0 && MARK[q.k]) MARK[q.k](this.g, q, q.t / q.life); }
-  slamWord(text, x, y, h = 58, opts = {}) {
+  slamWord(text, x, y, h = 50, opts = {}) {
     if (reduced()) return;
     const gs = textToGlyphs(text);
-    if (!gs.length) { this.words.push({ text, x, y, size: h * 0.65, vx: rnd(-24, 24), vy: -75, rot: rnd(-0.1, 0.1), t: 0, life: opts.life ?? 0.58 }); wake(this); return; }
-    const hh = h * ZImpact.scale, r = row(gs, hh, opts.gap ?? -0.05);
+    if (!gs.length) { this.words.push({ text, x, y, size: h * 0.65, vx: rnd(-20, 20), vy: -60, rot: rnd(-0.08, 0.08), t: 0, life: opts.life ?? 0.56 }); wake(this); return; }
+    const hh = Math.min(h, 58) * ZImpact.scale, r = row(gs, hh, opts.gap ?? 0.02);
     const gid = (this._gid = (this._gid || 0) + 1);
-    const x0 = x - r.w / 2, hold = opts.hold ?? 0.44, dir = opts.dir ?? 1;
+    const x0 = x - r.w / 2, hold = opts.hold ?? 0.48, dir = opts.dir ?? 1;
     r.forEach((q, i) => {
-      this.stand(q.g, x0 + q.x, y - q.lift * 0.35, q.h, {
-        delay: i * (opts.stagger ?? 0.044),
-        dur: opts.dur ?? 0.078,
-        from: opts.from ?? [dir * -12, -148],
-        tilt: opts.tilt ?? ((i - (r.length - 1) / 2) * 0.045),
-        kick: opts.kick ?? 0.68,
-        size: opts.size ?? 1.28,
+      this.stand(q.g, x0 + q.x, y - q.lift * 0.3, q.h, {
+        delay: i * (opts.stagger ?? 0.042),
+        dur: opts.dur ?? 0.072,
+        from: opts.from ?? [dir * -8, -104],
+        tilt: opts.tilt ?? ((i - (r.length - 1) / 2) * 0.035),
+        kick: opts.kick ?? 0.72,
+        size: opts.size ?? 1.24,
         bend: opts.bend,
         is: { gid, i },
         land: (s) => {
@@ -1437,7 +1437,7 @@ class CanvasStage extends HTMLElement {
         },
       });
     });
-    if (hold > 0) this._flings.push({ gid, t: r.length * (opts.stagger ?? 0.044) + hold, n: r.length, dir });
+    if (hold > 0) this._flings.push({ gid, t: r.length * (opts.stagger ?? 0.042) + hold, n: r.length, dir });
     wake(this);
   }
   popWord(text, x, y, size = 38, opts = {}) {
@@ -1449,7 +1449,7 @@ class CanvasStage extends HTMLElement {
     if (reduced()) return false;
     const norm = size > 4 ? size / 180 : size;
     const ok = ZImpact.clock - this.lastBurst > 0.95 && LV(0, 1) > 0.3;
-    const S = clamp(norm * 0.86, 0.24, 0.44) * LV(0.55, 1.12);
+    const S = clamp(norm * 0.68, 0.21, 0.35) * LV(0.55, 1.08);
     if (!ok) { this.stop = 0.025; return false; }
     this.lastBurst = ZImpact.clock; this.stop = hold;
     this.shake = Math.min(1.5, this.shake + LV(0, 1.3));
@@ -1510,7 +1510,7 @@ class CanvasStage extends HTMLElement {
           const group = this.st.filter((s) => s.gid === fl.gid);
           for (const s of group) {
             const k = fl.n > 1 ? s.i / (fl.n - 1) - 0.5 : 0;
-            this.throw(s, (k * 260 + rnd(-35, 35)) * fl.dir, -340 - rnd(0, 140), (k * 5 + rnd(-1.4, 1.4)) * fl.dir, { life: 0.72 });
+            this.throw(s, (k * 195 + rnd(-28, 28)) * fl.dir, -220 - rnd(0, 85), (k * 4.2 + rnd(-1.1, 1.1)) * fl.dir, { life: 0.62 });
           }
         }
       }
@@ -1562,13 +1562,13 @@ function define(tag, Cls) {
 class ImpactBookmark extends CanvasStage {
   static css = `:host{width:190px;height:52px}button{position:absolute;inset:0;width:100%;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px}`;
   bleed = [190, 170, 190, 130];
-  html() { return '<button type="button" aria-pressed="false"><span class="zl-lbl" id="tx">&#9734; Save Note</span></button>'; }
+  html() { return '<button type="button" aria-pressed="false"><span class="zi-lbl" id="tx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Save Note</span></button>'; }
   setup() {
     this.on = false; this.fill = this.spring(0, 260, 20); this.sq = this.spring(1, 520, 14);
     this.$('button').addEventListener('click', (e) => {
       wake(this); this.on = !this.on; this.fill.to = this.on ? 1 : 0; this.sq.x = 0.78;
       e.currentTarget.setAttribute('aria-pressed', String(this.on));
-      this.$('#tx').textContent = (this.on ? '\u2605 Saved' : '\u2606 Save Note');
+      this.$('#tx').innerHTML = this.on ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="2.2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Saved' : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Save Note';
       sfx(this.on ? 'switch' : 'drop', 0.7, this.on ? 0.95 : 1.15);
       if (this.on) { this.star(24, -4, 18); this.ticks(this.W / 2, 4, 36, 6); this.chips(this.W / 2, 4, 5, 0.65); this.puff(-4, 44, -44, -14, 22); this.puff(this.W + 4, 44, 44, -14, 22); this.slamWord('\u30ac\u30c1\u30c3', this.W / 2, 6, 54, { hold: 0.42 }); }
       else { this.slamWord('\u30b5\u30c3', this.W / 2, 4, 46, { dir: -1, hold: 0.28 }); }
@@ -1580,7 +1580,10 @@ class ImpactBookmark extends CanvasStage {
     g.save(); g.translate(W / 2, 26); g.scale(1 + (1 - this.sq.x) * 0.2, this.sq.x); g.translate(-W / 2, -26);
     const p = slab(0, 0, W, 52, 16);
     comicBox(g, p, 4.4);
-    if (this.fill.x > 0.02) { g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.globalAlpha = clamp(this.fill.x); g.fill(p); halftone(g, 0, 0, W, 52, (x, y) => this.fill.x * 0.55 * (y / 52)); g.restore(); }
+    g.save(); g.clip(p);
+    if (this.fill.x > 0.02) { g.fillStyle = ZImpact.accent; g.globalAlpha = clamp(this.fill.x); g.fill(p); g.globalAlpha = 1; halftone(g, 0, 0, W, 52, (x, y) => this.fill.x * 0.45 * (y / 52)); }
+    else { halftone(g, W * 0.54, 0, W, 52, (x, y) => 0.34 * (x / W + y / 52 - 0.88) * 2.2); }
+    g.restore();
     comicEdge(g, p); g.restore();
      
   }

@@ -318,9 +318,9 @@ h1 em{font-style:italic;color:var(--crimson)}
   position:relative;display:flex;flex-direction:column;min-width:0;
   border:1.5px solid var(--line);border-radius:18px;background:var(--surface);
   box-shadow:var(--shadow);overflow:visible;z-index:1;
-  transition:border-color .16s;
+  transition:border-color .14s,box-shadow .14s,transform .14s;
 }
-.card:hover,.card:focus-within{border-color:color-mix(in srgb,var(--text) 48%,transparent);z-index:45}
+.card:hover,.card:focus-within{border-color:var(--text);box-shadow:4px 4px 0 var(--gold);transform:translateY(-2px);z-index:45}
 .card[hidden],.sec-head[hidden],.grid[hidden],.sfx-bar[hidden]{display:none}
 .card-head{padding:15px 16px 0}
 .card h3{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:0;font:800 16px/1.2 ShikaGabarito,sans-serif;letter-spacing:-.01em}
@@ -335,11 +335,11 @@ h1 em{font-style:italic;color:var(--crimson)}
 
 .stage{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:224px;margin:14px 12px 0;padding:34px 14px;border-radius:13px;
+  min-height:224px;margin:14px 12px 0;padding:38px 14px 30px;border-radius:13px;
   background:var(--stage-bg);
-  background-image:radial-gradient(rgba(23,21,15,.08) 1px,transparent 1px);
+  background-image:radial-gradient(rgba(23,21,15,.075) 1px,transparent 1px);
   background-size:16px 16px;
-  border:1px solid rgba(23,21,15,.09);
+  border:1.5px solid rgba(23,21,15,.1);
   color:#17150f;overflow:visible;position:relative;
 }
 .card.tall .stage{min-height:310px;padding:28px 14px}

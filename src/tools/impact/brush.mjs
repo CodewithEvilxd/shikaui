@@ -64,11 +64,11 @@ function ribbonPoly(pts, opts = {}) {
     const a = samples[samples.length - 1], b = samples[samples.length - 2];
     const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
     const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.49;
-    const bristles = Math.max(7, Math.min(13, Math.round(a[2] / 18)));
-    const flare = clampBristle(a[2] / 180, 0.35, 1.3);
+    const bristles = Math.max(5, Math.min(9, Math.round(a[2] / 26)));
+    const flare = clampBristle(a[2] / 220, 0.22, 0.85);
     for (let k = 0; k < bristles; k++) {
-      const f = 0.9 - 1.8 * (k / (bristles - 1));
-      const ext = k % 2 === 0 ? (18 + rng() * 34) * flare : -(6 + rng() * 14) * flare;
+      const f = 0.88 - 1.76 * (k / (bristles - 1));
+      const ext = k % 2 === 0 ? (11 + rng() * 19) * flare : -(4 + rng() * 8) * flare;
       endCap.push([a[0] + nx * r0 * f + ux * ext, a[1] + ny * r0 * f + uy * ext]);
     }
   }
@@ -77,12 +77,12 @@ function ribbonPoly(pts, opts = {}) {
     const a = samples[0], b = samples[1];
     const tx = a[0] - b[0], ty = a[1] - b[1], tl = Math.hypot(tx, ty) || 1;
     const ux = tx / tl, uy = ty / tl, nx = -uy, ny = ux, r0 = a[2] * 0.5;
-    const bristles = Math.max(7, Math.min(11, Math.round(a[2] / 20)));
-    const flare = clampBristle(a[2] / 180, 0.35, 1.2);
+    const bristles = Math.max(5, Math.min(9, Math.round(a[2] / 28)));
+    const flare = clampBristle(a[2] / 220, 0.22, 0.8);
     for (let k = 0; k < bristles; k++) {
-      const f = -0.86 + 1.72 * (k / (bristles - 1));
-      const slant = f * 18 * flare;
-      const ext = k % 2 === 0 ? -(14 + rng() * 26) * flare : (4 + rng() * 12) * flare;
+      const f = -0.84 + 1.68 * (k / (bristles - 1));
+      const slant = f * 14 * flare;
+      const ext = k % 2 === 0 ? -(9 + rng() * 16) * flare : (3 + rng() * 8) * flare;
       startCap.push([a[0] + nx * r0 * f + ux * (slant + ext), a[1] + ny * r0 * f + uy * (slant + ext)]);
     }
   }
@@ -437,8 +437,8 @@ function makeNeedleRing(count, rInMin, rInMax, rOutMin, rOutMax, seed, stretchX 
   }
   return p;
 }
-PIECE.burstY = { p: makeNeedleRing(36, 156, 238, 290, 470, 911, 1.46, 0.78) };
-PIECE.burstK = { p: makeNeedleRing(38, 146, 224, 276, 446, 912, 1.42, 0.76) };
+PIECE.burstY = { p: makeNeedleRing(38, 144, 210, 248, 378, 911, 1.24, 0.76) };
+PIECE.burstK = { p: makeNeedleRing(40, 134, 198, 232, 356, 912, 1.20, 0.74) };
 function makeHole(spikes, rOuter, rInner, seed, stretchX = 1.38, stretchY = 0.84) {
   const rng = makeRng(seed);
   const p = new Path2D();

@@ -315,8 +315,7 @@ class ImpactConfetti extends CanvasStage {
   paint(g) {
     const W = this.W;
     g.save(); g.translate(W / 2, 27); g.scale(this.pop.x, this.pop.x); g.translate(-W / 2, -27);
-    const p = slab(0, 0, W, 54, 18); comicBox(g, p, 4.6); g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); halftone(g, 0, 0, W, 54, (x, y) => 0.48 * (y / 54)); g.restore(); comicEdge(g, p); g.restore();
-     
+    const p = slab(0, 0, W, 54, 18); comicBox(g, p, 4.6); g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); halftone(g, 0, 26, W, 54, (x, y) => 0.38 * ((y - 26) / 28)); g.restore(); comicEdge(g, p); g.restore();
   }
 }
 define('impact-confetti', ImpactConfetti);`,
@@ -601,25 +600,31 @@ define('impact-stopwatch', ImpactStopwatch);`,
 class ImpactDice extends CanvasStage {
   static css = \`:host{width:96px;height:96px}button{position:absolute;inset:0;z-index:2;font:900 36px/1 \${FONT}}\`;
   bleed = [140, 140, 140, 130];
-  html() { return '<button type="button"><span id="n">6</span></button>'; }
+  html() { return '<button type="button" aria-label="Roll die"></button>'; }
   setup() {
-    this.hop = this.spring(0, 420, 12); this.rot = this.spring(0, 320, 11);
+    this.v = 6; this.hop = this.spring(0, 420, 12); this.rot = this.spring(0, 320, 11);
     this.$('button').addEventListener('click', () => {
-      wake(this); const v = 1 + Math.floor(Math.random() * 6); this.$('#n').textContent = v;
+      wake(this); const v = 1 + Math.floor(Math.random() * 6); this.v = v;
       this.hop.v = -340; this.rot.x = rnd(-1.1, 1.1); this.rot.to = 0;
       sfx('don', 0.72, 0.9 + v * 0.06); this.chips(48, 86, 7, 0.78);
       this.puff(-2, 82, -46, -14, 24); this.puff(98, 82, 46, -14, 24);
       this.ticks(48, 48, 42, 7);
       if (v === 6) { this.burst(48, 48, 82); this.star(84, 8, 20); }
-      this.slamWord('ドン!', 48, 4, 54, { hold: 0.4 });
+      this.slamWord('ドン!', 48, 4, 52, { hold: 0.4 });
       this.emit('roll', { value: v }); wake(this);
     });
   }
   paint(g) {
+    const PIPS = { 1:[[0,0]], 2:[[-18,-18],[18,18]], 3:[[-18,-18],[0,0],[18,18]], 4:[[-18,-18],[18,-18],[-18,18],[18,18]], 5:[[-18,-18],[18,-18],[0,0],[-18,18],[18,18]], 6:[[-18,-18],[18,-18],[-18,0],[18,0],[-18,18],[18,18]] };
     g.save(); g.translate(48, 48 + this.hop.x * 0.08); g.rotate(this.rot.x); g.translate(-48, -48);
     const p = slab(12, 12, 72, 72, 18); comicBox(g, p, 4.6);
-    g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.globalAlpha = 0.25; g.fill(p); g.globalAlpha = 1; halftone(g, 12, 12, 84, 84, (x, y) => 0.45 * (y / 84)); g.restore();
-    comicEdge(g, p); g.restore();  
+    g.save(); g.clip(p); halftone(g, 12, 44, 84, 84, (x, y) => 0.42 * ((y - 44) / 40)); g.restore();
+    comicEdge(g, p);
+    for (const [px, py] of PIPS[this.v || 6]) {
+      g.beginPath(); g.arc(48 + px, 48 + py, this.v === 1 ? 8.5 : 6.2, 0, TAU);
+      g.fillStyle = this.v === 6 ? INK : INK; g.fill();
+    }
+    g.restore();
   }
 }
 define('impact-dice', ImpactDice);`,
@@ -648,7 +653,8 @@ class ImpactCoinFlip extends CanvasStage {
   paint(g) {
     g.save(); g.translate(48, 48 + this.hop.x * 0.08); g.scale(this.sp.x, 1); g.translate(-48, -48);
     const p = slab(10, 10, 76, 76, 38); comicBox(g, p, 4.4);
-    g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); halftone(g, 10, 10, 86, 86, (x, y) => 0.45 * (y / 86)); g.restore();
+    g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); halftone(g, 10, 10, 86, 86, (x, y) => 0.36 * (y / 86)); g.restore();
+    g.save(); g.strokeStyle = INK; g.lineWidth = 2; g.setLineDash([4, 4]); g.beginPath(); g.arc(48, 48, 30, 0, TAU); g.stroke(); g.restore();
     comicEdge(g, p); g.restore(); 
   }
 }
@@ -712,8 +718,10 @@ class ImpactKbdCombo extends CanvasStage {
   paint(g) {
     const pos = [[0,62],[80,66],[164,56]];
     pos.forEach(([x,w],i) => {
-      const y = this.kp[i].x, p = slab(x, 6 + y, w, 38, 10);
-      comicBox(g, p, 4 - y * 0.6); if (y > 0.3) { g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); g.restore(); } comicEdge(g, p, 2.8);
+      const y = this.kp[i].x, lip = slab(x, 12, w, 38, 10);
+      g.fillStyle = INK; g.fill(lip);
+      const p = slab(x, 6 + y, w, 36, 10);
+      comicBox(g, p, 0); if (y > 0.3) { g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); g.restore(); } comicEdge(g, p, 2.8);
     });
   }
 }

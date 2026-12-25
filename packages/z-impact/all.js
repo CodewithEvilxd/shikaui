@@ -1699,9 +1699,9 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 class ImpactCopy extends CanvasStage {
   static css = `:host{width:200px;height:54px}button{position:absolute;inset:0;width:100%;z-index:1;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}`;
   bleed = [240, 220, 240, 140];
-  html() { return '<button type="button"><span class="zl-lbl"><slot>Copy</slot></span></button>'; }
+  html() { return '<button type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="zi-lbl"><slot>Copy</slot></span></button>'; }
   setup() {
-    this.btn = this.$('button'); this.txt = this.$('.zl-lbl');
+    this.btn = this.$('button'); this.txt = this.$('.zi-lbl');
     this.off = this.spring(4.4, 900, 34); this.pop = this.spring(1, 450, 14);
     this.rope = new ElasticBand(this.W || 240, 24);
     this.tone = this.spring(0, 180, 18); this.copied = 0; this.orig = this.textContent.trim() || 'Copy';
@@ -1734,7 +1734,10 @@ class ImpactCopy extends CanvasStage {
     g.save(); g.translate(W / 2 + dx, 27 + dy); g.scale(this.pop.x, this.pop.x); g.translate(-W / 2, -27);
     const p = slab(0, 0, W, 54, 16, (x) => this.rope.at(x));
     comicBox(g, p, off);
-    if (this.tone.x > 0.04) { g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.globalAlpha = clamp(this.tone.x * 0.85); g.fill(p); halftone(g, 0, 0, W, 54, (x, y) => this.tone.x * (y / 54)); g.restore(); }
+    g.save(); g.clip(p);
+    if (this.tone.x > 0.04) { g.fillStyle = ZImpact.accent; g.globalAlpha = clamp(this.tone.x * 0.85); g.fill(p); g.globalAlpha = 1; halftone(g, 0, 0, W, 54, (x, y) => this.tone.x * (y / 54)); }
+    else { halftone(g, W * 0.52, 0, W, 54, (x, y) => 0.36 * (x / W + y / 54 - 0.85) * 2.2); }
+    g.restore();
     comicEdge(g, p); g.restore();
       
   }
@@ -1749,9 +1752,9 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 class ImpactHoldConfirm extends CanvasStage {
   static css = `:host{width:220px;height:56px}button{position:absolute;inset:0;width:100%;z-index:1;border-radius:18px;display:grid;place-items:center}`;
   bleed = [260, 260, 260, 160];
-  html() { return '<button type="button"><span class="zl-lbl"><slot>Hold to Fire</slot></span></button>'; }
+  html() { return '<button type="button"><span class="zi-lbl"><slot>Hold to Fire</slot></span></button>'; }
   setup() {
-    this.btn = this.$('button'); this.txt = this.$('.zl-lbl'); this.base = this.textContent.trim() || 'Hold to Fire';
+    this.btn = this.$('button'); this.txt = this.$('.zi-lbl'); this.base = this.textContent.trim() || 'Hold to Fire';
     this.p = 0; this.held = false; this.done = 0; this.lastLabel = '';
     this.pop = this.spring(1, 460, 14); this.rope = new ElasticBand(this.W || 240, 24);
     const setLbl = (s) => { if (this.lastLabel !== s) { this.lastLabel = s; this.txt.textContent = s; } };
@@ -1814,12 +1817,14 @@ class ImpactHoldConfirm extends CanvasStage {
     g.save(); g.translate(W / 2 + Math.sin(t * 77) * j, 28 + Math.cos(t * 63) * j); g.scale(this.pop.x, this.pop.x); g.translate(-W / 2, -28);
     const p = slab(0, 0, W, 56, 18, (x) => this.rope.at(x));
     comicBox(g, p, this.held ? 1.8 : 4.6);
+    g.save(); g.clip(p);
     if (this.p > 0.01 || this.done > 0) {
-      g.save(); g.clip(p);
       g.fillStyle = ZImpact.accent; g.fillRect(0, 0, W * (this.done > 0 ? 1 : this.p), 56);
-      halftone(g, 0, 0, W * (this.done > 0 ? 1 : this.p), 56, (x, y) => 0.78 * (y / 56 + 0.15));
-      g.restore();
+      halftone(g, 0, 0, W * (this.done > 0 ? 1 : this.p), 56, (x, y) => 0.62 * (y / 56 + 0.1));
+    } else {
+      halftone(g, W * 0.56, 0, W, 56, (x, y) => 0.36 * (x / W + y / 56 - 0.9) * 2.2);
     }
+    g.restore();
     comicEdge(g, p); g.restore();
      
   }
@@ -1911,7 +1916,7 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 class ImpactUndoBtn extends CanvasStage {
   static css = `:host{width:170px;height:52px}button{position:absolute;inset:0;width:100%;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:16px}`;
   bleed = [220, 140, 220, 130];
-  html() { return '<button type="button"><span class="zl-lbl">&#8634; Undo <span id="n">3</span></span></button>'; }
+  html() { return '<button type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span class="zi-lbl">Undo <span id="n">3</span></span></button>'; }
   setup() {
     this.left = 3; this.off = this.spring(4.2, 900, 32); this.sh = this.spring(0, 620, 18);
     this.$('button').addEventListener('click', () => {
@@ -1931,7 +1936,9 @@ class ImpactUndoBtn extends CanvasStage {
   }
   paint(g) {
     const W = this.W, dx = this.sh.x, p = slab(dx, 0, W, 52, 16);
-    comicBox(g, p, this.off.x); comicEdge(g, p);
+    comicBox(g, p, this.off.x);
+    g.save(); g.clip(p); halftone(g, W * 0.5, 0, W, 52, (x, y) => 0.34 * (x / W + y / 52 - 0.85) * 2.2); g.restore();
+    comicEdge(g, p);
      
   }
 }
@@ -1945,7 +1952,7 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 class ImpactDownload extends CanvasStage {
   static css = `:host{width:210px;height:54px}button{position:absolute;inset:0;width:100%;z-index:1;border-radius:16px;display:grid;place-items:center}`;
   bleed = [220, 180, 220, 150];
-  html() { return '<button type="button"><span class="zl-lbl" id="tx">&#8595; Download</span></button>'; }
+  html() { return '<button type="button"><span class="zi-lbl" id="tx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Download</span></button>'; }
   setup() {
     this.p = 0; this.run = false; this.pop = this.spring(1, 460, 15); this.rope = new ElasticBand(this.W || 240, 24);
     this.$('button').addEventListener('click', () => {
@@ -1989,9 +1996,9 @@ define('impact-download', ImpactDownload);
 const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeOut, easeIn, rnd, esc, reduced, LV, ZImpact, ensureAudio, sfx, hum, Spring, Rope, ElasticBand, slab, box, comicBox, edge, comicEdge, dots, halftone, lens, spikes, letters, row, put, hush, drawMangaWord, GLYPH, PIECE, DASH_POLYS, wake, CanvasStage, define } = window.ZImpactKit;
 
 class ImpactShare extends CanvasStage {
-  static css = `:host{width:190px;height:52px}button{position:absolute;inset:0;width:100%;z-index:1;border-radius:16px;display:grid;place-items:center}`;
+  static css = `:host{width:190px;height:52px}button{position:absolute;inset:0;width:100%;z-index:1;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px}`;
   bleed = [220, 200, 220, 150];
-  html() { return '<button type="button"><span class="zl-lbl" id="tx"><slot>Share Link</slot></span></button>'; }
+  html() { return '<button type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="zi-lbl" id="tx"><slot>Share Link</slot></span></button>'; }
   setup() {
     this.pop = this.spring(1, 500, 14);
     this.$('button').addEventListener('click', async () => {
@@ -2014,7 +2021,9 @@ class ImpactShare extends CanvasStage {
     const W = this.W;
     g.save(); g.translate(W / 2, 26); g.scale(this.pop.x, this.pop.x); g.translate(-W / 2, -26);
     const p = slab(0, 0, W, 52, 16);
-    comicBox(g, p, 4.4); comicEdge(g, p); g.restore();
+    comicBox(g, p, 4.4);
+    g.save(); g.clip(p); halftone(g, W * 0.52, 0, W, 52, (x, y) => 0.36 * (x / W + y / 52 - 0.88) * 2.2); g.restore();
+    comicEdge(g, p); g.restore();
     
   }
 }
@@ -2028,7 +2037,7 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 class ImpactRefresh extends CanvasStage {
   static css = `:host{width:64px;height:64px}button{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900}`;
   bleed = [150, 150, 150, 150];
-  html() { return '<button type="button" aria-label="Reload"><span id="ic" style="display:inline-block;transition:transform .48s cubic-bezier(.25,1.5,.4,1)">&#8635;</span></button>'; }
+  html() { return '<button type="button" aria-label="Reload"><span id="ic" style="display:inline-flex;transition:transform .48s cubic-bezier(.25,1.5,.4,1)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span></button>'; }
   setup() {
     this.rot = 0; this.pop = this.spring(1, 500, 14);
     this.$('button').addEventListener('click', () => {
@@ -2059,13 +2068,13 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 class ImpactBookmark extends CanvasStage {
   static css = `:host{width:190px;height:52px}button{position:absolute;inset:0;width:100%;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px}`;
   bleed = [190, 170, 190, 130];
-  html() { return '<button type="button" aria-pressed="false"><span class="zl-lbl" id="tx">&#9734; Save Note</span></button>'; }
+  html() { return '<button type="button" aria-pressed="false"><span class="zi-lbl" id="tx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Save Note</span></button>'; }
   setup() {
     this.on = false; this.fill = this.spring(0, 260, 20); this.sq = this.spring(1, 520, 14);
     this.$('button').addEventListener('click', (e) => {
       wake(this); this.on = !this.on; this.fill.to = this.on ? 1 : 0; this.sq.x = 0.78;
       e.currentTarget.setAttribute('aria-pressed', String(this.on));
-      this.$('#tx').textContent = (this.on ? '\u2605 Saved' : '\u2606 Save Note');
+      this.$('#tx').innerHTML = this.on ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="2.2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Saved' : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Save Note';
       sfx(this.on ? 'switch' : 'drop', 0.7, this.on ? 0.95 : 1.15);
       if (this.on) { this.star(24, -4, 18); this.ticks(this.W / 2, 4, 36, 6); this.chips(this.W / 2, 4, 5, 0.65); this.puff(-4, 44, -44, -14, 22); this.puff(this.W + 4, 44, 44, -14, 22); this.slamWord('\u30ac\u30c1\u30c3', this.W / 2, 6, 54, { hold: 0.42 }); }
       else { this.slamWord('\u30b5\u30c3', this.W / 2, 4, 46, { dir: -1, hold: 0.28 }); }
@@ -2077,7 +2086,10 @@ class ImpactBookmark extends CanvasStage {
     g.save(); g.translate(W / 2, 26); g.scale(1 + (1 - this.sq.x) * 0.2, this.sq.x); g.translate(-W / 2, -26);
     const p = slab(0, 0, W, 52, 16);
     comicBox(g, p, 4.4);
-    if (this.fill.x > 0.02) { g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.globalAlpha = clamp(this.fill.x); g.fill(p); halftone(g, 0, 0, W, 52, (x, y) => this.fill.x * 0.55 * (y / 52)); g.restore(); }
+    g.save(); g.clip(p);
+    if (this.fill.x > 0.02) { g.fillStyle = ZImpact.accent; g.globalAlpha = clamp(this.fill.x); g.fill(p); g.globalAlpha = 1; halftone(g, 0, 0, W, 52, (x, y) => this.fill.x * 0.45 * (y / 52)); }
+    else { halftone(g, W * 0.54, 0, W, 52, (x, y) => 0.34 * (x / W + y / 52 - 0.88) * 2.2); }
+    g.restore();
     comicEdge(g, p); g.restore();
      
   }
@@ -2092,7 +2104,7 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 class ImpactUpvote extends CanvasStage {
   static css = `:host{width:136px;height:52px}button{position:absolute;inset:0;width:100%;z-index:1;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-variant-numeric:tabular-nums}`;
   bleed = [150, 170, 150, 120];
-  html() { return '<button type="button" aria-pressed="false"><span class="zl-lbl">&#9650; <span id="n">42</span></span></button>'; }
+  html() { return '<button type="button" aria-pressed="false"><span class="zi-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l9 14H3z"/></svg> <span id="n">42</span></span></button>'; }
   setup() {
     this.on = false; this.n = Number(this.attr('value', 42)); this.$('#n').textContent = this.n;
     this.hop = this.spring(0, 560, 15);
@@ -2125,7 +2137,7 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 class ImpactSearch extends CanvasStage {
   static css = `:host{width:290px;height:52px}.row{position:relative;z-index:2;display:grid;grid-template-columns:36px 1fr 40px;align-items:center;height:52px;padding:0 6px}input{height:40px;font-size:15px;font-weight:700;padding:0 4px}.cl{width:34px;height:34px;border-radius:50%;font-weight:900;font-size:16px}.cl[hidden]{display:none}`;
   bleed = [160, 140, 160, 120];
-  html() { return '<div class="row"><span style="text-align:center;font-weight:900">&#9906;</span><input type="search" id="q" placeholder="' + esc(this.attr('placeholder', 'Search...')) + '"><button class="cl" id="cl" type="button" hidden>&#215;</button></div>'; }
+  html() { return '<div class="row"><span style="display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input type="search" id="q" placeholder="' + esc(this.attr('placeholder', 'Search...')) + '"><button class="cl" id="cl" type="button" hidden>&#215;</button></div>'; }
   setup() {
     this.rope = new ElasticBand(this.W || 240, 24);
     const q = this.$('#q'), cl = this.$('#cl');
@@ -2148,7 +2160,9 @@ class ImpactSearch extends CanvasStage {
   step(dt) { return this.rope.step(dt); }
   paint(g) {
     const W = this.W, p = slab(0, 0, W, 52, 16, (x) => this.rope.at(x));
-    comicBox(g, p, 4.2); comicEdge(g, p); 
+    comicBox(g, p, 4.2);
+    g.save(); g.clip(p); halftone(g, W * 0.62, 0, W, 52, (x, y) => 0.34 * (x / W + y / 52 - 0.92) * 2.2); g.restore();
+    comicEdge(g, p); 
   }
 }
 define('impact-search', ImpactSearch);
@@ -2920,8 +2934,7 @@ class ImpactConfetti extends CanvasStage {
   paint(g) {
     const W = this.W;
     g.save(); g.translate(W / 2, 27); g.scale(this.pop.x, this.pop.x); g.translate(-W / 2, -27);
-    const p = slab(0, 0, W, 54, 18); comicBox(g, p, 4.6); g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); halftone(g, 0, 0, W, 54, (x, y) => 0.48 * (y / 54)); g.restore(); comicEdge(g, p); g.restore();
-     
+    const p = slab(0, 0, W, 54, 18); comicBox(g, p, 4.6); g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); halftone(g, 0, 26, W, 54, (x, y) => 0.38 * ((y - 26) / 28)); g.restore(); comicEdge(g, p); g.restore();
   }
 }
 define('impact-confetti', ImpactConfetti);
@@ -3195,25 +3208,31 @@ const { INK, PAPER, CREAM, SOFT, RULE, LINE, TAU, FONT, MONO, clamp, lerp, easeO
 class ImpactDice extends CanvasStage {
   static css = `:host{width:96px;height:96px}button{position:absolute;inset:0;z-index:2;font:900 36px/1 ${FONT}}`;
   bleed = [140, 140, 140, 130];
-  html() { return '<button type="button"><span id="n">6</span></button>'; }
+  html() { return '<button type="button" aria-label="Roll die"></button>'; }
   setup() {
-    this.hop = this.spring(0, 420, 12); this.rot = this.spring(0, 320, 11);
+    this.v = 6; this.hop = this.spring(0, 420, 12); this.rot = this.spring(0, 320, 11);
     this.$('button').addEventListener('click', () => {
-      wake(this); const v = 1 + Math.floor(Math.random() * 6); this.$('#n').textContent = v;
+      wake(this); const v = 1 + Math.floor(Math.random() * 6); this.v = v;
       this.hop.v = -340; this.rot.x = rnd(-1.1, 1.1); this.rot.to = 0;
       sfx('don', 0.72, 0.9 + v * 0.06); this.chips(48, 86, 7, 0.78);
       this.puff(-2, 82, -46, -14, 24); this.puff(98, 82, 46, -14, 24);
       this.ticks(48, 48, 42, 7);
       if (v === 6) { this.burst(48, 48, 82); this.star(84, 8, 20); }
-      this.slamWord('\u30c9\u30f3!', 48, 4, 54, { hold: 0.4 });
+      this.slamWord('\u30c9\u30f3!', 48, 4, 52, { hold: 0.4 });
       this.emit('roll', { value: v }); wake(this);
     });
   }
   paint(g) {
+    const PIPS = { 1:[[0,0]], 2:[[-18,-18],[18,18]], 3:[[-18,-18],[0,0],[18,18]], 4:[[-18,-18],[18,-18],[-18,18],[18,18]], 5:[[-18,-18],[18,-18],[0,0],[-18,18],[18,18]], 6:[[-18,-18],[18,-18],[-18,0],[18,0],[-18,18],[18,18]] };
     g.save(); g.translate(48, 48 + this.hop.x * 0.08); g.rotate(this.rot.x); g.translate(-48, -48);
     const p = slab(12, 12, 72, 72, 18); comicBox(g, p, 4.6);
-    g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.globalAlpha = 0.25; g.fill(p); g.globalAlpha = 1; halftone(g, 12, 12, 84, 84, (x, y) => 0.45 * (y / 84)); g.restore();
-    comicEdge(g, p); g.restore();  
+    g.save(); g.clip(p); halftone(g, 12, 44, 84, 84, (x, y) => 0.42 * ((y - 44) / 40)); g.restore();
+    comicEdge(g, p);
+    for (const [px, py] of PIPS[this.v || 6]) {
+      g.beginPath(); g.arc(48 + px, 48 + py, this.v === 1 ? 8.5 : 6.2, 0, TAU);
+      g.fillStyle = this.v === 6 ? INK : INK; g.fill();
+    }
+    g.restore();
   }
 }
 define('impact-dice', ImpactDice);
@@ -3241,7 +3260,8 @@ class ImpactCoinFlip extends CanvasStage {
   paint(g) {
     g.save(); g.translate(48, 48 + this.hop.x * 0.08); g.scale(this.sp.x, 1); g.translate(-48, -48);
     const p = slab(10, 10, 76, 76, 38); comicBox(g, p, 4.4);
-    g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); halftone(g, 10, 10, 86, 86, (x, y) => 0.45 * (y / 86)); g.restore();
+    g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); halftone(g, 10, 10, 86, 86, (x, y) => 0.36 * (y / 86)); g.restore();
+    g.save(); g.strokeStyle = INK; g.lineWidth = 2; g.setLineDash([4, 4]); g.beginPath(); g.arc(48, 48, 30, 0, TAU); g.stroke(); g.restore();
     comicEdge(g, p); g.restore(); 
   }
 }
@@ -3303,8 +3323,10 @@ class ImpactKbdCombo extends CanvasStage {
   paint(g) {
     const pos = [[0,62],[80,66],[164,56]];
     pos.forEach(([x,w],i) => {
-      const y = this.kp[i].x, p = slab(x, 6 + y, w, 38, 10);
-      comicBox(g, p, 4 - y * 0.6); if (y > 0.3) { g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); g.restore(); } comicEdge(g, p, 2.8);
+      const y = this.kp[i].x, lip = slab(x, 12, w, 38, 10);
+      g.fillStyle = INK; g.fill(lip);
+      const p = slab(x, 6 + y, w, 36, 10);
+      comicBox(g, p, 0); if (y > 0.3) { g.save(); g.clip(p); g.fillStyle = ZImpact.accent; g.fill(p); g.restore(); } comicEdge(g, p, 2.8);
     });
   }
 }
