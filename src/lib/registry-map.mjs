@@ -5670,7 +5670,7 @@ export const REGISTRY_MAP = {
   "z-impact-volume-bars": {
     "name": "z-impact-volume-bars",
     "type": "registry:file",
-    "title": "Impactness Steps",
+    "title": "Impact Steps",
     "description": "Interactive 6-step speaker impact ramp with pitch-scaled clicks.",
     "author": "codewithevilxd <https://github.com/codewithevilxd>",
     "categories": [

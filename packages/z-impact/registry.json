@@ -669,7 +669,7 @@
     {
       "name": "z-impact-volume-bars",
       "type": "registry:component",
-      "title": "Impactness Steps",
+      "title": "Impact Steps",
       "description": "Interactive 6-step speaker impact ramp with pitch-scaled clicks.",
       "author": "codewithevilxd <https://github.com/codewithevilxd>",
       "files": [

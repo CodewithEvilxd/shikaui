@@ -565,7 +565,7 @@ const CHAR_MAP = {
   'ゴ': 'go', 'コ': 'ko', 'レ': 're', 'サ': 'sa', 'シ': 'shi', 'ジ': 'ji',
   'ポ': 'po', 'ホ': 'ho', 'ボ': 'bo', 'ペ': 'pe', 'ヘ': 'he', 'パ': 'pa', 'ハ': 'ha', 'バ': 'ba',
   'ク': 'ku', 'グ': 'gu', 'ル': 'ru', 'ラ': 'ra', 'ス': 'su', 'ズ': 'zu',
-  'ヒ': 'hi', 'ビ': 'bi', 'ピ': 'pi', 'ヨ': 'yo', 'ヤ': 'ya', 'ユ': 'yu',
+  'ヒ': 'hi', 'ビ': 'bi', 'ピ': 'pi', 'ヨ': 'yo', 'ョ': 'yo', 'ヤ': 'ya', 'ャ': 'ya', 'ユ': 'yu', 'ュ': 'yu',
   'キ': 'ki', 'リ': 'ri', 'ワ': 'wa', 'ソ': 'so', 'フ': 'hu', 'ブ': 'bu', 'ロ': 'ro',
   '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
 };
@@ -573,7 +573,10 @@ function textToGlyphs(text) {
   const out = [];
   for (const ch of String(text || '')) {
     const mapped = CHAR_MAP[ch];
-    if (mapped && GLYPH[mapped]) out.push(mapped === 'tu' ? ['tu', 0.8] : mapped === 'yu' ? ['yu', 0.78] : mapped);
+    if (!mapped || !GLYPH[mapped]) continue;
+    if (ch === 'ッ' || ch === 'ャ' || ch === 'ュ' || ch === 'ョ') out.push([mapped, 0.68]);
+    else if (mapped === 'yu') out.push([mapped, 0.78]);
+    else out.push(mapped);
   }
   return out;
 }
@@ -758,7 +761,7 @@ const BASE_CSS = ':host{display:inline-block;position:relative;isolation:isolate
   'button,input,textarea{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;outline:none}' +
   'button{cursor:pointer;touch-action:manipulation}' +
   'button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid ' + INK + ';outline-offset:4px;border-radius:10px}' +
-  '.t,.zi-lbl{position:relative;z-index:1;font-weight:900;letter-spacing:-.01em;paint-order:stroke;-webkit-text-stroke:6px var(--impact-page,' + CREAM + ')}';
+  '.t,.zi-lbl,.zl-lbl{position:relative;z-index:1;font-weight:900;letter-spacing:-.01em;color:' + INK + ';paint-order:stroke fill;-webkit-text-stroke:4.5px var(--impact-page,' + CREAM + ')}';
 
 class CanvasStage extends HTMLElement {
   bleed = [200, 240, 200, 170];
@@ -779,6 +782,7 @@ class CanvasStage extends HTMLElement {
     this.deb = [];
     this.chipsArr = [];
     this.words = [];
+    this._flings = [];
     this.stop = 0;
     this.shake = 0;
     this.lastBurst = -9;
@@ -921,12 +925,37 @@ class CanvasStage extends HTMLElement {
   }
   mark(k, o) { if (!reduced()) { this.fx.push({ k, t: 0, life: 0.36, ...o }); wake(this); } }
   marks(...ks) { for (const q of this.fx) if (ks.includes(q.k) && q.t > 0 && MARK[q.k]) MARK[q.k](this.g, q, q.t / q.life); }
-  popWord(text, x, y, size = 38, opts = {}) {
+  slamWord(text, x, y, h = 58, opts = {}) {
     if (reduced()) return;
     const gs = textToGlyphs(text);
-    if (gs.length) this.mark('word', { g: gs, x, y: y + size * 0.5, h: size * 1.48 * ZImpact.scale, vx: opts.vx ?? rnd(-24, 24), rot: opts.rot ?? rnd(-0.1, 0.1), life: opts.life ?? 0.58 });
-    else { this.words.push({ text, x, y, size, vx: opts.vx ?? rnd(-24, 24), vy: opts.vy ?? -75, rot: opts.rot ?? rnd(-0.12, 0.12), t: 0, life: opts.life ?? 0.58 }); wake(this); }
+    if (!gs.length) { this.words.push({ text, x, y, size: h * 0.65, vx: rnd(-24, 24), vy: -75, rot: rnd(-0.1, 0.1), t: 0, life: opts.life ?? 0.58 }); wake(this); return; }
+    const hh = h * ZImpact.scale, r = row(gs, hh, opts.gap ?? -0.05);
+    const gid = (this._gid = (this._gid || 0) + 1);
+    const x0 = x - r.w / 2, hold = opts.hold ?? 0.44, dir = opts.dir ?? 1;
+    r.forEach((q, i) => {
+      this.stand(q.g, x0 + q.x, y - q.lift * 0.35, q.h, {
+        delay: i * (opts.stagger ?? 0.044),
+        dur: opts.dur ?? 0.078,
+        from: opts.from ?? [dir * -12, -148],
+        tilt: opts.tilt ?? ((i - (r.length - 1) / 2) * 0.045),
+        kick: opts.kick ?? 0.68,
+        size: opts.size ?? 1.28,
+        bend: opts.bend,
+        is: { gid, i },
+        land: (s) => {
+          if (opts.onLand) opts.onLand(s, i, r.length);
+          else if (i === 0 && opts.dent && this.rope?.dent) this.rope.dent(x, opts.dent, 42);
+        },
+      });
+    });
+    if (hold > 0) this._flings.push({ gid, t: r.length * (opts.stagger ?? 0.044) + hold, n: r.length, dir });
+    wake(this);
   }
+  popWord(text, x, y, size = 38, opts = {}) {
+    if (reduced()) return;
+    this.slamWord(text, x, y + size * 0.32, size * 1.42, opts);
+  }
+  arcs(x, y, rx = 38, ry = 32) { this.mark('arcs', { x, y, rx, ry, life: 0.36 }); }
   burst(x, y, size = 0.48, hold = 0.065) {
     if (reduced()) return false;
     const norm = size > 4 ? size / 180 : size;
@@ -985,6 +1014,19 @@ class CanvasStage extends HTMLElement {
       if (!s.down && s.t >= 0) { s.down = true; s.sq.x = reduced() ? 1 : s.kick; if (s.size !== 1 && !reduced()) s.big.x = s.size; s.land?.(s); }
       if (s.down) { s.sq.step(dt); s.big.step(dt); s.after?.(s, dt, was); }
     }
+    if (this._flings.length) {
+      for (const fl of this._flings) {
+        fl.t -= dt;
+        if (fl.t <= 0) {
+          const group = this.st.filter((s) => s.gid === fl.gid);
+          for (const s of group) {
+            const k = fl.n > 1 ? s.i / (fl.n - 1) - 0.5 : 0;
+            this.throw(s, (k * 260 + rnd(-35, 35)) * fl.dir, -340 - rnd(0, 140), (k * 5 + rnd(-1.4, 1.4)) * fl.dir, { life: 0.72 });
+          }
+        }
+      }
+      this._flings = this._flings.filter((fl) => fl.t > 0);
+    }
     const busy = this.step(dt, real);
     this.shake *= Math.exp(-real * 7.8); if (this.shake < 0.01) this.shake = 0;
     for (const f of this.fx) f.t += f.k === 'burst' ? real : dt;
@@ -994,7 +1036,7 @@ class CanvasStage extends HTMLElement {
     for (const w of this.words) { w.t += dt; w.x += w.vx * dt; w.y += w.vy * dt; w.vy += 120 * dt; }
     this.words = this.words.filter((w) => w.t < w.life);
     this._render();
-    return !!(busy || this.fx.length || this.deb.length || this.words.length || this.shake > 0 ||
+    return !!(busy || this.fx.length || this.deb.length || this.words.length || this._flings.length || this.shake > 0 ||
       this.st.some((s) => !s.down || !s.sq.still || !s.big.still) || this.springs.some((s) => !s.still));
   }
   _render() {
@@ -1010,6 +1052,7 @@ class CanvasStage extends HTMLElement {
     this.marks('tone');
     this.paint(g);
     if (!this._manualFx) {
+      this.standing();
       this.loose();
       this.marks('puff', 'line', 'ticks', 'arcs', 'star', 'word');
     }

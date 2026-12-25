@@ -58,7 +58,7 @@ Install: npx shadcn@latest add https://shikaui.vercel.app/r/z-impact-<slug>.json
 - [XY Synth Pad](https://shikaui.vercel.app/z-impact/pitch-pad/) — 2D halftone touch pad moving a crosshair and firing pitch chimes.
 - [Halftone Foil Card](https://shikaui.vercel.app/z-impact/tilt-card/) — Collectible manga card tilting toward the cursor with sweeping sheen.
 - [Tap Power Bar](https://shikaui.vercel.app/z-impact/power-bar/) — Mash the bar to charge power up to 100% with shaking impact burst.
-- [Impactness Steps](https://shikaui.vercel.app/z-impact/volume-bars/) — Interactive 6-step speaker impact ramp with pitch-scaled clicks.
+- [Impact Steps](https://shikaui.vercel.app/z-impact/volume-bars/) — Interactive 6-step speaker impact ramp with pitch-scaled clicks.
 - [Shock Alert Bar](https://shikaui.vercel.app/z-impact/alert/) — Dismissible warning card vibrating on press and puffing away cleanly.
 - [Impact Banner](https://shikaui.vercel.app/z-impact/banner/) — Full-width comic announcement strip with yellow burst CTA button.
 - [Speech Tooltip](https://shikaui.vercel.app/z-impact/tooltip/) — Comic speech-bubble tooltip snapping out cleanly above the trigger.

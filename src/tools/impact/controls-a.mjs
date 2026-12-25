@@ -28,9 +28,9 @@ class ImpactCopy extends CanvasStage {
       sfx('snap', 0.85, 1.05); sfx('kira', 0.45, 1.15);
       this.star(this.W - 14, -6, 19);
       this.ticks(this.W / 2, 2, 44, 7);
-      this.chips(this.W / 2, 4, 4, 0.7);
-      
-      this.popWord('パチッ', this.W / 2, -6, 32);
+      this.chips(this.W / 2, 4, 6, 0.78);
+      this.puff(-6, 44, -52, -16, 26); this.puff(this.W + 6, 44, 52, -16, 26);
+      this.slamWord('パチッ', this.W / 2, 6, 56, { bend: (x) => this.rope.at(x), onLand: (s, i) => { this.rope.dent(s.x, 380, 32); if (i === 0) sfx('don', 0.35, 1.2); } });
       this.emit('copy', { text: val });
       wake(this);
     });
@@ -94,11 +94,12 @@ class ImpactHoldConfirm extends CanvasStage {
   _fire() {
     this.done = 1.2; this.p = 0; this.held = false; this.pop.v += 3.6;
     this.rope.dent(this.W / 2, 760, 48);
+    hum('rumble', 0);
     sfx('boom', 0.9, 1); sfx('don', 0.75, 1.05);
-    this.burst(this.W / 2, 28, 86);
-    this.puff(-8, 44, -60, -20, 44); this.puff(this.W + 8, 44, 60, -20, 44);
-    this.chips(this.W / 2, 10, 9, 0.95);
-    this.popWord('ドン!', this.W / 2, -12, 32);
+    this.burst(this.W / 2, 28, 92);
+    this.puff(-8, 44, -68, -22, 42); this.puff(this.W + 8, 44, 68, -22, 42);
+    this.chips(this.W / 2, 10, 10, 1.0);
+    this.slamWord('ドン!', this.W / 2, 8, 72, { bend: (x) => this.rope.at(x), hold: 0.52 });
     this._setLbl('SMASHED!');
     this.emit('confirm', { fired: true });
   }
@@ -106,9 +107,14 @@ class ImpactHoldConfirm extends CanvasStage {
     if (this.held) {
       this.p = clamp((performance.now() - (this.holdStart || performance.now())) / 900);
       this.tremble = this.p * 2.5;
+      hum('rumble', 0.65 * this.p, 0.8 + 0.45 * this.p);
+      if ((this._gt = (this._gt || 0) + dt) > 0.24 && this.p > 0.15 && this.p < 0.96) {
+        this._gt = 0; this.toss('go', rnd(28, this.W - 28), 6, 30 + this.p * 24, rnd(-50, 50), -220, rnd(-2.2, 2.2), { life: 0.55, pop: true });
+      }
       this._setLbl(Math.round(this.p * 100) + '%');
       if (this.p >= 1) this._fire();
     } else {
+      hum('rumble', 0);
       this.p = Math.max(0, this.p - dt * 2.4); this.tremble = 0;
       if (this.done <= 0) this._setLbl(this.base);
     }
@@ -147,9 +153,9 @@ class ImpactSplitBtn extends CanvasStage {
   setup() {
     this.open = false; this.pop = this.spring(1, 480, 15); this.rope = new ElasticBand(this.W || 240, 24);
     const m = this.$('#m'), goBtn = this.$('#go');
-    goBtn.addEventListener('click', () => { wake(this); this.pop.v += 2.5; this.rope.dent(90, 480, 44); sfx('don', 0.65, 1.05); this.popWord('ドン!', 90, -8, 32); this.emit('action', { label: goBtn.textContent }); wake(this); });
-    this.$('#tg').addEventListener('click', () => { wake(this); this.open = !this.open; m.hidden = !this.open; m.style.boxShadow = '4px 4px 0 ' + ZImpact.accent; sfx('paka', 0.65, this.open ? 1 : 1.15); this.ticks(this.W - 24, 26, 30, 7); this.emit('toggle', { open: this.open }); wake(this); });
-    this.root.querySelectorAll('.it').forEach((b) => b.addEventListener('click', () => { goBtn.textContent = b.textContent; this.open = false; m.hidden = true; sfx('switch', 0.6, 1.1); this.emit('select', { label: b.textContent }); wake(this); }));
+    goBtn.addEventListener('click', () => { wake(this); this.pop.v += 2.5; this.rope.dent(90, 480, 44); sfx('don', 0.65, 1.05); this.puff(-6, 44, -46, -14, 24); this.chips(90, 6, 4, 0.65); this.ticks(90, 4, 34, 6); this.slamWord('ドン!', 92, 6, 58, { bend: (x) => this.rope.at(x) }); this.emit('action', { label: goBtn.textContent }); wake(this); });
+    this.$('#tg').addEventListener('click', () => { wake(this); this.open = !this.open; m.hidden = !this.open; m.style.boxShadow = '4px 4px 0 ' + ZImpact.accent; sfx('paka', 0.65, this.open ? 1 : 1.15); this.ticks(this.W - 24, 26, 30, 7); this.slamWord(this.open ? 'パカッ' : 'パタン', this.W - 44, 4, 46, { hold: 0.36 }); this.emit('toggle', { open: this.open }); wake(this); });
+    this.root.querySelectorAll('.it').forEach((b) => b.addEventListener('click', () => { goBtn.textContent = b.textContent; this.open = false; m.hidden = true; sfx('switch', 0.6, 1.1); this.slamWord('カチッ', 92, 4, 46, { hold: 0.32 }); this.emit('select', { label: b.textContent }); wake(this); }));
     this._off = (e) => { if (!e.composedPath().includes(this)) { this.open = false; m.hidden = true; } };
   }
   _in() { document.addEventListener('pointerdown', this._off, true); }
@@ -190,11 +196,13 @@ class ImpactFab extends CanvasStage {
       wake(this); this.open = !this.open; this.pop.v += 3;
       sfx(this.open ? 'pop' : 'swish', 0.75, this.open ? 1 : 1.15);
       this.ticks(this.W / 2, 43, 42, 7);
-      if (this.open) this.popWord('ポン!', this.W / 2, -12, 32);
+      if (this.open) { this.puff(this.W / 2 - 28, 66, -48, -12, 22); this.puff(this.W / 2 + 28, 66, 48, -12, 22); this.slamWord('ポン!', this.W / 2, 4, 54, { hold: 0.38 }); }
+      else { this.lines(this.W / 2, 43, -1, 58); }
       draw(); this.emit('toggle', { open: this.open }); wake(this);
     });
     orbs.forEach((o) => o.addEventListener('click', () => {
-      sfx('kira', 0.65, 1.1); this.star(this.W / 2, 12, 18);
+      sfx('kira', 0.65, 1.1); this.star(this.W / 2, 8, 18); this.chips(this.W / 2, 26, 5, 0.7);
+      this.slamWord('キラッ', this.W / 2, 2, 46, { hold: 0.36 });
       this.open = false; draw(); this.emit('pick', { action: o.dataset.a }); wake(this);
     }));
   }
@@ -227,9 +235,12 @@ class ImpactUndoBtn extends CanvasStage {
       this.$('#n').textContent = this.left;
       this.sh.x = -14; this.sh.to = 0;
       sfx('whoosh', 0.72, 1.15);
-      this.lines(10, 18, -1, 68);
-      this.lines(16, 34, -1, 68);
-      this.chips(this.W/2, 20, 4);
+      this.lines(10, 14, -1, 78);
+      this.lines(4, 26, -1, 102);
+      this.lines(16, 38, -1, 72);
+      this.puff(this.W + 4, 42, 54, -14, 26);
+      this.chips(this.W / 2, 18, 5, 0.72);
+      this.slamWord('シュッ', this.W / 2, 4, 52, { dir: -1, from: [65, -24], hold: 0.32 });
       this.emit('undo', { remaining: this.left }); wake(this);
     });
   }
@@ -263,11 +274,14 @@ class ImpactDownload extends CanvasStage {
     if (!this.run) return this.rope.step(dt);
     this.p = Math.min(1, this.p + dt * 0.92);
     this.$('#tx').textContent = Math.round(this.p * 100) + '%';
+    if ((this._gt = (this._gt || 0) + dt) > 0.22 && this.p < 0.95) { this._gt = 0; this.toss('go', this.W * this.p, 12, 24 + this.p * 20, rnd(-30, 30), -180, rnd(-2, 2), { life: 0.45, pop: true }); }
     if (this.p >= 1) {
-      this.run = false; this.pop.v += 2.8; this.rope.dent(this.W / 2, 540, 46);
+      this.run = false; this.pop.v += 2.8; this.rope.dent(this.W / 2, 620, 46);
       this.$('#tx').textContent = 'Saved!';
       sfx('pinpon', 0.65, 1.05); this.star(this.W - 14, -4, 18);
-      this.chips(this.W / 2, 46, 5, 0.6);
+      this.puff(-6, 48, -56, -16, 30); this.puff(this.W + 6, 48, 56, -16, 30);
+      this.chips(this.W / 2, 46, 7, 0.75);
+      this.slamWord('ドスン', this.W / 2, 6, 56, { bend: (x) => this.rope.at(x), hold: 0.48 });
       this.emit('complete', { saved: true });
       setTimeout(() => { if (!this.run) this.$('#tx').textContent = '\u2193 Download'; }, 1300);
     }
@@ -303,8 +317,11 @@ class ImpactShare extends CanvasStage {
       try { await navigator.clipboard.writeText(url); } catch {}
       this.pop.v += 3.2; sfx('pop', 0.75, 1.0); sfx('kira', 0.5, 1.2);
       this.ticks(this.W / 2, 26, 52, 7);
-      this.star(14, -4, 16); this.star(this.W - 14, -6, 18);
-      this.popWord('バン!', this.W / 2, -14, 32);
+      this.star(14, -4, 18); this.star(this.W - 14, -6, 20);
+      this.burst(this.W / 2, 26, 86);
+      this.puff(-6, 42, -52, -16, 26); this.puff(this.W + 6, 42, 52, -16, 26);
+      this.chips(this.W / 2, 8, 6, 0.8);
+      this.slamWord('バン!', this.W / 2, 6, 62, { hold: 0.44 });
       const tx = this.$('#tx'); const old = tx.textContent; tx.textContent = 'Link Copied!';
       setTimeout(() => { tx.textContent = old; }, 1200);
       this.emit('share', { url }); wake(this);
@@ -336,7 +353,10 @@ class ImpactRefresh extends CanvasStage {
       wake(this); this.rot += 360; this.$('#ic').style.transform = \`rotate(\${this.rot}deg)\`;
       this.pop.v += 3; sfx('swish', 0.72, 1.05); setTimeout(() => sfx('rin', 0.45, 1.2), 260);
       this.ticks(32, 32, 36, 8);
-      this.star(56, 4, 15);
+      this.star(56, 4, 16);
+      this.puff(-2, 44, -42, -10, 20); this.puff(66, 44, 42, -10, 20);
+      this.toss('ku', 14, 6, 30, -85, -240, -4, { life: 0.52, pop: true });
+      this.toss('ru', 48, 6, 30, 85, -260, 4, { life: 0.55, pop: true });
       this.emit('refresh', { count: this.rot / 360 }); wake(this);
     });
   }
@@ -366,7 +386,8 @@ class ImpactBookmark extends CanvasStage {
       e.currentTarget.setAttribute('aria-pressed', String(this.on));
       this.$('#tx').textContent = (this.on ? '\u2605 Saved' : '\u2606 Save Note');
       sfx(this.on ? 'switch' : 'drop', 0.7, this.on ? 0.95 : 1.15);
-      if (this.on) { this.star(24, -4, 17); this.chips(this.W / 2, 4, 4, 0.5); }
+      if (this.on) { this.star(24, -4, 18); this.ticks(this.W / 2, 4, 36, 6); this.chips(this.W / 2, 4, 5, 0.65); this.puff(-4, 44, -44, -14, 22); this.puff(this.W + 4, 44, 44, -14, 22); this.slamWord('ガチッ', this.W / 2, 6, 54, { hold: 0.42 }); }
+      else { this.slamWord('サッ', this.W / 2, 4, 46, { dir: -1, hold: 0.28 }); }
       this.emit('change', { saved: this.on }); wake(this);
     });
   }
@@ -401,7 +422,8 @@ class ImpactUpvote extends CanvasStage {
       this.$('#n').textContent = this.n;
       this.hop.v = this.on ? -280 : 120;
       sfx(this.on ? 'poko' : 'drop', 0.72, this.on ? 1.1 : 0.9);
-      if (this.on) this.star(this.W / 2, -10, 16);
+      if (this.on) { this.star(this.W / 2, -14, 16); this.ticks(this.W / 2, 4, 34, 6); this.puff(12, 6, -42, -14, 20); this.puff(this.W - 12, 6, 42, -14, 20); this.slamWord('ポコ', this.W / 2, 2, 48, { hold: 0.36 }); }
+      else { this.toss('pe', this.W / 2, 44, 32, -40, 120, -2, { life: 0.45, pop: true }); }
       this.emit('vote', { count: this.n, voted: this.on }); wake(this);
     });
   }
@@ -429,12 +451,17 @@ class ImpactSearch extends CanvasStage {
     this.rope = new ElasticBand(this.W || 240, 24);
     const q = this.$('#q'), cl = this.$('#cl');
     q.addEventListener('input', () => {
-      wake(this); cl.hidden = !q.value; this.rope.dent(40 + Math.min(200, q.value.length * 14), 240, 28);
+      wake(this); cl.hidden = !q.value; const cx = 40 + Math.min(200, q.value.length * 14);
+      this.rope.dent(cx, 280, 28);
+      this.toss((this._a = (this._a || 0) + 1) & 1 ? 'ka' : 'ta', cx, 10, 28, rnd(-65, 65), -240, rnd(-2.5, 2.5), { life: 0.48, pop: true });
+      this.ticks(cx, 4, 12, 4, 10);
       sfx('key', 0.45, rnd(0.95, 1.15)); this.emit('input', { value: q.value }); wake(this);
     });
     cl.addEventListener('click', () => {
       q.value = ''; cl.hidden = true; q.focus(); this.rope.dent(this.W - 20, 520, 36);
-      sfx('swish', 0.65, 1.2); this.chips(this.W/2, 20, 4);
+      this.lines(this.W - 16, 18, 1, 78); this.lines(this.W - 10, 34, 1, 66);
+      sfx('swish', 0.65, 1.2); this.chips(this.W/2, 20, 5, 0.7);
+      this.slamWord('サッ', this.W - 44, 4, 48, { hold: 0.32 });
       this.emit('input', { value: '' }); wake(this);
     });
   }
@@ -465,6 +492,8 @@ class ImpactPassword extends CanvasStage {
       this.$('#ey').style.background = this.show ? ZImpact.accent : PAPER;
       this.sh.x = 6; this.sh.to = 0; sfx('paka', 0.65, this.show ? 1.15 : 0.9);
       this.ticks(this.W - 36, 26, 26, 7);
+      this.puff(this.W + 4, 44, 46, -12, 22);
+      this.slamWord(this.show ? 'パカッ' : 'パタン', this.W - 60, 4, 48, { hold: 0.36 });
       this.emit('toggle', { visible: this.show }); wake(this);
     });
   }
@@ -491,7 +520,10 @@ class ImpactTextarea extends CanvasStage {
     const ta = this.$('#ta'), cn = this.$('#cn');
     ta.addEventListener('input', () => {
       wake(this); const n = ta.value.length; cn.textContent = n + ' / 160';
-      this.rope.dent(20 + (n * 19) % 240, 220, 34); sfx('key', 0.42, rnd(0.92, 1.15));
+      const hx = 24 + (n * 19) % Math.max(40, this.W - 48);
+      this.rope.dent(hx, 260, 34); sfx('key', 0.42, rnd(0.92, 1.15));
+      this.toss(n % 2 ? 'ka' : 'ta', hx, 8, 26 + Math.min(18, n * 0.6), rnd(-70, 70), -250, rnd(-2.8, 2.8), { life: 0.52, pop: true });
+      this.ticks(hx, 4, 12, 4, 10);
       this.emit('input', { length: n }); wake(this);
     });
   }
@@ -522,11 +554,15 @@ class ImpactOtp extends CanvasStage {
       if (code === this.attr('code', '1234')) {
         this.ok = true; this.$('#st').textContent = 'UNLOCKED!';
         sfx('jan', 0.8, 1); sfx('pinpon', 0.7, 1.05);
-        this.burst(this.W / 2, 27, 82); this.star(16, -4, 18); this.star(this.W - 16, -4, 18);
+        this.burst(this.W / 2, 27, 88); this.star(16, -4, 18); this.star(this.W - 16, -4, 18);
+        this.puff(-6, 42, -52, -14, 28); this.puff(this.W + 6, 42, 52, -14, 28);
+        this.chips(this.W / 2, 8, 7, 0.82);
+        this.slamWord('ジャーン!', this.W / 2, 4, 58, { hold: 0.5 });
         this.emit('unlock', { code });
       } else {
         this.ok = false; this.bad = 0.5; this.$('#st').textContent = 'Wrong code!';
-        sfx('buzz', 0.7, 1); this.chips(this.W / 2, 52, 6, 0.6);
+        sfx('buzz', 0.7, 1); this.chips(this.W / 2, 52, 7, 0.68);
+        this.slamWord('ブブー!', this.W / 2, 4, 52, { hold: 0.42 });
         setTimeout(() => { this.ins.forEach((x) => x.value = ''); this.ins[0].focus(); }, 420);
         this.emit('error', { code });
       }
@@ -535,6 +571,7 @@ class ImpactOtp extends CanvasStage {
     this.ins.forEach((el, i) => el.addEventListener('input', () => {
       wake(this); el.value = el.value.replace(/[^0-9]/g, '').slice(0, 1);
       sfx('key', 0.55, 0.95 + i * 0.08);
+      if (el.value) { this.toss(i % 2 ? 'po' : 'pi', 28 + i * 58, 6, 28, rnd(-40, 40), -210, rnd(-2.2, 2.2), { life: 0.45, pop: true }); this.ticks(28 + i * 58, 4, 16, 4, 10); }
       if (el.value && this.ins[i + 1]) this.ins[i + 1].focus();
       check(); wake(this);
     }));
@@ -571,7 +608,7 @@ class ImpactTags extends CanvasStage {
       this.tags.forEach((t, i) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'tg'; b.textContent = t + ' \u00d7';
         b.style.background = ZImpact.accent;
-        b.onclick = () => { wake(this); this.tags.splice(i, 1); sfx('swish', 0.6, 1.2); this.chips(60 + i * 44, 18, 3, 0.55); draw(); this.emit('change', { tags: this.tags }); wake(this); };
+        b.onclick = () => { wake(this); this.tags.splice(i, 1); sfx('swish', 0.6, 1.2); this.chips(60 + i * 44, 18, 4, 0.65); this.puff(60 + i * 44, 12, 30, -14, 18); this.slamWord('サッ', 60 + i * 44, 2, 42, { hold: 0.28 }); draw(); this.emit('change', { tags: this.tags }); wake(this); };
         w.insertBefore(b, inp);
       });
       requestAnimationFrame(() => { this._size?.(); wake(this); });
@@ -579,7 +616,7 @@ class ImpactTags extends CanvasStage {
     inp.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && inp.value.trim()) {
         e.preventDefault(); wake(this); this.tags.push(inp.value.trim().slice(0, 14)); inp.value = '';
-        sfx('don', 0.55, 1.2); this.ticks(this.W / 2, 0, 30, 7); draw(); this.emit('change', { tags: this.tags }); wake(this);
+        sfx('don', 0.55, 1.2); this.ticks(this.W / 2, 0, 32, 7); this.chips(this.W / 2, 2, 4, 0.6); this.slamWord('バン!', this.W / 2, 2, 52, { hold: 0.38 }); draw(); this.emit('change', { tags: this.tags }); wake(this);
       }
     });
     draw();
@@ -603,7 +640,9 @@ class ImpactRadio extends CanvasStage {
     this.root.querySelectorAll('.op').forEach((b) => b.addEventListener('click', () => {
       wake(this); this.sel = Number(b.dataset.i); this.y.to = 18 + this.sel * 42; this.sq.x = 0.65;
       sfx('switch', 0.65, 1.05 + this.sel * 0.08);
-      this.ticks(18, 18 + this.sel * 42, 22, 7);
+      this.ticks(18, 18 + this.sel * 42, 24, 7);
+      this.puff(-6, 18 + this.sel * 42, -38, -10, 18);
+      this.slamWord('カチッ', 118, 6 + this.sel * 28, 44, { hold: 0.34 });
       this.emit('change', { value: this.sel, label: b.textContent }); wake(this);
     }));
   }
@@ -638,6 +677,8 @@ class ImpactSwitchGroup extends CanvasStage {
     btns.forEach((b, i) => b.addEventListener('click', () => {
       wake(this); this.state[i] = !this.state[i]; sync();
       sfx('switch', 0.65, this.state[i] ? 1.1 : 0.85);
+      this.ticks(this.W - 34, 24 + i * 36, 22, 5, 11);
+      this.slamWord(this.state[i] ? 'カチッ' : 'ポコ', this.W - 44, 12 + i * 28, 42, { hold: 0.3 });
       this.emit('change', { index: i, on: this.state[i] }); wake(this);
     }));
     sync();
@@ -662,7 +703,10 @@ class ImpactSegmented extends CanvasStage {
       wake(this); const n = Number(b.dataset.i); const dir = n > this.i ? 1 : -1;
       this.i = n; this.x.to = n * (this.W / 3);
       sfx('swish', 0.65, 1 + n * 0.08);
-      this.lines(this.x.to + 40, 24, 1, 68);
+      const tx = this.x.to + this.W / 6;
+      this.lines(tx - dir * 24, 14, dir, 74); this.lines(tx - dir * 16, 24, dir, 96); this.lines(tx - dir * 24, 34, dir, 70);
+      this.ticks(tx, 24, 28, 5, 11);
+      this.slamWord('シュッ', tx, 2, 48, { dir, from: [-dir * 45, -18], hold: 0.32 });
       this.emit('change', { index: n, label: b.textContent }); wake(this);
     }));
   }
@@ -693,6 +737,9 @@ class ImpactDatePill extends CanvasStage {
     const bump = (dir) => {
       wake(this); this.dt.setDate(this.dt.getDate() + dir); this.$('#lb').textContent = fmt();
       this.hop.v = dir * 140; sfx('tick', 0.75, dir > 0 ? 1.15 : 0.9);
+      this.lines(dir > 0 ? this.W + 10 : -10, 26, dir, 64);
+      this.ticks(this.W / 2, 26, 30, 5, 11);
+      this.slamWord('カチッ', this.W / 2, 4, 46, { dir, hold: 0.3 });
       this.emit('change', { date: fmt() }); wake(this);
     };
     this.$('#p').onclick = () => bump(-1); this.$('#n').onclick = () => bump(1);
@@ -721,7 +768,11 @@ class ImpactColorSwatch extends CanvasStage {
       ZImpact.accent = c;
       sws.forEach((x) => x.classList.toggle('on', x === b));
       sfx('don', 0.65, 1.15);
-      this.star(b.offsetLeft + 17, 0, 17);
+      this.burst(b.offsetLeft + 17, 28, 72);
+      this.star(b.offsetLeft + 17, -4, 19);
+      this.puff(-6, 46, -48, -14, 24); this.puff(this.W + 6, 46, 48, -14, 24);
+      this.chips(b.offsetLeft + 17, 10, 5, 0.78);
+      this.slamWord('ドン!', this.W / 2, 4, 58, { hold: 0.42 });
       // Wake every active Impact control to repaint with the new second ink!
       if (ZImpact.live) document.querySelectorAll('*').forEach((el) => { if (el._render && el.cv) wake(el); });
       window.dispatchEvent(new CustomEvent('impact-ink', { detail: { color: c } }));
@@ -747,7 +798,10 @@ class ImpactMeter extends CanvasStage {
     this.root.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
       wake(this); this.v = Number(b.dataset.n); this.pop.v += 2.2;
       sfx('tick', 0.65, 0.8 + this.v * 0.08);
-      if (this.v === 8) { sfx('boom', 0.6, 1.2); this.star(this.W - 14, 4, 18); }
+      const bx = (this.v - 0.5) * (this.W / 8);
+      this.ticks(bx, 20, 22, 5, 10); this.chips(bx, 18, 3, 0.55);
+      if (this.v === 8) { sfx('boom', 0.65, 1.15); this.burst(this.W - 22, 18, 78); this.star(this.W - 14, 2, 20); this.slamWord('ドーン', this.W / 2, 4, 56, { hold: 0.44 }); }
+      else { this.slamWord('カチッ', bx, 6, 42, { hold: 0.3 }); }
       this.emit('change', { value: this.v }); wake(this);
     }));
   }
@@ -782,7 +836,9 @@ class ImpactSpeedometer extends CanvasStage {
       this.ang.to = -Math.PI + this.pct * Math.PI;
       this.$('#lb').textContent = Math.round(this.pct * 100) + ' MPH';
       sfx(this.pct >= 0.95 ? 'boom' : 'whoosh', 0.65, 0.8 + this.pct * 0.6);
-      if (this.pct >= 0.95) { this.shake = 0.8; this.star(162, 26, 19); }
+      this.lines(95, 28, 1, 56);
+      if (this.pct >= 0.95) { this.shake = 0.8; this.burst(95, 48, 84); this.star(162, 20, 20); this.puff(12, 92, -46, -14, 24); this.puff(178, 92, 46, -14, 24); this.chips(95, 18, 7, 0.8); this.slamWord('ドン!', 95, 6, 62, { hold: 0.46 }); }
+      else { this.slamWord('ブーン', 95, 6, 46, { hold: 0.34 }); }
       this.emit('change', { speed: Math.round(this.pct * 100) }); wake(this);
     });
   }
@@ -816,7 +872,9 @@ class ImpactBattery extends CanvasStage {
       wake(this); this.v = this.v >= 100 ? 20 : this.v + 20; this.fv.to = this.v;
       this.$('#tx').textContent = this.v + '%';
       sfx(this.v === 100 ? 'pinpon' : 'pop', 0.65, 0.8 + this.v / 250);
-      if (this.v === 100) this.star(this.W - 8, 2, 20);
+      this.ticks(this.W - 22, 26, 26, 5, 12);
+      if (this.v === 100) { this.burst(this.W / 2, 26, 82); this.star(this.W - 8, -2, 22); this.chips(this.W / 2, 4, 6, 0.78); this.puff(-6, 46, -46, -14, 24); this.puff(this.W + 6, 46, 46, -14, 24); this.slamWord('ジャーン!', this.W / 2, 4, 56, { hold: 0.48 }); }
+      else { this.slamWord('ピーン', this.W / 2, 4, 46, { hold: 0.34 }); }
       this.emit('change', { charge: this.v }); wake(this);
     });
   }
@@ -842,7 +900,7 @@ class ImpactEqualizer extends CanvasStage {
   html() { return '<button type="button" aria-label="Toggle equalizer"></button>'; }
   setup() {
     this.on = true; this.h = [34, 52, 42, 60, 28]; this.ph = 0;
-    this.$('button').addEventListener('click', () => { wake(this); this.on = !this.on; sfx('switch', 0.6, this.on ? 1.1 : 0.85); this.emit('toggle', { active: this.on }); wake(this); });
+    this.$('button').addEventListener('click', () => { wake(this); this.on = !this.on; sfx('switch', 0.6, this.on ? 1.1 : 0.85); this.ticks(this.W / 2, 24, 34, 6); this.puff(-4, 64, -44, -14, 22); this.puff(this.W + 4, 64, 44, -14, 22); this.slamWord(this.on ? 'ビヨン' : 'サッ', this.W / 2, 6, 48, { hold: 0.36 }); this.emit('toggle', { active: this.on }); wake(this); });
   }
   step(dt) {
     if (this.on) { this.ph += dt * 7; this.h = this.h.map((_, i) => 18 + Math.abs(Math.sin(this.ph + i * 0.9)) * 46); }
@@ -873,7 +931,8 @@ class ImpactPitchPad extends CanvasStage {
     const set = (e) => {
       const r = this.getBoundingClientRect();
       this.px = clamp((e.clientX - r.left) / r.width); this.py = clamp((e.clientY - r.top) / r.height);
-      sfx('pop', 0.45, 0.7 + this.px * 0.9); this.star(this.px * this.W, this.py * 110, 14);
+      sfx('pop', 0.45, 0.7 + this.px * 0.9);
+      if ((this._pt = (this._pt || 0) + 1) % 3 === 1) { this.star(this.px * this.W, this.py * 110, 16); this.arcs(this.px * this.W, this.py * 110, 22, 20); this.toss(this.px > 0.5 ? 'pi' : 'po', this.px * this.W, Math.max(8, this.py * 110 - 16), 28, rnd(-45, 45), -190, rnd(-2.5, 2.5), { life: 0.46, pop: true }); }
       this.emit('change', { x: +this.px.toFixed(2), y: +this.py.toFixed(2) }); wake(this);
     };
     const pd = this.$('#pad');
