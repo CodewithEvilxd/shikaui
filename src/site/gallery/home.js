@@ -346,28 +346,115 @@
     });
   });
 
-  // 5b. Pointer-reactive Holo Foil Glare inside Z-Capsule Pocket + Hero Showcase Momentum 3D Tilt
-  const pocket = document.querySelector(".folder-pocket");
-  if (pocket && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) {
-    let tfx = 50, tfy = 42, cfx = 50, cfy = 42, pRaf = 0;
-    const stepPocket = () => {
-      cfx += (tfx - cfx) * 0.22;
-      cfy += (tfy - cfy) * 0.22;
-      pocket.style.setProperty("--fx", `${cfx.toFixed(1)}%`);
-      pocket.style.setProperty("--fy", `${cfy.toFixed(1)}%`);
-      if (Math.abs(tfx - cfx) > 0.2 || Math.abs(tfy - cfy) > 0.2) {
-        pRaf = requestAnimationFrame(stepPocket);
-      } else {
-        pRaf = 0;
+  // 5b. Pointer-reactive 3D Holographic Foil Cards across ALL Vault Pockets + WebGL 2 Studio Modal
+  const allPockets = Array.from(document.querySelectorAll(".folder-pocket"));
+  allPockets.forEach((pocket) => {
+    if (window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) {
+      let tfx = 50, tfy = 42, cfx = 50, cfy = 42, pRaf = 0;
+      const stepPocket = () => {
+        cfx += (tfx - cfx) * 0.22;
+        cfy += (tfy - cfy) * 0.22;
+        pocket.style.setProperty("--fx", `${cfx.toFixed(1)}%`);
+        pocket.style.setProperty("--fy", `${cfy.toFixed(1)}%`);
+        if (Math.abs(tfx - cfx) > 0.2 || Math.abs(tfy - cfy) > 0.2) {
+          pRaf = requestAnimationFrame(stepPocket);
+        } else {
+          pRaf = 0;
+        }
+      };
+      pocket.addEventListener("pointermove", (e) => {
+        const r = pocket.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        tfx = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+        tfy = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+        if (!pRaf) pRaf = requestAnimationFrame(stepPocket);
+      });
+    }
+
+    pocket.querySelectorAll(".db-card").forEach((card, cardIdx) => {
+      let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, hover = false;
+      const applyCard = (nx, ny, fo) => {
+        const gx = 50 + nx * 42;
+        const gy = 50 + ny * 42;
+        const ang = 128 + nx * 38 - ny * 22;
+        card.style.setProperty("--rx", `${(-ny * 20).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${(nx * 24).toFixed(2)}deg`);
+        card.style.setProperty("--px", `${(-nx * 5.2).toFixed(2)}px`);
+        card.style.setProperty("--py", `${(-ny * 4.4).toFixed(2)}px`);
+        card.style.setProperty("--gx", `${gx.toFixed(1)}%`);
+        card.style.setProperty("--gy", `${gy.toFixed(1)}%`);
+        card.style.setProperty("--ang", `${ang.toFixed(1)}deg`);
+        card.style.setProperty("--foil-o", fo.toFixed(2));
+      };
+      const tickCard = () => {
+        const k = hover ? 0.24 : 0.14;
+        cx += (tx - cx) * k;
+        cy += (ty - cy) * k;
+        applyCard(cx, cy, hover ? 0.96 : 0.44);
+        if (hover || Math.abs(tx - cx) > 0.008 || Math.abs(ty - cy) > 0.008) {
+          raf = requestAnimationFrame(tickCard);
+        } else {
+          applyCard(0, 0, 0.42);
+          raf = 0;
+        }
+      };
+      card.addEventListener("pointerenter", () => {
+        hover = true;
+        card.classList.add("is-active");
+        if (!raf) raf = requestAnimationFrame(tickCard);
+      });
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+        ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+        if (!raf) raf = requestAnimationFrame(tickCard);
+      });
+      card.addEventListener("pointerleave", () => {
+        hover = false;
+        tx = 0;
+        ty = 0;
+        card.classList.remove("is-active");
+        if (!raf) raf = requestAnimationFrame(tickCard);
+      });
+      // Click any Z-Capsule holo card to open the real-time WebGL 2 3D Holo Card Studio!
+      const slug = card.getAttribute("data-holo-card");
+      if (slug) {
+        const launch = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          chirp(720 + cardIdx * 55, 0.055);
+          if (typeof window.openHoloViewer === "function") {
+            window.openHoloViewer(slug, card);
+          }
+        };
+        card.addEventListener("click", launch);
+        card.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") launch(ev);
+        });
       }
-    };
-    pocket.addEventListener("pointermove", (e) => {
-      const r = pocket.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      tfx = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
-      tfy = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
-      if (!pRaf) pRaf = requestAnimationFrame(stepPocket);
     });
+  });
+
+  // Subtle idle figure-8 enamel shimmer across the 5 Z-Capsule holo cards
+  const capsuleHoloCards = Array.from(document.querySelectorAll('.db-card[data-holo-card]'));
+  if (capsuleHoloCards.length && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    let shimmerT = 0;
+    const stepShimmer = () => {
+      shimmerT += 0.018;
+      if (!document.hidden) {
+        capsuleHoloCards.forEach((c, i) => {
+          if (c.classList.contains("is-active")) return;
+          const nx = 0.42 * Math.sin(shimmerT + i * 0.65);
+          const ny = 0.25 * Math.cos(shimmerT * 1.18 + i * 0.45);
+          c.style.setProperty("--gx", `${(50 + nx * 40).toFixed(1)}%`);
+          c.style.setProperty("--gy", `${(50 + ny * 38).toFixed(1)}%`);
+          c.style.setProperty("--ang", `${(128 + nx * 24).toFixed(1)}deg`);
+        });
+      }
+      requestAnimationFrame(stepShimmer);
+    };
+    requestAnimationFrame(stepShimmer);
   }
 
   // 5b. Editorial 3-Card Proof Spread (#showcase): Shadow DOM + Weight + Spring Feel

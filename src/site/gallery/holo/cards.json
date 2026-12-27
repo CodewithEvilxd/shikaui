@@ -1,0 +1,164 @@
+{
+  "cards": [
+    {
+      "slug": "ssj3",
+      "title": "SSJ3",
+      "subtitle": "SUPER SAIYAN 3",
+      "artUrl": "gallery/holo/ssj3.webp",
+      "surfaceUrl": "gallery/holo/ssj3.surface.gz",
+      "aspect": 0.75,
+      "accent": "#FACC15",
+      "sparkColor": [
+        1.0,
+        0.84,
+        0.22
+      ],
+      "closeupAnchor": [
+        0.5,
+        0.36
+      ],
+      "glintPoints": [
+        [
+          0.45,
+          0.39
+        ],
+        [
+          0.55,
+          0.39
+        ],
+        [
+          0.68,
+          0.62
+        ]
+      ]
+    },
+    {
+      "slug": "gogeta",
+      "title": "GOGETA",
+      "subtitle": "SSB FUSION",
+      "artUrl": "gallery/holo/gogeta.webp",
+      "surfaceUrl": "gallery/holo/gogeta.surface.gz",
+      "aspect": 0.75,
+      "accent": "#38BDF8",
+      "sparkColor": [
+        0.22,
+        0.78,
+        1.0
+      ],
+      "closeupAnchor": [
+        0.5,
+        0.39
+      ],
+      "glintPoints": [
+        [
+          0.45,
+          0.42
+        ],
+        [
+          0.55,
+          0.42
+        ],
+        [
+          0.76,
+          0.56
+        ]
+      ]
+    },
+    {
+      "slug": "mui",
+      "title": "MUI",
+      "subtitle": "ULTRA INSTINCT",
+      "artUrl": "gallery/holo/mui.webp",
+      "surfaceUrl": "gallery/holo/mui.surface.gz",
+      "aspect": 0.75,
+      "accent": "#E2E8F0",
+      "sparkColor": [
+        0.88,
+        0.93,
+        1.0
+      ],
+      "closeupAnchor": [
+        0.5,
+        0.37
+      ],
+      "glintPoints": [
+        [
+          0.45,
+          0.39
+        ],
+        [
+          0.55,
+          0.39
+        ],
+        [
+          0.5,
+          0.16
+        ]
+      ]
+    },
+    {
+      "slug": "beast",
+      "title": "BEAST",
+      "subtitle": "GOHAN BEAST",
+      "artUrl": "gallery/holo/beast.webp",
+      "surfaceUrl": "gallery/holo/beast.surface.gz",
+      "aspect": 0.75,
+      "accent": "#FB7185",
+      "sparkColor": [
+        1.0,
+        0.42,
+        0.56
+      ],
+      "closeupAnchor": [
+        0.5,
+        0.38
+      ],
+      "glintPoints": [
+        [
+          0.46,
+          0.4
+        ],
+        [
+          0.56,
+          0.4
+        ],
+        [
+          0.64,
+          0.62
+        ]
+      ]
+    },
+    {
+      "slug": "ssj4",
+      "title": "SSJ4",
+      "subtitle": "PRIMAL APEX",
+      "artUrl": "gallery/holo/ssj4.webp",
+      "surfaceUrl": "gallery/holo/ssj4.surface.gz",
+      "aspect": 0.75,
+      "accent": "#F97316",
+      "sparkColor": [
+        1.0,
+        0.48,
+        0.16
+      ],
+      "closeupAnchor": [
+        0.5,
+        0.39
+      ],
+      "glintPoints": [
+        [
+          0.45,
+          0.42
+        ],
+        [
+          0.55,
+          0.42
+        ],
+        [
+          0.54,
+          0.17
+        ]
+      ]
+    }
+  ]
+}

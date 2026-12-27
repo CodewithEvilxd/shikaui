@@ -235,7 +235,7 @@ const collectionCardsHtml=collections.map(c=>`
      </div>
      <p class="pocket-hand">${html(c.pocketHand||'Hover to fan 5 holo forms →')}</p>
      <div class="pocket-stickers">
-      ${(c.foilCards||[]).map(fc=>`<div class="db-card${fc.center?' center':''}" style="--r:${fc.r}deg;--ty:${fc.ty}px;--hx:${fc.hx}px;--card-accent:${fc.acc};--card-foil:${fc.bg}">${fc.img?`<img class="cr-mascot" src="${html(fc.img)}" alt="" aria-hidden="true" decoding="async">`:bustThumb(fc.sheet,fc.idx,false)}<span class="db-card-tag">${html(fc.tag)}</span></div>`).join('')}
+      ${(c.foilCards||[]).map(fc=>{const slug=c.id==='z-capsule'?String(fc.tag||'').toLowerCase():'';const attr=slug?` data-holo-card="${html(slug)}" role="button" tabindex="0" aria-label="Open ${html(fc.tag)} 3D holographic card"`:'';return `<div class="db-card${fc.center?' center':''}"${attr} style="--r:${fc.r}deg;--ty:${fc.ty}px;--hx:${fc.hx}px;--card-accent:${fc.acc};--card-foil:${fc.bg}">${fc.img?`<img class="cr-mascot" src="${html(fc.img)}" alt="" aria-hidden="true" decoding="async">`:bustThumb(fc.sheet,fc.idx,false)}<span class="db-card-tag">${html(fc.tag)}</span></div>`}).join('')}
      </div>
      <div class="pocket-lip">
       <div class="pocket-lip-l">
@@ -300,7 +300,8 @@ put('src/site/index.html',`<!doctype html>
  <meta name="description" content="${summary}">
  <meta property="og:image" content="gallery/title.jpg">
  <link rel="icon" type="image/webp" href="gallery/nano/nb-shikaui-logo.webp">
- <link rel="stylesheet" href="gallery/home.css?v=ld1">
+ <link rel="stylesheet" href="gallery/home.css?v=fh1">
+ <link rel="stylesheet" href="gallery/holo-viewer.css?v=1">
 </head>
 <body>
  <div class="topbar" role="region" aria-label="Release announcement">
@@ -819,12 +820,16 @@ board.addEventListener(<span class="tk-st">"change"</span>, (event) =&gt; {
      <p>Modular folders of standalone Shadow DOM, Canvas VFX, wax-crayon &amp; manga SFX custom elements — Z-Capsule (${specs.length}) + Z-Sakuga (${sakugaCount}) + Z-Crayon (${crayonCount}) + Z-Impact (${impactCount}), portable everywhere.</p>
     </div>
     <div class="foot-hero-acts">
-     <a class="foot-btn-main" href="#collections"><span class="para-in">Open Folders · ${totalControls} ${ico('arrowUR',15)}</span></a>
-     <a class="foot-btn-ghost" href="z-capsule/"><span class="para-in">Z-Capsule · ${specs.length} ${ico('arrowUR',14)}</span></a>
-     <a class="foot-btn-ghost" href="z-sakuga/"><span class="para-in">Z-Sakuga · ${sakugaCount} VFX ${ico('arrowUR',14)}</span></a>
-     <a class="foot-btn-ghost" href="z-crayon/"><span class="para-in">Z-Crayon · ${crayonCount} Wax ${ico('arrowUR',14)}</span></a>
-     <a class="foot-btn-ghost" href="z-impact/"><span class="para-in">Z-Impact · ${impactCount} SFX ${ico('arrowUR',14)}</span></a>
-     <button class="foot-btn-ghost" type="button" data-scroll-top><span class="para-in">↑ Top</span></button>
+     <div class="foot-hero-top">
+      <a class="foot-btn-main" href="#collections"><span class="para-in">Open Folders · ${totalControls} ${ico('arrowUR',15)}</span></a>
+      <button class="foot-btn-ghost foot-btn-top" type="button" data-scroll-top><span class="para-in">↑ Top</span></button>
+     </div>
+     <div class="foot-hero-vaults">
+      <a class="foot-btn-ghost" href="z-capsule/"><span class="para-in"><i class="foot-vdot" style="background:#FFC629" aria-hidden="true"></i>Z-Capsule · ${specs.length} ${ico('arrowUR',13)}</span></a>
+      <a class="foot-btn-ghost" href="z-sakuga/"><span class="para-in"><i class="foot-vdot" style="background:#EF4444" aria-hidden="true"></i>Z-Sakuga · ${sakugaCount} VFX ${ico('arrowUR',13)}</span></a>
+      <a class="foot-btn-ghost" href="z-crayon/"><span class="para-in"><i class="foot-vdot" style="background:#105EDC" aria-hidden="true"></i>Z-Crayon · ${crayonCount} Wax ${ico('arrowUR',13)}</span></a>
+      <a class="foot-btn-ghost" href="z-impact/"><span class="para-in"><i class="foot-vdot" style="background:#FFD900" aria-hidden="true"></i>Z-Impact · ${impactCount} SFX ${ico('arrowUR',13)}</span></a>
+     </div>
     </div>
    </div>
 
@@ -905,7 +910,8 @@ board.addEventListener(<span class="tk-st">"change"</span>, (event) =&gt; {
  <div class="shika-toast-wrap" aria-live="polite" aria-atomic="true">
   <div class="shika-toast" id="shika-toast"><span class="para-in"><i class="toast-dot" aria-hidden="true"></i><span id="shika-toast-msg">Copied</span></span></div>
  </div>
- <script defer src="gallery/home.js?v=zc2"></script>
+ <script defer src="gallery/holo-viewer.js?v=1"></script>
+ <script defer src="gallery/home.js?v=hc1"></script>
  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>${tzSymbols.join('')}</defs></svg>
 </body>
 </html>

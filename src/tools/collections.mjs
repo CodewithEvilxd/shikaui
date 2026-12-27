@@ -16,7 +16,7 @@ export const collections = [
   tabIcon: 'nb-capsule.webp',
   titleIcon: 'nb-ssj-crown.webp',
   pocketTag: 'FEATURED ROSTER · #01–#100',
-  pocketHand: 'Hover to fan 5 holo forms →',
+  pocketHand: 'Hover to tilt · Click any card for 3D holo →',
   vaultTitle: 'Z-Capsule Vault',
   vaultSub: '100 live Web Components + 16-bit SFX',
   miniFeatures: [

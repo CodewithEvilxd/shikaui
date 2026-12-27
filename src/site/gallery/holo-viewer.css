@@ -1,0 +1,111 @@
+/* ShikaUI 3D Holographic Card Studio Modal */
+.hc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0b0a0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hc-modal[hidden] { display: none; }
+.hc-modal.is-white { background: #fcfaf5; }
+.hc-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.hc-canvas:active { cursor: grabbing; }
+
+.hc-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 9px;
+  border-radius: 999px;
+  background: rgba(16, 15, 22, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  z-index: 2;
+}
+.hc-modal.is-white .hc-bar {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(23, 21, 15, 0.14);
+  box-shadow: 0 12px 30px rgba(23, 21, 15, 0.12);
+}
+
+.hc-swatches { display: inline-flex; align-items: center; gap: 7px; padding-left: 4px; }
+.hc-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: radial-gradient(circle at 35% 35%, #5b82f6, #1b1726 78%);
+  cursor: pointer;
+  padding: 0;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.hc-swatch.is-white { background: #ffffff; border-color: rgba(23, 21, 15, 0.25); }
+.hc-swatch[aria-pressed="true"] {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px #ffc629;
+  border-color: #fff;
+}
+.hc-modal.is-white .hc-swatch[aria-pressed="true"] { border-color: #17150f; }
+
+.hc-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  background: #ffc629;
+  color: #17150f;
+  font: 700 13.5px/1 "Geist", system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform .14s ease, filter .14s ease;
+}
+.hc-share:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+.hc-close, .hc-nav {
+  position: fixed;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(16, 15, 22, 0.72);
+  color: #fff;
+  font: 400 28px/1 system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: background .15s ease, transform .15s ease;
+}
+.hc-modal.is-white .hc-close,
+.hc-modal.is-white .hc-nav {
+  background: rgba(255, 255, 255, 0.85);
+  color: #17150f;
+  border-color: rgba(23, 21, 15, 0.14);
+}
+.hc-close { top: 20px; right: 20px; }
+.hc-nav { top: 50%; transform: translateY(-50%); }
+.hc-prev { left: 20px; }
+.hc-next { right: 20px; }
+.hc-close:hover { transform: scale(1.08); }
+.hc-nav:hover { transform: translateY(-50%) scale(1.08); }
+@media (max-width: 640px) {
+  .hc-nav { width: 38px; height: 38px; font-size: 24px; }
+  .hc-prev { left: 10px; }
+  .hc-next { right: 10px; }
+}
