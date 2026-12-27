@@ -185,6 +185,21 @@ const indexHtml = `<!doctype html>
 <title>Z-Impact Vault · Vol. 04 · ShikaUI</title>
 <link rel="icon" type="image/webp" href="../gallery/nano/nb-shikaui-logo.webp">
 <meta name="description" content="Seventy-four original manga-physics Web Components crafted by codewithevilxd — zero dependencies, elastic rail denting, spring overshoot, halftone dots & 20 procedural Web Audio SFX.">
+<link rel="canonical" href="https://shikaui.vercel.app/z-impact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShikaUI">
+<meta property="og:title" content="Z-Impact Vault · Vol. 04 · 74 Manga SFX Components · ShikaUI">
+<meta property="og:description" content="74 original zero-dependency manga-physics Web Components with elastic rail denting, halftone dots & 20 procedural Web Audio SFX.">
+<meta property="og:url" content="https://shikaui.vercel.app/z-impact/">
+<meta property="og:image" content="https://shikaui.vercel.app/gallery/og-preview.jpg?v=5">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Z-Impact Vault · Vol. 04 · ShikaUI">
+<meta name="twitter:description" content="74 original zero-dependency manga-physics Web Components with procedural Web Audio SFX.">
+<meta name="twitter:image" content="https://shikaui.vercel.app/gallery/og-preview.jpg?v=5">
+<meta name="theme-color" content="#FFD000">
 <style>
 @font-face{font-family:Display;src:url('../fonts/anton.woff2');font-display:swap}
 @font-face{font-family:ShikaGabarito;src:url('../fonts/gabarito.woff2');font-weight:400 900;font-display:swap}

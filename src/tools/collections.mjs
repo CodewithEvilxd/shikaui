@@ -32,7 +32,7 @@ export const collections = [
    { sheet: 'assets/legends-z2.webp', idx: 1, tag: 'BEAST', r: 6, ty: 4, hx: 7, acc: '#FB7185', bg: 'radial-gradient(circle at 50% 34%,rgba(251,113,133,.48),transparent 68%),linear-gradient(155deg,#33111E 0%,#16070D 100%)' },
    { sheet: 'assets/daima-gt.webp', idx: 2, tag: 'SSJ4', r: 12, ty: 12, hx: 14, acc: '#F97316', bg: 'radial-gradient(circle at 50% 34%,rgba(249,115,22,.48),transparent 68%),linear-gradient(155deg,#34170B 0%,#170A05 100%)' }
   ],
-  preview: 'gallery/title.jpg',
+  preview: 'gallery/og-preview.jpg',
   sprites: [
    { sheet: 'assets/daima-gt.webp', bg: '#fff4b8', label: 'SSJ4 & Daima' },
    { sheet: 'assets/super-gods.webp', bg: '#dff4ff', label: 'Vegito & Zeno' }
@@ -70,7 +70,7 @@ export const collections = [
    { sheet: 'assets/legends-z2.webp', idx: 3, tag: 'EGO', r: 6, ty: 4, hx: 7, acc: '#A855F7', bg: 'radial-gradient(circle at 50% 34%,rgba(168,85,247,.5),transparent 68%),linear-gradient(155deg,#28123B 0%,#100718 100%)' },
    { sheet: 'assets/villains.webp', idx: 1, tag: 'FRIEZA', r: 12, ty: 12, hx: 14, acc: '#F59E0B', bg: 'radial-gradient(circle at 50% 34%,rgba(245,158,11,.5),transparent 68%),linear-gradient(155deg,#332306 0%,#140D02 100%)' }
   ],
-  preview: 'gallery/title.jpg',
+  preview: 'gallery/og-preview.jpg',
   sprites: [
    { sheet: 'assets/fusion.webp', bg: '#ffe4e6', label: 'Gotenks & Fusion' },
    { sheet: 'assets/super-gods.webp', bg: '#e0f2fe', label: 'Katakana Ki VFX' }
@@ -110,7 +110,7 @@ export const collections = [
    { img: 'z-crayon/assets/mascots/cat-purple.webp', tag: 'NORA', r: 6, ty: 4, hx: 7, acc: '#7838CD', bg: 'linear-gradient(155deg,#EFE6FF 0%,#DDD6FE 100%)' },
    { img: 'z-crayon/assets/mascots/frog-teal.webp', tag: 'KIP', r: 12, ty: 12, hx: 14, acc: '#00B7A3', bg: 'linear-gradient(155deg,#E0F7F3 0%,#99F6E4 100%)' }
   ],
-  preview: 'gallery/title.jpg',
+  preview: 'gallery/og-preview.jpg',
   sprites: [
    { sheet: 'assets/daima-gt.webp', bg: '#fff5cc', label: 'Wax & Cream Paper' },
    { sheet: 'assets/super-gods.webp', bg: '#e3f2ff', label: '9 Crayon Themes' }
@@ -148,7 +148,7 @@ export const collections = [
    { img: 'z-impact/assets/mascots/bot-impact.webp', tag: 'BOT', r: 0, ty: -6, hx: 0, acc: '#FF4095', bg: 'linear-gradient(155deg,#FFE4EF 0%,#FFB3D4 100%)', center: true },
    { img: 'z-impact/assets/mascots/shiba-impact.webp', tag: 'SHIBA', r: 10, ty: 8, hx: 12, acc: '#38BDF8', bg: 'linear-gradient(155deg,#E0F4FF 0%,#93DCFF 100%)' }
   ],
-  preview: 'gallery/title.jpg',
+  preview: 'gallery/og-preview.jpg',
   sprites: [
    { sheet: 'assets/daima-gt.webp', bg: '#fef9f5', label: 'Katakana FX' },
    { sheet: 'assets/super-gods.webp', bg: '#fff3a1', label: 'Halftone Dots' }

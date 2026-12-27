@@ -153,6 +153,21 @@ const indexHtml = `<!doctype html>
 <title>Z-Crayon Studio · Vol. 03 · 100 Sketchbook Web Components · ShikaUI</title>
 <link rel="icon" type="image/webp" href="assets/mascots/fox-yellow.webp">
 <meta name="description" content="100 original zero-dependency wax-crayon Web Components by codewithevilxd — 5 hand-drawn mascots, 9 live themes, body-level Shadow DOM modals, live event monitor & Web Audio SFX.">
+<link rel="canonical" href="https://shikaui.vercel.app/z-crayon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShikaUI">
+<meta property="og:title" content="Z-Crayon Studio · Vol. 03 · 100 Sketchbook Web Components · ShikaUI">
+<meta property="og:description" content="100 original zero-dependency wax-crayon Web Components by codewithevilxd — 5 hand-drawn mascots, 9 live themes & Web Audio SFX.">
+<meta property="og:url" content="https://shikaui.vercel.app/z-crayon/">
+<meta property="og:image" content="https://shikaui.vercel.app/gallery/og-preview.jpg?v=5">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Z-Crayon Studio · Vol. 03 · ShikaUI">
+<meta name="twitter:description" content="100 original zero-dependency wax-crayon Web Components by codewithevilxd.">
+<meta name="twitter:image" content="https://shikaui.vercel.app/gallery/og-preview.jpg?v=5">
+<meta name="theme-color" content="#0057FF">
 <style>
 @font-face{font-family:"CrayonHand";src:url("fonts/patrick-hand.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"CrayonMarker";src:url("fonts/kalam-bold.woff2") format("woff2");font-weight:700;font-display:swap}

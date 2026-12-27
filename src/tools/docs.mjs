@@ -31,13 +31,32 @@ const bustThumb=(sheet,idx,bg=true)=>{
 
 const items=[],cards=[],toc=[],scripts=[]
 const html=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const head=(title,base='../')=>`<!doctype html>
+const ogImage='https://shikaui.vercel.app/gallery/og-preview.jpg?v=5'
+const ogAlt='ShikaUI — 374 zero-dependency Web Components across Z-Capsule, Z-Sakuga, Z-Crayon and Z-Impact with WebGL 2 3D holo cards'
+const ogTags=(title,desc,urlPath='')=>`<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShikaUI">
+<meta property="og:title" content="${html(title)}">
+<meta property="og:description" content="${html(desc)}">
+<meta property="og:url" content="${site}${urlPath}">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:secure_url" content="${ogImage}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${html(ogAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${html(title)}">
+<meta name="twitter:description" content="${html(desc)}">
+<meta name="twitter:image" content="${ogImage}">
+<meta name="twitter:image:alt" content="${html(ogAlt)}">
+<meta name="theme-color" content="#FFC629">`
+const head=(title,base='../',urlPath='')=>`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <link rel="icon" type="image/webp" href="${base}gallery/nano/nb-shikaui-logo.webp">
 <meta name="description" content="${summary}">
-<meta property="og:image" content="${base}gallery/title.jpg">
+${ogTags(title,summary,urlPath)}
 <link rel="stylesheet" href="${base}gallery/style.css?v=font1">
 <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.className='embed'</script>
 </head>`
@@ -296,9 +315,10 @@ put('src/site/index.html',`<!doctype html>
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
- <title>ShikaUI · Hand-Crafted Web Component Collections</title>
- <meta name="description" content="${summary}">
- <meta property="og:image" content="gallery/title.jpg">
+ <title>ShikaUI · 374 Hand-Crafted Web Components</title>
+ <meta name="description" content="374 portable zero-dependency Web Components across Z-Capsule, Z-Sakuga, Z-Crayon &amp; Z-Impact — WebGL 2 3D holo cards, Canvas VFX, wax-crayon craft &amp; Web Audio SFX.">
+ <link rel="canonical" href="${site}">
+ ${ogTags('ShikaUI · 374 Hand-Crafted Web Components','374 portable zero-dependency Web Components across Z-Capsule (100 UI), Z-Sakuga (100 VFX), Z-Crayon (100 wax) & Z-Impact (74 manga SFX) — WebGL 2 3D holo cards, Canvas VFX & Web Audio SFX.','')}
  <link rel="icon" type="image/webp" href="gallery/nano/nb-shikaui-logo.webp">
  <link rel="stylesheet" href="gallery/home.css?v=fh1">
  <link rel="stylesheet" href="gallery/holo-viewer.css?v=1">
@@ -993,6 +1013,7 @@ const spHead=(title,desc,depth='../',extraMeta='')=>`<!doctype html>
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title}</title>
  <meta name="description" content="${html(desc)}">
+ ${ogTags(title,desc,depth==='../'?'sponsor/':'sponsor/claim/')}
  ${extraMeta}<link rel="icon" type="image/webp" href="${depth}gallery/nano/nb-shikaui-logo.webp">
  <script>try{if(localStorage.getItem('shika_theme')==='night')document.documentElement.dataset.day='night'}catch(e){}</script>
  <link rel="stylesheet" href="${depth}gallery/sponsor.css?v=15">
