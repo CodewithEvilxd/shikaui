@@ -18,8 +18,6 @@ Load one classic script, place the custom element, and keep the interaction, Sha
 
 ShikaUI is a set of hand-built custom elements. Each control lives in its own JavaScript file, registers a tag, and renders inside Shadow DOM. The four collections share that delivery model and keep their own visual language: paper-cut Dragon Ball UI, canvas VFX, wax-crayon sketchbook controls, and manga impact physics.
 
-![ShikaUI title artwork](src/site/gallery/title.jpg)
-
 ## Why ShikaUI
 
 - **One file per control.** Load a classic `<script>` and place the matching custom element. Pages can use the controls with no bundler step.
