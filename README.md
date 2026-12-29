@@ -4,7 +4,7 @@ One hundred web controls from Shikake FM, a Dragon Ball pirate radio station. Sc
 
 Each control is one plain JavaScript file. Its artwork, fonts, audio and license notices travel with it. Load the script and use its custom element in HTML.
 
-![ShikaUI, all one hundred controls](src/site/gallery/title.jpg)
+[![ShikaUI — 374 zero-dependency Web Components across Z-Capsule, Z-Sakuga, Z-Crayon and Z-Impact](src/site/gallery/og-preview.jpg)](https://shikaui.vercel.app/)
 
 ## Collections
 
