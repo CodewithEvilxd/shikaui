@@ -1,200 +1,302 @@
-# ShikaUI
-
-One hundred web controls from Shikake FM, a Dragon Ball pirate radio station. Scratch a record to change the mix. Pull a cord to put Lord Beerus to sleep. Summon Shenron by holding all seven Dragon Balls. Create, rename, clone, delete or chmod files, toggle responsive site headers, mega-menus, sidebars, Kanban boards, SVG sparklines, live QR passes, 3D flip cards, REST API testers, heatmaps, stopwatches, terminals, MPC beat pads and the #100 ZenKai Collector Pass — powered by crisp Trazo SVG vector icons.
-
-Each control is one plain JavaScript file. Its artwork, fonts, audio and license notices travel with it. Load the script and use its custom element in HTML.
+<div align="center">
 
 [![ShikaUI — 374 zero-dependency Web Components across Z-Capsule, Z-Sakuga, Z-Crayon and Z-Impact](src/site/gallery/og-preview.jpg)](https://shikaui.vercel.app/)
 
+# ShikaUI
+
+**374 zero-dependency Web Components in four themed collections.**  
+Load one classic script, place the custom element, and keep the interaction, Shadow DOM styles, and sound with the control.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
+[![Web Components: 374](https://img.shields.io/badge/Web%20Components-374-blue.svg)](https://shikaui.vercel.app/r/registry.json)
+[![Live site](https://img.shields.io/badge/live-shikaui.vercel.app-orange.svg)](https://shikaui.vercel.app/)
+
+[Live gallery](https://shikaui.vercel.app/) · [Z-Capsule](https://shikaui.vercel.app/z-capsule/) · [Z-Sakuga](https://shikaui.vercel.app/z-sakuga/) · [Z-Crayon](https://shikaui.vercel.app/z-crayon/) · [Z-Impact](https://shikaui.vercel.app/z-impact/) · [Full registry](https://shikaui.vercel.app/r/registry.json)
+
+</div>
+
+ShikaUI is a set of hand-built custom elements. Each control lives in its own JavaScript file, registers a tag, and renders inside Shadow DOM. The four collections share that delivery model and keep their own visual language: paper-cut Dragon Ball UI, canvas VFX, wax-crayon sketchbook controls, and manga impact physics.
+
+![ShikaUI title artwork](src/site/gallery/title.jpg)
+
+## Why ShikaUI
+
+- **One file per control.** Load a classic `<script>` and place the matching custom element. Pages can use the controls with no bundler step.
+- **Zero dependencies.** [`package.json`](package.json) declares no `dependencies` or `devDependencies`. Component scripts run as classic JavaScript with no `import` or `require`.
+- **Shadow DOM isolation.** Every published control calls `attachShadow`, so host CSS stays outside the control.
+- **Synthesized Web Audio.** Sound cues are generated in the browser. Component sources ship without MP3 files.
+- **Plain HTML and React.** The live site documents a script-and-tag embed and a React ref plus `change` listener for Z-Capsule controls.
+- **shadcn CLI install.** Each control has a registry item at `https://shikaui.vercel.app/r/<name>.json`. The combined index lists all 374 items.
+
 ## Collections
 
-ShikaUI opens on the **Collections Portal Homepage** (`index.html`), so multiple themed packs live cleanly side by side without mixing styles.
+| Collection | Count | Style | Live folder | Source |
+| --- | ---: | --- | --- | --- |
+| **Z-Capsule** · Vol. 01 | 100 | Dragon Ball paper-cut UI with Trazo SVG artwork and synthesized cues. Tags use the `shika-` prefix. | [z-capsule](https://shikaui.vercel.app/z-capsule/) | [`packages/z-capsule/`](packages/z-capsule/) |
+| **Z-Sakuga** · Vol. 02 | 100 | Dragon Ball canvas VFX controls with spring motion, five aura themes, and 38 brushed Katakana word drawings. Tags use the `sakuga-` prefix. | [z-sakuga](https://shikaui.vercel.app/z-sakuga/) | [`packages/z-sakuga/`](packages/z-sakuga/) |
+| **Z-Crayon** · Vol. 03 | 100 | Hand-drawn wax-crayon controls on cream paper, with 9 crayon themes, 5 mascots, inline icons, and 16 stickers. Tags use the `crayon-` prefix. | [z-crayon](https://shikaui.vercel.app/z-crayon/) | [`packages/z-crayon/`](packages/z-crayon/) |
+| **Z-Impact** · Vol. 04 | 74 | Manga-physics controls with elastic motion, halftone fills, Katakana impact lettering, and procedural Web Audio. Tags use the `impact-` prefix. | [z-impact](https://shikaui.vercel.app/z-impact/) | [`packages/z-impact/`](packages/z-impact/) |
 
-- **Vol. 01 — [Z-Capsule](packages/z-capsule/)**: All **100** Dragon Ball paper-cut web controls (`#01`–`#100`) with custom Shadow DOM styles, Trazo SVG vectors, and synthesized Web Audio SFX.
-- **Radio Tape Deck — [Shikake FM Player](dist/)**: Single-stage Side A (`01–06`) + Side B (`07–100`) interactive showcase player.
-- **Adding Future Volumes**: Register new collection folders in [src/tools/collections.mjs](src/engine/tools/collections.mjs) and run `node src/tools/docs.mjs` to add new folder boxes to the homepage automatically.
+Z-Capsule files embed their artwork, fonts, and audio, so those scripts are larger. Measured sizes in this repo run from about 441 KiB to about 3.3 MiB. Load only the controls a page needs.
 
-## All 100 controls (Z-Capsule Vol. 01)
+Z-Sakuga scripts resolve shared fonts from the site `/fonts/` path used by the collection pages. Z-Crayon scripts load [`fonts/`](packages/z-crayon/fonts/) and [`assets/`](packages/z-crayon/assets/) relative to the script URL, unless you set `window.CRAYON_FONTS` and `window.CRAYON_ASSETS`.
 
-| Control | Element | Gesture |
-| --- | --- | --- |
-| [01 Cast Call](packages/z-capsule/assignee/) | `<shika-assignee>` | Click a name or drag to choose a fighter. |
-| [02 No Peeking](packages/z-capsule/password/) | `<shika-password>` | Type a sample password and slide the star to reveal it. |
-| [03 Save for Later](packages/z-capsule/save/) | `<shika-save>` | Pull the bookmark to save the record sleeve. |
-| [04 Night Circuit](packages/z-capsule/scratch/) | `<shika-scratch>` | Play the beat and scratch the vinyl in either direction. |
-| [05 Sound Check](packages/z-capsule/mute/) | `<shika-mute>` | Slide the switch to ring the bell. |
-| [06 Paper Jam](packages/z-capsule/undo/) | `<shika-undo>` | Shred Take 07 and wind the five pieces back together. |
-| [07 Carbon Copy](packages/z-capsule/copy/) | `<shika-copy>` | Pull a duplicate ticket to copy the link. |
-| [08 Hot Mic](packages/z-capsule/voice/) | `<shika-voice>` | Hold the microphone to record a voice message. |
-| [09 Cut in Line](packages/z-capsule/queue/) | `<shika-queue>` | Lift a track to reorder the queue. |
-| [10 Close Up](packages/z-capsule/avatar/) | `<shika-avatar>` | Swipe through the fighters or crop your own photo. |
-| [11 Star Power](packages/z-capsule/rating/) | `<shika-rating>` | Slide across the row to rate the mix. |
-| [12 Night Shift](packages/z-capsule/theme/) | `<shika-theme>` | Pull the light cord to put Beerus to sleep. |
-| [13 Radar Scan](packages/z-capsule/search/) | `<shika-search>` | Type to scan the Dragon Radar or filter by scope. |
-| [14 Senzu Pack](packages/z-capsule/stepper/) | `<shika-stepper>` | Tap minus or plus, or drag across the count to adjust. |
-| [15 Capsule Drop](packages/z-capsule/upload/) | `<shika-upload>` | Drop any file onto the capsule or click to browse. |
-| [16 Form Shift](packages/z-capsule/tabs/) | `<shika-tabs>` | Slide the marker or tap to switch Majin Buu forms. |
-| [17 Grant Wish](packages/z-capsule/confirm/) | `<shika-confirm>` | Hold to light all seven Dragon Balls and summon Shenron. |
-| [18 Power Level](packages/z-capsule/slider/) | `<shika-slider>` | Slide the scouter reticle across Frieza’s power meter. |
-| [19 Sword Slice](packages/z-capsule/accordion/) | `<shika-accordion>` | Tap the FAQ strip for Future Trunks to slice it open. |
-| [20 Kame Blast](packages/z-capsule/toast/) | `<shika-toast>` | Launch a Kamehameha alert toast with an auto-dismiss timer. |
-| [21 Vault Code](packages/z-capsule/otp/) | `<shika-otp>` | Type a four-digit PIN into Whis’s Angelic Vault tiles. |
-| [22 Instant Hop](packages/z-capsule/steps/) | `<shika-steps>` | Click a checkpoint or press Warp Next to teleport Goku. |
-| [23 Fusion Sync](packages/z-capsule/tags/) | `<shika-tags>` | Toggle two or more skill chips to spark a fusion. |
-| [24 Cell Clock](packages/z-capsule/timer/) | `<shika-timer>` | Pick a duration and start Perfect Cell’s tournament countdown. |
-| [25 Aura Palette](packages/z-capsule/swatch/) | `<shika-swatch>` | Choose an aura swatch to change the UI accent color. |
-| [26 Capsule Plan](packages/z-capsule/pricing/) | `<shika-pricing>` | Switch Monthly or Yearly billing on the Capsule Corp plan card. |
-| [27 Page Warp](packages/z-capsule/pager/) | `<shika-pager>` | Tap a Time-Skip crystal or Prev/Next to paginate. |
-| [28 Dual Bound](packages/z-capsule/range/) | `<shika-range>` | Drag both energy handles independently to set a min/max range. |
-| [29 Pod Hatch](packages/z-capsule/modal/) | `<shika-modal>` | Open the Saiyan Space Pod cockpit dialog to confirm or dismiss. |
-| [30 Kai Shortcut](packages/z-capsule/command/) | `<shika-command>` | Filter and run commands from North Kai’s telepathy palette. |
-| [31 Nimbus Glide](packages/z-capsule/carousel/) | `<shika-carousel>` | Swipe through cards while Kid Goku banks along Flying Nimbus. |
-| [32 Ki Charge](packages/z-capsule/progress/) | `<shika-progress>` | Step through build stages along Goku Black Rosé’s scythe gauge. |
-| [33 Dende Pulse](packages/z-capsule/share/) | `<shika-share>` | Open Namekian sharing petals and pick a share channel. |
-| [34 Time Machine](packages/z-capsule/date/) | `<shika-date>` | Select a weekday and time slot to book the Time Machine. |
-| [35 Champion Belt](packages/z-capsule/banner/) | `<shika-banner>` | Accept, decline, or claim promo code SATAN25 on the consent bar. |
-| [36 Gravity Dial](packages/z-capsule/knob/) | `<shika-knob>` | Twist the rotary Capsule dial up to 500G. |
-| [37 Fusion Rift](packages/z-capsule/compare/) | `<shika-compare>` | Slide the vertical curtain between Super Saiyan Vegito and Gogeta Blue. |
-| [38 Kame Vault](packages/z-capsule/drawer/) | `<shika-drawer>` | Pull open or drag the slide-out navigation spine menu. |
-| [39 Spirit Gauge](packages/z-capsule/meter/) | `<shika-meter>` | Sweep the analog VU needle or tap surge presets to measure load. |
-| [40 Scout Select](packages/z-capsule/select/) | `<shika-select>` | Choose a fighter in the cascading cardex select menu. |
-| [41 Ink Wipe](packages/z-capsule/spoiler/) | `<shika-spoiler>` | Scratch off the foil canvas or tap to reveal promo code VEGITO99. |
-| [42 Kai Info](packages/z-capsule/popover/) | `<shika-popover>` | Tap INFO ? to pop open an inked comic speech callout. |
-| [43 Draft Cards](packages/z-capsule/flip/) | `<shika-flip>` | Flip or cycle the comic collector trading cards. |
-| [44 FM Broadcast](packages/z-capsule/ticker/) | `<shika-ticker>` | Control Shikake FM’s spinning reel-to-reel news marquee. |
-| [45 Saiyan Mood](packages/z-capsule/mood/) | `<shika-mood>` | Rate the site across four escalating Dragon Ball moods. |
-| [46 Power Rank](packages/z-capsule/table/) | `<shika-table>` | Sort tournament columns or pick rows on the ledger table. |
-| [47 Senzu Sync](packages/z-capsule/skeleton/) | `<shika-skeleton>` | Toggle animated skeleton wireframe to hydrated SSB Kaio-Ken card. |
-| [48 Z-Combo Keys](packages/z-capsule/hotkey/) | `<shika-hotkey>` | Tap mechanical keycaps or press keyboard shortcuts to run combos. |
-| [49 Squad Draft](packages/z-capsule/transfer/) | `<shika-transfer>` | Shuttle fighters between Bench Pool and Active Squad lists. |
-| [50 Scouter Menu](packages/z-capsule/context/) | `<shika-context>` | Right-click the arena card or tap Menu to open cursor actions. |
-| [51 Chamber Split](packages/z-capsule/splitpane/) | `<shika-splitpane>` | Drag the brass center divider to resize responsive panes. |
-| [52 Capsule Tree](packages/z-capsule/tree/) | `<shika-tree>` | Expand folders and explore files inside Bulma’s schematic tree. |
-| [53 Kai Walkthru](packages/z-capsule/tour/) | `<shika-tour>` | Step through an interactive dark spotlight onboarding walkthrough. |
-| [54 Tenkaichi Poll](packages/z-capsule/poll/) | `<shika-poll>` | Cast an MVP vote to animate live poll bars and crown a leader. |
-| [55 Scouter Ping](packages/z-capsule/mention/) | `<shika-mention>` | Insert and remove inline @fighter autocomplete mention pills. |
-| [56 Oracle Prompt](packages/z-capsule/prompt/) | `<shika-prompt>` | Compose an AI prompt, pick reasoning speed, and generate an Oracle response. |
-| [57 Beam Scrubber](packages/z-capsule/timeline/) | `<shika-timeline>` | Scrub the collision timeline or play chapters across the beam clash. |
-| [58 Capsule Pay](packages/z-capsule/checkout/) | `<shika-checkout>` | Apply promo code DBZ50, pick a wallet, and dispatch your express order. |
-| [59 Scouter Alerts](packages/z-capsule/inbox/) | `<shika-inbox>` | Read incoming combat notifications or clear all unread alerts to zero. |
-| [60 Warp Path](packages/z-capsule/crumb/) | `<shika-crumb>` | Navigate ancestors and bloodlines across hierarchical Saiyan breadcrumbs. |
-| [61 Power Diff](packages/z-capsule/diff/) | `<shika-diff>` | Inspect code diff lines in Unified or Split view and apply the Golden patch. |
-| [62 Dragon Quest](packages/z-capsule/checklist/) | `<shika-checklist>` | Check off Saiyan training trials or toggle the tri-state master checkbox. |
-| [63 Ki Lock](packages/z-capsule/pattern/) | `<shika-pattern>` | Connect nodes across the 3x3 Majin seal matrix or press Z-Sigil unlock. |
-| [64 Ki Equalizer](packages/z-capsule/mixer/) | `<shika-mixer>` | Adjust Bass, Mids and Treble sliders or load EQ presets on Kame House deck. |
-| [65 Capsule Pop](packages/z-capsule/unbox/) | `<shika-unbox>` | Tap three times to crack open the mystery Hoi-Poi capsule crate. |
-| [66 Capsule Forge](packages/z-capsule/filecreate/) | `<shika-filecreate>` | Create new typed files as Goku ascends through forms. |
-| [67 Hakai Trash](packages/z-capsule/filedelete/) | `<shika-filedelete>` | Delete files to Beerus’s Hakai bin or restore them cleanly. |
-| [68 Identity Shift](packages/z-capsule/filerename/) | `<shika-filerename>` | Inline rename files to trigger Gohan Beast transformation. |
-| [69 Multi-Form Copy](packages/z-capsule/fileclone/) | `<shika-fileclone>` | Duplicate file cards while Piccolo evolves to Orange Piccolo. |
-| [70 Vault Lock](packages/z-capsule/fileperm/) | `<shika-fileperm>` | Toggle Public/Private vault access and chmod R/W/X permissions. |
-| [71 Capsule Header](packages/z-capsule/navbar/) | `<shika-navbar>` | Test responsive site header, mobile drawer, and dark surface mode. |
-| [72 Shikake Footer](packages/z-capsule/footer/) | `<shika-footer>` | Navigate sitemap links and subscribe to summon Porunga. |
-| [73 Saiyan Hero](packages/z-capsule/herocta/) | `<shika-herocta>` | Switch website hero layouts and fire the launch CTA. |
-| [74 Capsule Mega](packages/z-capsule/megamenu/) | `<shika-megamenu>` | Explore multi-column dropdown mega-menus with fighter previews. |
-| [75 Command Rail](packages/z-capsule/sidebar/) | `<shika-sidebar>` | Collapse the left dashboard rail and switch telemetry views. |
-| [76 Capsule Batch](packages/z-capsule/uploadmulti/) | `<shika-uploadmulti>` | Queue multi-file uploads and batch-dispatch to SSJ2 Kefla. |
-| [77 Zen Edit](packages/z-capsule/diffeditor/) | `<shika-diffeditor>` | Edit JSON live with instant validation and format repair. |
-| [78 Alert Stack](packages/z-capsule/toaststack/) | `<shika-toaststack>` | Push and dismiss stacked toast alerts up to LSSJ Broly overload. |
-| [79 Scouter Footer](packages/z-capsule/statusbar/) | `<shika-statusbar>` | Toggle git branch, sync pulse, and output log drawer. |
-| [80 404 Portal](packages/z-capsule/notfound/) | `<shika-notfound>` | Recover a 404 timeline error back to 200 OK with SSB Goku. |
-| [81 Kanban Sprint](packages/z-capsule/kanban/) | `<shika-kanban>` | Move task cards across TODO, DOING and DONE columns for Vegito Blue. |
-| [82 Telemetry Pulse](packages/z-capsule/sparkline/) | `<shika-sparkline>` | Inspect interactive SVG sparkline nodes up to Ultra Ego Vegeta. |
-| [83 Scouter QR](packages/z-capsule/qrcode/) | `<shika-qrcode>` | Generate live 13x13 vector QR passes across Cyber, Gold and Crimson foils. |
-| [84 Filter Facets](packages/z-capsule/facet/) | `<shika-facet>` | Filter storefront items by category, free shipping and price ceiling. |
-| [85 Capsule Card](packages/z-capsule/cardvault/) | `<shika-cardvault>` | Customize VIP tiers and flip the 3D billing card to reveal CVV. |
-| [86 API Runner](packages/z-capsule/apitester/) | `<shika-apitester>` | Fire live HTTP requests across endpoints with animated JSON payloads. |
-| [87 Bento Toggle](packages/z-capsule/layoutgrid/) | `<shika-layoutgrid>` | Switch Grid, Bento and List layouts plus Compact/Cozy card spacing. |
-| [88 Zen Calendar](packages/z-capsule/heatmap/) | `<shika-heatmap>` | Tap 7x4 training heatmap tiles or log sessions up to SSJ4 Goku. |
-| [89 Stopwatch Lap](packages/z-capsule/stopwatch/) | `<shika-stopwatch>` | Measure millisecond splits on a live chronometer with Hit & SSB Goku. |
-| [90 Locale Matrix](packages/z-capsule/i18n/) | `<shika-i18n>` | Switch website headline copy and currency live across US, JP, ES and IN. |
-| [91 Command Shell](packages/z-capsule/terminal/) | `<shika-terminal>` | Execute CLI commands inside the CRT terminal up to Black Frieza deploy. |
-| [92 Audio Waveform](packages/z-capsule/voicewave/) | `<shika-voicewave>` | Scrub 22 soundwave bars, toggle playback and switch 1x-2x deck speeds. |
-| [93 Avatar Stack](packages/z-capsule/presence/) | `<shika-presence>` | Toggle live collaborator statuses and invite Vegito Blue to the squad. |
-| [94 Markdown Split](packages/z-capsule/markdown/) | `<shika-markdown>` | Edit Markdown source live alongside its styled HTML preview pane. |
-| [95 Cookie Vault](packages/z-capsule/privacy/) | `<shika-privacy>` | Configure GDPR privacy toggles and lock Android 17's 100% shield. |
-| [96 Tier Slider](packages/z-capsule/usagebar/) | `<shika-usagebar>` | Calculate SaaS seat pricing and NVMe quota up to Black Frieza tier. |
-| [97 Changelog Feed](packages/z-capsule/changelog/) | `<shika-changelog>` | Filter release notes, inspect expanded patch cards and star releases. |
-| [98 Zen Palette](packages/z-capsule/themestudio/) | `<shika-themestudio>` | Customize live CSS tokens, corner radii and border weights in real time. |
-| [99 Synth Pad](packages/z-capsule/drumpad/) | `<shika-drumpad>` | Play 8 Web Audio MPC pads synced with Gotenks, Broly, Kefla and Jiren. |
-| [100 ZenKai Pass](packages/z-capsule/zenkai/) | `<shika-zenkai>` | Morph 5-axis SVG fighter radar stats and crown the #100 Champion pass. |
+## Quick start
 
-## The look
+### shadcn CLI
 
-Heavy black ink, off-white paper, red folds and gold stars featuring Dragon Ball characters (*Goku, Vegeta, Gohan, Piccolo, Future Trunks, Lord Beerus, Android 18, Krillin, Bulma Briefs, Majin Buu, Shenron, Frieza, Master Roshi, Whis, Kid Goten, Kid Trunks, Gotenks, Perfect Cell, Broly, Hit, Goku Black Rosé, Kid Goku, North Kai, Dende, Porunga, Mr. Satan, Gogeta Blue, Gohan Beast, Orange Piccolo, Ultra Ego Vegeta, Android 17, SSJ3 Goku, Super Vegito, Full Power Jiren, SSB Kaio-Ken Goku, SSJ2 Kefla, SSJ4 Goku, SSJ4 Vegeta, SSJ4 Gogeta, Kid Goku Mini Daima, Zeno Omni-King, UI Sign Goku, Vegito Blue, and Black Frieza*). Each transformed expression is aligned to its base portrait. The [making of](src/docs/making-of/) shows how the prints line up, how the strips weave around the cast and where the scratch sounds come from.
-
-## Try them
-
-Open the [live gallery](https://shikaui.vercel.app/). To run it locally, use the repository root and visit [localhost:8000](http://localhost:8000/).
+Z-Capsule items use the folder slug. The other collections prefix the slug.
 
 ```sh
-node src/tools/dev.mjs
+npx shadcn@latest add https://shikaui.vercel.app/r/kanban.json
+npx shadcn@latest add https://shikaui.vercel.app/r/z-sakuga-button.json
+npx shadcn@latest add https://shikaui.vercel.app/r/z-crayon-button.json
+npx shadcn@latest add https://shikaui.vercel.app/r/z-impact-button.json
 ```
 
-Every demo also works on its own. Try [Paper Jam](http://localhost:8000/z-capsule/undo/) or [just the control](http://localhost:8000/z-capsule/undo/?embed=1).
+The registry writes files under `public/shikaui/`. Z-Capsule `kanban` targets `public/shikaui/kanban.js`. Prefixed items target a collection folder, for example `public/shikaui/z-sakuga/button.js`.
 
-## Use one
+You can also copy a file from this repository:
 
-```sh
-npx shadcn@latest add https://shikaui.vercel.app/r/undo.json
+```text
+packages/z-capsule/kanban/kanban.js
+packages/z-sakuga/button/button.js
+packages/z-crayon/button/button.js
+packages/z-impact/button/button.js
 ```
 
-For Z-Sakuga VFX controls, prefix with `z-sakuga-` (for example `https://shikaui.vercel.app/r/z-sakuga-button.json`). You can also install all 200 standalone files from npm with `npm i @rajdevxd/shikaui`.
+Keep the MIT notice and any embedded font licenses with the files you distribute.
 
-Replace `undo` with any directory name in the table. Or copy [undo.js](packages/z-capsule/undo/undo.js) to `public/shikaui/`. Your page needs the script and the element.
+### Plain HTML
+
+Z-Capsule Kanban Sprint emits a bubbling `change` event. Read `event.detail.value`, or read `.value` after the element connects.
 
 ```html
-<script src="/shikaui/undo.js"></script>
-<shika-undo></shika-undo>
+<script src="/shikaui/kanban.js"></script>
+<shika-kanban></shika-kanban>
 <script>
-  document.querySelector('shika-undo').addEventListener('change', event => {
-    console.log(event.detail.value ? 'Shredded' : 'Restored')
+  const board = document.querySelector('shika-kanban')
+  board.addEventListener('change', (event) => {
+    console.log(event.detail.value)
   })
 </script>
 ```
 
-Read the current state from `.value`. Each control uses Shadow DOM. Scripts share `window.ShikaUI` for font registration and events. The [registry](src/site/registry.json) and [text guide](src/site/llms.txt) list the files and APIs.
+Other collections use their own tags. Event names vary by control. The demo page for that control lists the event it fires.
 
-## Make your own
+```html
+<script src="/shikaui/z-sakuga/button.js"></script>
+<sakuga-button>Kamehameha!</sakuga-button>
 
-Start with the [ShikaUI skill](src/docs/skills/shikaui/SKILL.md) and its [working button](src/docs/skills/shikaui/starter.html). The starter shows the focus target, state, animation and change event together.
+<script src="/shikaui/z-crayon/button.js"></script>
+<crayon-button>Press me</crayon-button>
+
+<script src="/shikaui/z-impact/button.js"></script>
+<impact-button>Confirm</impact-button>
+```
+
+### React
+
+Custom elements work in React when the script is loaded on the client. Attach the listener with a ref, as shown on the [live site](https://shikaui.vercel.app/). If the framework renders on the server, keep the script load and DOM listener inside a client boundary.
+
+```jsx
+import { useEffect, useRef } from 'react'
+import './public/shikaui/kanban.js'
+
+export function Board({ onMove }) {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const node = ref.current
+    const onChange = (event) => onMove?.(event.detail.value)
+    node?.addEventListener('change', onChange)
+    return () => node?.removeEventListener('change', onChange)
+  }, [onMove])
+
+  return <shika-kanban ref={ref} />
+}
+```
+
+### npm
+
+The published package [`@rajdevxd/shikaui`](https://registry.npmjs.org/@rajdevxd/shikaui) is version `1.0.0`. Its package description and the [`files`](package.json) list in this repository cover **200** components: 100 from Z-Capsule and 100 from Z-Sakuga. Z-Crayon and Z-Impact ship from this repository and from the live registry.
+
+```sh
+npm i @rajdevxd/shikaui
+```
+
+For all 374 controls, use the shadcn registry or copy files from `packages/`.
+
+## Preview
+
+The homepage and collection folders are the interactive preview. Day and night paper studies from the making-of notes:
+
+![Day paper study](src/docs/day.png)
+![Night paper study](src/docs/night.png)
+
+Open a single demo, or add `?embed=1` to hide the page chrome:
+
+- [Kanban Sprint](https://shikaui.vercel.app/z-capsule/kanban/)
+- [Saiyan Impact Button](https://shikaui.vercel.app/z-sakuga/button/)
+- [Crayon Pill Button](https://shikaui.vercel.app/z-crayon/button/)
+- [Slam Button](https://shikaui.vercel.app/z-impact/button/)
+
+## Events, motion, and sound
+
+**Z-Capsule.** Controls share `window.ShikaUI` for font registration and for publishing state. A typical host sets `.value` and dispatches a bubbling `change` event with `{ detail: { value } }`. Per-control attributes and value shapes are listed in [`src/site/llms.txt`](src/site/llms.txt) and in each folder README.
+
+**Z-Sakuga.** Scripts install `window.SakugaFX`. Aura themes are `Saiyan Gold`, `SSJ Blue`, `Ultra Instinct`, `Gohan Beast`, and `Manga Ink`. Set `SakugaFX.tune.muted = true` to silence cues.
+
+**Z-Crayon.** Scripts install `window.CrayonFX`. Use `CrayonFX.setMuted(true)` and `CrayonFX.isMuted()`. Theme color is available through `CrayonFX.setColor` and `CrayonFX.getColor`.
+
+**Z-Impact.** Scripts install `window.ZImpact`. Set `ZImpact.muted = true` to silence cues.
+
+Every component file in all four collections contains a `prefers-reduced-motion` check. Several controls also expose keyboard interaction on their demo pages. Each demo is the source of truth for that control’s focus order and shortcuts.
+
+Z-Capsule `<shika-mute>` is a sample switch that plays a test bell.
+
+## Browser notes
+
+These controls need Custom Elements, Shadow DOM, and, when a cue plays, Web Audio. The automated suite in [`src/tools/test.mjs`](src/tools/test.mjs) runs Chromium with a phone-sized viewport, simulated touch, and a fake microphone.
+
+Microphone capture, clipboard writes, and the record-deck AudioWorklet work best on HTTPS or localhost. The Z-Capsule voice demo asks for permission and stops at one minute. Recordings and photos stay on the device.
+
+The people, tracks, promo codes, and sample files in the demos are fixtures. Supply your own persistence, form wiring, and backend calls.
 
 ## Project structure
 
 ```text
 shikaui/
-├── api/          Vercel serverless endpoints (registry, sponsor checkout/claim/webhook)
-├── packages/     Published UI suites (z-capsule/ 100 + z-sakuga/ 100)
-└── src/          App & core (config/, docs/, engine/, lib/, site/, tests/, tools/)
+├── api/                 Vercel routes, including the /r/<name>.json registry
+├── packages/
+│   ├── z-capsule/       100 paper-cut controls
+│   ├── z-sakuga/        100 canvas VFX controls
+│   ├── z-crayon/        100 wax-crayon controls, plus shared assets and fonts
+│   └── z-impact/        74 manga-physics controls
+├── src/
+│   ├── config/          Site and sponsor configuration
+│   ├── docs/            Making-of notes and the ShikaUI skill
+│   ├── engine/          Z-Capsule source drawings, styles, and helpers
+│   ├── lib/             Registry map and shared server helpers
+│   ├── site/            Homepage, fonts, gallery art, llms.txt, registry.json
+│   ├── tests/           Additional Node tests
+│   └── tools/           Dev server, builders, docs generator, browser suite
+├── LICENSE
+└── package.json
 ```
 
-## Working on this repo
+[`src/site/registry.json`](src/site/registry.json) lists the 100 Z-Capsule items. [`https://shikaui.vercel.app/r/registry.json`](https://shikaui.vercel.app/r/registry.json) lists all 374.
 
-Edit the source in `src/`, the shared helper in `src/engine/core.js` and the control descriptions in `src/tools/spec.mjs`. Run these commands with a recent Node.js version.
+## Local development
+
+Use a current Node.js release. From the repository root:
+
+```sh
+node src/tools/dev.mjs
+```
+
+The server listens on `http://127.0.0.1:8000/` by default. Set `PORT` to change the port. Then open a collection such as `http://127.0.0.1:8000/z-capsule/`.
+
+Rebuild and verify generated output:
 
 ```sh
 node src/tools/build.mjs
 node src/tools/docs.mjs
 node src/tools/build.mjs --check
 node src/tools/docs.mjs --check
+node src/tools/build-sakuga.mjs
+node src/tools/crayon/build.mjs
+node src/tools/impact/build.mjs
 ```
 
-With the local server running, install the browser driver for tests and run the suite. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`.
+`--check` is implemented by the shared writer in [`src/tools/files.mjs`](src/tools/files.mjs), which `build.mjs` and `docs.mjs` use. Z-Sakuga also accepts `node src/tools/build-sakuga.mjs --check`.
+
+Browser tests need the local server, Playwright Core, and Chromium:
 
 ```sh
 npm install --no-save --package-lock=false playwright-core
 node src/tools/test.mjs http://localhost:8000/gallery/
 ```
 
-To build the original two-sided player, run `node src/tools/build-player.mjs`, then `node src/tools/check.mjs`. Open [the player](http://localhost:8000/dist/) on the same server. The standalone scripts and the player use the same source drawings. Ordinary builds verify and reuse the synthesized mixes embedded in the components. To resynthesize from scratch, install NumPy, SciPy and SoundFile for Python 3 and run `node src/tools/build.mjs --remix`, then rebuild the docs and player. The synthesized beat and effects in `sounds/` can be rebuilt with `python3 src/tools/synthesize.py`.
+Set `CHROME` if Chromium is not at `/usr/bin/chromium`. `/gallery/` forwards to the Z-Capsule collection.
 
-## Limits
+To rebuild the synthesized Z-Capsule mixes from scratch, install NumPy, SciPy, and SoundFile for Python 3, then run `node src/tools/build.mjs --remix` and regenerate the docs. The cue generator is [`src/tools/synthesize.py`](src/tools/synthesize.py).
 
-- These are interactive examples. The people, tracks and link are fixtures. The editable password demo starts empty. Supply your own persistence and form integration. Type a made-up password only. The visibility toggle emits a boolean.
-- Microphone access, clipboard writes and the audio worklet work best on HTTPS or localhost. The voice control asks permission and stops at one minute. Recordings and photos stay on the device.
-- Each script embeds its own assets. The largest is roughly 4.9 MiB. Load only the controls you need. A strict content security policy must allow the embedded media and the deck's blob worklet.
-- The automated suite uses Chromium with simulated touch and microphone input. Physical phones, other engines and screen readers need separate testing.
+Edit Z-Capsule source in [`src/engine/`](src/engine/), shared helpers in [`src/engine/core.js`](src/engine/core.js), and control descriptions in [`src/tools/spec.mjs`](src/tools/spec.mjs). Collection cards on the homepage come from [`src/tools/collections.mjs`](src/tools/collections.mjs).
+
+## Component catalog
+
+Folder names are the install slugs. Z-Capsule registry names match the folder. The other collections prefix the folder name with `z-sakuga-`, `z-crayon-`, or `z-impact-`.
+
+<details>
+<summary><strong>Z-Capsule · 100 controls · <code>shika-*</code></strong></summary>
+
+`accordion`, `apitester`, `assignee`, `avatar`, `banner`, `cardvault`, `carousel`, `changelog`, `checklist`, `checkout`, `command`, `compare`, `confirm`, `context`, `copy`, `crumb`, `date`, `diff`, `diffeditor`, `drawer`, `drumpad`, `facet`, `fileclone`, `filecreate`, `filedelete`, `fileperm`, `filerename`, `flip`, `footer`, `heatmap`, `herocta`, `hotkey`, `i18n`, `inbox`, `kanban`, `knob`, `layoutgrid`, `markdown`, `megamenu`, `mention`, `meter`, `mixer`, `modal`, `mood`, `mute`, `navbar`, `notfound`, `otp`, `pager`, `password`, `pattern`, `poll`, `popover`, `presence`, `pricing`, `privacy`, `progress`, `prompt`, `qrcode`, `queue`, `range`, `rating`, `save`, `scratch`, `search`, `select`, `share`, `sidebar`, `skeleton`, `slider`, `sparkline`, `splitpane`, `spoiler`, `statusbar`, `stepper`, `steps`, `stopwatch`, `swatch`, `table`, `tabs`, `tags`, `terminal`, `theme`, `themestudio`, `ticker`, `timeline`, `timer`, `toast`, `toaststack`, `tour`, `transfer`, `tree`, `unbox`, `undo`, `upload`, `uploadmulti`, `usagebar`, `voice`, `voicewave`, `zenkai`
+
+</details>
+
+<details>
+<summary><strong>Z-Sakuga · 100 controls · <code>sakuga-*</code></strong></summary>
+
+`accordion`, `agent-status`, `alert`, `api-tester`, `audio-btn`, `avatar`, `avatar-stack`, `badge`, `banner`, `bookmark`, `breadcrumb`, `button`, `calendar-mini`, `carousel`, `chat-bubble`, `checkbox`, `checkout-card`, `chips`, `code-block`, `color-picker`, `color-ramp`, `combobox`, `command`, `compare`, `composer`, `confirm-check`, `context-menu`, `copy`, `copy-chip`, `countdown-chip`, `counter`, `cropper`, `date-picker`, `dial`, `dialog`, `diff-view`, `dock`, `drawer`, `dropzone`, `empty-badge`, `empty-state`, `fab-menu`, `file-tree`, `file-upload`, `filter-pill`, `hold-button`, `inline-edit`, `input`, `kanban`, `kbd`, `link-preview`, `metric-ring`, `newsletter`, `notify-stack`, `otp`, `pagination`, `password`, `popover`, `pricing-switch`, `progress`, `pull-refresh`, `pulse-bar`, `qty-row`, `radio`, `range`, `rating`, `reaction-bar`, `search-bar`, `segmented`, `select`, `shortcut-pal`, `skeleton`, `slider`, `sortable`, `split-button`, `split-pane`, `spoiler`, `spotlight`, `star-rating`, `stat`, `status-dot`, `step-dots`, `stepper`, `strength-meter`, `swipe-deck`, `table`, `tabs`, `tags`, `textarea`, `theme-btn`, `timeline`, `timer`, `toast`, `toggle`, `toggle-group`, `tooltip`, `transfer`, `voice-memo`, `vote`, `wizard`
+
+</details>
+
+<details>
+<summary><strong>Z-Crayon · 100 controls · <code>crayon-*</code></strong></summary>
+
+`accordion`, `alert`, `alert-dialog`, `audio-player`, `autocomplete`, `avatar-builder`, `avatar-portrait`, `badge`, `banner`, `bookmark`, `breadcrumbs`, `button`, `button-group`, `calendar-mini`, `callout`, `carousel`, `chat-bubble`, `checkbox`, `checkbox-group`, `clipboard-text`, `code-block`, `collapsible`, `color-picker`, `color-ramp`, `combobox`, `command`, `confirm-check`, `context-menu`, `copy-button`, `crayon-picker`, `date-picker`, `dialog`, `diff-view`, `drawer`, `dropzone`, `empty-state`, `fieldset`, `file-upload`, `flow`, `grid`, `heading`, `help`, `highlight`, `icon`, `icon-button`, `input`, `input-group`, `kanban`, `kbd`, `layer-card`, `layer-dialog`, `link`, `menu`, `meter`, `metric-ring`, `newsletter`, `notify-stack`, `number-field`, `otp`, `pagination`, `paper`, `play-button`, `popover`, `progress`, `radio`, `radio-group`, `range`, `rating`, `segmented`, `select`, `sensitive-input`, `separator`, `sidebar`, `skeleton`, `slider`, `sortable`, `spinner`, `spoiler`, `stat`, `status-dot`, `sticker`, `sticker-postcard`, `strength-meter`, `switch`, `table`, `tabs`, `tags`, `text`, `textarea`, `timeline`, `timer`, `toast`, `toc`, `toggle-button`, `toggle-group`, `toolbar`, `tooltip`, `voice-memo`, `vote`, `wizard`
+
+</details>
+
+<details>
+<summary><strong>Z-Impact · 74 controls · <code>impact-*</code></strong></summary>
+
+`accordion`, `alert`, `approve`, `badge`, `banner`, `battery`, `bell`, `bookmark`, `breadcrumb`, `button`, `card`, `chat`, `checkbox`, `checklist`, `coin-flip`, `color-swatch`, `confetti`, `copy`, `date-pill`, `delete`, `dial`, `dice`, `download`, `drawer-trigger`, `drop`, `dropdown`, `drum-pad`, `equalizer`, `fab`, `hold-confirm`, `inbox`, `input`, `kanban`, `kbd-combo`, `keypad`, `like`, `meter`, `modal-trigger`, `orb`, `otp`, `pagination`, `password`, `pitch-pad`, `popover`, `power-bar`, `progress`, `radio`, `range`, `rating`, `refresh`, `search`, `segmented`, `share`, `skeleton`, `slider`, `speedometer`, `spinner`, `split-btn`, `stepper`, `stopwatch`, `switch-group`, `table`, `tabs`, `tags`, `textarea`, `tilt-card`, `timer`, `toast`, `toggle`, `tooltip`, `undo-btn`, `upvote`, `voice`, `volume-bars`
+
+</details>
+
+## Make your own
+
+Start with the [ShikaUI skill](src/docs/skills/shikaui/SKILL.md) and its [working button](src/docs/skills/shikaui/starter.html). The [making-of notes](src/docs/making-of/README.md) describe the Z-Capsule paper-cut drawings, registration of transformed portraits, and synthesized cues.
+
+## Contributing
+
+Issues and pull requests are welcome on [GitHub](https://github.com/CodewithEvilxd/shikaui/issues).
+
+1. Change source files, then rebuild the collection you touched.
+2. Run the matching `--check` command when the tool supports it.
+3. Open the demo locally and confirm the gesture, keyboard path, reduced-motion path, and sound-off path.
 
 ## License
 
-Made by codewithevilxd. The code, artwork and synthesized audio are [MIT licensed](LICENSE). [Anton](fonts/anton-OFL.txt) and [Archivo Black](fonts/archivoblack-OFL.txt) retain their SIL Open Font Licenses.
+The code, artwork, and synthesized audio are [MIT licensed](LICENSE). Copyright 2026 codewithevilxd.
+
+Bundled fonts keep their SIL Open Font License notices:
+
+- [Anton](src/site/fonts/anton-OFL.txt)
+- [Archivo Black](src/site/fonts/archivoblack-OFL.txt)
+- [JetBrains Mono](src/site/fonts/jetbrainsmono-OFL.txt)
+- [Space Grotesk](src/site/fonts/spacegrotesk-OFL.txt)
+- [Caveat Brush](src/site/fonts/caveatbrush-OFL.txt)
+- [Kaushan Script](src/site/fonts/kaushanscript-OFL.txt)
+- [Gabarito](src/site/fonts/gabarito-OFL.txt)
+- [Geist](src/site/fonts/geist-OFL.txt)
+- [Geist Mono](src/site/fonts/geist-mono-OFL.txt)
+
+Z-Capsule component files embed the Anton, Archivo Black, JetBrains Mono, Space Grotesk, Caveat Brush, and Kaushan Script notices. The live [license page](https://shikaui.vercel.app/license/) repeats the MIT text.
+
+## Credits
+
+ShikaUI is made by [codewithevilxd](https://github.com/CodewithEvilxd).
+
+- GitHub: [@CodewithEvilxd](https://github.com/CodewithEvilxd)
+- X: [@codewithevilxd](https://x.com/codewithevilxd)
+- Site: [https://shikaui.vercel.app/](https://shikaui.vercel.app/)
+
+Dragon Ball characters and names belong to their respective owners. This project is an independent MIT-licensed UI collection.
+
+## Star the repo
+
+If ShikaUI is useful in your project, star [CodewithEvilxd/shikaui](https://github.com/CodewithEvilxd/shikaui) so other builders can find the collections.
