@@ -1,0 +1,76 @@
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Show package and npm versions
+        run: |
+          node -v
+          npm -v
+          PKG_NAME="$(node -p "require('./package.json').name")"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          echo "PKG_NAME=$PKG_NAME" >> "$GITHUB_ENV"
+          echo "PKG_VERSION=$PKG_VERSION" >> "$GITHUB_ENV"
+          echo "Target: ${PKG_NAME}@${PKG_VERSION}"
+
+      - name: Verify tarball has no internal or secret files
+        run: |
+          set -euo pipefail
+          OUT="$(npm pack --dry-run 2>&1)"
+          echo "$OUT" | tail -n 15
+          if echo "$OUT" | grep -Eq '(^|[[:space:]/])(\.env|api/|src/config/|src/lib/|src/tools/|src/tests/|src/site/sponsor/|src/site/gallery/|video-demo/)'; then
+            echo "::error::Internal or sensitive file detected in npm tarball."
+            exit 1
+          fi
+
+      - name: Check whether version is already published
+        id: check
+        run: |
+          if PUBLISHED="$(npm view "${PKG_NAME}@${PKG_VERSION}" version 2>/dev/null)" && [ "$PUBLISHED" = "$PKG_VERSION" ]; then
+            echo "already_published=true" >> "$GITHUB_OUTPUT"
+            echo "${PKG_NAME}@${PKG_VERSION} is already live on npm. Skipping publish."
+          else
+            echo "already_published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure auth (optional NPM_TOKEN fallback)
+        if: steps.check.outputs.already_published == 'false'
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > "$HOME/.npmrc"
+            echo "Using NPM_TOKEN secret for authentication."
+          else
+            echo "No NPM_TOKEN secret set; using npm Trusted Publishing (OIDC)."
+          fi
+
+      - name: Publish to npm
+        if: steps.check.outputs.already_published == 'false'
+        run: npm publish --access public --provenance --fetch-timeout=300000
+
+      - name: Verify published package metadata
+        if: steps.check.outputs.already_published == 'false'
+        run: |
+          sleep 10
+          npm view "${PKG_NAME}@${PKG_VERSION}" version description repository bugs homepage --json
