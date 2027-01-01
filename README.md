@@ -1,14 +1,14 @@
 <div align="center">
 
-[![ShikaUI — 374 zero-dependency Web Components across Z-Capsule, Z-Sakuga, Z-Crayon and Z-Impact](src/site/gallery/og-preview.jpg)](https://shikaui.vercel.app/)
+[![ShikaUI — 374 zero-dependency Web Components across Z-Capsule, Z-Sakuga, Z-Crayon and Z-Impact](https://shikaui.vercel.app/gallery/og-preview.jpg)](https://shikaui.vercel.app/)
 
 # ShikaUI
 
 **374 zero-dependency Web Components in four themed collections.**  
 Load one classic script, place the custom element, and keep the interaction, Shadow DOM styles, and sound with the control.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/CodewithEvilxd/shikaui/blob/main/LICENSE)
+[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://github.com/CodewithEvilxd/shikaui/blob/main/package.json)
 [![Web Components: 374](https://img.shields.io/badge/Web%20Components-374-blue.svg)](https://shikaui.vercel.app/r/registry.json)
 [![Live site](https://img.shields.io/badge/live-shikaui.vercel.app-orange.svg)](https://shikaui.vercel.app/)
 
@@ -21,7 +21,7 @@ ShikaUI is a set of hand-built custom elements. Each control lives in its own Ja
 ## Why ShikaUI
 
 - **One file per control.** Load a classic `<script>` and place the matching custom element. Pages can use the controls with no bundler step.
-- **Zero dependencies.** [`package.json`](package.json) declares no `dependencies` or `devDependencies`. Component scripts run as classic JavaScript with no `import` or `require`.
+- **Zero dependencies.** [`package.json`](https://github.com/CodewithEvilxd/shikaui/blob/main/package.json) declares no `dependencies` or `devDependencies`. Component scripts run as classic JavaScript with no `import` or `require`.
 - **Shadow DOM isolation.** Every published control calls `attachShadow`, so host CSS stays outside the control.
 - **Synthesized Web Audio.** Sound cues are generated in the browser. Component sources ship without MP3 files.
 - **Plain HTML and React.** The live site documents a script-and-tag embed and a React ref plus `change` listener for Z-Capsule controls.
@@ -31,14 +31,14 @@ ShikaUI is a set of hand-built custom elements. Each control lives in its own Ja
 
 | Collection | Count | Style | Live folder | Source |
 | --- | ---: | --- | --- | --- |
-| **Z-Capsule** · Vol. 01 | 100 | Dragon Ball paper-cut UI with Trazo SVG artwork and synthesized cues. Tags use the `shika-` prefix. | [z-capsule](https://shikaui.vercel.app/z-capsule/) | [`packages/z-capsule/`](packages/z-capsule/) |
-| **Z-Sakuga** · Vol. 02 | 100 | Dragon Ball canvas VFX controls with spring motion, five aura themes, and 38 brushed Katakana word drawings. Tags use the `sakuga-` prefix. | [z-sakuga](https://shikaui.vercel.app/z-sakuga/) | [`packages/z-sakuga/`](packages/z-sakuga/) |
-| **Z-Crayon** · Vol. 03 | 100 | Hand-drawn wax-crayon controls on cream paper, with 9 crayon themes, 5 mascots, inline icons, and 16 stickers. Tags use the `crayon-` prefix. | [z-crayon](https://shikaui.vercel.app/z-crayon/) | [`packages/z-crayon/`](packages/z-crayon/) |
-| **Z-Impact** · Vol. 04 | 74 | Manga-physics controls with elastic motion, halftone fills, Katakana impact lettering, and procedural Web Audio. Tags use the `impact-` prefix. | [z-impact](https://shikaui.vercel.app/z-impact/) | [`packages/z-impact/`](packages/z-impact/) |
+| **Z-Capsule** · Vol. 01 | 100 | Dragon Ball paper-cut UI with Trazo SVG artwork and synthesized cues. Tags use the `shika-` prefix. | [z-capsule](https://shikaui.vercel.app/z-capsule/) | [`packages/z-capsule/`](https://github.com/CodewithEvilxd/shikaui/tree/main/packages/z-capsule) |
+| **Z-Sakuga** · Vol. 02 | 100 | Dragon Ball canvas VFX controls with spring motion, five aura themes, and 38 brushed Katakana word drawings. Tags use the `sakuga-` prefix. | [z-sakuga](https://shikaui.vercel.app/z-sakuga/) | [`packages/z-sakuga/`](https://github.com/CodewithEvilxd/shikaui/tree/main/packages/z-sakuga) |
+| **Z-Crayon** · Vol. 03 | 100 | Hand-drawn wax-crayon controls on cream paper, with 9 crayon themes, 5 mascots, inline icons, and 16 stickers. Tags use the `crayon-` prefix. | [z-crayon](https://shikaui.vercel.app/z-crayon/) | [`packages/z-crayon/`](https://github.com/CodewithEvilxd/shikaui/tree/main/packages/z-crayon) |
+| **Z-Impact** · Vol. 04 | 74 | Manga-physics controls with elastic motion, halftone fills, Katakana impact lettering, and procedural Web Audio. Tags use the `impact-` prefix. | [z-impact](https://shikaui.vercel.app/z-impact/) | [`packages/z-impact/`](https://github.com/CodewithEvilxd/shikaui/tree/main/packages/z-impact) |
 
 Z-Capsule files embed their artwork, fonts, and audio, so those scripts are larger. Measured sizes in this repo run from about 441 KiB to about 3.3 MiB. Load only the controls a page needs.
 
-Z-Sakuga scripts resolve shared fonts from the site `/fonts/` path used by the collection pages. Z-Crayon scripts load [`fonts/`](packages/z-crayon/fonts/) and [`assets/`](packages/z-crayon/assets/) relative to the script URL, unless you set `window.CRAYON_FONTS` and `window.CRAYON_ASSETS`.
+Z-Sakuga scripts resolve shared fonts from the site `/fonts/` path used by the collection pages. Z-Crayon scripts load [`fonts/`](https://github.com/CodewithEvilxd/shikaui/tree/main/packages/z-crayon/fonts) and [`assets/`](https://github.com/CodewithEvilxd/shikaui/tree/main/packages/z-crayon/assets) relative to the script URL, unless you set `window.CRAYON_FONTS` and `window.CRAYON_ASSETS`.
 
 ## Quick start
 
@@ -118,20 +118,18 @@ export function Board({ onMove }) {
 
 ### npm
 
-The published package [`@rajdevxd/shikaui`](https://registry.npmjs.org/@rajdevxd/shikaui) is version `1.0.0`. Its package description and the [`files`](package.json) list in this repository cover **200** components: 100 from Z-Capsule and 100 from Z-Sakuga. Z-Crayon and Z-Impact ship from this repository and from the live registry.
+The [`@rajdevxd/shikaui`](https://www.npmjs.com/package/@rajdevxd/shikaui) package (`1.1.0`) bundles all **374** standalone controls across all four collections (`packages/z-capsule/`, `packages/z-sakuga/`, `packages/z-crayon/` + fonts/assets, and `packages/z-impact/` + assets), along with their cores, registries, and `llms.txt` indexes.
 
 ```sh
 npm i @rajdevxd/shikaui
 ```
 
-For all 374 controls, use the shadcn registry or copy files from `packages/`.
-
 ## Preview
 
 The homepage and collection folders are the interactive preview. Day and night paper studies from the making-of notes:
 
-![Day paper study](src/docs/day.png)
-![Night paper study](src/docs/night.png)
+![Day paper study](https://raw.githubusercontent.com/CodewithEvilxd/shikaui/main/src/docs/day.png)
+![Night paper study](https://raw.githubusercontent.com/CodewithEvilxd/shikaui/main/src/docs/night.png)
 
 Open a single demo, or add `?embed=1` to hide the page chrome:
 
@@ -142,7 +140,7 @@ Open a single demo, or add `?embed=1` to hide the page chrome:
 
 ## Events, motion, and sound
 
-**Z-Capsule.** Controls share `window.ShikaUI` for font registration and for publishing state. A typical host sets `.value` and dispatches a bubbling `change` event with `{ detail: { value } }`. Per-control attributes and value shapes are listed in [`src/site/llms.txt`](src/site/llms.txt) and in each folder README.
+**Z-Capsule.** Controls share `window.ShikaUI` for font registration and for publishing state. A typical host sets `.value` and dispatches a bubbling `change` event with `{ detail: { value } }`. Per-control attributes and value shapes are listed in [`src/site/llms.txt`](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/llms.txt) and in each folder README.
 
 **Z-Sakuga.** Scripts install `window.SakugaFX`. Aura themes are `Saiyan Gold`, `SSJ Blue`, `Ultra Instinct`, `Gohan Beast`, and `Manga Ink`. Set `SakugaFX.tune.muted = true` to silence cues.
 
@@ -156,7 +154,7 @@ Z-Capsule `<shika-mute>` is a sample switch that plays a test bell.
 
 ## Browser notes
 
-These controls need Custom Elements, Shadow DOM, and, when a cue plays, Web Audio. The automated suite in [`src/tools/test.mjs`](src/tools/test.mjs) runs Chromium with a phone-sized viewport, simulated touch, and a fake microphone.
+These controls need Custom Elements, Shadow DOM, and, when a cue plays, Web Audio. The automated suite in [`src/tools/test.mjs`](https://github.com/CodewithEvilxd/shikaui/blob/main/src/tools/test.mjs) runs Chromium with a phone-sized viewport, simulated touch, and a fake microphone.
 
 Microphone capture, clipboard writes, and the record-deck AudioWorklet work best on HTTPS or localhost. The Z-Capsule voice demo asks for permission and stops at one minute. Recordings and photos stay on the device.
 
@@ -184,7 +182,7 @@ shikaui/
 └── package.json
 ```
 
-[`src/site/registry.json`](src/site/registry.json) lists the 100 Z-Capsule items. [`https://shikaui.vercel.app/r/registry.json`](https://shikaui.vercel.app/r/registry.json) lists all 374.
+[`src/site/registry.json`](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/registry.json) lists the 100 Z-Capsule items. [`https://shikaui.vercel.app/r/registry.json`](https://shikaui.vercel.app/r/registry.json) lists all 374.
 
 ## Local development
 
@@ -208,7 +206,7 @@ node src/tools/crayon/build.mjs
 node src/tools/impact/build.mjs
 ```
 
-`--check` is implemented by the shared writer in [`src/tools/files.mjs`](src/tools/files.mjs), which `build.mjs` and `docs.mjs` use. Z-Sakuga also accepts `node src/tools/build-sakuga.mjs --check`.
+`--check` is implemented by the shared writer in [`src/tools/files.mjs`](https://github.com/CodewithEvilxd/shikaui/blob/main/src/tools/files.mjs), which `build.mjs` and `docs.mjs` use. Z-Sakuga also accepts `node src/tools/build-sakuga.mjs --check`.
 
 Browser tests need the local server, Playwright Core, and Chromium:
 
@@ -219,9 +217,9 @@ node src/tools/test.mjs http://localhost:8000/gallery/
 
 Set `CHROME` if Chromium is not at `/usr/bin/chromium`. `/gallery/` forwards to the Z-Capsule collection.
 
-To rebuild the synthesized Z-Capsule mixes from scratch, install NumPy, SciPy, and SoundFile for Python 3, then run `node src/tools/build.mjs --remix` and regenerate the docs. The cue generator is [`src/tools/synthesize.py`](src/tools/synthesize.py).
+To rebuild the synthesized Z-Capsule mixes from scratch, install NumPy, SciPy, and SoundFile for Python 3, then run `node src/tools/build.mjs --remix` and regenerate the docs. The cue generator is [`src/tools/synthesize.py`](https://github.com/CodewithEvilxd/shikaui/blob/main/src/tools/synthesize.py).
 
-Edit Z-Capsule source in [`src/engine/`](src/engine/), shared helpers in [`src/engine/core.js`](src/engine/core.js), and control descriptions in [`src/tools/spec.mjs`](src/tools/spec.mjs). Collection cards on the homepage come from [`src/tools/collections.mjs`](src/tools/collections.mjs).
+Edit Z-Capsule source in [`src/engine/`](https://github.com/CodewithEvilxd/shikaui/tree/main/src/engine), shared helpers in [`src/engine/core.js`](https://github.com/CodewithEvilxd/shikaui/blob/main/src/engine/core.js), and control descriptions in [`src/tools/spec.mjs`](https://github.com/CodewithEvilxd/shikaui/blob/main/src/tools/spec.mjs). Collection cards on the homepage come from [`src/tools/collections.mjs`](https://github.com/CodewithEvilxd/shikaui/blob/main/src/tools/collections.mjs).
 
 ## Component catalog
 
@@ -257,7 +255,7 @@ Folder names are the install slugs. Z-Capsule registry names match the folder. T
 
 ## Make your own
 
-Start with the [ShikaUI skill](src/docs/skills/shikaui/SKILL.md) and its [working button](src/docs/skills/shikaui/starter.html). The [making-of notes](src/docs/making-of/README.md) describe the Z-Capsule paper-cut drawings, registration of transformed portraits, and synthesized cues.
+Start with the [ShikaUI skill](https://github.com/CodewithEvilxd/shikaui/blob/main/src/docs/skills/shikaui/SKILL.md) and its [working button](https://github.com/CodewithEvilxd/shikaui/blob/main/src/docs/skills/shikaui/starter.html). The [making-of notes](https://github.com/CodewithEvilxd/shikaui/blob/main/src/docs/making-of/README.md) describe the Z-Capsule paper-cut drawings, registration of transformed portraits, and synthesized cues.
 
 ## Contributing
 
@@ -269,19 +267,19 @@ Issues and pull requests are welcome on [GitHub](https://github.com/CodewithEvil
 
 ## License
 
-The code, artwork, and synthesized audio are [MIT licensed](LICENSE). Copyright 2026 codewithevilxd.
+The code, artwork, and synthesized audio are [MIT licensed](https://github.com/CodewithEvilxd/shikaui/blob/main/LICENSE). Copyright 2026 codewithevilxd.
 
 Bundled fonts keep their SIL Open Font License notices:
 
-- [Anton](src/site/fonts/anton-OFL.txt)
-- [Archivo Black](src/site/fonts/archivoblack-OFL.txt)
-- [JetBrains Mono](src/site/fonts/jetbrainsmono-OFL.txt)
-- [Space Grotesk](src/site/fonts/spacegrotesk-OFL.txt)
-- [Caveat Brush](src/site/fonts/caveatbrush-OFL.txt)
-- [Kaushan Script](src/site/fonts/kaushanscript-OFL.txt)
-- [Gabarito](src/site/fonts/gabarito-OFL.txt)
-- [Geist](src/site/fonts/geist-OFL.txt)
-- [Geist Mono](src/site/fonts/geist-mono-OFL.txt)
+- [Anton](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/fonts/anton-OFL.txt)
+- [Archivo Black](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/fonts/archivoblack-OFL.txt)
+- [JetBrains Mono](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/fonts/jetbrainsmono-OFL.txt)
+- [Space Grotesk](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/fonts/spacegrotesk-OFL.txt)
+- [Caveat Brush](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/fonts/caveatbrush-OFL.txt)
+- [Kaushan Script](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/fonts/kaushanscript-OFL.txt)
+- [Gabarito](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/fonts/gabarito-OFL.txt)
+- [Geist](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/fonts/geist-OFL.txt)
+- [Geist Mono](https://github.com/CodewithEvilxd/shikaui/blob/main/src/site/fonts/geist-mono-OFL.txt)
 
 Z-Capsule component files embed the Anton, Archivo Black, JetBrains Mono, Space Grotesk, Caveat Brush, and Kaushan Script notices. The live [license page](https://shikaui.vercel.app/license/) repeats the MIT text.
 
